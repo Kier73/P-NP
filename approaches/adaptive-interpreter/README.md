@@ -1,6 +1,6 @@
 # Source-qualified adaptive interpreter
 
-One entry point for four computational intentions. [SG-011 paper](papers/SG-011.md) · [numeric/Boolean evidence](evidence/SG-011.json) · [symbolic evidence](evidence/symbolic-campaign.json).
+One entry point for source-qualified computational intentions. [SG-011 paper](papers/SG-011.md) · [numeric/Boolean evidence](evidence/SG-011.json) · [symbolic evidence](evidence/symbolic-campaign.json).
 
 ## Interface
 
@@ -34,11 +34,29 @@ if (interpreter.verify(source, "symbolic-permanent", r))
 
 The exact source binding includes the ordered semantic fields, not an external provenance assertion. Work counts measure charged operations in each backend, not all CPU instructions or bit complexity. Verification receives a separate per-attempt budget. UNKNOWN has no admitted value; distinguish not-applicable, width, budget and verification-refused in attempts. The interface is a bounded research prototype, not an untrusted-input production service.
 
+## Composed relational Grounds (SG-012)
+
+[Research paper](papers/SG-012.md) · [campaign evidence](evidence/SG-012.json).
+
+```js
+const s = {
+  kind:"relations", domains:[2,2,3],
+  affine:[{vars:[0,1],rhs:1}],
+  factors:[{scope:[1,2],cells:["1","2",null,"3","4","5"]}]
+};
+const r = interpreter.run(s, "min-cost", {cells:64});
+console.log(r.value); // "1", exact scalar optimum
+console.log(interpreter.verify(s, "min-cost", r)); // true
+```
+
+Relation coordinates are zero-based, domains are cardinalities 2..16, and affine equations use binary coordinates only. Factor scope indices are strictly increasing; the first coordinate varies fastest in the table. A null cell forbids a tuple; an integer zero permits a tuple with value zero. Goals: `decision` (existence), `count` (number of allowed assignments), `partition` (signed sum-product), `min-cost` (minimum additive cost, exact null if infeasible). The relation backend returns scalar observations, not an optimizing witness. Use `{strategy:"composed"}` for CNF decision/count to enable partial parity recognition and affine pullback of nonlinear residuals; default CNF dispatch remains SG-011. The relation cell budget bounds each individual lifted/contracted table; it is not aggregate memory.
+
 ## Reproduce
 
 ```sh
 node approaches/adaptive-interpreter/experiments/campaign.js
 node approaches/adaptive-interpreter/experiments/symbolic_campaign.js
+node approaches/adaptive-interpreter/experiments/composed_campaign.js
 ```
 
 The CI workflow compares the exact JSON to the committed evidence. See the [CP-001 checkpoint](../../checkpoints/CP-001.md) for original refusal cases and scope of the conjectures. Neither conjecture is resolved by SG-011.
