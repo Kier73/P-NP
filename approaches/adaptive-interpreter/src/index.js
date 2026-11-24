@@ -17,3 +17,8 @@ exports.spectralProjectors = require("./spectral_projectors.js");
 exports.padicTime = require("./padic_time.js");
 exports.generalNorm = require("./general_norm.js");
 exports.normCone = require("./norm_cone.js");
+
+exports.multiNorm = require("./multi_norm.js");
+exports.stateNorm = require("./state_norm.js");
+exports.normalizedBlocks = require("./normalized_blocks.js");
+exports.mixedTime = require("./mixed_time.js");
