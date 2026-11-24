@@ -161,6 +161,20 @@ console.log(r.status, I.verify(source,"decision",r));
 
 Compose source-checked affine implications, unit resolution and renaming-independent coloring charts, or hand a residual component to the earlier CNF portfolio. The proof ledger binds every fact to its predecessors and independently replays the terminal certificate. This is a negative decision strategy; UNKNOWN does not imply SAT.
 
+## Nonlinear implication Grounds (SG-020)
+
+[Paper](papers/SG-020.md) · [Evidence](evidence/SG-020.json) · [Automatic proofs](evidence/projected-proof.json) · [Residual corpus](evidence/projection-residuals.json).
+
+```js
+const I = require("./approaches/adaptive-interpreter/src");
+const s = {kind:"cnf",n:2,clauses:[[1,2],[-1,2]]};
+const g = I.implicationGround.prepare(s,[2],{width:8,retainFrontier:true});
+const h = I.implicationGround.admit(s,g);
+console.log(h.observe([0]).status, h.observe([1]).witness);
+```
+
+An admitted exact projection supports reusable interface decisions and original witness reconstruction. With retained frontiers, use the actual interface in the receipt. The opt-in `projected-proof` strategy discovers candidate coloring interfaces, checks exact projection and verifies the terminal graph proof.
+
 ## Reproduce
 
 ```sh
@@ -179,6 +193,9 @@ node approaches/adaptive-interpreter/experiments/phase_campaign.js
 node approaches/adaptive-interpreter/experiments/logic_campaign.js
 node approaches/adaptive-interpreter/experiments/color_campaign.js
 node approaches/adaptive-interpreter/experiments/composer_campaign.js
+node approaches/adaptive-interpreter/experiments/implication_campaign.js
+node approaches/adaptive-interpreter/experiments/projected_proof_campaign.js
+node approaches/adaptive-interpreter/experiments/projection_residual_campaign.js
 ```
 
 The CI workflow compares the exact JSON to the committed evidence. See the [CP-001 checkpoint](../../checkpoints/CP-001.md) for original refusal cases and scope of the conjectures. See [research obligations](../../docs/RESEARCH_OBLIGATIONS.md) for acceptance criteria and concrete realization targets.
