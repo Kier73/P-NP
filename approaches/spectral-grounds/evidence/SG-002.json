@@ -1,0 +1,686 @@
+[
+  {
+    "field": 2,
+    "tensors": 10,
+    "relations": 10,
+    "verifiedRestrictions": 8,
+    "ranks": {
+      "AB2": [
+        2,
+        2,
+        1
+      ],
+      "BC2": [
+        1,
+        2,
+        2
+      ],
+      "AC2": [
+        2,
+        1,
+        2
+      ],
+      "GHZ2": [
+        2,
+        2,
+        2
+      ],
+      "PATH": [
+        2,
+        4,
+        2
+      ],
+      "AC4": [
+        4,
+        1,
+        4
+      ],
+      "BC4": [
+        1,
+        4,
+        4
+      ],
+      "T1": [
+        4,
+        1,
+        4
+      ],
+      "T2": [
+        1,
+        4,
+        4
+      ],
+      "S": [
+        5,
+        5,
+        8
+      ]
+    },
+    "positiveControls": 3,
+    "fusion": {
+      "status": "excluded",
+      "contradiction": {
+        "id": "S",
+        "lo": "5",
+        "hi": "4",
+        "rule": "sum:S"
+      },
+      "trace": [
+        {
+          "id": "AC4",
+          "side": "lo",
+          "value": "2",
+          "rule": "observation:AC4"
+        },
+        {
+          "id": "AC4",
+          "side": "hi",
+          "value": "2",
+          "rule": "observation:AC4"
+        },
+        {
+          "id": "BC4",
+          "side": "lo",
+          "value": "2",
+          "rule": "observation:BC4"
+        },
+        {
+          "id": "BC4",
+          "side": "hi",
+          "value": "2",
+          "rule": "observation:BC4"
+        },
+        {
+          "id": "S",
+          "side": "lo",
+          "value": "5",
+          "rule": "observation:S"
+        },
+        {
+          "id": "S",
+          "side": "hi",
+          "value": "5",
+          "rule": "observation:S"
+        },
+        {
+          "id": "T1",
+          "side": "hi",
+          "value": "2",
+          "rule": "embed-ac"
+        },
+        {
+          "id": "T2",
+          "side": "hi",
+          "value": "2",
+          "rule": "embed-bc"
+        },
+        {
+          "id": "T1",
+          "side": "lo",
+          "value": "2",
+          "rule": "recover-ac"
+        },
+        {
+          "id": "T2",
+          "side": "lo",
+          "value": "2",
+          "rule": "recover-bc"
+        },
+        {
+          "id": "S",
+          "side": "hi",
+          "value": "4",
+          "rule": "sum:S"
+        }
+      ],
+      "bounds": {
+        "AB2": [
+          "1",
+          "2"
+        ],
+        "BC2": [
+          "1",
+          "2"
+        ],
+        "AC2": [
+          "1",
+          "2"
+        ],
+        "GHZ2": [
+          "1",
+          "2"
+        ],
+        "PATH": [
+          "1",
+          "4"
+        ],
+        "AC4": [
+          "2",
+          "2"
+        ],
+        "BC4": [
+          "2",
+          "2"
+        ],
+        "T1": [
+          "2",
+          "2"
+        ],
+        "T2": [
+          "2",
+          "2"
+        ],
+        "S": [
+          "5",
+          "4"
+        ]
+      }
+    },
+    "partial": {
+      "status": "partial-compatible",
+      "bounds": {
+        "AB2": [
+          "2",
+          "2"
+        ],
+        "BC2": [
+          "2",
+          "2"
+        ],
+        "AC2": [
+          "2",
+          "2"
+        ],
+        "GHZ2": [
+          "2",
+          "2"
+        ],
+        "PATH": [
+          "4",
+          "4"
+        ],
+        "AC4": [
+          "1",
+          "4"
+        ],
+        "BC4": [
+          "1",
+          "4"
+        ],
+        "T1": [
+          "1",
+          "4"
+        ],
+        "T2": [
+          "1",
+          "4"
+        ],
+        "S": [
+          "1",
+          "8"
+        ]
+      }
+    },
+    "unobservedGHZ": [
+      "1",
+      "2"
+    ],
+    "invalidMapRejected": true
+  },
+  {
+    "field": 3,
+    "tensors": 10,
+    "relations": 10,
+    "verifiedRestrictions": 8,
+    "ranks": {
+      "AB2": [
+        2,
+        2,
+        1
+      ],
+      "BC2": [
+        1,
+        2,
+        2
+      ],
+      "AC2": [
+        2,
+        1,
+        2
+      ],
+      "GHZ2": [
+        2,
+        2,
+        2
+      ],
+      "PATH": [
+        2,
+        4,
+        2
+      ],
+      "AC4": [
+        4,
+        1,
+        4
+      ],
+      "BC4": [
+        1,
+        4,
+        4
+      ],
+      "T1": [
+        4,
+        1,
+        4
+      ],
+      "T2": [
+        1,
+        4,
+        4
+      ],
+      "S": [
+        5,
+        5,
+        8
+      ]
+    },
+    "positiveControls": 3,
+    "fusion": {
+      "status": "excluded",
+      "contradiction": {
+        "id": "S",
+        "lo": "5",
+        "hi": "4",
+        "rule": "sum:S"
+      },
+      "trace": [
+        {
+          "id": "AC4",
+          "side": "lo",
+          "value": "2",
+          "rule": "observation:AC4"
+        },
+        {
+          "id": "AC4",
+          "side": "hi",
+          "value": "2",
+          "rule": "observation:AC4"
+        },
+        {
+          "id": "BC4",
+          "side": "lo",
+          "value": "2",
+          "rule": "observation:BC4"
+        },
+        {
+          "id": "BC4",
+          "side": "hi",
+          "value": "2",
+          "rule": "observation:BC4"
+        },
+        {
+          "id": "S",
+          "side": "lo",
+          "value": "5",
+          "rule": "observation:S"
+        },
+        {
+          "id": "S",
+          "side": "hi",
+          "value": "5",
+          "rule": "observation:S"
+        },
+        {
+          "id": "T1",
+          "side": "hi",
+          "value": "2",
+          "rule": "embed-ac"
+        },
+        {
+          "id": "T2",
+          "side": "hi",
+          "value": "2",
+          "rule": "embed-bc"
+        },
+        {
+          "id": "T1",
+          "side": "lo",
+          "value": "2",
+          "rule": "recover-ac"
+        },
+        {
+          "id": "T2",
+          "side": "lo",
+          "value": "2",
+          "rule": "recover-bc"
+        },
+        {
+          "id": "S",
+          "side": "hi",
+          "value": "4",
+          "rule": "sum:S"
+        }
+      ],
+      "bounds": {
+        "AB2": [
+          "1",
+          "2"
+        ],
+        "BC2": [
+          "1",
+          "2"
+        ],
+        "AC2": [
+          "1",
+          "2"
+        ],
+        "GHZ2": [
+          "1",
+          "2"
+        ],
+        "PATH": [
+          "1",
+          "4"
+        ],
+        "AC4": [
+          "2",
+          "2"
+        ],
+        "BC4": [
+          "2",
+          "2"
+        ],
+        "T1": [
+          "2",
+          "2"
+        ],
+        "T2": [
+          "2",
+          "2"
+        ],
+        "S": [
+          "5",
+          "4"
+        ]
+      }
+    },
+    "partial": {
+      "status": "partial-compatible",
+      "bounds": {
+        "AB2": [
+          "2",
+          "2"
+        ],
+        "BC2": [
+          "2",
+          "2"
+        ],
+        "AC2": [
+          "2",
+          "2"
+        ],
+        "GHZ2": [
+          "2",
+          "2"
+        ],
+        "PATH": [
+          "4",
+          "4"
+        ],
+        "AC4": [
+          "1",
+          "4"
+        ],
+        "BC4": [
+          "1",
+          "4"
+        ],
+        "T1": [
+          "1",
+          "4"
+        ],
+        "T2": [
+          "1",
+          "4"
+        ],
+        "S": [
+          "1",
+          "8"
+        ]
+      }
+    },
+    "unobservedGHZ": [
+      "1",
+      "2"
+    ],
+    "invalidMapRejected": true
+  },
+  {
+    "field": 5,
+    "tensors": 10,
+    "relations": 10,
+    "verifiedRestrictions": 8,
+    "ranks": {
+      "AB2": [
+        2,
+        2,
+        1
+      ],
+      "BC2": [
+        1,
+        2,
+        2
+      ],
+      "AC2": [
+        2,
+        1,
+        2
+      ],
+      "GHZ2": [
+        2,
+        2,
+        2
+      ],
+      "PATH": [
+        2,
+        4,
+        2
+      ],
+      "AC4": [
+        4,
+        1,
+        4
+      ],
+      "BC4": [
+        1,
+        4,
+        4
+      ],
+      "T1": [
+        4,
+        1,
+        4
+      ],
+      "T2": [
+        1,
+        4,
+        4
+      ],
+      "S": [
+        5,
+        5,
+        8
+      ]
+    },
+    "positiveControls": 3,
+    "fusion": {
+      "status": "excluded",
+      "contradiction": {
+        "id": "S",
+        "lo": "5",
+        "hi": "4",
+        "rule": "sum:S"
+      },
+      "trace": [
+        {
+          "id": "AC4",
+          "side": "lo",
+          "value": "2",
+          "rule": "observation:AC4"
+        },
+        {
+          "id": "AC4",
+          "side": "hi",
+          "value": "2",
+          "rule": "observation:AC4"
+        },
+        {
+          "id": "BC4",
+          "side": "lo",
+          "value": "2",
+          "rule": "observation:BC4"
+        },
+        {
+          "id": "BC4",
+          "side": "hi",
+          "value": "2",
+          "rule": "observation:BC4"
+        },
+        {
+          "id": "S",
+          "side": "lo",
+          "value": "5",
+          "rule": "observation:S"
+        },
+        {
+          "id": "S",
+          "side": "hi",
+          "value": "5",
+          "rule": "observation:S"
+        },
+        {
+          "id": "T1",
+          "side": "hi",
+          "value": "2",
+          "rule": "embed-ac"
+        },
+        {
+          "id": "T2",
+          "side": "hi",
+          "value": "2",
+          "rule": "embed-bc"
+        },
+        {
+          "id": "T1",
+          "side": "lo",
+          "value": "2",
+          "rule": "recover-ac"
+        },
+        {
+          "id": "T2",
+          "side": "lo",
+          "value": "2",
+          "rule": "recover-bc"
+        },
+        {
+          "id": "S",
+          "side": "hi",
+          "value": "4",
+          "rule": "sum:S"
+        }
+      ],
+      "bounds": {
+        "AB2": [
+          "1",
+          "2"
+        ],
+        "BC2": [
+          "1",
+          "2"
+        ],
+        "AC2": [
+          "1",
+          "2"
+        ],
+        "GHZ2": [
+          "1",
+          "2"
+        ],
+        "PATH": [
+          "1",
+          "4"
+        ],
+        "AC4": [
+          "2",
+          "2"
+        ],
+        "BC4": [
+          "2",
+          "2"
+        ],
+        "T1": [
+          "2",
+          "2"
+        ],
+        "T2": [
+          "2",
+          "2"
+        ],
+        "S": [
+          "5",
+          "4"
+        ]
+      }
+    },
+    "partial": {
+      "status": "partial-compatible",
+      "bounds": {
+        "AB2": [
+          "2",
+          "2"
+        ],
+        "BC2": [
+          "2",
+          "2"
+        ],
+        "AC2": [
+          "2",
+          "2"
+        ],
+        "GHZ2": [
+          "2",
+          "2"
+        ],
+        "PATH": [
+          "4",
+          "4"
+        ],
+        "AC4": [
+          "1",
+          "4"
+        ],
+        "BC4": [
+          "1",
+          "4"
+        ],
+        "T1": [
+          "1",
+          "4"
+        ],
+        "T2": [
+          "1",
+          "4"
+        ],
+        "S": [
+          "1",
+          "8"
+        ]
+      }
+    },
+    "unobservedGHZ": [
+      "1",
+      "2"
+    ],
+    "invalidMapRejected": true
+  }
+]
