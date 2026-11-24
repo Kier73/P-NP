@@ -1,0 +1,422 @@
+{
+  "cases": [
+    {
+      "name": "php-5-5-3cnf",
+      "n": 35,
+      "clauses": 65,
+      "goal": "decision",
+      "status": "exact",
+      "method": "hall-resolution",
+      "decision": "SAT",
+      "value": null,
+      "attempts": [
+        {
+          "method": "xor",
+          "work": 428,
+          "verificationWork": 0,
+          "status": "not-applicable"
+        },
+        {
+          "method": "hall-resolution",
+          "work": 1855,
+          "verificationWork": 210,
+          "status": "verified"
+        }
+      ],
+      "proof": null
+    },
+    {
+      "name": "php-6-5-3cnf",
+      "n": 42,
+      "clauses": 93,
+      "goal": "decision",
+      "status": "exact",
+      "method": "hall-resolution",
+      "decision": "UNSAT",
+      "value": null,
+      "attempts": [
+        {
+          "method": "xor",
+          "work": 618,
+          "verificationWork": 0,
+          "status": "not-applicable"
+        },
+        {
+          "method": "hall-resolution",
+          "work": 3062,
+          "verificationWork": 384,
+          "status": "verified"
+        }
+      ],
+      "proof": {
+        "resolutionSteps": 12,
+        "demands": 6,
+        "exclusions": 5
+      }
+    },
+    {
+      "name": "php-8-7-3cnf",
+      "n": 88,
+      "clauses": 236,
+      "goal": "decision",
+      "status": "exact",
+      "method": "hall-resolution",
+      "decision": "UNSAT",
+      "value": null,
+      "attempts": [
+        {
+          "method": "xor",
+          "work": 1504,
+          "verificationWork": 0,
+          "status": "not-applicable"
+        },
+        {
+          "method": "hall-resolution",
+          "work": 17253,
+          "verificationWork": 976,
+          "status": "verified"
+        }
+      ],
+      "proof": {
+        "resolutionSteps": 32,
+        "demands": 8,
+        "exclusions": 7
+      }
+    },
+    {
+      "name": "php-16-15-3cnf",
+      "n": 432,
+      "clauses": 2008,
+      "goal": "decision",
+      "status": "exact",
+      "method": "hall-resolution",
+      "decision": "UNSAT",
+      "value": null,
+      "attempts": [
+        {
+          "method": "xor",
+          "work": 12488,
+          "verificationWork": 0,
+          "status": "not-applicable"
+        },
+        {
+          "method": "hall-resolution",
+          "work": 790096,
+          "verificationWork": 8224,
+          "status": "verified"
+        }
+      ],
+      "proof": {
+        "resolutionSteps": 192,
+        "demands": 16,
+        "exclusions": 15
+      }
+    },
+    {
+      "name": "php-32-31-original",
+      "n": 992,
+      "clauses": 15408,
+      "goal": "decision",
+      "status": "exact",
+      "method": "hall-resolution",
+      "decision": "UNSAT",
+      "value": null,
+      "attempts": [
+        {
+          "method": "xor",
+          "work": 47382,
+          "verificationWork": 0,
+          "status": "not-applicable"
+        },
+        {
+          "method": "hall-resolution",
+          "work": 126137,
+          "verificationWork": 62528,
+          "status": "verified"
+        }
+      ],
+      "proof": {
+        "resolutionSteps": 0,
+        "demands": 32,
+        "exclusions": 31
+      }
+    },
+    {
+      "name": "parity-count",
+      "n": 3,
+      "clauses": 4,
+      "goal": "count",
+      "status": "exact",
+      "method": "xor",
+      "decision": "SAT",
+      "value": "4",
+      "attempts": [
+        {
+          "method": "xor",
+          "work": 129,
+          "verificationWork": 113,
+          "status": "verified"
+        }
+      ],
+      "proof": null
+    },
+    {
+      "name": "php-count-no-existential",
+      "n": 25,
+      "clauses": 50,
+      "goal": "count",
+      "status": "UNKNOWN",
+      "method": null,
+      "decision": "UNKNOWN",
+      "value": null,
+      "attempts": [
+        {
+          "method": "xor",
+          "work": 328,
+          "verificationWork": 0,
+          "status": "not-applicable"
+        },
+        {
+          "method": "frontier-count",
+          "work": 340,
+          "verificationWork": 0,
+          "status": "not-applicable"
+        }
+      ],
+      "proof": null
+    },
+    {
+      "name": "nonlinear-fallback",
+      "n": 5,
+      "clauses": 4,
+      "goal": "decision",
+      "status": "exact",
+      "method": "dpll",
+      "decision": "UNSAT",
+      "value": null,
+      "attempts": [
+        {
+          "method": "xor",
+          "work": 56,
+          "verificationWork": 0,
+          "status": "not-applicable"
+        },
+        {
+          "method": "hall-resolution",
+          "work": 27,
+          "verificationWork": 0,
+          "status": "not-applicable"
+        },
+        {
+          "method": "frontier-count",
+          "work": 12,
+          "verificationWork": 0,
+          "status": "not-applicable"
+        },
+        {
+          "method": "dpll",
+          "work": 54,
+          "verificationWork": 77,
+          "status": "verified"
+        }
+      ],
+      "proof": null
+    },
+    {
+      "name": "budget-refusal",
+      "n": 5,
+      "clauses": 4,
+      "goal": "count",
+      "status": "UNKNOWN",
+      "method": null,
+      "decision": "UNKNOWN",
+      "value": null,
+      "attempts": [],
+      "proof": null
+    },
+    {
+      "name": "verification-refusal",
+      "n": 5,
+      "clauses": 4,
+      "goal": "count",
+      "status": "UNKNOWN",
+      "method": null,
+      "decision": "UNKNOWN",
+      "value": null,
+      "attempts": [
+        {
+          "method": "xor",
+          "work": 56,
+          "verificationWork": 0,
+          "status": "not-applicable"
+        },
+        {
+          "method": "frontier-count",
+          "work": 42,
+          "verificationWork": 0,
+          "status": "verification-refused"
+        }
+      ],
+      "proof": null
+    },
+    {
+      "name": "tridiagonal-8",
+      "n": 8,
+      "clauses": null,
+      "goal": "permanent",
+      "status": "exact",
+      "method": "permanent-frontier",
+      "decision": null,
+      "value": "34",
+      "attempts": [
+        {
+          "method": "low-rank",
+          "work": 94,
+          "verificationWork": 0,
+          "status": "not-applicable"
+        },
+        {
+          "method": "permanent-frontier",
+          "work": 106,
+          "verificationWork": 106,
+          "status": "verified"
+        }
+      ],
+      "proof": null
+    },
+    {
+      "name": "rank-two-8",
+      "n": 8,
+      "clauses": null,
+      "goal": "permanent",
+      "status": "exact",
+      "method": "low-rank",
+      "decision": null,
+      "value": "518374656",
+      "attempts": [
+        {
+          "method": "low-rank",
+          "work": 331,
+          "verificationWork": 246,
+          "status": "verified"
+        }
+      ],
+      "proof": null
+    },
+    {
+      "name": "tridiagonal-32",
+      "n": 32,
+      "clauses": null,
+      "goal": "permanent",
+      "status": "exact",
+      "method": "permanent-frontier",
+      "decision": null,
+      "value": "3524578",
+      "attempts": [
+        {
+          "method": "low-rank",
+          "work": 1126,
+          "verificationWork": 0,
+          "status": "not-applicable"
+        },
+        {
+          "method": "permanent-frontier",
+          "work": 1210,
+          "verificationWork": 1210,
+          "status": "verified"
+        }
+      ],
+      "proof": null
+    },
+    {
+      "name": "rank-two-32",
+      "n": 32,
+      "clauses": null,
+      "goal": "permanent",
+      "status": "exact",
+      "method": "low-rank",
+      "decision": null,
+      "value": "110745144813677429363023084208343110631869644800000000",
+      "attempts": [
+        {
+          "method": "low-rank",
+          "work": 4771,
+          "verificationWork": 3422,
+          "status": "verified"
+        }
+      ],
+      "proof": null
+    },
+    {
+      "name": "tridiagonal-128",
+      "n": 128,
+      "clauses": null,
+      "goal": "permanent",
+      "status": "exact",
+      "method": "permanent-frontier",
+      "decision": null,
+      "value": "407305795904080553832073954",
+      "attempts": [
+        {
+          "method": "low-rank",
+          "work": 16774,
+          "verificationWork": 0,
+          "status": "not-applicable"
+        },
+        {
+          "method": "permanent-frontier",
+          "work": 17146,
+          "verificationWork": 17146,
+          "status": "verified"
+        }
+      ],
+      "proof": null
+    },
+    {
+      "name": "rank-two-128",
+      "n": 128,
+      "clauses": null,
+      "goal": "permanent",
+      "status": "exact",
+      "method": "low-rank",
+      "decision": null,
+      "value": "215276927876198529361885209712608695680614522635514426126059263692559074548920903970654763071184526836914298220363512223350855477595357581461364777733537907370636224478797828674957803790395233757635004331950190857805742246472940780971819676611930701986529280000000000000000000000000000000",
+      "attempts": [
+        {
+          "method": "low-rank",
+          "work": 74371,
+          "verificationWork": 51070,
+          "status": "verified"
+        }
+      ],
+      "proof": null
+    },
+    {
+      "name": "dense-rank-above-two",
+      "n": 24,
+      "clauses": null,
+      "goal": "permanent",
+      "status": "UNKNOWN",
+      "method": null,
+      "decision": null,
+      "value": null,
+      "attempts": [
+        {
+          "method": "low-rank",
+          "work": 654,
+          "verificationWork": 0,
+          "status": "not-applicable"
+        },
+        {
+          "method": "permanent-frontier",
+          "work": 576,
+          "verificationWork": 0,
+          "status": "not-applicable"
+        }
+      ],
+      "proof": null
+    }
+  ],
+  "differentialCases": 160,
+  "tamperRejections": 148
+}
