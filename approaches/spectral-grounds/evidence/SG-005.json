@@ -1,0 +1,359 @@
+{
+  "algebra": [
+    {
+      "d": 2,
+      "m": 1,
+      "p": 2,
+      "variables": 8,
+      "equations": 4,
+      "dimension": 4
+    },
+    {
+      "d": 2,
+      "m": 1,
+      "p": 3,
+      "variables": 8,
+      "equations": 4,
+      "dimension": 4
+    },
+    {
+      "d": 2,
+      "m": 1,
+      "p": 5,
+      "variables": 8,
+      "equations": 4,
+      "dimension": 4
+    },
+    {
+      "d": 2,
+      "m": 2,
+      "p": 2,
+      "variables": 32,
+      "equations": 48,
+      "dimension": 4
+    },
+    {
+      "d": 2,
+      "m": 2,
+      "p": 3,
+      "variables": 32,
+      "equations": 48,
+      "dimension": 4
+    },
+    {
+      "d": 2,
+      "m": 2,
+      "p": 5,
+      "variables": 32,
+      "equations": 48,
+      "dimension": 4
+    },
+    {
+      "d": 2,
+      "m": 3,
+      "p": 2,
+      "variables": 72,
+      "equations": 180,
+      "dimension": 4
+    },
+    {
+      "d": 2,
+      "m": 3,
+      "p": 3,
+      "variables": 72,
+      "equations": 180,
+      "dimension": 4
+    },
+    {
+      "d": 2,
+      "m": 3,
+      "p": 5,
+      "variables": 72,
+      "equations": 180,
+      "dimension": 4
+    },
+    {
+      "d": 3,
+      "m": 1,
+      "p": 2,
+      "variables": 18,
+      "equations": 9,
+      "dimension": 9
+    },
+    {
+      "d": 3,
+      "m": 1,
+      "p": 3,
+      "variables": 18,
+      "equations": 9,
+      "dimension": 9
+    },
+    {
+      "d": 3,
+      "m": 1,
+      "p": 5,
+      "variables": 18,
+      "equations": 9,
+      "dimension": 9
+    },
+    {
+      "d": 3,
+      "m": 2,
+      "p": 2,
+      "variables": 72,
+      "equations": 108,
+      "dimension": 9
+    },
+    {
+      "d": 3,
+      "m": 2,
+      "p": 3,
+      "variables": 72,
+      "equations": 108,
+      "dimension": 9
+    },
+    {
+      "d": 3,
+      "m": 2,
+      "p": 5,
+      "variables": 72,
+      "equations": 108,
+      "dimension": 9
+    },
+    {
+      "d": 3,
+      "m": 3,
+      "p": 2,
+      "variables": 162,
+      "equations": 405,
+      "dimension": 9
+    },
+    {
+      "d": 3,
+      "m": 3,
+      "p": 3,
+      "variables": 162,
+      "equations": 405,
+      "dimension": 9
+    },
+    {
+      "d": 3,
+      "m": 3,
+      "p": 5,
+      "variables": 162,
+      "equations": 405,
+      "dimension": 9
+    },
+    {
+      "d": 4,
+      "m": 1,
+      "p": 2,
+      "variables": 32,
+      "equations": 16,
+      "dimension": 16
+    },
+    {
+      "d": 4,
+      "m": 1,
+      "p": 3,
+      "variables": 32,
+      "equations": 16,
+      "dimension": 16
+    },
+    {
+      "d": 4,
+      "m": 1,
+      "p": 5,
+      "variables": 32,
+      "equations": 16,
+      "dimension": 16
+    },
+    {
+      "d": 4,
+      "m": 2,
+      "p": 2,
+      "variables": 128,
+      "equations": 192,
+      "dimension": 16
+    },
+    {
+      "d": 4,
+      "m": 2,
+      "p": 3,
+      "variables": 128,
+      "equations": 192,
+      "dimension": 16
+    },
+    {
+      "d": 4,
+      "m": 2,
+      "p": 5,
+      "variables": 128,
+      "equations": 192,
+      "dimension": 16
+    },
+    {
+      "d": 4,
+      "m": 3,
+      "p": 2,
+      "variables": 288,
+      "equations": 720,
+      "dimension": 16
+    },
+    {
+      "d": 4,
+      "m": 3,
+      "p": 3,
+      "variables": 288,
+      "equations": 720,
+      "dimension": 16
+    },
+    {
+      "d": 4,
+      "m": 3,
+      "p": 5,
+      "variables": 288,
+      "equations": 720,
+      "dimension": 16
+    }
+  ],
+  "cases": [
+    {
+      "q": 2,
+      "p": 2,
+      "exhaustive": true,
+      "trials": 65536,
+      "invertible": 20160,
+      "minimumProduct": 4,
+      "rankPairs": {
+        "1,4": 36,
+        "2,4": 1620,
+        "3,4": 7128,
+        "4,1": 36,
+        "4,2": 1620,
+        "4,3": 7128,
+        "4,4": 1296,
+        "3,3": 1296
+      }
+    },
+    {
+      "q": 2,
+      "p": 3,
+      "exhaustive": false,
+      "trials": 2000,
+      "invertible": 1120,
+      "minimumProduct": 8,
+      "rankPairs": {
+        "3,3": 60,
+        "3,4": 337,
+        "4,3": 339,
+        "4,4": 340,
+        "2,4": 18,
+        "4,2": 26
+      }
+    },
+    {
+      "q": 2,
+      "p": 5,
+      "exhaustive": false,
+      "trials": 2000,
+      "invertible": 1538,
+      "minimumProduct": 8,
+      "rankPairs": {
+        "3,4": 291,
+        "4,4": 901,
+        "4,3": 294,
+        "3,3": 46,
+        "2,4": 3,
+        "4,2": 3
+      }
+    },
+    {
+      "q": 3,
+      "p": 2,
+      "exhaustive": false,
+      "trials": 1000,
+      "invertible": 223,
+      "minimumProduct": 49,
+      "rankPairs": {
+        "8,8": 63,
+        "9,8": 39,
+        "8,9": 50,
+        "7,7": 4,
+        "7,9": 14,
+        "9,9": 18,
+        "8,7": 15,
+        "7,8": 16,
+        "9,7": 4
+      }
+    },
+    {
+      "q": 3,
+      "p": 3,
+      "exhaustive": false,
+      "trials": 1000,
+      "invertible": 553,
+      "minimumProduct": 49,
+      "rankPairs": {
+        "9,9": 162,
+        "8,9": 139,
+        "7,9": 9,
+        "9,8": 135,
+        "8,8": 94,
+        "8,7": 2,
+        "9,7": 6,
+        "7,7": 1,
+        "7,8": 5
+      }
+    },
+    {
+      "q": 3,
+      "p": 5,
+      "exhaustive": false,
+      "trials": 1000,
+      "invertible": 780,
+      "minimumProduct": 63,
+      "rankPairs": {
+        "8,9": 151,
+        "9,8": 144,
+        "9,9": 438,
+        "8,8": 45,
+        "7,9": 2
+      }
+    }
+  ],
+  "graph": [
+    {
+      "m": 3,
+      "cuts": 64,
+      "saturated": 20,
+      "groupedEdges": 3,
+      "availableSchmidtExponent": 3,
+      "requiredSchmidtExponent": 6
+    },
+    {
+      "m": 4,
+      "cuts": 256,
+      "saturated": 70,
+      "groupedEdges": 6,
+      "availableSchmidtExponent": 4,
+      "requiredSchmidtExponent": 12
+    },
+    {
+      "m": 5,
+      "cuts": 1024,
+      "saturated": 252,
+      "groupedEdges": 10,
+      "availableSchmidtExponent": 5,
+      "requiredSchmidtExponent": 20
+    },
+    {
+      "m": 6,
+      "cuts": 4096,
+      "saturated": 924,
+      "groupedEdges": 15,
+      "availableSchmidtExponent": 6,
+      "requiredSchmidtExponent": 30
+    }
+  ]
+}
