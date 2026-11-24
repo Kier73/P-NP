@@ -123,6 +123,20 @@ console.log(p.period, p.residue); // exact tail time congruence, not an integer 
 
 The projector interface takes a source and monic coprime characteristic factors, producing exact scaled components. General norm certificates combine square bounds, valuation stabilization, modular norm orbits and lifted prime-power time observations. Equal-determinant quadratic pairs admit a homogeneous cancellation cone with primitive local certificates. Read the paper for source conditions, cutoffs and diagnostic cost accounting.
 
+## Relative invariant spaces (SG-017)
+
+[Research paper](papers/SG-017.md) · [projective evidence](evidence/SG-017.json) · [mixed-time evidence](evidence/mixed-time.json).
+
+```js
+const I = require("./approaches/adaptive-interpreter/src");
+const s = {coeff:["-6859","2888","-1311","304","-69","8"],
+           initial:["3","-1","-67","231","2823","1667"]};
+const r = I.stateNorm.solve(s);
+console.log(r.status, I.stateNorm.verify(s,r)); // proved-no-zero, true
+```
+
+`multiNorm` contracts primitive common-norm relations. `stateNorm` retains the actual state coordinates and source-allowed scale residues. `normalizedBlocks` removes a checked common transition scale, optionally in an admitted spectral projector chart. `mixedTime` joins finite source orbits and lifted time classes. Compatible residues are necessary conditions, not integer zero witnesses. The paper and evidence retain the 64-source comparative corpus and its residuals.
+
 ## Reproduce
 
 ```sh
@@ -135,6 +149,8 @@ node approaches/adaptive-interpreter/experiments/root_isolation_campaign.js
 node approaches/adaptive-interpreter/experiments/quadratic_norm_campaign.js
 node approaches/adaptive-interpreter/experiments/general_norm_campaign.js
 node approaches/adaptive-interpreter/experiments/norm_cone_campaign.js
+node approaches/adaptive-interpreter/experiments/projective_campaign.js
+node approaches/adaptive-interpreter/experiments/mixed_time_campaign.js
 ```
 
 The CI workflow compares the exact JSON to the committed evidence. See the [CP-001 checkpoint](../../checkpoints/CP-001.md) for original refusal cases and scope of the conjectures. See [research obligations](../../docs/RESEARCH_OBLIGATIONS.md) for acceptance criteria and concrete realization targets.
