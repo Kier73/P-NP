@@ -11,7 +11,7 @@ The root README is intentionally title-only. This file is the navigational entry
 | Approach | Current studies | Current direction |
 |---|---|---|
 | [Spectral Grounds](approaches/spectral-grounds/) | SG-001–010 | Exact constraints on spectral points; rank geometry and observer composition; price-closure navigation |
-| [Adaptive interpreter](approaches/adaptive-interpreter/) | SG-011–016 | Source-qualified portfolio, persistent Grounds, p-adic time coordinates and projective algebraic certificates |
+| [Adaptive interpreter](approaches/adaptive-interpreter/) | SG-011–017 | Source-qualified portfolio, persistent Grounds, relative invariants and normalized time |
 
 ## Papers and research results
 
@@ -33,7 +33,8 @@ The root README is intentionally title-only. This file is the navigational entry
 | SG-014 | [Collective temporal observers](approaches/adaptive-interpreter/papers/SG-014.md) | Projected CRT frontiers, all-modulus obstruction and algebraic fallback |
 | SG-015 | [Exact spectral languages](approaches/adaptive-interpreter/papers/SG-015.md) | General polynomial integer-root isolation, cyclotomic and scaled spectral composition, quadratic norm zero bound |
 | SG-016 | [Spectral projectors and norm cancellation](approaches/adaptive-interpreter/papers/SG-016.md) | Coprime decomposition, generalized norm branches, digit-lifted time classes and primitive cancellation cones |
-| SG-017 | [Development targets](approaches/adaptive-interpreter/papers/SG-016.md#5-evidence-and-next-construction) | Multi-component homogeneous cancellation, mixed modular/p-adic frontiers and generalized norm equations |
+| SG-017 | [Relative invariant spaces](approaches/adaptive-interpreter/papers/SG-017.md) | Collective norm contraction, source-aware scale refinement, normalized block transitions and mixed time certificates |
+| SG-018 | [Development targets](approaches/adaptive-interpreter/papers/SG-017.md#5-evidence-costs-next-construction) | Coupled phase invariants on the residual corpus; generalized norm equations and tensor maps |
 
 ## Organization convention
 
