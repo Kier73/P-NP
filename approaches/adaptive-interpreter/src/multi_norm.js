@@ -43,6 +43,7 @@ function solve(s,{work=3000000,verification=10000000,maxDet=64,maxTrace=16,modul
  for(let [p,k] of moduli){let z=contract(V.rows,p,k,M);attempts.push({prime:p,depth:k,...z});if(!z.compatible.length){let r={source,status:"proved-no-zero",proof:{...base,prime:p,depth:k,...z},attempts,metrics:{work:M.work}};return verify(s,r,verification)?r:{source,status:"UNKNOWN",reason:"verification-refused",work:M.work,attempts}}}
  return {source,status:"UNKNOWN",reason:"primitive-system-compatible",proof:base,attempts,work:M.work}
  }catch(e){if(["work","width"].includes(e.message))return {source,status:"UNKNOWN",reason:e.message,attempts,work:M.work};throw e}}
-return {solve,verify,contract:(rows,p,k,limit=3000000)=>contract(rows,p,k,meter(limit)),replay:(rows,p,k,expected,limit=10000000)=>replay(rows,p,k,expected,meter(limit))}
+function decompose(s,{work=3000000,verification=10000000,maxDet=64,maxTrace=16}={}){ok(valid(s)&&Number.isInteger(maxDet)&&maxDet>=2&&maxDet<=256&&Number.isInteger(maxTrace)&&maxTrace>=1&&maxTrace<=64,"source");let M=meter(work);try{let F=factor(s,maxDet,maxTrace,M);if(!F)return {status:"UNKNOWN",reason:"factor-search",work:M.work};let p=D.split(s,F,{work:work-M.work,verification});return {status:p.status,reason:p.reason,decomposition:p.status==="exact"?p:null,work:M.work+p.work}}catch(e){if(e.message==="work")return {status:"UNKNOWN",reason:"work",work:M.work};throw e}}
+return {decompose,solve,verify,contract:(rows,p,k,limit=3000000)=>contract(rows,p,k,meter(limit)),replay:(rows,p,k,expected,limit=10000000)=>replay(rows,p,k,expected,meter(limit))}
 }
 module.exports=makeMulti(require('./spectral_projectors.js'));
