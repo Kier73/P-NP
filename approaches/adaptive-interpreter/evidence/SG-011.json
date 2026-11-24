@@ -18,7 +18,7 @@
         },
         {
           "method": "hall-resolution",
-          "work": 1855,
+          "work": 835,
           "verificationWork": 210,
           "status": "verified"
         }
@@ -43,7 +43,7 @@
         },
         {
           "method": "hall-resolution",
-          "work": 3062,
+          "work": 1151,
           "verificationWork": 384,
           "status": "verified"
         }
@@ -72,7 +72,7 @@
         },
         {
           "method": "hall-resolution",
-          "work": 17253,
+          "work": 3042,
           "verificationWork": 976,
           "status": "verified"
         }
@@ -101,7 +101,7 @@
         },
         {
           "method": "hall-resolution",
-          "work": 790096,
+          "work": 24166,
           "verificationWork": 8224,
           "status": "verified"
         }
@@ -130,7 +130,7 @@
         },
         {
           "method": "hall-resolution",
-          "work": 126137,
+          "work": 127129,
           "verificationWork": 62528,
           "status": "verified"
         }
@@ -180,7 +180,7 @@
           "method": "frontier-count",
           "work": 340,
           "verificationWork": 0,
-          "status": "not-applicable"
+          "status": "width"
         }
       ],
       "proof": null
@@ -203,7 +203,7 @@
         },
         {
           "method": "hall-resolution",
-          "work": 27,
+          "work": 29,
           "verificationWork": 0,
           "status": "not-applicable"
         },
@@ -211,7 +211,7 @@
           "method": "frontier-count",
           "work": 12,
           "verificationWork": 0,
-          "status": "not-applicable"
+          "status": "width"
         },
         {
           "method": "dpll",
@@ -411,7 +411,7 @@
           "method": "permanent-frontier",
           "work": 576,
           "verificationWork": 0,
-          "status": "not-applicable"
+          "status": "width"
         }
       ],
       "proof": null
