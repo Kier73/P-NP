@@ -1,0 +1,32 @@
+name: Research reproducibility
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  spectral-grounds:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: SG-001 exact Fourier checks
+        run: node experiments/fourier_observers.js
+      - name: SG-002 witness and interval checks
+        run: |
+          node approaches/spectral-grounds/experiments/constraint_ground.js > "$RUNNER_TEMP/SG-002.json"
+          diff -u approaches/spectral-grounds/evidence/SG-002.json "$RUNNER_TEMP/SG-002.json"
+      - name: SG-002 general cut-fusion checks
+        run: |
+          node approaches/spectral-grounds/experiments/cut_fusion.js > "$RUNNER_TEMP/cut-fusion.json"
+          diff -u approaches/spectral-grounds/evidence/cut-fusion.json "$RUNNER_TEMP/cut-fusion.json"
+      - name: Preserve title-only root README
+        run: |
+          printf '# P vs NP in the Virtual Layer\n' > "$RUNNER_TEMP/expected-readme"
+          diff -u "$RUNNER_TEMP/expected-readme" README.md
