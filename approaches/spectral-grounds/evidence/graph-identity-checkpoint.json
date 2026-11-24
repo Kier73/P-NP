@@ -1,0 +1,379 @@
+{
+  "prime": 65521,
+  "records": [
+    {
+      "name": "sparse-route",
+      "m": 2,
+      "a": 2,
+      "b": 1,
+      "ranks": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "norm": {
+        "value": 4,
+        "peak": 4096,
+        "assignments": 10580,
+        "mults": 19028,
+        "order": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "overlap": {
+        "value": 4,
+        "peak": 256,
+        "assignments": 894,
+        "mults": 1470,
+        "order": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      "targetNorm": 4,
+      "residual": 0,
+      "exact": {
+        "norm": "4",
+        "overlap": "4",
+        "residual": "0"
+      },
+      "status": "exact-proportional"
+    },
+    {
+      "name": "dense-Hadamard-gauge-route",
+      "m": 2,
+      "a": 2,
+      "b": 1,
+      "ranks": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "norm": {
+        "value": 60,
+        "peak": 4096,
+        "assignments": 10580,
+        "mults": 19028,
+        "order": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "overlap": {
+        "value": 1024,
+        "peak": 256,
+        "assignments": 894,
+        "mults": 1470,
+        "order": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      "targetNorm": 4,
+      "residual": 0,
+      "exact": {
+        "norm": "262144",
+        "overlap": "1024",
+        "residual": "0"
+      },
+      "status": "exact-proportional"
+    },
+    {
+      "name": "dense-near-unit-3-0",
+      "m": 3,
+      "a": 1,
+      "b": 1,
+      "ranks": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "norm": {
+        "value": 23086,
+        "peak": 4096,
+        "assignments": 8532,
+        "mults": 16724,
+        "order": [
+          0,
+          4,
+          8,
+          1,
+          2,
+          3,
+          5,
+          6,
+          7
+        ]
+      },
+      "overlap": {
+        "value": 65514,
+        "peak": 4096,
+        "assignments": 9726,
+        "mults": 17406,
+        "order": [
+          0,
+          4,
+          8,
+          1,
+          2,
+          3,
+          5,
+          6,
+          7,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ]
+      },
+      "targetNorm": 64,
+      "residual": 35993,
+      "exact": {
+        "norm": "88607",
+        "overlap": "-7",
+        "residual": "5670799"
+      },
+      "status": "excluded-by-nonzero-residual"
+    },
+    {
+      "name": "dense-near-unit-3-1",
+      "m": 3,
+      "a": 1,
+      "b": 1,
+      "ranks": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "norm": {
+        "value": 11761,
+        "peak": 4096,
+        "assignments": 8532,
+        "mults": 16724,
+        "order": [
+          0,
+          4,
+          8,
+          1,
+          2,
+          3,
+          5,
+          6,
+          7
+        ]
+      },
+      "overlap": {
+        "value": 65507,
+        "peak": 4096,
+        "assignments": 9726,
+        "mults": 17406,
+        "order": [
+          0,
+          4,
+          8,
+          1,
+          2,
+          3,
+          5,
+          6,
+          7,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ]
+      },
+      "targetNorm": 64,
+      "residual": 31777,
+      "exact": {
+        "norm": "77282",
+        "overlap": "-14",
+        "residual": "4945852"
+      },
+      "status": "excluded-by-nonzero-residual"
+    },
+    {
+      "name": "dense-near-unit-3-2",
+      "m": 3,
+      "a": 1,
+      "b": 1,
+      "ranks": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "norm": {
+        "value": 44994,
+        "peak": 4096,
+        "assignments": 8532,
+        "mults": 16724,
+        "order": [
+          0,
+          4,
+          8,
+          1,
+          2,
+          3,
+          5,
+          6,
+          7
+        ]
+      },
+      "overlap": {
+        "value": 67,
+        "peak": 4096,
+        "assignments": 9726,
+        "mults": 17406,
+        "order": [
+          0,
+          4,
+          8,
+          1,
+          2,
+          3,
+          5,
+          6,
+          7,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ]
+      },
+      "targetNorm": 64,
+      "residual": 57724,
+      "exact": {
+        "norm": "372599",
+        "overlap": "67",
+        "residual": "23841847"
+      },
+      "status": "excluded-by-nonzero-residual"
+    },
+    {
+      "name": "dense-near-unit-4-0",
+      "m": 4,
+      "a": 1,
+      "b": 1,
+      "ranks": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "norm": {
+        "value": 1151,
+        "peak": 1048576,
+        "assignments": 2774356,
+        "mults": 5199188,
+        "order": [
+          0,
+          5,
+          10,
+          15,
+          1,
+          4,
+          2,
+          3,
+          6,
+          7,
+          8,
+          9,
+          11,
+          12,
+          13,
+          14
+        ]
+      },
+      "overlap": {
+        "value": 2399,
+        "peak": 1048576,
+        "assignments": 4095998,
+        "mults": 6750206,
+        "order": [
+          0,
+          5,
+          10,
+          15,
+          1,
+          4,
+          16,
+          22,
+          2,
+          3,
+          6,
+          7,
+          8,
+          9,
+          11,
+          12,
+          13,
+          14,
+          17,
+          18,
+          19,
+          20,
+          21,
+          23,
+          24,
+          25,
+          26,
+          27
+        ]
+      },
+      "targetNorm": 4096,
+      "residual": 7631,
+      "exact": null,
+      "status": "excluded-by-nonzero-residual"
+    }
+  ]
+}
