@@ -163,3 +163,7 @@ jobs:
         run: |
           node approaches/weighted-fiber-grounds/experiments/fiber_campaign.js > "$RUNNER_TEMP/DGN-002.json"
           diff -u approaches/weighted-fiber-grounds/evidence/DGN-002.json "$RUNNER_TEMP/DGN-002.json"
+      - name: DGN-003 interface selection and semiring replay
+        run: |
+          node approaches/weighted-fiber-grounds/experiments/interface_campaign.js > "$RUNNER_TEMP/DGN-003.json"
+          diff -u approaches/weighted-fiber-grounds/evidence/DGN-003.json "$RUNNER_TEMP/DGN-003.json"
