@@ -1,4 +1,11 @@
 {
+  "adaptive": {
+    "method": "polynomial-factor",
+    "status": "proved-no-zero",
+    "attempt": "compatible-observations",
+    "initialZero": "proved-zero",
+    "modular": "modular-frontier"
+  },
   "joins": 240,
   "empty": 43,
   "compatible": 197,
