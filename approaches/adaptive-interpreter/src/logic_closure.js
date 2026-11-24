@@ -14,7 +14,7 @@ function lead(S){let b=null,d=-1;for(let x of S){let k=degree(x);if(k>d||k===d&&
 function xor(A,B,M){let C=new Set(A);for(let b of B){M.tick();toggle(C,b)}return C}
 function mult(A,x,M){let C=new Set();for(let a of A){M.tick();toggle(C,a|x)}return C}
 function enc(A){return ordered(A).map(String)}
-function solve(s,{degreeCap=3,work=2000000,rowCap=20000,nodeCap=100000}={}){
+function solve(s,{degreeCap=3,work=2000000,rowCap=20000,nodeCap=100000,localFirst=true}={}){
 ok(valid(s)&&Number.isInteger(degreeCap)&&degreeCap>=0&&degreeCap<=8&&Number.isInteger(rowCap)&&rowCap>=1&&rowCap<=100000&&Number.isInteger(nodeCap)&&nodeCap>=1&&nodeCap<=200000,"source");let M=meter(work),source=bind(s),basis=new Map(),nodes=[],queue=[],derived=0,initial=0,processed=0,phase="clauses",root=null,attempted=0;
 function node(op,A){if(nodes.length>=nodeCap)throw Error("node-cap");nodes.push({...op,terms:enc(A)});return nodes.length-1}
 function insert(A,id){while(A.size){let p=lead(A),b=basis.get(p);if(!b){if(basis.size>=rowCap)throw Error("row-cap");basis.set(p,{A,id});if(p===0n){root=id;return}if(degree(p)<degreeCap)queue.push(id);return}A=xor(A,b.A,M);id=node({op:"xor",a:id,b:b.id},A)}}
@@ -23,7 +23,9 @@ let used=new Set(),stack=[root];while(stack.length){let i=stack.pop();if(used.ha
 let ids=[...used].sort((a,b)=>a-b),map=new Map(ids.map((x,i)=>[x,i])),proof=ids.map(i=>{let p={...nodes[i]};if(p.op==="xor"){p.a=map.get(p.a);p.b=map.get(p.b)}if(p.op==="multiply")p.a=map.get(p.a);return p});
 return {source,status:"proved-unsat",degreeCap,proof,metrics:{work:M.work,rank:basis.size,initial,derived,processed,attempted,proofNodes:proof.length,phase}}}
 try{for(let i=0;i<s.clauses.length;i++){let A=clause(s.clauses[i]);M.tick(A.size+1);if(!A.size||degree(lead(A))>degreeCap)continue;initial++;insert(A,node({op:"clause",i},A));if(root!==null)return result()}
-phase="closure";for(let j=0;j<queue.length;j++){let id=queue[j],A=new Set(nodes[id].terms.map(BigInt));processed++;for(let x=1;x<=s.n;x++){M.tick();attempted++;let C=mult(A,bit(x),M);if(!C.size)continue;derived++;insert(C,node({op:"multiply",a:id,x},C));if(root!==null)return result()}}
+phase="closure";let local=0,global=0;function variables(A){let support=0n;for(let a of A)support|=a;let vars=[];for(let x=1;x<=s.n;x++)if(support&bit(x))vars.push(x);return vars}
+function extend(id,xs){let A=new Set(nodes[id].terms.map(BigInt));processed++;for(let x of xs){M.tick();attempted++;let C=mult(A,bit(x),M);if(!C.size)continue;derived++;insert(C,node({op:"multiply",a:id,x},C));if(root!==null)return true}return false}
+while(global<queue.length){if(localFirst&&local<queue.length){let id=queue[local++],A=new Set(nodes[id].terms.map(BigInt));if(extend(id,variables(A)))return result();continue}let id=queue[global++],A=new Set(nodes[id].terms.map(BigInt)),localVars=new Set(localFirst?variables(A):[]);if(extend(id,Array.from({length:s.n},(_,i)=>i+1).filter(x=>!localVars.has(x))))return result()}
 return {source,status:"UNKNOWN",reason:"saturated-truncated-closure",degreeCap,metrics:{work:M.work,rank:basis.size,initial,derived,processed,attempted},basis:[...basis.values()].map(b=>enc(b.A))}
 }catch(e){if(["work","row-cap","node-cap"].includes(e.message))return {source,status:"UNKNOWN",reason:e.message,degreeCap,metrics:{work:M.work,rank:basis.size,initial,derived,processed,attempted,phase}};throw e}}
 function verify(s,r,limit=10000000){try{if(!valid(s)||r?.source!==bind(s)||r.status!=="proved-unsat"||!Number.isInteger(r.degreeCap)||r.degreeCap<0||r.degreeCap>8||!Array.isArray(r.proof)||!r.proof.length||r.proof.length>200000)return false;let M=meter(limit),P=[],cap=r.degreeCap;
