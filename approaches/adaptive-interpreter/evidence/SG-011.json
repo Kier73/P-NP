@@ -142,6 +142,35 @@
       }
     },
     {
+      "name": "php-32-31-3cnf",
+      "n": 1888,
+      "clauses": 16304,
+      "goal": "decision",
+      "status": "exact",
+      "method": "hall-resolution",
+      "decision": "UNSAT",
+      "value": null,
+      "attempts": [
+        {
+          "method": "xor",
+          "work": 99688,
+          "verificationWork": 0,
+          "status": "not-applicable"
+        },
+        {
+          "method": "hall-resolution",
+          "work": 173874,
+          "verificationWork": 66112,
+          "status": "verified"
+        }
+      ],
+      "proof": {
+        "resolutionSteps": 896,
+        "demands": 32,
+        "exclusions": 31
+      }
+    },
+    {
       "name": "parity-count",
       "n": 3,
       "clauses": 4,
@@ -172,13 +201,13 @@
       "attempts": [
         {
           "method": "xor",
-          "work": 328,
+          "work": 344,
           "verificationWork": 0,
           "status": "not-applicable"
         },
         {
           "method": "frontier-count",
-          "work": 340,
+          "work": 402,
           "verificationWork": 0,
           "status": "width"
         }
@@ -418,5 +447,5 @@
     }
   ],
   "differentialCases": 160,
-  "tamperRejections": 148
+  "tamperRejections": 152
 }
