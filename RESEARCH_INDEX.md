@@ -11,7 +11,7 @@ The root README is intentionally title-only. This file is the navigational entry
 | Approach | Current studies | Current direction |
 |---|---|---|
 | [Spectral Grounds](approaches/spectral-grounds/) | SG-001–010 | Exact constraints on spectral points; rank geometry and observer composition; price-closure navigation |
-| [Adaptive interpreter](approaches/adaptive-interpreter/) | SG-011 | Source-qualified portfolio, decision/count/evaluation/symbolic goals |
+| [Adaptive interpreter](approaches/adaptive-interpreter/) | SG-011–012 | Source-qualified portfolio and composed relational Grounds; intention-dependent observations |
 
 ## Papers and research results
 
@@ -28,7 +28,8 @@ The root README is intentionally title-only. This file is the navigational entry
 | SG-009 | [Intention-conditioned Pauli frontiers](approaches/spectral-grounds/papers/SG-009.md) | Exact forward/backward affine intersection, phase-aware amplitude navigation, verified order |
 | SG-010 | [Joint affine observations and whole-state verification](approaches/spectral-grounds/papers/SG-010.md) | Phase-aware affine quotient; whole-tensor norm/overlap checks; direct conjecture benchmarks |
 | SG-011 | [Source-qualified adaptive interpretation](approaches/adaptive-interpreter/papers/SG-011.md) | Unified interpreter; resolution-to-Hall bridge, independent checkers, symbolic arithmetic circuits |
-| SG-012 | [Research plan](approaches/adaptive-interpreter/papers/SG-011.md#7-next-direction) | Composed partial translations, shared residuals and tensor identities; in development |
+| SG-012 | [Composed relational Grounds](approaches/adaptive-interpreter/papers/SG-012.md) | Affine chart, nonlinear residual contraction, four observation algebras and mixed-CNF recovery |
+| SG-013 | [Research plan](approaches/adaptive-interpreter/papers/SG-012.md#7-direction) | Reusable structural plans, incremental observations and transition composition; in development |
 
 ## Organization convention
 
