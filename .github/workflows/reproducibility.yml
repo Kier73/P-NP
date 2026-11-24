@@ -79,6 +79,10 @@ jobs:
         run: |
           node approaches/adaptive-interpreter/experiments/composed_campaign.js > "$RUNNER_TEMP/SG-012.json"
           diff -u approaches/adaptive-interpreter/evidence/SG-012.json "$RUNNER_TEMP/SG-012.json"
+      - name: SG-013 prepared temporal Grounds and modular certificates
+        run: |
+          node approaches/adaptive-interpreter/experiments/prepared_temporal_campaign.js > "$RUNNER_TEMP/SG-013.json"
+          diff -u approaches/adaptive-interpreter/evidence/SG-013.json "$RUNNER_TEMP/SG-013.json"
       - name: Preserve title-only root README
         run: |
           printf '# P vs NP in the Virtual Layer\n' > "$RUNNER_TEMP/expected-readme"
