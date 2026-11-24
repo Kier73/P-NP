@@ -58,6 +58,17 @@ jobs:
         run: |
           node approaches/spectral-grounds/experiments/intentional_frontier.js > "$RUNNER_TEMP/SG-009.json"
           diff -u approaches/spectral-grounds/evidence/SG-009.json "$RUNNER_TEMP/SG-009.json"
+      - name: SG-010 joint observations and direct conjecture checkpoint
+        run: |
+          node approaches/spectral-grounds/experiments/joint_observation.js > "$RUNNER_TEMP/SG-010.json"
+          diff -u approaches/spectral-grounds/evidence/SG-010.json "$RUNNER_TEMP/SG-010.json"
+          node approaches/spectral-grounds/experiments/conjecture_benchmarks.js > "$RUNNER_TEMP/conjecture-benchmarks.json"
+          diff -u approaches/spectral-grounds/evidence/conjecture-benchmarks.json "$RUNNER_TEMP/conjecture-benchmarks.json"
+          node approaches/spectral-grounds/experiments/adaptive_checkpoint.js > "$RUNNER_TEMP/adaptive-checkpoint.json"
+          diff -u approaches/spectral-grounds/evidence/adaptive-checkpoint.json "$RUNNER_TEMP/adaptive-checkpoint.json"
+          node approaches/spectral-grounds/experiments/graph_identity_checkpoint.js > "$RUNNER_TEMP/graph-identity-checkpoint.json"
+          diff -u approaches/spectral-grounds/evidence/graph-identity-checkpoint.json "$RUNNER_TEMP/graph-identity-checkpoint.json"
+          node checkpoints/verify_cp001.js
       - name: Preserve title-only root README
         run: |
           printf '# P vs NP in the Virtual Layer\n' > "$RUNNER_TEMP/expected-readme"
