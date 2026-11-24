@@ -1,5 +1,5 @@
-const Q=require('../src/quasipolynomial.js'),E=require('../src/exponential_orbit.js');
-function campaign(Q,E){
+const Q=require('../src/quasipolynomial.js'),E=require('../src/exponential_orbit.js'),S=require('../src/scaled_orbit.js'),R=require('../src/recurrence.js');
+function campaign(Q,E,S,R){
 const ok=(b,m)=>{if(!b)throw Error(m)},abs=x=>x<0n?-x:x;let seed=73192,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n};
 function mul(a,b){let p=Array(a.length+b.length-1).fill(0n);for(let i=0;i<a.length;i++)for(let j=0;j<b.length;j++)p[i+j]+=a[i]*b[j];return p}
 function poly(a,n){return a.reduceRight((x,y)=>x*n+y,0n)}
@@ -27,6 +27,11 @@ x=testE("zero-at-32",[{b:2n,p:[-(3n**32n)]},{b:3n,p:[2n**32n]}],true);ok(x.time=
 x=testE("repeated-root-near-zero",[{b:2n,p:[-123n,1n]},{b:-2n,p:[1n]},{b:1n,p:[-1n]}],false);records.push(x);
 let Cbad=mul([2n,-1n,1n],[1n,0n,0n,1n]),sb={coeff:Cbad.slice(0,-1).map(x=>String(-x)),initial:["1","2","3","4","5"]};let a=Q.solve(sb),b=E.solve(sb);ok(a.status==="UNKNOWN"&&b.status==="UNKNOWN","unexpected admission");refusals.push({name:"non-integer-characteristic-factors",quasi:a,exponential:b});
 let too=E.solve(records.find(x=>x.name==="zero-at-32").source,{bits:64});ok(too.status==="UNKNOWN"&&too.reason==="bit-budget","bit cap");refusals.push({name:"exponential-bit-cap",result:too});
-return {polynomial,quasi,exponential,tamper,records,refusals}
+const scaled=[];let spectralCases=0;
+function scaledTest(name,C,f,expected){let source0=source(C,f),q=S.solve(source0);ok(q.status===(expected?'proved-zero':'proved-no-zero')&&S.verify(source0,q),name+' '+JSON.stringify(q));if(expected)ok(f(BigInt(q.time))===0n,'scaled witness');else{let bad=JSON.parse(JSON.stringify(q));bad.proof.classes.pop();ok(!S.verify(source0,bad),'missing temporal class');tamper++}let bad=JSON.parse(JSON.stringify(q));bad.proof.period++;ok(!S.verify(source0,bad),'wrong period');tamper++;return {name,source:source0,status:q.status,time:q.time??null,metrics:q.metrics,certificate:q}}
+for(let i=0;i<24;i++){let a=BigInt(2+rnd(2)),b=a+1n,A=BigInt(rnd(11)-5),B=BigInt(rnd(5)+1),D=BigInt(rnd(7)-3),C=mul(mul([a*a,0n,1n],[-b,1n]),mul([-b,1n],[b,1n])),f=n=>a**n*[1n,0n,-1n,0n][Number(n%4n)]+(A+B*n)*b**n+D*(-b)**n;let z=false;for(let n=0n;n<128n;n++)if(f(n)===0n)z=true;scaledTest('scaled-mixed',C,f,z);spectralCases++}
+let Cs=mul(mul([4n,0n,1n],[-3n,1n]),mul([-3n,1n],[3n,1n])),fs=n=>2n**n*[1n,0n,-1n,0n][Number(n%4n)]+(n+2n)*3n**n+(-3n)**n;scaled.push(scaledTest('scaled-mixed-no-zero',Cs,fs,false));let fz=n=>2n**n*[1n,0n,-1n,0n][Number(n%4n)]+(n-16n)*3n**n+(-3n)**n;scaled.push(scaledTest('scaled-target-zero',Cs,fz,true));let Cc=mul([4n,2n,1n],mul([-3n,1n],[-3n,1n])),fc=n=>2n**n*[1n,1n,-2n][Number(n%3n)]+(n+1n)*3n**n;scaled.push(scaledTest('scaled-third-roots',Cc,fc,false));
+let adaptive=[];for(let [name,method] of [['linear-distant-zero','cyclotomic-isolation'],['zero-at-32','integer-spectral'],['scaled-target-zero','scaled-cyclotomic']]){let x=[...records,...scaled].find(x=>x.name===name),r=R.run(x.source,{moduli:[2,3,5],factorLimit:50});ok(r.status==='proved-zero'&&r.method===method&&R.verify(x.source,r),name+' adaptive '+JSON.stringify(r));adaptive.push({name,method,time:r.time,attempts:r.attempts.map(a=>a.reason??a.status)})}
+return {polynomial,quasi,exponential,spectralCases,tamper,records,scaled,adaptive,refusals}
 }
-console.log(JSON.stringify(campaign(Q,E),null,2));
+console.log(JSON.stringify(campaign(Q,E,S,R),null,2));
