@@ -76,6 +76,23 @@ Prepared plans bind domains, affine equations and scopes, not cell values. Query
 
 `I.temporal.exclude({coeff,initial}, moduli, limit)` constructs a finite modular orbit nonzero certificate for an integer recurrence; `verifyExclusion` independently replays it. Coefficients and initial terms are decimal strings, ordered by increasing lag. UNKNOWN is not a zero witness.
 
+## Collective temporal observers (SG-014)
+
+[Research paper](papers/SG-014.md) · [evidence](evidence/SG-014.json).
+
+```js
+const I = require("./approaches/adaptive-interpreter/src");
+const s = {
+  coeff:["1","-7","21","-35","35","-21","7"],
+  initial:["-48841","-42240","-25389","-6784","615","-18816","-80845"]
+};
+const r = I.recurrence.run(s);
+console.log(r.method); // polynomial-factor
+console.log(I.recurrence.verify(s,r)); // true
+```
+
+Collective modular observers retain CRT frontier classes modulo the gcd of past and future period lcms. Compatible observations retain a possible time; algebraic fallback checks exact polynomial factors against the source law and initial values. The example has a modular zero for every positive modulus and no integer zero. The failed modular attempt remains in the result.
+
 ## Reproduce
 
 ```sh
@@ -83,6 +100,7 @@ node approaches/adaptive-interpreter/experiments/campaign.js
 node approaches/adaptive-interpreter/experiments/symbolic_campaign.js
 node approaches/adaptive-interpreter/experiments/composed_campaign.js
 node approaches/adaptive-interpreter/experiments/prepared_temporal_campaign.js
+node approaches/adaptive-interpreter/experiments/observer_campaign.js
 ```
 
-The CI workflow compares the exact JSON to the committed evidence. See the [CP-001 checkpoint](../../checkpoints/CP-001.md) for original refusal cases and scope of the conjectures. Neither conjecture is resolved by SG-011.
+The CI workflow compares the exact JSON to the committed evidence. See the [CP-001 checkpoint](../../checkpoints/CP-001.md) for original refusal cases and scope of the conjectures. See [research obligations](../../docs/RESEARCH_OBLIGATIONS.md) for acceptance criteria and concrete realization targets.
