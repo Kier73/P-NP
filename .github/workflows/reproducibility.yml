@@ -54,6 +54,10 @@ jobs:
           diff -u approaches/spectral-grounds/evidence/SG-008.json "$RUNNER_TEMP/SG-008.json"
           node approaches/spectral-grounds/experiments/nullity_routing_control.js > "$RUNNER_TEMP/nullity-routing.json"
           diff -u approaches/spectral-grounds/evidence/nullity-routing.json "$RUNNER_TEMP/nullity-routing.json"
+      - name: SG-009 goal-conditioned frontiers and certified order
+        run: |
+          node approaches/spectral-grounds/experiments/intentional_frontier.js > "$RUNNER_TEMP/SG-009.json"
+          diff -u approaches/spectral-grounds/evidence/SG-009.json "$RUNNER_TEMP/SG-009.json"
       - name: Preserve title-only root README
         run: |
           printf '# P vs NP in the Virtual Layer\n' > "$RUNNER_TEMP/expected-readme"
