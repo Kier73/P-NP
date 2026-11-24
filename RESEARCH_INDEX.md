@@ -10,7 +10,7 @@ The root README is intentionally title-only. This file is the navigational entry
 
 | Approach | Current studies | Current direction |
 |---|---|---|
-| [Spectral Grounds](approaches/spectral-grounds/) | SG-001, SG-002 | Exact constraints on spectral points; rank geometry and observer composition; price-closure navigation |
+| [Spectral Grounds](approaches/spectral-grounds/) | SG-001, SG-002, SG-003 | Exact constraints on spectral points; rank geometry and observer composition; price-closure navigation |
 
 ## Papers and research results
 
@@ -18,7 +18,8 @@ The root README is intentionally title-only. This file is the navigational entry
 |---|---|---|
 | SG-001 | [Spectral Grounds](docs/SG_001_SPECTRAL_GROUNDS.md) | Sharp Hilbert-observer contraction and rank-metric distortion; analytical proof and finite checks |
 | SG-002 | [Witness-checked spectral constraint Grounds](approaches/spectral-grounds/papers/SG-002.md) | Finite exact propagation, general cut-fusion obstruction; analytical proof and executable evidence |
-| SG-003 | [Research plan](approaches/spectral-grounds/papers/SG-002.md#6-to-do-sg-003) | Price closure and active observation; in development |
+| SG-003 | [Rank geometry beyond Hilbert and cut observers](approaches/spectral-grounds/papers/SG-003.md) | Exact CAT(0) building realization and sharp dimension-three cut distortion; analytical proof and executable evidence |
+| SG-004 | [Research plan](approaches/spectral-grounds/papers/SG-003.md#8-to-do-sg-004) | Higher-dimensional cut distortion and tensor-specific price-closure constraints; in development |
 
 ## Organization convention
 
