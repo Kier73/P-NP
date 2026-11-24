@@ -5,8 +5,13 @@ const relations = require("./relations.js");
 const backend = source => source?.kind === "relations" ? relations : source?.kind === "permanent-pattern" ? symbolic : numeric;
 const mixed = require("./mixed.js");
 const proof = require("./proof_portfolio.js");
-exports.run = (source, goal, budgets) => (source?.kind === "cnf" && budgets?.strategy === "proof" ? proof : source?.kind === "cnf" && budgets?.strategy === "composed" ? mixed : backend(source)).run(source, goal, budgets);
-exports.verify = (source, goal, receipt, budget) => (source?.kind === "cnf" && ["local-affine","color-chart","boolean-closure"].includes(receipt?.method) ? proof : source?.kind === "cnf" && receipt?.method === "mixed-cnf" ? mixed : backend(source)).verify(source, goal, receipt, budget);
+const composer = require("./proof_composer.js");
+const composedProof = {
+  run(source,goal,budgets){if(goal!=="decision")throw Error("intention");const p=composer.solve(source,budgets);return p.status==="proved-unsat"?{source:p.source,goal,status:"exact",decision:"UNSAT",value:null,method:"composed-proof",proof:p}:{source:p.source,goal,status:"UNKNOWN",decision:"UNKNOWN",method:"composed-proof",proof:p}},
+  verify(source,goal,r,budget){return goal==="decision"&&r?.goal===goal&&r.status==="exact"&&r.decision==="UNSAT"&&r.value===null&&r.method==="composed-proof"&&r.source===r.proof?.source&&composer.verify(source,r.proof,budget)}
+};
+exports.run = (source, goal, budgets) => (source?.kind === "cnf" && budgets?.strategy === "composed-proof" ? composedProof : source?.kind === "cnf" && budgets?.strategy === "proof" ? proof : source?.kind === "cnf" && budgets?.strategy === "composed" ? mixed : backend(source)).run(source, goal, budgets);
+exports.verify = (source, goal, receipt, budget) => (source?.kind === "cnf" && receipt?.method === "composed-proof" ? composedProof : source?.kind === "cnf" && ["local-affine","color-chart","boolean-closure"].includes(receipt?.method) ? proof : source?.kind === "cnf" && receipt?.method === "mixed-cnf" ? mixed : backend(source)).verify(source, goal, receipt, budget);
 exports.evaluateCircuit = symbolic.evaluate;
 exports.prepared = require("./prepared.js");
 exports.temporal = require("./temporal.js");
@@ -29,3 +34,5 @@ exports.logicClosure = require("./logic_closure.js");
 exports.affineLogic = require("./affine_logic.js");
 exports.colorLogic = require("./color_logic.js");
 exports.proof = proof;
+
+exports.proofComposer = composer;
