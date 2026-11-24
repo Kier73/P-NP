@@ -8,7 +8,7 @@ const id=d=>Array.from({length:d},(_,i)=>Array.from({length:d},(_,j)=>i===j?1n:0
 function step(X,c,M){let row=c.map((_,j)=>c.reduce((v,a,i)=>{M.tick();return v+a*X[i][j]},0n));return [...X.slice(1),row]}
 function build(s,h,M){let c=s.coeff.map(BigInt),X=id(c.length),rows=[];for(let i=0;i<h;i++){rows.push(X[0]);X=step(X,c,M)}let g=X.flat().reduce(gcd,0n);return {g,X,rows}}
 function encode(X){return X.map(r=>r.map(String))}
-function frame(s,P){if(P===null)return {c:[s.coeff.map(BigInt)],initial:s.initial.map(BigInt)};if(!D.verify(s,P))return null;return {c:P.factors.map(f=>f.slice(0,-1).map(x=>-BigInt(x))),initial:P.components.flatMap(c=>c.initial.map(BigInt))}}
+function frame(s,P){let F;if(P===null)F={c:[s.coeff.map(BigInt)],initial:s.initial.map(BigInt)};else{if(!D.verify(s,P))return null;F={c:P.factors.map(f=>f.slice(0,-1).map(x=>-BigInt(x))),initial:P.components.flatMap(c=>c.initial.map(BigInt))}}let g=F.initial.reduce(gcd,0n);if(g>1n)F.initial=F.initial.map(x=>x/g);return F}
 function combine(X){let d=X.reduce((a,b)=>a+b.length,0),rows=[],offset=0;for(let B of X){for(let r of B)rows.push([...Array(offset).fill(0n),...r,...Array(d-offset-B.length).fill(0n)]);offset+=B.length}return rows}
 function discover(F,maxBlock,M){let X=F.c.map(c=>id(c.length)),rows=[];for(let h=1;h<=maxBlock;h++){rows.push(X.flatMap(B=>B[0]));X=X.map((B,i)=>step(B,F.c[i],M));let g=X.flat(2).reduce(gcd,0n);if(g>1n)return {h,g,B:combine(X).map(r=>r.map(x=>x/g)),rows,initial:F.initial}}return null}
 function matrixSource(s,p,M){if(!p||!Number.isInteger(p.h)||p.h<1||p.h>64||typeof p.g!=="string"||!/^[1-9][0-9]*$/.test(p.g)||p.g.length>3000)return null;
