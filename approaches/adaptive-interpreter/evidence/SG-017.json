@@ -1,0 +1,1142 @@
+{
+  "collective": {
+    "source": {
+      "coeff": [
+        "-6859",
+        "2888",
+        "-1311",
+        "304",
+        "-69",
+        "8"
+      ],
+      "initial": [
+        "3",
+        "-1",
+        "-67",
+        "231",
+        "2823",
+        "1667"
+      ]
+    },
+    "receipt": {
+      "source": "{\"coeff\":[\"-6859\",\"2888\",\"-1311\",\"304\",\"-69\",\"8\"],\"initial\":[\"3\",\"-1\",\"-67\",\"231\",\"2823\",\"1667\"]}",
+      "status": "proved-no-zero",
+      "proof": {
+        "decomposition": {
+          "source": "{\"coeff\":[\"-6859\",\"2888\",\"-1311\",\"304\",\"-69\",\"8\"],\"initial\":[\"3\",\"-1\",\"-67\",\"231\",\"2823\",\"1667\"]}",
+          "status": "exact",
+          "D": "8664",
+          "factors": [
+            [
+              "19",
+              "0",
+              "1"
+            ],
+            [
+              "19",
+              "-2",
+              "1"
+            ],
+            [
+              "19",
+              "-6",
+              "1"
+            ]
+          ],
+          "components": [
+            {
+              "projector": [
+                "-13718",
+                "5776",
+                "-1900",
+                "304",
+                "-38"
+              ],
+              "initial": [
+                "43320",
+                "-17328"
+              ]
+            },
+            {
+              "projector": [
+                "16245",
+                "-2964",
+                "1026",
+                "-42",
+                "9",
+                "6"
+              ],
+              "initial": [
+                "8664",
+                "34656"
+              ]
+            },
+            {
+              "projector": [
+                "6137",
+                "-2812",
+                "874",
+                "-262",
+                "29",
+                "-6"
+              ],
+              "initial": [
+                "-25992",
+                "-25992"
+              ]
+            }
+          ],
+          "work": 557
+        },
+        "A": "19",
+        "G": "300259584",
+        "rows": [
+          {
+            "d": "76",
+            "n": "479"
+          },
+          {
+            "d": "72",
+            "n": "27"
+          },
+          {
+            "d": "40",
+            "n": "126"
+          }
+        ],
+        "prime": 2,
+        "depth": 4,
+        "compatible": [],
+        "peak": 16,
+        "layers": [
+          64,
+          64,
+          32
+        ]
+      },
+      "attempts": [
+        {
+          "prime": 2,
+          "depth": 1,
+          "compatible": [
+            0,
+            1
+          ],
+          "peak": 2,
+          "layers": [
+            4,
+            4,
+            4
+          ]
+        },
+        {
+          "prime": 2,
+          "depth": 2,
+          "compatible": [
+            0
+          ],
+          "peak": 4,
+          "layers": [
+            8,
+            8,
+            4
+          ]
+        },
+        {
+          "prime": 2,
+          "depth": 3,
+          "compatible": [
+            0,
+            4
+          ],
+          "peak": 8,
+          "layers": [
+            24,
+            24,
+            16
+          ]
+        },
+        {
+          "prime": 2,
+          "depth": 4,
+          "compatible": [],
+          "peak": 16,
+          "layers": [
+            64,
+            64,
+            32
+          ]
+        }
+      ],
+      "metrics": {
+        "work": 2491
+      }
+    },
+    "pairs": [
+      {
+        "i": 0,
+        "j": 1,
+        "compatible": [
+          3,
+          4,
+          11
+        ],
+        "peak": 16,
+        "layers": [
+          64,
+          64
+        ]
+      },
+      {
+        "i": 0,
+        "j": 2,
+        "compatible": [
+          4
+        ],
+        "peak": 16,
+        "layers": [
+          64,
+          32
+        ]
+      },
+      {
+        "i": 1,
+        "j": 2,
+        "compatible": [
+          4
+        ],
+        "peak": 16,
+        "layers": [
+          64,
+          32
+        ]
+      }
+    ]
+  },
+  "differential": {
+    "localCases": 72,
+    "tupleChecks": 6877,
+    "empty": 3
+  },
+  "multi": {
+    "outcomes": {
+      "3": {
+        "proved-no-zero": 0,
+        "UNKNOWN": 16
+      },
+      "4": {
+        "proved-no-zero": 0,
+        "UNKNOWN": 16
+      },
+      "5": {
+        "proved-no-zero": 0,
+        "UNKNOWN": 16
+      },
+      "6": {
+        "proved-no-zero": 0,
+        "UNKNOWN": 16
+      }
+    },
+    "examples": []
+  },
+  "blocks": {
+    "source": {
+      "coeff": [
+        "-36",
+        "12",
+        "-12",
+        "2"
+      ],
+      "initial": [
+        "1",
+        "-3",
+        "-14",
+        "62"
+      ]
+    },
+    "raw": {
+      "source": "{\"coeff\":[\"-36\",\"12\",\"-12\",\"2\"],\"initial\":[\"1\",\"-3\",\"-14\",\"62\"]}",
+      "status": "UNKNOWN",
+      "reason": "compatible-normalized-observations",
+      "proof": {
+        "decomposition": null,
+        "h": 4,
+        "g": "2",
+        "B": [
+          [
+            "-18",
+            "6",
+            "-6",
+            "1"
+          ],
+          [
+            "-36",
+            "-6",
+            "-6",
+            "-4"
+          ],
+          [
+            "144",
+            "-84",
+            "42",
+            "-14"
+          ],
+          [
+            "504",
+            "-24",
+            "84",
+            "14"
+          ]
+        ],
+        "rows": [
+          [
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "1"
+          ]
+        ],
+        "orbits": [
+          {
+            "modulus": 2,
+            "states": [
+              [
+                1,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "mu": 1,
+            "period": 1
+          },
+          {
+            "modulus": 4,
+            "states": [
+              [
+                1,
+                1,
+                2,
+                2
+              ],
+              [
+                2,
+                2,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "mu": 2,
+            "period": 1
+          },
+          {
+            "modulus": 8,
+            "states": [
+              [
+                1,
+                5,
+                2,
+                6
+              ],
+              [
+                6,
+                2,
+                4,
+                4
+              ],
+              [
+                4,
+                4,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "mu": 3,
+            "period": 1
+          },
+          {
+            "modulus": 16,
+            "states": [
+              [
+                1,
+                13,
+                2,
+                14
+              ],
+              [
+                14,
+                10,
+                12,
+                12
+              ],
+              [
+                4,
+                4,
+                8,
+                8
+              ],
+              [
+                8,
+                8,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "mu": 4,
+            "period": 1
+          },
+          {
+            "modulus": 32,
+            "states": [
+              [
+                1,
+                29,
+                18,
+                30
+              ],
+              [
+                14,
+                10,
+                28,
+                12
+              ],
+              [
+                4,
+                20,
+                8,
+                24
+              ],
+              [
+                24,
+                8,
+                16,
+                16
+              ],
+              [
+                16,
+                16,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "mu": 5,
+            "period": 1
+          }
+        ]
+      },
+      "attempts": [
+        {
+          "modulus": 2,
+          "status": "closed",
+          "visited": 2
+        },
+        {
+          "modulus": 4,
+          "status": "closed",
+          "visited": 3
+        },
+        {
+          "modulus": 8,
+          "status": "closed",
+          "visited": 4
+        },
+        {
+          "modulus": 16,
+          "status": "closed",
+          "visited": 5
+        },
+        {
+          "modulus": 32,
+          "status": "closed",
+          "visited": 6
+        }
+      ],
+      "residual": [
+        {
+          "r": 0,
+          "prefixWitness": null,
+          "status": "compatible",
+          "witness": "0",
+          "period": "1",
+          "peak": 1,
+          "layers": [
+            {
+              "period": "1",
+              "retainedModulus": "1",
+              "classes": 1
+            },
+            {
+              "period": "1",
+              "retainedModulus": "1",
+              "classes": 1
+            },
+            {
+              "period": "1",
+              "retainedModulus": "1",
+              "classes": 1
+            },
+            {
+              "period": "1",
+              "retainedModulus": "1",
+              "classes": 1
+            },
+            {
+              "period": "1",
+              "retainedModulus": "1",
+              "classes": 1
+            }
+          ],
+          "work": 10
+        },
+        {
+          "r": 1,
+          "prefixWitness": null,
+          "status": "compatible",
+          "witness": "0",
+          "period": "1",
+          "peak": 1,
+          "layers": [
+            {
+              "period": "1",
+              "retainedModulus": "1",
+              "classes": 1
+            },
+            {
+              "period": "1",
+              "retainedModulus": "1",
+              "classes": 1
+            },
+            {
+              "period": "1",
+              "retainedModulus": "1",
+              "classes": 1
+            },
+            {
+              "period": "1",
+              "retainedModulus": "1",
+              "classes": 1
+            },
+            {
+              "period": "1",
+              "retainedModulus": "1",
+              "classes": 1
+            }
+          ],
+          "work": 10
+        },
+        {
+          "r": 2,
+          "prefixWitness": 4,
+          "status": "compatible",
+          "witness": "0",
+          "period": "1",
+          "peak": 1,
+          "layers": [
+            {
+              "period": "1",
+              "retainedModulus": "1",
+              "classes": 1
+            },
+            {
+              "period": "1",
+              "retainedModulus": "1",
+              "classes": 1
+            },
+            {
+              "period": "1",
+              "retainedModulus": "1",
+              "classes": 1
+            },
+            {
+              "period": "1",
+              "retainedModulus": "1",
+              "classes": 1
+            },
+            {
+              "period": "1",
+              "retainedModulus": "1",
+              "classes": 1
+            }
+          ],
+          "work": 10
+        },
+        {
+          "r": 3,
+          "prefixWitness": 4,
+          "status": "compatible",
+          "witness": "0",
+          "period": "1",
+          "peak": 1,
+          "layers": [
+            {
+              "period": "1",
+              "retainedModulus": "1",
+              "classes": 1
+            },
+            {
+              "period": "1",
+              "retainedModulus": "1",
+              "classes": 1
+            },
+            {
+              "period": "1",
+              "retainedModulus": "1",
+              "classes": 1
+            },
+            {
+              "period": "1",
+              "retainedModulus": "1",
+              "classes": 1
+            },
+            {
+              "period": "1",
+              "retainedModulus": "1",
+              "classes": 1
+            }
+          ],
+          "work": 10
+        }
+      ],
+      "work": 1384
+    },
+    "projected": {
+      "source": "{\"coeff\":[\"-36\",\"12\",\"-12\",\"2\"],\"initial\":[\"1\",\"-3\",\"-14\",\"62\"]}",
+      "status": "proved-no-zero",
+      "proof": {
+        "decomposition": {
+          "source": "{\"coeff\":[\"-36\",\"12\",\"-12\",\"2\"],\"initial\":[\"1\",\"-3\",\"-14\",\"62\"]}",
+          "status": "exact",
+          "D": "12",
+          "factors": [
+            [
+              "6",
+              "0",
+              "1"
+            ],
+            [
+              "6",
+              "-2",
+              "1"
+            ]
+          ],
+          "components": [
+            {
+              "projector": [
+                "0",
+                "6",
+                "-2",
+                "1"
+              ],
+              "initial": [
+                "72",
+                "12"
+              ]
+            },
+            {
+              "projector": [
+                "12",
+                "-6",
+                "2",
+                "-1"
+              ],
+              "initial": [
+                "-60",
+                "-48"
+              ]
+            }
+          ],
+          "work": 141
+        },
+        "h": 2,
+        "g": "2",
+        "B": [
+          [
+            "-3",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "-3",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "-3",
+            "1"
+          ],
+          [
+            "0",
+            "0",
+            "-6",
+            "-1"
+          ]
+        ],
+        "rows": [
+          [
+            "1",
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "0",
+            "1"
+          ]
+        ],
+        "orbits": [
+          {
+            "modulus": 2,
+            "states": [
+              [
+                0,
+                1,
+                1,
+                0
+              ]
+            ],
+            "mu": 0,
+            "period": 1
+          }
+        ],
+        "branches": [
+          [
+            {
+              "period": "1",
+              "retainedModulus": "1",
+              "classes": 0
+            }
+          ],
+          [
+            {
+              "period": "1",
+              "retainedModulus": "1",
+              "classes": 0
+            }
+          ]
+        ]
+      },
+      "attempts": [
+        {
+          "modulus": 2,
+          "status": "closed",
+          "visited": 1
+        }
+      ],
+      "metrics": {
+        "work": 40,
+        "orbitStates": 1
+      }
+    },
+    "absolute": {
+      "source": "{\"coeff\":[\"-36\",\"12\",\"-12\",\"2\"],\"initial\":[\"1\",\"-3\",\"-14\",\"62\"]}",
+      "attempts": [
+        {
+          "modulus": 2,
+          "status": "exact",
+          "visited": 3
+        },
+        {
+          "modulus": 4,
+          "status": "exact",
+          "visited": 5
+        },
+        {
+          "modulus": 8,
+          "status": "exact",
+          "visited": 7
+        },
+        {
+          "modulus": 16,
+          "status": "exact",
+          "visited": 9
+        },
+        {
+          "modulus": 32,
+          "status": "exact",
+          "visited": 11
+        }
+      ],
+      "orbitVisits": 35,
+      "status": "UNKNOWN",
+      "reason": "compatible-observations",
+      "residual": {
+        "prefixWitness": null,
+        "status": "compatible",
+        "witness": "10",
+        "period": "1",
+        "peak": 1,
+        "layers": [
+          {
+            "period": "1",
+            "retainedModulus": "1",
+            "classes": 1
+          },
+          {
+            "period": "1",
+            "retainedModulus": "1",
+            "classes": 1
+          },
+          {
+            "period": "1",
+            "retainedModulus": "1",
+            "classes": 1
+          },
+          {
+            "period": "1",
+            "retainedModulus": "1",
+            "classes": 1
+          },
+          {
+            "period": "1",
+            "retainedModulus": "1",
+            "classes": 1
+          }
+        ],
+        "work": 10
+      },
+      "joinWork": 30
+    },
+    "simple": {
+      "source": {
+        "coeff": [
+          "-4",
+          "4"
+        ],
+        "initial": [
+          "1",
+          "2"
+        ]
+      },
+      "receipt": {
+        "source": "{\"coeff\":[\"-4\",\"4\"],\"initial\":[\"1\",\"2\"]}",
+        "status": "proved-no-zero",
+        "proof": {
+          "decomposition": null,
+          "h": 2,
+          "g": "4",
+          "B": [
+            [
+              "-1",
+              "1"
+            ],
+            [
+              "-4",
+              "3"
+            ]
+          ],
+          "rows": [
+            [
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ],
+          "orbits": [
+            {
+              "modulus": 2,
+              "states": [
+                [
+                  1,
+                  0
+                ]
+              ],
+              "mu": 0,
+              "period": 1
+            },
+            {
+              "modulus": 3,
+              "states": [
+                [
+                  1,
+                  2
+                ]
+              ],
+              "mu": 0,
+              "period": 1
+            }
+          ],
+          "branches": [
+            [
+              {
+                "period": "1",
+                "retainedModulus": "1",
+                "classes": 0
+              }
+            ],
+            [
+              {
+                "period": "1",
+                "retainedModulus": "1",
+                "classes": 1
+              },
+              {
+                "period": "1",
+                "retainedModulus": "1",
+                "classes": 0
+              }
+            ]
+          ]
+        },
+        "attempts": [
+          {
+            "modulus": 2,
+            "status": "closed",
+            "visited": 1
+          },
+          {
+            "modulus": 3,
+            "status": "closed",
+            "visited": 1
+          }
+        ],
+        "metrics": {
+          "work": 32,
+          "orbitStates": 2
+        }
+      }
+    },
+    "zero": {
+      "source": {
+        "coeff": [
+          "-4",
+          "4"
+        ],
+        "initial": [
+          "2",
+          "2"
+        ]
+      },
+      "receipt": {
+        "source": "{\"coeff\":[\"-4\",\"4\"],\"initial\":[\"2\",\"2\"]}",
+        "status": "UNKNOWN",
+        "reason": "compatible-normalized-observations",
+        "proof": {
+          "decomposition": null,
+          "h": 2,
+          "g": "4",
+          "B": [
+            [
+              "-1",
+              "1"
+            ],
+            [
+              "-4",
+              "3"
+            ]
+          ],
+          "rows": [
+            [
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ],
+          "orbits": [
+            {
+              "modulus": 2,
+              "states": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  0,
+                  1
+                ]
+              ],
+              "mu": 0,
+              "period": 2
+            },
+            {
+              "modulus": 3,
+              "states": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  2,
+                  0
+                ]
+              ],
+              "mu": 0,
+              "period": 3
+            },
+            {
+              "modulus": 4,
+              "states": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  2,
+                  3
+                ]
+              ],
+              "mu": 0,
+              "period": 4
+            },
+            {
+              "modulus": 5,
+              "states": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  0,
+                  4
+                ],
+                [
+                  4,
+                  2
+                ],
+                [
+                  3,
+                  0
+                ],
+                [
+                  2,
+                  3
+                ]
+              ],
+              "mu": 0,
+              "period": 5
+            }
+          ]
+        },
+        "attempts": [
+          {
+            "modulus": 2,
+            "status": "closed",
+            "visited": 2
+          },
+          {
+            "modulus": 3,
+            "status": "closed",
+            "visited": 3
+          },
+          {
+            "modulus": 4,
+            "status": "closed",
+            "visited": 4
+          },
+          {
+            "modulus": 5,
+            "status": "closed",
+            "visited": 5
+          }
+        ],
+        "residual": [
+          {
+            "r": 0,
+            "prefixWitness": null,
+            "status": "compatible",
+            "witness": "1",
+            "period": "60",
+            "peak": 1,
+            "layers": [
+              {
+                "period": "2",
+                "retainedModulus": "2",
+                "classes": 1
+              },
+              {
+                "period": "6",
+                "retainedModulus": "2",
+                "classes": 1
+              },
+              {
+                "period": "12",
+                "retainedModulus": "1",
+                "classes": 1
+              },
+              {
+                "period": "60",
+                "retainedModulus": "1",
+                "classes": 1
+              }
+            ],
+            "work": 8
+          }
+        ],
+        "work": 204
+      }
+    },
+    "reconstructionChecks": 64
+  },
+  "tamperRejections": 9
+}
