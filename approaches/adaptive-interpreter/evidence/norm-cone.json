@@ -1,0 +1,557 @@
+{
+  "records": [
+    {
+      "source": "{\"coeff\":[\"-36\",\"12\",\"-12\",\"2\"],\"initial\":[\"1\",\"-3\",\"-14\",\"62\"]}",
+      "status": "proved-no-zero",
+      "proof": {
+        "decomposition": {
+          "source": "{\"coeff\":[\"-36\",\"12\",\"-12\",\"2\"],\"initial\":[\"1\",\"-3\",\"-14\",\"62\"]}",
+          "status": "exact",
+          "D": "12",
+          "factors": [
+            [
+              "6",
+              "0",
+              "1"
+            ],
+            [
+              "6",
+              "-2",
+              "1"
+            ]
+          ],
+          "components": [
+            {
+              "projector": [
+                "0",
+                "6",
+                "-2",
+                "1"
+              ],
+              "initial": [
+                "72",
+                "12"
+              ]
+            },
+            {
+              "projector": [
+                "12",
+                "-6",
+                "2",
+                "-1"
+              ],
+              "initial": [
+                "-60",
+                "-48"
+              ]
+            }
+          ],
+          "work": 141
+        },
+        "coefficients": [
+          "18",
+          "-31",
+          "-188"
+        ],
+        "norms": [
+          "124992",
+          "72576"
+        ],
+        "prime": 2,
+        "depth": 5,
+        "primitivePairs": 28
+      },
+      "metrics": {
+        "work": 481
+      }
+    },
+    {
+      "source": "{\"coeff\":[\"-4\",\"6\",\"-6\",\"3\"],\"initial\":[\"12\",\"8\",\"-14\",\"-32\"]}",
+      "status": "proved-no-zero",
+      "proof": {
+        "decomposition": {
+          "source": "{\"coeff\":[\"-4\",\"6\",\"-6\",\"3\"],\"initial\":[\"12\",\"8\",\"-14\",\"-32\"]}",
+          "status": "exact",
+          "D": "2",
+          "factors": [
+            [
+              "2",
+              "-1",
+              "1"
+            ],
+            [
+              "2",
+              "-2",
+              "1"
+            ]
+          ],
+          "components": [
+            {
+              "projector": [
+                "-2",
+                "4",
+                "-3",
+                "1"
+              ],
+              "initial": [
+                "18",
+                "12"
+              ]
+            },
+            {
+              "projector": [
+                "4",
+                "-4",
+                "3",
+                "-1"
+              ],
+              "initial": [
+                "6",
+                "4"
+              ]
+            }
+          ],
+          "work": 144
+        },
+        "coefficients": [
+          "5",
+          "-72",
+          "-253"
+        ],
+        "norms": [
+          "2304",
+          "160"
+        ],
+        "prime": 11,
+        "depth": 2,
+        "primitivePairs": 3136
+      },
+      "metrics": {
+        "work": 4248
+      }
+    },
+    {
+      "source": "{\"coeff\":[\"-81\",\"45\",\"-24\",\"5\"],\"initial\":[\"8\",\"3\",\"-63\",\"-171\"]}",
+      "status": "proved-no-zero",
+      "proof": {
+        "decomposition": {
+          "source": "{\"coeff\":[\"-81\",\"45\",\"-24\",\"5\"],\"initial\":[\"8\",\"3\",\"-63\",\"-171\"]}",
+          "status": "exact",
+          "D": "9",
+          "factors": [
+            [
+              "9",
+              "-2",
+              "1"
+            ],
+            [
+              "9",
+              "-3",
+              "1"
+            ]
+          ],
+          "components": [
+            {
+              "projector": [
+                "-18",
+                "15",
+                "-5",
+                "1"
+              ],
+              "initial": [
+                "45",
+                "0"
+              ]
+            },
+            {
+              "projector": [
+                "27",
+                "-15",
+                "5",
+                "-1"
+              ],
+              "initial": [
+                "27",
+                "27"
+              ]
+            }
+          ],
+          "work": 144
+        },
+        "coefficients": [
+          "7",
+          "-25",
+          "-451"
+        ],
+        "norms": [
+          "72900",
+          "20412"
+        ],
+        "prime": 11,
+        "depth": 2,
+        "primitivePairs": 3136
+      },
+      "metrics": {
+        "work": 4490
+      }
+    },
+    {
+      "source": "{\"coeff\":[\"-49\",\"21\",\"-16\",\"3\"],\"initial\":[\"6\",\"1\",\"-35\",\"-58\"]}",
+      "status": "proved-no-zero",
+      "proof": {
+        "decomposition": {
+          "source": "{\"coeff\":[\"-49\",\"21\",\"-16\",\"3\"],\"initial\":[\"6\",\"1\",\"-35\",\"-58\"]}",
+          "status": "exact",
+          "D": "7",
+          "factors": [
+            [
+              "7",
+              "-1",
+              "1"
+            ],
+            [
+              "7",
+              "-2",
+              "1"
+            ]
+          ],
+          "components": [
+            {
+              "projector": [
+                "-7",
+                "9",
+                "-3",
+                "1"
+              ],
+              "initial": [
+                "14",
+                "-35"
+              ]
+            },
+            {
+              "projector": [
+                "14",
+                "-9",
+                "3",
+                "-1"
+              ],
+              "initial": [
+                "28",
+                "42"
+              ]
+            }
+          ],
+          "work": 144
+        },
+        "coefficients": [
+          "100",
+          "-63",
+          "1188"
+        ],
+        "norms": [
+          "12348",
+          "19600"
+        ],
+        "prime": 2,
+        "depth": 4,
+        "primitivePairs": 8
+      },
+      "metrics": {
+        "work": 419
+      }
+    }
+  ],
+  "primitiveTuples": 28672,
+  "modularCollapseDepth": 64,
+  "tamperRejections": 12,
+  "zeroControl": {
+    "source": "{\"coeff\":[\"-36\",\"12\",\"-12\",\"2\"],\"initial\":[\"0\",\"1\",\"2\",\"3\"]}",
+    "status": "UNKNOWN",
+    "reason": "locally-compatible-cone",
+    "proof": {
+      "decomposition": {
+        "source": "{\"coeff\":[\"-36\",\"12\",\"-12\",\"2\"],\"initial\":[\"0\",\"1\",\"2\",\"3\"]}",
+        "status": "exact",
+        "D": "12",
+        "factors": [
+          [
+            "6",
+            "0",
+            "1"
+          ],
+          [
+            "6",
+            "-2",
+            "1"
+          ]
+        ],
+        "components": [
+          {
+            "projector": [
+              "0",
+              "6",
+              "-2",
+              "1"
+            ],
+            "initial": [
+              "5",
+              "0"
+            ]
+          },
+          {
+            "projector": [
+              "12",
+              "-6",
+              "2",
+              "-1"
+            ],
+            "initial": [
+              "-5",
+              "12"
+            ]
+          }
+        ],
+        "work": 141
+      },
+      "coefficients": [
+        "69",
+        "-25",
+        "1156"
+      ],
+      "norms": [
+        "600",
+        "1656"
+      ]
+    },
+    "work": 11027
+  },
+  "refinement": {
+    "source": {
+      "coeff": [
+        "10",
+        "-2",
+        "1",
+        "0",
+        "-10",
+        "2"
+      ],
+      "initial": [
+        "1",
+        "-1",
+        "-65",
+        "-130",
+        "446",
+        "2244"
+      ]
+    },
+    "limited": {
+      "source": "{\"coeff\":[\"10\",\"-2\",\"1\",\"0\",\"-10\",\"2\"],\"initial\":[\"1\",\"-1\",\"-65\",\"-130\",\"446\",\"2244\"]}",
+      "status": "UNKNOWN",
+      "reason": "norm-equation-residual",
+      "proof": {
+        "decomposition": {
+          "source": "{\"coeff\":[\"10\",\"-2\",\"1\",\"0\",\"-10\",\"2\"],\"initial\":[\"1\",\"-1\",\"-65\",\"-130\",\"446\",\"2244\"]}",
+          "status": "exact",
+          "D": "9945",
+          "factors": [
+            [
+              "10",
+              "-2",
+              "1"
+            ],
+            [
+              "-1",
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          ],
+          "components": [
+            {
+              "projector": [
+                "5",
+                "-32",
+                "0",
+                "0",
+                "-5",
+                "32"
+              ],
+              "initial": [
+                "69615",
+                "-9945"
+              ]
+            },
+            {
+              "projector": [
+                "9940",
+                "32",
+                "0",
+                "0",
+                "5",
+                "-32"
+              ],
+              "initial": [
+                "-59670",
+                "0",
+                "69615",
+                "39780"
+              ]
+            }
+          ],
+          "work": 518
+        },
+        "period": 4,
+        "norm": "2020",
+        "scale": "1",
+        "cutoff": 0,
+        "branches": [
+          {
+            "kind": "local-norm",
+            "modulus": 64,
+            "states": [
+              36,
+              0
+            ],
+            "mu": 1,
+            "cutoff": 0
+          },
+          {
+            "kind": "zero-nonsquare",
+            "cutoff": 0
+          },
+          {
+            "kind": "local-norm",
+            "modulus": 16,
+            "states": [
+              0
+            ],
+            "mu": 0,
+            "cutoff": 0
+          },
+          null
+        ]
+      },
+      "residual": [
+        {
+          "residue": 3,
+          "step": 4,
+          "N": "2020",
+          "A": "10",
+          "C": "576",
+          "squareClass": "nonsquare",
+          "timeClasses": [
+            {
+              "p": 5,
+              "k": 8,
+              "kind": "class",
+              "period": "312500",
+              "residue": "135507"
+            }
+          ]
+        }
+      ],
+      "work": 1975
+    },
+    "expanded": {
+      "source": "{\"coeff\":[\"10\",\"-2\",\"1\",\"0\",\"-10\",\"2\"],\"initial\":[\"1\",\"-1\",\"-65\",\"-130\",\"446\",\"2244\"]}",
+      "status": "proved-no-zero",
+      "proof": {
+        "decomposition": {
+          "source": "{\"coeff\":[\"10\",\"-2\",\"1\",\"0\",\"-10\",\"2\"],\"initial\":[\"1\",\"-1\",\"-65\",\"-130\",\"446\",\"2244\"]}",
+          "status": "exact",
+          "D": "9945",
+          "factors": [
+            [
+              "10",
+              "-2",
+              "1"
+            ],
+            [
+              "-1",
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          ],
+          "components": [
+            {
+              "projector": [
+                "5",
+                "-32",
+                "0",
+                "0",
+                "-5",
+                "32"
+              ],
+              "initial": [
+                "69615",
+                "-9945"
+              ]
+            },
+            {
+              "projector": [
+                "9940",
+                "32",
+                "0",
+                "0",
+                "5",
+                "-32"
+              ],
+              "initial": [
+                "-59670",
+                "0",
+                "69615",
+                "39780"
+              ]
+            }
+          ],
+          "work": 518
+        },
+        "period": 4,
+        "norm": "2020",
+        "scale": "1",
+        "cutoff": 0,
+        "branches": [
+          {
+            "kind": "local-norm",
+            "modulus": 64,
+            "states": [
+              36,
+              0
+            ],
+            "mu": 1,
+            "cutoff": 0
+          },
+          {
+            "kind": "zero-nonsquare",
+            "cutoff": 0
+          },
+          {
+            "kind": "local-norm",
+            "modulus": 16,
+            "states": [
+              0
+            ],
+            "mu": 0,
+            "cutoff": 0
+          },
+          {
+            "kind": "local-norm",
+            "modulus": 256,
+            "states": [
+              160,
+              0
+            ],
+            "mu": 1,
+            "cutoff": 0
+          }
+        ]
+      },
+      "metrics": {
+        "work": 2293
+      }
+    }
+  }
+}
