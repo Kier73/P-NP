@@ -93,6 +93,12 @@ jobs:
           diff -u approaches/adaptive-interpreter/evidence/SG-015.json "$RUNNER_TEMP/SG-015.json"
           node approaches/adaptive-interpreter/experiments/quadratic_norm_campaign.js > "$RUNNER_TEMP/quadratic-norm.json"
           diff -u approaches/adaptive-interpreter/evidence/quadratic-norm.json "$RUNNER_TEMP/quadratic-norm.json"
+      - name: SG-016 spectral projection and prime-power time certificates
+        run: |
+          node approaches/adaptive-interpreter/experiments/general_norm_campaign.js > "$RUNNER_TEMP/SG-016.json"
+          diff -u approaches/adaptive-interpreter/evidence/SG-016.json "$RUNNER_TEMP/SG-016.json"
+          node approaches/adaptive-interpreter/experiments/norm_cone_campaign.js > "$RUNNER_TEMP/norm-cone.json"
+          diff -u approaches/adaptive-interpreter/evidence/norm-cone.json "$RUNNER_TEMP/norm-cone.json"
       - name: Preserve title-only root README
         run: |
           printf '# P vs NP in the Virtual Layer\n' > "$RUNNER_TEMP/expected-readme"
