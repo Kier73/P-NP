@@ -1,0 +1,34 @@
+[
+  {
+    "parties": 3,
+    "cuts": 3,
+    "edges": 3,
+    "distinctCutPairsSeparated": 3,
+    "exactRankChecks": 243,
+    "exactPowerChecks": 66
+  },
+  {
+    "parties": 4,
+    "cuts": 7,
+    "edges": 6,
+    "distinctCutPairsSeparated": 21,
+    "exactRankChecks": 1134,
+    "exactPowerChecks": 66
+  },
+  {
+    "parties": 5,
+    "cuts": 15,
+    "edges": 10,
+    "distinctCutPairsSeparated": 105,
+    "exactRankChecks": 4050,
+    "exactPowerChecks": 66
+  },
+  {
+    "parties": 6,
+    "cuts": 31,
+    "edges": 15,
+    "distinctCutPairsSeparated": 465,
+    "exactRankChecks": 12555,
+    "exactPowerChecks": 66
+  }
+]
