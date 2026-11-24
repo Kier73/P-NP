@@ -11,7 +11,7 @@ The root README is intentionally title-only. This file is the navigational entry
 | Approach | Current studies | Current direction |
 |---|---|---|
 | [Spectral Grounds](approaches/spectral-grounds/) | SG-001–010 | Exact constraints on spectral points; rank geometry and observer composition; price-closure navigation |
-| [Adaptive interpreter](approaches/adaptive-interpreter/) | SG-011–014 | Source-qualified portfolio, persistent relational Grounds and collective observers |
+| [Adaptive interpreter](approaches/adaptive-interpreter/) | SG-011–015 | Source-qualified portfolio, persistent Grounds, temporal observers and algebraic certificates |
 
 ## Papers and research results
 
@@ -31,7 +31,8 @@ The root README is intentionally title-only. This file is the navigational entry
 | SG-012 | [Composed relational Grounds](approaches/adaptive-interpreter/papers/SG-012.md) | Affine chart, nonlinear residual contraction, four observation algebras and mixed-CNF recovery |
 | SG-013 | [Persistent and temporal Grounds](approaches/adaptive-interpreter/papers/SG-013.md) | Reusable boundary DAG, incremental evaluation, temporal powers and modular Skolem certificates |
 | SG-014 | [Collective temporal observers](approaches/adaptive-interpreter/papers/SG-014.md) | Projected CRT frontiers, all-modulus obstruction and algebraic fallback |
-| SG-015 | [Development targets](approaches/adaptive-interpreter/papers/SG-014.md#5-evidence-and-subsequent-obligations) | Integer-root isolation and cyclotomic time decomposition |
+| SG-015 | [Exact spectral languages](approaches/adaptive-interpreter/papers/SG-015.md) | General polynomial integer-root isolation, cyclotomic and scaled spectral composition, quadratic norm zero bound |
+| SG-016 | [Development targets](approaches/adaptive-interpreter/papers/SG-015.md#7-next-executable-obligations) | Coprime spectral decomposition, generalized norm equations and algebraic cancellation certificates |
 
 ## Organization convention
 
