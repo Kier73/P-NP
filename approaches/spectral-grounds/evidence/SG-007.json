@@ -1,0 +1,88 @@
+{
+  "random": [
+    {
+      "m": 2,
+      "a": 1,
+      "b": 1,
+      "trials": 80,
+      "nonzero": 79,
+      "zero": 1,
+      "maxCompatibleDimension": 5
+    },
+    {
+      "m": 2,
+      "a": 2,
+      "b": 1,
+      "trials": 30,
+      "nonzero": 29,
+      "zero": 1,
+      "maxCompatibleDimension": 8
+    },
+    {
+      "m": 3,
+      "a": 1,
+      "b": 1,
+      "trials": 8,
+      "nonzero": 8,
+      "zero": 0,
+      "maxCompatibleDimension": 12
+    }
+  ],
+  "eigenChecks": 528,
+  "routes": [
+    {
+      "m": 2,
+      "a": 2,
+      "b": 2,
+      "N": 8,
+      "outputQubits": 8,
+      "compatibleDimension": 8,
+      "outputStabilizerRank": 8,
+      "denseControl": {
+        "targetSupport": 16,
+        "scale": 256,
+        "denseColumnMaximum": 4
+      }
+    },
+    {
+      "m": 3,
+      "a": 4,
+      "b": 3,
+      "N": 36,
+      "outputQubits": 36,
+      "compatibleDimension": 36,
+      "outputStabilizerRank": 36,
+      "denseControl": null
+    },
+    {
+      "m": 4,
+      "a": 6,
+      "b": 4,
+      "N": 96,
+      "outputQubits": 96,
+      "compatibleDimension": 96,
+      "outputStabilizerRank": 96,
+      "denseControl": null
+    },
+    {
+      "m": 5,
+      "a": 8,
+      "b": 5,
+      "N": 200,
+      "outputQubits": 200,
+      "compatibleDimension": 200,
+      "outputStabilizerRank": 200,
+      "denseControl": null
+    },
+    {
+      "m": 6,
+      "a": 10,
+      "b": 6,
+      "N": 360,
+      "outputQubits": 360,
+      "compatibleDimension": 360,
+      "outputStabilizerRank": 360,
+      "denseControl": null
+    }
+  ]
+}
