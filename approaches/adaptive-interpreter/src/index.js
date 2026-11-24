@@ -12,3 +12,8 @@ exports.temporal = require("./temporal.js");
 exports.transition = require("./transition.js");
 exports.recurrence = require("./recurrence.js");
 exports.observers = require("./observers.js");
+
+exports.spectralProjectors = require("./spectral_projectors.js");
+exports.padicTime = require("./padic_time.js");
+exports.generalNorm = require("./general_norm.js");
+exports.normCone = require("./norm_cone.js");
