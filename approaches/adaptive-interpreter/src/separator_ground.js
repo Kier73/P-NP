@@ -11,8 +11,11 @@ ok(valid(s)&&iface(s,V)&&Number.isInteger(maxCut)&&maxCut>=0&&maxCut<=12&&Number
 let A=graph(s,V,M),K=new Set(V),P=parts(A,K,M),largest=Math.max(0,...P.map(p=>p.length)),best={cut:[],largest,components:P.length},proposals=new Map(),tested=0;
 if(maxCut&&largest>=3){let B=P.reduce((a,b)=>a.length>=b.length?a:b,[]),order=B.slice().sort((a,b)=>A[b].size-A[a].size||a-b),queue=[B[0],...order.slice(0,roots)],done=new Set();
 for(let j=0;j<queue.length&&done.size<roots;j++){let v=queue[j];if(done.has(v))continue;done.add(v);let {L}=bfs(A,v,K,new Set(),M);queue.splice(j+1,0,L.at(-1)[0]);let before=0;for(let layer of L){M.tick(layer.length+1);let cut=sorted(layer);if(cut.length<=maxCut&&cut.length<B.length){let estimate=Math.max(before,B.length-before-cut.length),k=cut.join(",");if(!proposals.has(k))proposals.set(k,{cut,estimate})}before+=layer.length}}
-let ranked=[...proposals.values()].sort((a,b)=>a.estimate-b.estimate||a.cut.length-b.cut.length||a.cut.join(",").localeCompare(b.cut.join(",")));
-for(let {cut} of ranked.slice(0,candidates)){let Q=parts(A,new Set([...V,...cut]),M),L=Math.max(0,...Q.map(p=>p.length));tested++;if(Q.length<=P.length||L>=largest)continue;if(L<best.largest||L===best.largest&&cut.length<best.cut.length)best={cut,largest:L,components:Q.length}}
+let ranked=[...proposals.values()].sort((a,b)=>a.estimate-b.estimate||a.cut.length-b.cut.length||(a.cut.join(",")<b.cut.join(",")?-1:1));
+// Reserve a small number of probes for high-degree singleton cuts, whose
+// true fragmentation may be far better than their BFS side bound.
+let priority=order.slice(0,Math.min(2,candidates)).map(v=>({cut:[v]})),unique=new Map();for(let q of [...priority,...ranked])unique.set(q.cut.join(","),q);
+for(let {cut} of [...unique.values()].slice(0,candidates)){let Q=parts(A,new Set([...V,...cut]),M),L=Math.max(0,...Q.map(p=>p.length));tested++;if(Q.length<=P.length||L>=largest)continue;if(L<best.largest||L===best.largest&&cut.length<best.cut.length)best={cut,largest:L,components:Q.length}}
 }
 let actual=sorted([...V,...best.cut]),Q=parts(A,new Set(actual),M).map(sorted).sort((a,b)=>a[0]-b[0]),owner=new Map();Q.forEach((p,i)=>p.forEach(v=>owner.set(v,i)));let rest=[],children=Q.map(hidden=>({hidden,indices:[]}));for(let i=0;i<s.clauses.length;i++){let owners=sorted(s.clauses[i].map(l=>owner.get(Math.abs(l))).filter(x=>x!==undefined));M.tick(s.clauses[i].length+1);ok(owners.length<=1,"partition");if(owners.length)children[owners[0]].indices.push(i);else rest.push(i)}
 return {status:"planned",source:bind(s),requested:V.slice(),separator:best.cut,interface:actual,rest,children,metrics:{work:M.work,originalLargest:largest,originalComponents:P.length,largest:best.largest,components:best.components,proposals:proposals.size,tested}}
