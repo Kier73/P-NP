@@ -37,7 +37,8 @@ The root README is intentionally title-only. This file is the navigational entry
 | SG-018 | [Coupled phase and proof languages](approaches/adaptive-interpreter/papers/SG-018.md) | Direct recurrence baseline comparison; restricted Boolean proof closure; local affine implications and Mycielski charts |
 | SG-019 | [Shared mathematical consequence ledger](approaches/adaptive-interpreter/papers/SG-019.md) | Renaming-independent graph charts, affine-to-resolution-to-graph/Hall composition and checked proof DAGs |
 | SG-020 | [Nonlinear implication Grounds](approaches/adaptive-interpreter/papers/SG-020.md) | Exact existential projection, reusable witness reconstruction, automatic nonlinear interfaces and retained residuals |
-| SG-021 | [Development targets](approaches/adaptive-interpreter/papers/SG-020.md#interface-and-next-construction) | Clause-growth-aware elimination, partial-intention receipts and external solver comparisons |
+| SG-021 | [Cost-aware projection and compositional complexity](approaches/adaptive-interpreter/papers/SG-021.md) | Subsumption, bounded candidate growth, exact child Grounds and partial-intention receipts |
+| SG-022 | [Development targets](approaches/adaptive-interpreter/papers/SG-021.md#4-evidence-and-next-construction) | Checked separators, persistent alternative Grounds and measured fabric execution |
 
 ## Organization convention
 
