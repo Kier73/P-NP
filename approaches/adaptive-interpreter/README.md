@@ -93,6 +93,20 @@ console.log(I.recurrence.verify(s,r)); // true
 
 Collective modular observers retain CRT frontier classes modulo the gcd of past and future period lcms. Compatible observations retain a possible time; algebraic fallback checks exact polynomial factors against the source law and initial values. The example has a modular zero for every positive modulus and no integer zero. The failed modular attempt remains in the result.
 
+## Exact spectral languages (SG-015)
+
+[Research paper](papers/SG-015.md) · [root isolation evidence](evidence/SG-015.json) · [quadratic norm evidence](evidence/quadratic-norm.json).
+
+```js
+const I = require("./approaches/adaptive-interpreter/src");
+const s = {coeff:["-2","1","-1","-2","1"],initial:["5","2","-2","-3","4"]};
+const r = I.recurrence.run(s,{moduli:[2,3,5,7,11,13],factorLimit:50});
+console.log(r.method); // quadratic-norm
+console.log(I.recurrence.verify(s,r)); // true
+```
+
+The recurrence portfolio now adds exact discrete polynomial sign isolation, cyclotomic period decomposition, integer exponential dominance, scaled cyclotomic projection and quadratic norm certificates. Each fallback retains the earlier refusal. The first four additional paths use source characteristic identities; the norm path uses a quadratic-plus-periodic decomposition and an effective integer-square bound. See the paper for source formats, charged work, per-layer budgets, and residual factors. Zero witnesses need not identify the first zero except where a complete prefix scan is explicitly certified.
+
 ## Reproduce
 
 ```sh
@@ -101,6 +115,8 @@ node approaches/adaptive-interpreter/experiments/symbolic_campaign.js
 node approaches/adaptive-interpreter/experiments/composed_campaign.js
 node approaches/adaptive-interpreter/experiments/prepared_temporal_campaign.js
 node approaches/adaptive-interpreter/experiments/observer_campaign.js
+node approaches/adaptive-interpreter/experiments/root_isolation_campaign.js
+node approaches/adaptive-interpreter/experiments/quadratic_norm_campaign.js
 ```
 
 The CI workflow compares the exact JSON to the committed evidence. See the [CP-001 checkpoint](../../checkpoints/CP-001.md) for original refusal cases and scope of the conjectures. See [research obligations](../../docs/RESEARCH_OBLIGATIONS.md) for acceptance criteria and concrete realization targets.
