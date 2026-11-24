@@ -10,7 +10,7 @@ The root README is intentionally title-only. This file is the navigational entry
 
 | Approach | Current studies | Current direction |
 |---|---|---|
-| [Spectral Grounds](approaches/spectral-grounds/) | SG-001, SG-002, SG-003, SG-004, SG-005, SG-006, SG-007, SG-008 | Exact constraints on spectral points; rank geometry and observer composition; price-closure navigation |
+| [Spectral Grounds](approaches/spectral-grounds/) | SG-001, SG-002, SG-003, SG-004, SG-005, SG-006, SG-007, SG-008, SG-009 | Exact constraints on spectral points; rank geometry and observer composition; price-closure navigation |
 
 ## Papers and research results
 
@@ -24,7 +24,8 @@ The root README is intentionally title-only. This file is the navigational entry
 | SG-006 | [Sparse translation budgets and shared-algebra loss](approaches/spectral-grounds/papers/SG-006.md) | General sparse support bound, unequal-power restrictions and exact quotient recovery; analytical proofs and executable evidence |
 | SG-007 | [Stabilizer translation and a sharp communication rate](approaches/spectral-grounds/papers/SG-007.md) | Sharp restricted asymptotic graph-tensor rate, symplectic relation calculus and independent amplitude oracle |
 | SG-008 | [Choi nullity budgets and ordered Pauli Grounds](approaches/spectral-grounds/papers/SG-008.md) | Arbitrary-map nullity lower bound; ordered moving-frame interpreter and exact controls |
-| SG-009 | [Research plan](approaches/spectral-grounds/papers/SG-008.md#8-to-do-sg-009) | Graph-specific nonstabilizer structure, gauge minimization and transported rank; in development |
+| SG-009 | [Intention-conditioned Pauli frontiers](approaches/spectral-grounds/papers/SG-009.md) | Exact forward/backward affine intersection, phase-aware amplitude navigation, verified order |
+| SG-010 | [Research plan](approaches/spectral-grounds/papers/SG-009.md#8-to-do-sg-010) | Frontier certificates, interacting circuits and joint observations; in development |
 
 ## Organization convention
 
