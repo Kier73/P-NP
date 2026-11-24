@@ -44,3 +44,5 @@ exports.proofComposer = composer;
 
 exports.implicationGround = require("./implication_ground.js");
 exports.projectedProof = projected;
+
+exports.projectionFabric = require("./projection_fabric.js");
