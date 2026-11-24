@@ -60,3 +60,5 @@ Each approach README lists commands. Evidence files are reproducible outputs, no
 | Study | Implementation and evidence |
 |---|---|
 | DGN-001 | [Direct SAT, #SAT and self-use consolidation](approaches/direct-ground-navigation/README.md) · [pinned source manifest](approaches/direct-ground-navigation/SOURCE_MANIFEST.json) · [cross-language campaign](approaches/direct-ground-navigation/cross_language_campaign.py) |
+
+| DGN-002 | [Weighted interface Grounds](approaches/weighted-fiber-grounds/README.md) · [mathematics](approaches/weighted-fiber-grounds/papers/DGN-002.md) · [evidence](approaches/weighted-fiber-grounds/evidence/DGN-002.json) |

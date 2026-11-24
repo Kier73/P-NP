@@ -1,0 +1,22 @@
+{
+  "study": "DGN-002",
+  "randomSources": 80,
+  "checkedFibers": 304,
+  "tamperRejected": 6,
+  "large": {
+    "variables": 81,
+    "groups": 80,
+    "rows": 160,
+    "zeroFiber": "1",
+    "oneFiber": "1208925819614629174706176",
+    "total": "1208925819614629174706177",
+    "metrics": {
+      "producerWork": 2321,
+      "rows": 160,
+      "largestLocalWidth": 2,
+      "verificationWork": 2160
+    }
+  },
+  "freeVariableCount": "1267650600228229401496703205376",
+  "budgetControls": 4
+}

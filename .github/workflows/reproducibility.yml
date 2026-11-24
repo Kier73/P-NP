@@ -154,3 +154,7 @@ jobs:
         with:
           name: DGN-001-campaign
           path: ${{ runner.temp }}/DGN-001.json
+      - name: DGN-002 weighted fiber replay
+        run: |
+          node approaches/weighted-fiber-grounds/experiments/fiber_campaign.js > "$RUNNER_TEMP/DGN-002.json"
+          diff -u approaches/weighted-fiber-grounds/evidence/DGN-002.json "$RUNNER_TEMP/DGN-002.json"
