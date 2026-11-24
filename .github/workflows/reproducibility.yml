@@ -105,6 +105,14 @@ jobs:
           diff -u approaches/adaptive-interpreter/evidence/SG-017.json "$RUNNER_TEMP/SG-017.json"
           node approaches/adaptive-interpreter/experiments/mixed_time_campaign.js > "$RUNNER_TEMP/mixed-time.json"
           diff -u approaches/adaptive-interpreter/evidence/mixed-time.json "$RUNNER_TEMP/mixed-time.json"
+      - name: SG-018 coupled phase and mathematical logic proof certificates
+        run: |
+          node approaches/adaptive-interpreter/experiments/phase_campaign.js > "$RUNNER_TEMP/SG-018.json"
+          diff -u approaches/adaptive-interpreter/evidence/SG-018.json "$RUNNER_TEMP/SG-018.json"
+          node approaches/adaptive-interpreter/experiments/logic_campaign.js > "$RUNNER_TEMP/logic-closure.json"
+          diff -u approaches/adaptive-interpreter/evidence/logic-closure.json "$RUNNER_TEMP/logic-closure.json"
+          node approaches/adaptive-interpreter/experiments/color_campaign.js > "$RUNNER_TEMP/color-logic.json"
+          diff -u approaches/adaptive-interpreter/evidence/color-logic.json "$RUNNER_TEMP/color-logic.json"
       - name: Preserve title-only root README
         run: |
           printf '# P vs NP in the Virtual Layer\n' > "$RUNNER_TEMP/expected-readme"
