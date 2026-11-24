@@ -56,3 +56,12 @@ Each approach README lists commands. Evidence files are reproducible outputs, no
 | ID | Record | Scope |
 |---|---|---|
 | CP-001 | [Research checkpoint](checkpoints/CP-001.md) · [ledger](checkpoints/CP-001.json) · [verifier](checkpoints/verify_cp001.js) | Direct SAT, permanent, whole-tensor benchmarks, refusal cases and pinned theorem obligations |
+
+## Direct Ground navigation
+
+| Study | Implementation and evidence |
+|---|---|
+| DGN-001 | [Direct SAT, #SAT and self-use consolidation](approaches/direct-ground-navigation/README.md) · [pinned source manifest](approaches/direct-ground-navigation/SOURCE_MANIFEST.json) · [cross-language campaign](approaches/direct-ground-navigation/cross_language_campaign.py) |
+| DGN-002 | [Weighted interface Grounds](approaches/weighted-fiber-grounds/README.md) · [mathematics](approaches/weighted-fiber-grounds/papers/DGN-002.md) · [evidence](approaches/weighted-fiber-grounds/evidence/DGN-002.json) |
+| DGN-003 | [Navigation of weighted interfaces](approaches/weighted-fiber-grounds/papers/DGN-003.md) · [evidence](approaches/weighted-fiber-grounds/evidence/DGN-003.json) |
+| DGN-004 | [Cost of forming the representation](approaches/weighted-fiber-grounds/papers/DGN-004.md) · [evidence](approaches/weighted-fiber-grounds/evidence/DGN-004.json) |

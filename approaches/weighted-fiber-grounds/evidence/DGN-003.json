@@ -1,0 +1,93 @@
+{
+  "study": "DGN-003",
+  "randomSources": 50,
+  "tamperRejected": 5,
+  "budgetControls": 3,
+  "cases": [
+    {
+      "label": "star",
+      "n": 81,
+      "auto": {
+        "status": "exact",
+        "count": "1208925819614629174706177",
+        "interface": 81,
+        "work": 37154,
+        "verification": 2641,
+        "selection": 13148
+      },
+      "empty": {
+        "status": "UNKNOWN",
+        "count": null,
+        "interface": null,
+        "work": 561,
+        "verification": 0,
+        "selection": 0
+      },
+      "full": {
+        "status": "exact",
+        "count": "1208925819614629174706177",
+        "interface": 81,
+        "work": 24006,
+        "verification": 2641,
+        "selection": 0
+      }
+    },
+    {
+      "label": "chain",
+      "n": 96,
+      "auto": {
+        "status": "exact",
+        "count": "135301852344706746049",
+        "interface": 96,
+        "work": 28391,
+        "verification": 3136,
+        "selection": 17465
+      },
+      "empty": {
+        "status": "UNKNOWN",
+        "count": null,
+        "interface": null,
+        "work": 854,
+        "verification": 0,
+        "selection": 0
+      },
+      "full": {
+        "status": "exact",
+        "count": "135301852344706746049",
+        "interface": 96,
+        "work": 10926,
+        "verification": 3136,
+        "selection": 0
+      }
+    },
+    {
+      "label": "disjoint",
+      "n": 96,
+      "auto": {
+        "status": "exact",
+        "count": "79766443076872509863361",
+        "interface": 96,
+        "work": 20182,
+        "verification": 1632,
+        "selection": 12358
+      },
+      "empty": {
+        "status": "exact",
+        "count": "79766443076872509863361",
+        "interface": 0,
+        "work": 1845,
+        "verification": 1548,
+        "selection": 0
+      },
+      "full": {
+        "status": "exact",
+        "count": "79766443076872509863361",
+        "interface": 96,
+        "work": 7824,
+        "verification": 1632,
+        "selection": 0
+      }
+    }
+  ],
+  "largeInterfaceBeyondEnumeration": 96
+}

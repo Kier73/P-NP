@@ -1,0 +1,163 @@
+{
+  "repository": "Kier73/In-Formation-Space",
+  "commit": "ccf7dfb88a52c458ee9dd00e26ffbaecf5b2af9c",
+  "source_root": "experiments/pnp-ground-navigation/",
+  "files": [
+    {
+      "path": "PNG-002.md",
+      "source_blob": "0eb8fb46c4f5017e18db264c8eba51ed24c71add"
+    },
+    {
+      "path": "PNG-003.md",
+      "source_blob": "403b369d4411bbfd4bfde976e870f841b20835c8"
+    },
+    {
+      "path": "SFI-001.md",
+      "source_blob": "7e17d5eee9663af06710b05beaa40a12271cce66"
+    },
+    {
+      "path": "algebraic_ground.py",
+      "source_blob": "4a108fe373cbea96922c1218cdfaa720989034a8"
+    },
+    {
+      "path": "derived_ground.py",
+      "source_blob": "97bcdfa6159625e129399eb876ed8464495dfe54"
+    },
+    {
+      "path": "derived_verifier.py",
+      "source_blob": "263493ad769046b54a554c09b16462bff0063c12"
+    },
+    {
+      "path": "frontier_ground.py",
+      "source_blob": "572aa9c3e67835deb013bb1ceca79ecd8ff4f46b"
+    },
+    {
+      "path": "ground_verifier.py",
+      "source_blob": "f569c99daba72566e238b00ab8d32e3bc047cd88"
+    },
+    {
+      "path": "self_forming_sat.py",
+      "source_blob": "b86282116f8e996ae3c46bd523ea71c65083d604"
+    },
+    {
+      "path": "spectral_phase_navigation/SPN-008_DIRECT_SAT_AND_PNP.md",
+      "source_blob": "e507b904e7d230b389da0fcefa7d10894672c24c"
+    },
+    {
+      "path": "spectral_phase_navigation/SPN-009_PROBLEM_FORMED_LANGUAGE_SELECTION.md",
+      "source_blob": "9523b1de16d5933ae1b742b09b82daa80f90ad2f"
+    },
+    {
+      "path": "spectral_phase_navigation/SPN-010_SELF_USE_GROUND_COMPILATION.md",
+      "source_blob": "8ea7917c14a6adc22df29ad4217e8d20a1288900"
+    },
+    {
+      "path": "spectral_phase_navigation/adaptive_ground_compiler.py",
+      "source_blob": "55e35354d3e66b869580b8d372e1630f2ba52f1e"
+    },
+    {
+      "path": "spectral_phase_navigation/direct_sat_cli.py",
+      "source_blob": "9abe46cc04ea545464e036f40a016129dcdf3ee7"
+    },
+    {
+      "path": "spectral_phase_navigation/direct_sat_compiler.py",
+      "source_blob": "65b935fc556f6ba50d7444183f734626156134ac"
+    },
+    {
+      "path": "spectral_phase_navigation/direct_sum_grounds.py",
+      "source_blob": "5c8734cddbb7a10c68d177b71ec9a6bbe1826ec7"
+    },
+    {
+      "path": "spectral_phase_navigation/language_choice_cli.py",
+      "source_blob": "41248af6353ae6c6f74ea568608785deb26001ba"
+    },
+    {
+      "path": "spectral_phase_navigation/language_choice_sat.py",
+      "source_blob": "71c738a4fc6466a382cb632d11498062e2770583"
+    },
+    {
+      "path": "spectral_phase_navigation/nonlocal_rank_grounds.py",
+      "source_blob": "61bccbc6636d0b48c1400e7555d0b3b68c36386f"
+    },
+    {
+      "path": "spectral_phase_navigation/parity_obstruction_grounds.py",
+      "source_blob": "cd98b45089821e891109b4ac619a0d8646817fcb"
+    },
+    {
+      "path": "spectral_phase_navigation/phase_cycle_bounds.py",
+      "source_blob": "0eeddcbc2a41790ad5565fa7fef5653564c30caa"
+    },
+    {
+      "path": "spectral_phase_navigation/rank_block_bounds.py",
+      "source_blob": "48576317390a570073527e8eb1d8d28562bef41b"
+    },
+    {
+      "path": "spectral_phase_navigation/self_use_cycle.py",
+      "source_blob": "c102a557f984f6603f412dd28da802aca6644701"
+    },
+    {
+      "path": "spectral_phase_navigation/spectral_receipts.py",
+      "source_blob": "5f4b77db4ec24ac189f0a3bcbe61575568ca5cda"
+    },
+    {
+      "path": "spectral_phase_navigation/test_adaptive_ground_compiler.py",
+      "source_blob": "cf4923a9c09fc28803e7a4dcf889549a6163583f"
+    },
+    {
+      "path": "spectral_phase_navigation/test_direct_sat_compiler.py",
+      "source_blob": "8a8d9f3d22a8581611e03a1f3318fce77ad0279b"
+    },
+    {
+      "path": "spectral_phase_navigation/test_direct_sum_grounds.py",
+      "source_blob": "6a178a45853cb9d7fde099cb75f50bb6b8f60765"
+    },
+    {
+      "path": "spectral_phase_navigation/test_language_choice_sat.py",
+      "source_blob": "5dd803045948d9fd0dcac142f1301af1a0a4317d"
+    },
+    {
+      "path": "spectral_phase_navigation/test_nonlocal_rank_grounds.py",
+      "source_blob": "80a8aad513088b0cedfe89adb6c011119b1e954e"
+    },
+    {
+      "path": "spectral_phase_navigation/test_parity_obstruction_grounds.py",
+      "source_blob": "af18d0e6e545f95994b323ff6f68c46635f3cf4e"
+    },
+    {
+      "path": "spectral_phase_navigation/test_phase_cycle_bounds.py",
+      "source_blob": "7c7214e432dbad0f112445a7c38ec2cf8a94602a"
+    },
+    {
+      "path": "spectral_phase_navigation/test_rank_block_bounds.py",
+      "source_blob": "1c8e1bf44f5f4110eb169b58427af37c80563f88"
+    },
+    {
+      "path": "spectral_phase_navigation/test_self_use_cycle.py",
+      "source_blob": "2e5a6e3924185d3ad830b27b87040cc74ce6b0e0"
+    },
+    {
+      "path": "spectral_phase_navigation/test_spectral_receipts.py",
+      "source_blob": "cb17740687b4a9671b1c6e11af5cf809f8a982f5"
+    },
+    {
+      "path": "spectral_phase_navigation/walsh_phase_navigation_probe.py",
+      "source_blob": "2aed3ccca9db9213cb47f535f27388c8f29adb5b"
+    },
+    {
+      "path": "test_algebraic_ground.py",
+      "source_blob": "c3a9e14c08ebea6f3be649170256499389bb5d6e"
+    },
+    {
+      "path": "test_derived_ground.py",
+      "source_blob": "4bd9312c5f37ae2532ecd8b030866eba797919f3"
+    },
+    {
+      "path": "test_frontier_ground.py",
+      "source_blob": "db9782957dd28f06153ea251af6b17e4c7bc8c09"
+    },
+    {
+      "path": "test_self_forming_sat.py",
+      "source_blob": "6577827996598822eb8c15b0c4284041ce16d52f"
+    }
+  ]
+}
