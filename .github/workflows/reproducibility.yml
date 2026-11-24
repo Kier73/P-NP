@@ -87,6 +87,12 @@ jobs:
         run: |
           node approaches/adaptive-interpreter/experiments/observer_campaign.js > "$RUNNER_TEMP/SG-014.json"
           diff -u approaches/adaptive-interpreter/evidence/SG-014.json "$RUNNER_TEMP/SG-014.json"
+      - name: SG-015 exact spectral isolation and quadratic norm certificates
+        run: |
+          node approaches/adaptive-interpreter/experiments/root_isolation_campaign.js > "$RUNNER_TEMP/SG-015.json"
+          diff -u approaches/adaptive-interpreter/evidence/SG-015.json "$RUNNER_TEMP/SG-015.json"
+          node approaches/adaptive-interpreter/experiments/quadratic_norm_campaign.js > "$RUNNER_TEMP/quadratic-norm.json"
+          diff -u approaches/adaptive-interpreter/evidence/quadratic-norm.json "$RUNNER_TEMP/quadratic-norm.json"
       - name: Preserve title-only root README
         run: |
           printf '# P vs NP in the Virtual Layer\n' > "$RUNNER_TEMP/expected-readme"
