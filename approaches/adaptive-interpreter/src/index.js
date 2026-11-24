@@ -46,3 +46,6 @@ exports.implicationGround = require("./implication_ground.js");
 exports.projectedProof = projected;
 
 exports.projectionFabric = require("./projection_fabric.js");
+
+exports.separatorGround = require("./separator_ground.js");
+exports.separatorCount = require("./separator_count.js");
