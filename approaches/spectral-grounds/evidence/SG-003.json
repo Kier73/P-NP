@@ -1,0 +1,105 @@
+{
+  "profiles": [
+    {
+      "dimension": 1,
+      "matrices": 2,
+      "rankCounts": [
+        1,
+        1
+      ],
+      "apartmentCertificates": 2,
+      "tamperedRejected": 2,
+      "characterProfiles": {
+        "1": [
+          1,
+          -1
+        ]
+      }
+    },
+    {
+      "dimension": 2,
+      "matrices": 16,
+      "rankCounts": [
+        1,
+        9,
+        6
+      ],
+      "apartmentCertificates": 16,
+      "tamperedRejected": 2,
+      "characterProfiles": {
+        "1": [
+          1,
+          1,
+          -2
+        ],
+        "2": [
+          1,
+          -3,
+          2
+        ]
+      }
+    },
+    {
+      "dimension": 3,
+      "matrices": 512,
+      "rankCounts": [
+        1,
+        49,
+        294,
+        168
+      ],
+      "apartmentCertificates": 512,
+      "tamperedRejected": 2,
+      "characterProfiles": {
+        "1": [
+          1,
+          17,
+          6,
+          -24
+        ],
+        "2": [
+          1,
+          1,
+          -10,
+          8
+        ],
+        "3": [
+          1,
+          -7,
+          14,
+          -8
+        ]
+      }
+    },
+    {
+      "dimension": 4,
+      "matrices": 65536,
+      "rankCounts": [
+        1,
+        225,
+        7350,
+        37800,
+        20160
+      ],
+      "apartmentCertificates": 256,
+      "tamperedRejected": 2,
+      "characterProfiles": {}
+    }
+  ],
+  "cutObstruction": {
+    "characterRank": 2,
+    "coefficient": "1 - 10 sqrt(2) + 8 sqrt(3)",
+    "rationalLowerBound": "714260/1000000",
+    "optimalDistortion": "(1 + 8 sqrt(3))/(10 sqrt(2))",
+    "candidateDistances": [
+      "1",
+      "(1 + 8 sqrt(3))/10",
+      "sqrt(3)"
+    ],
+    "candidateFourier10": [
+      "176 - 192 sqrt(3)",
+      "0",
+      "-56 + 32 sqrt(3)"
+    ]
+  }
+}
