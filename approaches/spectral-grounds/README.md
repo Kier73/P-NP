@@ -12,7 +12,8 @@
 | SG-004: symbolic cut distortion and graph-tensor target | [Paper](papers/SG-004.md) | [Experiment](experiments/symbolic_cut_distortion.js) |
 | SG-005: intrinsic shared operator algebras | [Paper](papers/SG-005.md) | [Experiment](experiments/shared_operator_algebra.js) |
 | SG-006: sparse translation and quotient algebras | [Paper](papers/SG-006.md) | [Sparse translation](experiments/sparse_translation.js), [quotient recovery](experiments/quotient_algebra.js) |
-| SG-007: tensor-induced kernels and dense maps | Planned in [SG-006, section 8](papers/SG-006.md#8-to-do-sg-007) | In development |
+| SG-007: stabilizer translation rate | [Paper](papers/SG-007.md) | [Experiment](experiments/stabilizer_translation.js) |
+| SG-008: nonstabilizer translation | Planned in [SG-007, section 8](papers/SG-007.md#8-cross-repository-use-and-next-frontier) | In development |
 
 ## Run
 
@@ -26,7 +27,8 @@ From the repository root, with Node.js:
     node approaches/spectral-grounds/experiments/shared_operator_algebra.js
     node approaches/spectral-grounds/experiments/sparse_translation.js
     node approaches/spectral-grounds/experiments/quotient_algebra.js
+    node approaches/spectral-grounds/experiments/stabilizer_translation.js
 
-No third-party dependencies. [Evidence](evidence/) contains exact JSON outputs of the SG-002 through SG-006 experiments. A compatible partial assignment is not a globally admitted spectral function.
+No third-party dependencies. [Evidence](evidence/) contains exact JSON outputs of the SG-002 through SG-007 experiments. A compatible partial assignment is not a globally admitted spectral function.
 
 [Research index](../../RESEARCH_INDEX.md)
