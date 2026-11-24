@@ -1,0 +1,701 @@
+{
+  "differential": {
+    "cases": 80,
+    "queries": 678,
+    "possible": 204,
+    "impossible": 474,
+    "tamper": 162
+  },
+  "partial": 80,
+  "control": {
+    "source": {
+      "kind": "cnf",
+      "n": 4,
+      "clauses": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          -1,
+          4
+        ],
+        [
+          2,
+          4
+        ]
+      ]
+    },
+    "base": {
+      "source": "{\"kind\":\"cnf\",\"n\":4,\"clauses\":[[1,2,3],[-1,4],[2,4]]}",
+      "status": "UNKNOWN",
+      "reason": "projection-frontier",
+      "interface": [
+        2,
+        3,
+        4
+      ],
+      "steps": [],
+      "remaining": [
+        1
+      ],
+      "refusals": [
+        {
+          "v": 1,
+          "reason": "width"
+        }
+      ],
+      "metrics": {
+        "work": 24,
+        "pairs": 1,
+        "peak": 3,
+        "base": 3,
+        "nodes": 3
+      }
+    },
+    "growth": {
+      "source": "{\"kind\":\"cnf\",\"n\":4,\"clauses\":[[1,2,3],[-1,4],[2,4]]}",
+      "status": "exact",
+      "interface": [
+        2,
+        3,
+        4
+      ],
+      "policy": "growth",
+      "nodes": [
+        {
+          "clause": [
+            1,
+            2,
+            3
+          ],
+          "source": 0
+        },
+        {
+          "clause": [
+            -1,
+            4
+          ],
+          "source": 1
+        },
+        {
+          "clause": [
+            2,
+            4
+          ],
+          "source": 2
+        }
+      ],
+      "steps": [
+        {
+          "v": 1,
+          "removed": [
+            0,
+            1
+          ],
+          "added": []
+        }
+      ],
+      "active": [
+        2
+      ],
+      "projection": {
+        "kind": "cnf",
+        "n": 3,
+        "clauses": [
+          [
+            1,
+            3
+          ]
+        ]
+      },
+      "metrics": {
+        "work": 51,
+        "pairs": 1,
+        "peak": 3,
+        "base": 3,
+        "nodes": 3,
+        "subsumed": 1,
+        "probes": 1,
+        "literals": 2,
+        "peakLiterals": 7
+      }
+    }
+  },
+  "partitions": [
+    {
+      "lanes": 8,
+      "variables": 66,
+      "clauses": 72,
+      "monolithic": 3130,
+      "partition": {
+        "work": 1874,
+        "partitionWork": 498,
+        "childWork": 1352,
+        "largestChildWork": 169,
+        "children": 8
+      },
+      "admission": 1408,
+      "queryWork": 205,
+      "positiveHasWitness": false
+    },
+    {
+      "lanes": 32,
+      "variables": 258,
+      "clauses": 288,
+      "monolithic": 37090,
+      "partition": {
+        "work": 7490,
+        "partitionWork": 1986,
+        "childWork": 5408,
+        "largestChildWork": 169,
+        "children": 32
+      },
+      "admission": 5632,
+      "queryWork": 637,
+      "positiveHasWitness": false
+    },
+    {
+      "lanes": 128,
+      "variables": 1026,
+      "clauses": 1152,
+      "monolithic": 541570,
+      "partition": {
+        "work": 29954,
+        "partitionWork": 7938,
+        "childWork": 21632,
+        "largestChildWork": 169,
+        "children": 128
+      },
+      "admission": 22528,
+      "queryWork": 2365,
+      "positiveHasWitness": false
+    },
+    {
+      "lanes": 256,
+      "variables": 2050,
+      "clauses": 2304,
+      "monolithic": 2131714,
+      "partition": {
+        "work": 59906,
+        "partitionWork": 15874,
+        "childWork": 43264,
+        "largestChildWork": 169,
+        "children": 256
+      },
+      "admission": 45056,
+      "queryWork": 4669,
+      "positiveHasWitness": false
+    }
+  ],
+  "corpus": [
+    {
+      "n": 24,
+      "planted": false,
+      "baseline": "SAT",
+      "pairs": {
+        "status": "exact",
+        "metrics": {
+          "work": 29176,
+          "pairs": 2911,
+          "peak": 314,
+          "base": 102,
+          "nodes": 407
+        },
+        "variables": 18,
+        "clauses": 314,
+        "admission": 5885,
+        "decision": "SAT",
+        "solverWork": 126719,
+        "total": 155895,
+        "witnessVerified": true
+      },
+      "growth": {
+        "status": "exact",
+        "metrics": {
+          "work": 26153,
+          "pairs": 696,
+          "peak": 134,
+          "base": 102,
+          "nodes": 165,
+          "subsumed": 120,
+          "probes": 11,
+          "literals": 461,
+          "peakLiterals": 461
+        },
+        "variables": 21,
+        "clauses": 134,
+        "admission": 1925,
+        "decision": "SAT",
+        "solverWork": 112274,
+        "total": 138427,
+        "witnessVerified": true
+      }
+    },
+    {
+      "n": 24,
+      "planted": false,
+      "baseline": "UNSAT",
+      "pairs": {
+        "status": "exact",
+        "metrics": {
+          "work": 59191,
+          "pairs": 5472,
+          "peak": 904,
+          "base": 102,
+          "nodes": 1109
+        },
+        "variables": 16,
+        "clauses": 904,
+        "admission": 21216,
+        "decision": "UNSAT",
+        "solverWork": 161154,
+        "total": 220345
+      },
+      "growth": {
+        "status": "exact",
+        "metrics": {
+          "work": 12386,
+          "pairs": 339,
+          "peak": 110,
+          "base": 102,
+          "nodes": 126,
+          "subsumed": 12,
+          "probes": 10,
+          "literals": 351,
+          "peakLiterals": 351
+        },
+        "variables": 22,
+        "clauses": 110,
+        "admission": 1087,
+        "decision": "UNSAT",
+        "solverWork": 49366,
+        "total": 61752
+      }
+    },
+    {
+      "n": 24,
+      "planted": true,
+      "baseline": "SAT",
+      "pairs": {
+        "status": "exact",
+        "metrics": {
+          "work": 32416,
+          "pairs": 2994,
+          "peak": 412,
+          "base": 102,
+          "nodes": 636
+        },
+        "variables": 14,
+        "clauses": 412,
+        "admission": 11109,
+        "decision": "SAT",
+        "solverWork": 67565,
+        "total": 99981,
+        "witnessVerified": true
+      },
+      "growth": {
+        "status": "exact",
+        "metrics": {
+          "work": 31386,
+          "pairs": 808,
+          "peak": 119,
+          "base": 102,
+          "nodes": 183,
+          "subsumed": 166,
+          "probes": 14,
+          "literals": 423,
+          "peakLiterals": 423
+        },
+        "variables": 18,
+        "clauses": 119,
+        "admission": 2604,
+        "decision": "SAT",
+        "solverWork": 26516,
+        "total": 57902,
+        "witnessVerified": true
+      }
+    },
+    {
+      "n": 24,
+      "planted": true,
+      "baseline": "SAT",
+      "pairs": {
+        "status": "exact",
+        "metrics": {
+          "work": 46029,
+          "pairs": 3945,
+          "peak": 1104,
+          "base": 101,
+          "nodes": 1299
+        },
+        "variables": 15,
+        "clauses": 1104,
+        "admission": 24393,
+        "decision": "SAT",
+        "solverWork": 118950,
+        "total": 164979,
+        "witnessVerified": true
+      },
+      "growth": {
+        "status": "exact",
+        "metrics": {
+          "work": 16914,
+          "pairs": 438,
+          "peak": 115,
+          "base": 101,
+          "nodes": 143,
+          "subsumed": 44,
+          "probes": 11,
+          "literals": 383,
+          "peakLiterals": 383
+        },
+        "variables": 21,
+        "clauses": 115,
+        "admission": 1404,
+        "decision": "SAT",
+        "solverWork": 31778,
+        "total": 48692,
+        "witnessVerified": true
+      }
+    },
+    {
+      "n": 48,
+      "planted": false,
+      "baseline": "UNKNOWN",
+      "pairs": {
+        "status": "exact",
+        "metrics": {
+          "work": 64982,
+          "pairs": 6293,
+          "peak": 760,
+          "base": 204,
+          "nodes": 1003
+        },
+        "variables": 31,
+        "clauses": 760,
+        "admission": 15566,
+        "decision": "SAT",
+        "solverWork": 906279,
+        "total": 971261,
+        "witnessVerified": true
+      },
+      "growth": {
+        "status": "exact",
+        "metrics": {
+          "work": 24192,
+          "pairs": 537,
+          "peak": 243,
+          "base": 204,
+          "nodes": 335,
+          "subsumed": 11,
+          "probes": 18,
+          "literals": 863,
+          "peakLiterals": 863
+        },
+        "variables": 38,
+        "clauses": 243,
+        "admission": 3471,
+        "decision": "SAT",
+        "solverWork": 745871,
+        "total": 770063,
+        "witnessVerified": true
+      }
+    },
+    {
+      "n": 48,
+      "planted": false,
+      "baseline": "SAT",
+      "pairs": {
+        "status": "exact",
+        "metrics": {
+          "work": 56752,
+          "pairs": 5377,
+          "peak": 725,
+          "base": 204,
+          "nodes": 959
+        },
+        "variables": 31,
+        "clauses": 725,
+        "admission": 13699,
+        "decision": "SAT",
+        "solverWork": 408264,
+        "total": 465016,
+        "witnessVerified": true
+      },
+      "growth": {
+        "status": "exact",
+        "metrics": {
+          "work": 25161,
+          "pairs": 532,
+          "peak": 261,
+          "base": 204,
+          "nodes": 353,
+          "subsumed": 34,
+          "probes": 18,
+          "literals": 938,
+          "peakLiterals": 938
+        },
+        "variables": 38,
+        "clauses": 261,
+        "admission": 4270,
+        "decision": "SAT",
+        "solverWork": 334825,
+        "total": 359986,
+        "witnessVerified": true
+      }
+    },
+    {
+      "n": 48,
+      "planted": true,
+      "baseline": "SAT",
+      "pairs": {
+        "status": "exact",
+        "metrics": {
+          "work": 66140,
+          "pairs": 6563,
+          "peak": 723,
+          "base": 204,
+          "nodes": 948
+        },
+        "variables": 33,
+        "clauses": 723,
+        "admission": 13262,
+        "decision": "SAT",
+        "solverWork": 480891,
+        "total": 547031,
+        "witnessVerified": true
+      },
+      "growth": {
+        "status": "exact",
+        "metrics": {
+          "work": 22376,
+          "pairs": 489,
+          "peak": 238,
+          "base": 204,
+          "nodes": 313,
+          "subsumed": 14,
+          "probes": 16,
+          "literals": 828,
+          "peakLiterals": 828
+        },
+        "variables": 40,
+        "clauses": 238,
+        "admission": 3202,
+        "decision": "SAT",
+        "solverWork": 74335,
+        "total": 96711,
+        "witnessVerified": true
+      }
+    },
+    {
+      "n": 48,
+      "planted": true,
+      "baseline": "SAT",
+      "pairs": {
+        "status": "exact",
+        "metrics": {
+          "work": 97633,
+          "pairs": 9717,
+          "peak": 921,
+          "base": 204,
+          "nodes": 1169
+        },
+        "variables": 33,
+        "clauses": 921,
+        "admission": 17622,
+        "decision": "SAT",
+        "solverWork": 204832,
+        "total": 302465,
+        "witnessVerified": true
+      },
+      "growth": {
+        "status": "exact",
+        "metrics": {
+          "work": 17977,
+          "pairs": 396,
+          "peak": 250,
+          "base": 204,
+          "nodes": 304,
+          "subsumed": 9,
+          "probes": 14,
+          "literals": 849,
+          "peakLiterals": 849
+        },
+        "variables": 42,
+        "clauses": 250,
+        "admission": 2854,
+        "decision": "SAT",
+        "solverWork": 57480,
+        "total": 75457,
+        "witnessVerified": true
+      }
+    },
+    {
+      "n": 96,
+      "planted": false,
+      "baseline": "UNKNOWN",
+      "pairs": {
+        "status": "exact",
+        "metrics": {
+          "work": 212255,
+          "pairs": 20118,
+          "peak": 2576,
+          "base": 408,
+          "nodes": 3163
+        },
+        "variables": 63,
+        "clauses": 2576,
+        "admission": 48804,
+        "decision": "UNKNOWN",
+        "solverWork": 787739,
+        "total": 999994
+      },
+      "growth": {
+        "status": "exact",
+        "metrics": {
+          "work": 22540,
+          "pairs": 445,
+          "peak": 488,
+          "base": 408,
+          "nodes": 584,
+          "subsumed": 0,
+          "probes": 20,
+          "literals": 1640,
+          "peakLiterals": 1640
+        },
+        "variables": 84,
+        "clauses": 488,
+        "admission": 5304,
+        "decision": "UNKNOWN",
+        "solverWork": 977459,
+        "total": 999999
+      }
+    },
+    {
+      "n": 96,
+      "planted": false,
+      "baseline": "UNKNOWN",
+      "pairs": {
+        "status": "exact",
+        "metrics": {
+          "work": 131923,
+          "pairs": 12056,
+          "peak": 2132,
+          "base": 408,
+          "nodes": 2702
+        },
+        "variables": 62,
+        "clauses": 2132,
+        "admission": 40919,
+        "decision": "UNKNOWN",
+        "solverWork": 868074,
+        "total": 999997
+      },
+      "growth": {
+        "status": "exact",
+        "metrics": {
+          "work": 25852,
+          "pairs": 490,
+          "peak": 490,
+          "base": 408,
+          "nodes": 627,
+          "subsumed": 3,
+          "probes": 24,
+          "literals": 1691,
+          "peakLiterals": 1691
+        },
+        "variables": 80,
+        "clauses": 490,
+        "admission": 6238,
+        "decision": "UNKNOWN",
+        "solverWork": 974147,
+        "total": 999999
+      }
+    },
+    {
+      "n": 96,
+      "planted": true,
+      "baseline": "UNKNOWN",
+      "pairs": {
+        "status": "exact",
+        "metrics": {
+          "work": 163438,
+          "pairs": 14687,
+          "peak": 2737,
+          "base": 408,
+          "nodes": 3381
+        },
+        "variables": 63,
+        "clauses": 2737,
+        "admission": 53267,
+        "decision": "UNKNOWN",
+        "solverWork": 836559,
+        "total": 999997
+      },
+      "growth": {
+        "status": "exact",
+        "metrics": {
+          "work": 26540,
+          "pairs": 512,
+          "peak": 483,
+          "base": 408,
+          "nodes": 610,
+          "subsumed": 1,
+          "probes": 24,
+          "literals": 1655,
+          "peakLiterals": 1655
+        },
+        "variables": 81,
+        "clauses": 483,
+        "admission": 5738,
+        "decision": "UNKNOWN",
+        "solverWork": 973457,
+        "total": 999997
+      }
+    },
+    {
+      "n": 96,
+      "planted": true,
+      "baseline": "UNKNOWN",
+      "pairs": {
+        "status": "exact",
+        "metrics": {
+          "work": 170337,
+          "pairs": 16520,
+          "peak": 1710,
+          "base": 408,
+          "nodes": 2174
+        },
+        "variables": 66,
+        "clauses": 1710,
+        "admission": 31123,
+        "decision": "SAT",
+        "solverWork": 439233,
+        "total": 609570,
+        "witnessVerified": true
+      },
+      "growth": {
+        "status": "exact",
+        "metrics": {
+          "work": 24884,
+          "pairs": 479,
+          "peak": 475,
+          "base": 408,
+          "nodes": 582,
+          "subsumed": 1,
+          "probes": 23,
+          "literals": 1604,
+          "peakLiterals": 1604
+        },
+        "variables": 83,
+        "clauses": 475,
+        "admission": 5347,
+        "decision": "UNKNOWN",
+        "solverWork": 975115,
+        "total": 999999
+      }
+    }
+  ]
+}
