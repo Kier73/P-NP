@@ -35,7 +35,8 @@ The root README is intentionally title-only. This file is the navigational entry
 | SG-016 | [Spectral projectors and norm cancellation](approaches/adaptive-interpreter/papers/SG-016.md) | Coprime decomposition, generalized norm branches, digit-lifted time classes and primitive cancellation cones |
 | SG-017 | [Relative invariant spaces](approaches/adaptive-interpreter/papers/SG-017.md) | Collective norm contraction, source-aware scale refinement, normalized block transitions and mixed time certificates |
 | SG-018 | [Coupled phase and proof languages](approaches/adaptive-interpreter/papers/SG-018.md) | Direct recurrence baseline comparison; restricted Boolean proof closure; local affine implications and Mycielski charts |
-| SG-019 | [Development targets](approaches/adaptive-interpreter/papers/SG-018.md#5-unified-proof-strategy-and-the-next-obligation) | Discover and compose proof languages on held-out nonlinear residuals and high-width SAT |
+| SG-019 | [Shared mathematical consequence ledger](approaches/adaptive-interpreter/papers/SG-019.md) | Renaming-independent graph charts, affine-to-resolution-to-graph/Hall composition and checked proof DAGs |
+| SG-020 | [Development targets](approaches/adaptive-interpreter/papers/SG-019.md#api-and-next-obligation) | Nonlinear implication Grounds, proof-directed scope scheduling and held-out high-width SAT |
 
 ## Organization convention
 
