@@ -150,6 +150,17 @@ console.log(r.decision, r.method, I.verify(s,"decision",r)); // UNSAT, local-aff
 
 The opt-in proof strategy tries source-qualified local affine implications, graph coloring charts, and restricted Boolean quotient closure. It returns exact UNSAT only on an independently checked certificate; otherwise UNKNOWN. `I.phaseOrbit` joins coupled projective phase observations for the admitted recurrence family. The existing decision, count, symbolic and recurrence interfaces retain their earlier semantics. See the paper for proof-rule restrictions, cost accounting and direct comparisons.
 
+## Shared mathematical consequence ledger (SG-019)
+
+[Paper](papers/SG-019.md) · [Evidence](evidence/SG-019.json).
+
+```js
+const r = I.run(source, "decision", {strategy:"composed-proof", width:7});
+console.log(r.status, I.verify(source,"decision",r));
+```
+
+Compose source-checked affine implications, unit resolution and renaming-independent coloring charts, or hand a residual component to the earlier CNF portfolio. The proof ledger binds every fact to its predecessors and independently replays the terminal certificate. This is a negative decision strategy; UNKNOWN does not imply SAT.
+
 ## Reproduce
 
 ```sh
@@ -167,6 +178,7 @@ node approaches/adaptive-interpreter/experiments/mixed_time_campaign.js
 node approaches/adaptive-interpreter/experiments/phase_campaign.js
 node approaches/adaptive-interpreter/experiments/logic_campaign.js
 node approaches/adaptive-interpreter/experiments/color_campaign.js
+node approaches/adaptive-interpreter/experiments/composer_campaign.js
 ```
 
 The CI workflow compares the exact JSON to the committed evidence. See the [CP-001 checkpoint](../../checkpoints/CP-001.md) for original refusal cases and scope of the conjectures. See [research obligations](../../docs/RESEARCH_OBLIGATIONS.md) for acceptance criteria and concrete realization targets.
