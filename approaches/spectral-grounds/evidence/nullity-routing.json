@@ -1,0 +1,34 @@
+[
+  {
+    "gauge": false,
+    "localNullities": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "totalNullity": 0,
+    "sourceBellPairs": 8,
+    "targetQubits": 4,
+    "compatibleDimension": 8,
+    "imageDimension": 4,
+    "targetSupport": 4,
+    "scale": 1
+  },
+  {
+    "gauge": true,
+    "localNullities": [
+      1,
+      0,
+      1,
+      0
+    ],
+    "totalNullity": 2,
+    "sourceBellPairs": 8,
+    "targetQubits": 4,
+    "compatibleDimension": 7,
+    "imageDimension": 3,
+    "targetSupport": 4,
+    "scale": 2
+  }
+]
