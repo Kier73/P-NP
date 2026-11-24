@@ -127,6 +127,11 @@ jobs:
           node approaches/adaptive-interpreter/experiments/projection_residual_campaign.js > "$RUNNER_TEMP/projection-residuals.json"
           diff -u approaches/adaptive-interpreter/evidence/projection-residuals.json "$RUNNER_TEMP/projection-residuals.json"
           node -e 'const I=require("./approaches/adaptive-interpreter/src"); const e=require("./approaches/adaptive-interpreter/evidence/projected-proof.json"); const s=e.records[0].certificate.source; const r=I.run(s,"decision",{strategy:"projected-proof"}); if(r.decision!=="UNSAT"||!I.verify(s,"decision",r))throw Error("dispatch");'
+      - name: SG-021 cost-aware projection and component fabric
+        run: |
+          node approaches/adaptive-interpreter/experiments/cost_fabric_campaign.js > "$RUNNER_TEMP/SG-021.json"
+          diff -u approaches/adaptive-interpreter/evidence/SG-021.json "$RUNNER_TEMP/SG-021.json"
+          node -e 'const I=require("./approaches/adaptive-interpreter/src");const s={kind:"cnf",n:4,clauses:[[1,2],[-2,3],[1,4],[-4,3]]};const g=I.projectionFabric.prepare(s,[1,3],{policy:"growth"});const h=I.projectionFabric.admit(s,g);const q=h.query([-1,-2]);if(q.status!=="impossible"||!I.projectionFabric.verifyQuery(s,g,q))throw Error("fabric");'
       - name: Preserve title-only root README
         run: |
           printf '# P vs NP in the Virtual Layer\n' > "$RUNNER_TEMP/expected-readme"
