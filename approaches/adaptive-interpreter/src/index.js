@@ -7,3 +7,6 @@ const mixed = require("./mixed.js");
 exports.run = (source, goal, budgets) => (source?.kind === "cnf" && budgets?.strategy === "composed" ? mixed : backend(source)).run(source, goal, budgets);
 exports.verify = (source, goal, receipt, budget) => (source?.kind === "cnf" && receipt?.method === "mixed-cnf" ? mixed : backend(source)).verify(source, goal, receipt, budget);
 exports.evaluateCircuit = symbolic.evaluate;
+exports.prepared = require("./prepared.js");
+exports.temporal = require("./temporal.js");
+exports.transition = require("./transition.js");
