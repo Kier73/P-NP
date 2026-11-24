@@ -10,7 +10,7 @@ The root README is intentionally title-only. This file is the navigational entry
 
 | Approach | Current studies | Current direction |
 |---|---|---|
-| [Spectral Grounds](approaches/spectral-grounds/) | SG-001, SG-002, SG-003, SG-004, SG-005, SG-006, SG-007, SG-008, SG-009 | Exact constraints on spectral points; rank geometry and observer composition; price-closure navigation |
+| [Spectral Grounds](approaches/spectral-grounds/) | SG-001, SG-002, SG-003, SG-004, SG-005, SG-006, SG-007, SG-008, SG-009, SG-010 | Exact constraints on spectral points; rank geometry and observer composition; price-closure navigation |
 
 ## Papers and research results
 
@@ -25,7 +25,8 @@ The root README is intentionally title-only. This file is the navigational entry
 | SG-007 | [Stabilizer translation and a sharp communication rate](approaches/spectral-grounds/papers/SG-007.md) | Sharp restricted asymptotic graph-tensor rate, symplectic relation calculus and independent amplitude oracle |
 | SG-008 | [Choi nullity budgets and ordered Pauli Grounds](approaches/spectral-grounds/papers/SG-008.md) | Arbitrary-map nullity lower bound; ordered moving-frame interpreter and exact controls |
 | SG-009 | [Intention-conditioned Pauli frontiers](approaches/spectral-grounds/papers/SG-009.md) | Exact forward/backward affine intersection, phase-aware amplitude navigation, verified order |
-| SG-010 | [Research plan](approaches/spectral-grounds/papers/SG-009.md#8-to-do-sg-010) | Frontier certificates, interacting circuits and joint observations; in development |
+| SG-010 | [Joint affine observations and whole-state verification](approaches/spectral-grounds/papers/SG-010.md) | Phase-aware affine quotient; whole-tensor norm/overlap checks; direct conjecture benchmarks |
+| SG-011 | [Research plan](approaches/spectral-grounds/papers/SG-010.md#8-scope-and-next-frontier) | Verified adaptive portfolio, symbolic circuits and unequal-power tensor maps; in development |
 
 ## Organization convention
 
@@ -36,3 +37,9 @@ Research artifacts distinguish theorem derivations, finite exact tests, numerica
 ## Verification
 
 Each approach README lists commands. Evidence files are reproducible outputs, not independent proofs of general theorems. The current work concerns the observer geometry used in an algebraic separation claim; no classical P vs NP resolution or counterexample to the external VP/VNP theorem is claimed.
+
+## Direct conjecture checkpoints
+
+| ID | Record | Scope |
+|---|---|---|
+| CP-001 | [Research checkpoint](checkpoints/CP-001.md) · [ledger](checkpoints/CP-001.json) · [verifier](checkpoints/verify_cp001.js) | Direct SAT, permanent, whole-tensor benchmarks, refusal cases and pinned theorem obligations |
