@@ -1,6 +1,16 @@
 {
   "records": [
     {
+      "retained": {
+        "variables": 18,
+        "clauses": 314,
+        "prepare": 29176,
+        "admission": 5885,
+        "decision": "SAT",
+        "status": "exact",
+        "method": "dpll",
+        "work": 126719
+      },
       "source": {
         "kind": "cnf",
         "n": 24,
@@ -613,6 +623,16 @@
       }
     },
     {
+      "retained": {
+        "variables": 16,
+        "clauses": 904,
+        "prepare": 59191,
+        "admission": 21216,
+        "decision": "UNSAT",
+        "status": "exact",
+        "method": "dpll",
+        "work": 161154
+      },
       "source": {
         "kind": "cnf",
         "n": 24,
@@ -1215,6 +1235,16 @@
       }
     },
     {
+      "retained": {
+        "variables": 14,
+        "clauses": 412,
+        "prepare": 32416,
+        "admission": 11109,
+        "decision": "SAT",
+        "status": "exact",
+        "method": "dpll",
+        "work": 67565
+      },
       "source": {
         "kind": "cnf",
         "n": 24,
@@ -1832,6 +1862,16 @@
       }
     },
     {
+      "retained": {
+        "variables": 15,
+        "clauses": 1104,
+        "prepare": 46029,
+        "admission": 24393,
+        "decision": "SAT",
+        "status": "exact",
+        "method": "dpll",
+        "work": 118950
+      },
       "source": {
         "kind": "cnf",
         "n": 24,
@@ -2454,6 +2494,16 @@
       }
     },
     {
+      "retained": {
+        "variables": 31,
+        "clauses": 760,
+        "prepare": 64982,
+        "admission": 15566,
+        "decision": "SAT",
+        "status": "exact",
+        "method": "dpll",
+        "work": 906279
+      },
       "source": {
         "kind": "cnf",
         "n": 48,
@@ -3641,6 +3691,16 @@
       }
     },
     {
+      "retained": {
+        "variables": 31,
+        "clauses": 725,
+        "prepare": 56752,
+        "admission": 13699,
+        "decision": "SAT",
+        "status": "exact",
+        "method": "dpll",
+        "work": 408264
+      },
       "source": {
         "kind": "cnf",
         "n": 48,
@@ -4828,6 +4888,16 @@
       }
     },
     {
+      "retained": {
+        "variables": 33,
+        "clauses": 723,
+        "prepare": 66140,
+        "admission": 13262,
+        "decision": "SAT",
+        "status": "exact",
+        "method": "dpll",
+        "work": 480891
+      },
       "source": {
         "kind": "cnf",
         "n": 48,
@@ -6074,6 +6144,16 @@
       }
     },
     {
+      "retained": {
+        "variables": 33,
+        "clauses": 921,
+        "prepare": 97633,
+        "admission": 17622,
+        "decision": "SAT",
+        "status": "exact",
+        "method": "dpll",
+        "work": 204832
+      },
       "source": {
         "kind": "cnf",
         "n": 48,
@@ -7320,6 +7400,16 @@
       }
     },
     {
+      "retained": {
+        "variables": 63,
+        "clauses": 2576,
+        "prepare": 212255,
+        "admission": 48804,
+        "decision": "UNKNOWN",
+        "status": "UNKNOWN",
+        "method": null,
+        "work": 999997
+      },
       "source": {
         "kind": "cnf",
         "n": 96,
@@ -9687,6 +9777,16 @@
       }
     },
     {
+      "retained": {
+        "variables": 62,
+        "clauses": 2132,
+        "prepare": 131923,
+        "admission": 40919,
+        "decision": "UNKNOWN",
+        "status": "UNKNOWN",
+        "method": null,
+        "work": 999994
+      },
       "source": {
         "kind": "cnf",
         "n": 96,
@@ -12049,6 +12149,16 @@
       }
     },
     {
+      "retained": {
+        "variables": 63,
+        "clauses": 2737,
+        "prepare": 163438,
+        "admission": 53267,
+        "decision": "UNKNOWN",
+        "status": "UNKNOWN",
+        "method": null,
+        "work": 1000000
+      },
       "source": {
         "kind": "cnf",
         "n": 96,
@@ -14513,6 +14623,16 @@
       }
     },
     {
+      "retained": {
+        "variables": 66,
+        "clauses": 1710,
+        "prepare": 170337,
+        "admission": 31123,
+        "decision": "SAT",
+        "status": "exact",
+        "method": "dpll",
+        "work": 439233
+      },
       "source": {
         "kind": "cnf",
         "n": 96,
