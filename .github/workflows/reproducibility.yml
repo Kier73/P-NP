@@ -34,6 +34,10 @@ jobs:
         run: |
           node approaches/spectral-grounds/experiments/symbolic_cut_distortion.js > "$RUNNER_TEMP/SG-004.json"
           diff -u approaches/spectral-grounds/evidence/SG-004.json "$RUNNER_TEMP/SG-004.json"
+      - name: SG-005 exact shared-operator and crossed-edge checks
+        run: |
+          node approaches/spectral-grounds/experiments/shared_operator_algebra.js > "$RUNNER_TEMP/SG-005.json"
+          diff -u approaches/spectral-grounds/evidence/SG-005.json "$RUNNER_TEMP/SG-005.json"
       - name: Preserve title-only root README
         run: |
           printf '# P vs NP in the Virtual Layer\n' > "$RUNNER_TEMP/expected-readme"
