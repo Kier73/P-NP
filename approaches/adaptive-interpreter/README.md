@@ -175,6 +175,21 @@ console.log(h.observe([0]).status, h.observe([1]).witness);
 
 An admitted exact projection supports reusable interface decisions and original witness reconstruction. With retained frontiers, use the actual interface in the receipt. The opt-in `projected-proof` strategy discovers candidate coloring interfaces, checks exact projection and verifies the terminal graph proof.
 
+## Cost-aware projection and compositional complexity (SG-021)
+
+[Paper](papers/SG-021.md) · [Evidence](evidence/SG-021.json).
+
+```js
+const I = require("./approaches/adaptive-interpreter/src");
+const s = {kind:"cnf",n:4,clauses:[[1,2],[-2,3],[1,4],[-4,3]]};
+const g = I.projectionFabric.prepare(s,[1,3],{policy:"growth"});
+const h = I.projectionFabric.admit(s,g);
+const q = h.query([-1,-2]); // assumptions in compact actual-interface coordinates
+console.log(q.status, I.projectionFabric.verifyQuery(s,g,q));
+```
+
+The optional `policy:"growth"` uses subsumption, bounded candidate probes and literal-growth scoring. The fabric partitions hidden components, verifies exact coverage, and joins child projections and witnesses. Partial decisions may certify existence without a materialized witness. This is a local compositional prototype, not network dispatch.
+
 ## Reproduce
 
 ```sh
@@ -196,6 +211,7 @@ node approaches/adaptive-interpreter/experiments/composer_campaign.js
 node approaches/adaptive-interpreter/experiments/implication_campaign.js
 node approaches/adaptive-interpreter/experiments/projected_proof_campaign.js
 node approaches/adaptive-interpreter/experiments/projection_residual_campaign.js
+node approaches/adaptive-interpreter/experiments/cost_fabric_campaign.js
 ```
 
 The CI workflow compares the exact JSON to the committed evidence. See the [CP-001 checkpoint](../../checkpoints/CP-001.md) for original refusal cases and scope of the conjectures. See [research obligations](../../docs/RESEARCH_OBLIGATIONS.md) for acceptance criteria and concrete realization targets.
