@@ -1,0 +1,731 @@
+{
+  "source": {
+    "coeff": [
+      "-2",
+      "1",
+      "-1",
+      "-2",
+      "1"
+    ],
+    "initial": [
+      "5",
+      "2",
+      "-2",
+      "-3",
+      "4"
+    ]
+  },
+  "checkedPrefix": 256,
+  "modular": {
+    "source": "{\"coeff\":[\"-2\",\"1\",\"-1\",\"-2\",\"1\"],\"initial\":[\"5\",\"2\",\"-2\",\"-3\",\"4\"]}",
+    "attempts": [
+      {
+        "modulus": 2,
+        "status": "exact",
+        "visited": 3
+      },
+      {
+        "modulus": 3,
+        "status": "exact",
+        "visited": 8
+      },
+      {
+        "modulus": 5,
+        "status": "exact",
+        "visited": 24
+      },
+      {
+        "modulus": 7,
+        "status": "exact",
+        "visited": 42
+      },
+      {
+        "modulus": 11,
+        "status": "exact",
+        "visited": 30
+      },
+      {
+        "modulus": 13,
+        "status": "exact",
+        "visited": 168
+      },
+      {
+        "modulus": 17,
+        "status": "exact",
+        "visited": 144
+      },
+      {
+        "modulus": 19,
+        "status": "exact",
+        "visited": 360
+      },
+      {
+        "modulus": 23,
+        "status": "exact",
+        "visited": 66
+      },
+      {
+        "modulus": 29,
+        "status": "exact",
+        "visited": 84
+      },
+      {
+        "modulus": 31,
+        "status": "exact",
+        "visited": 480
+      },
+      {
+        "modulus": 37,
+        "status": "exact",
+        "visited": 36
+      },
+      {
+        "modulus": 41,
+        "status": "exact",
+        "visited": 840
+      },
+      {
+        "modulus": 43,
+        "status": "exact",
+        "visited": 42
+      },
+      {
+        "modulus": 47,
+        "status": "exact",
+        "visited": 1104
+      }
+    ],
+    "orbitVisits": 3431,
+    "status": "UNKNOWN",
+    "reason": "compatible-observations",
+    "residual": {
+      "prefixWitness": null,
+      "status": "compatible",
+      "witness": "231839",
+      "period": "2550240",
+      "peak": 4,
+      "layers": [
+        {
+          "period": "3",
+          "retainedModulus": "3",
+          "classes": 2
+        },
+        {
+          "period": "24",
+          "retainedModulus": "24",
+          "classes": 4
+        },
+        {
+          "period": "24",
+          "retainedModulus": "24",
+          "classes": 1
+        },
+        {
+          "period": "168",
+          "retainedModulus": "168",
+          "classes": 1
+        },
+        {
+          "period": "840",
+          "retainedModulus": "840",
+          "classes": 2
+        },
+        {
+          "period": "840",
+          "retainedModulus": "840",
+          "classes": 2
+        },
+        {
+          "period": "5040",
+          "retainedModulus": "5040",
+          "classes": 2
+        },
+        {
+          "period": "5040",
+          "retainedModulus": "5040",
+          "classes": 1
+        },
+        {
+          "period": "55440",
+          "retainedModulus": "5040",
+          "classes": 1
+        },
+        {
+          "period": "55440",
+          "retainedModulus": "5040",
+          "classes": 1
+        },
+        {
+          "period": "110880",
+          "retainedModulus": "5040",
+          "classes": 1
+        },
+        {
+          "period": "110880",
+          "retainedModulus": "1680",
+          "classes": 1
+        },
+        {
+          "period": "110880",
+          "retainedModulus": "336",
+          "classes": 1
+        },
+        {
+          "period": "110880",
+          "retainedModulus": "48",
+          "classes": 1
+        },
+        {
+          "period": "2550240",
+          "retainedModulus": "1",
+          "classes": 1
+        }
+      ],
+      "work": 145
+    },
+    "joinWork": 988
+  },
+  "adaptive": {
+    "source": "{\"coeff\":[\"-2\",\"1\",\"-1\",\"-2\",\"1\"],\"initial\":[\"5\",\"2\",\"-2\",\"-3\",\"4\"]}",
+    "status": "proved-no-zero",
+    "method": "quadratic-norm",
+    "certificate": {
+      "status": "proved-no-zero",
+      "proof": {
+        "a": 1,
+        "period": 6,
+        "D": "2",
+        "initial": [
+          "1",
+          "-5"
+        ],
+        "periodic": [
+          "9",
+          "9",
+          "3",
+          "-9",
+          "-9",
+          "-3"
+        ],
+        "norm": "128",
+        "squareOddPart": "1",
+        "twos": 7,
+        "rows": [
+          {
+            "prime": 3,
+            "cutoff": 10
+          },
+          {
+            "prime": null,
+            "cutoff": 10
+          },
+          {
+            "prime": 3,
+            "cutoff": 4
+          },
+          {
+            "prime": null,
+            "cutoff": 10
+          },
+          {
+            "prime": 3,
+            "cutoff": 10
+          },
+          {
+            "prime": null,
+            "cutoff": 4
+          }
+        ],
+        "cutoff": 10
+      },
+      "metrics": {
+        "work": 326
+      },
+      "source": "{\"coeff\":[\"-2\",\"1\",\"-1\",\"-2\",\"1\"],\"initial\":[\"5\",\"2\",\"-2\",\"-3\",\"4\"]}"
+    },
+    "attempts": [
+      {
+        "source": "{\"coeff\":[\"-2\",\"1\",\"-1\",\"-2\",\"1\"],\"initial\":[\"5\",\"2\",\"-2\",\"-3\",\"4\"]}",
+        "attempts": [
+          {
+            "modulus": 2,
+            "status": "exact",
+            "visited": 3
+          },
+          {
+            "modulus": 3,
+            "status": "exact",
+            "visited": 8
+          },
+          {
+            "modulus": 5,
+            "status": "exact",
+            "visited": 24
+          },
+          {
+            "modulus": 7,
+            "status": "exact",
+            "visited": 42
+          },
+          {
+            "modulus": 11,
+            "status": "exact",
+            "visited": 30
+          },
+          {
+            "modulus": 13,
+            "status": "exact",
+            "visited": 168
+          },
+          {
+            "modulus": 17,
+            "status": "exact",
+            "visited": 144
+          },
+          {
+            "modulus": 19,
+            "status": "exact",
+            "visited": 360
+          },
+          {
+            "modulus": 23,
+            "status": "exact",
+            "visited": 66
+          },
+          {
+            "modulus": 29,
+            "status": "exact",
+            "visited": 84
+          },
+          {
+            "modulus": 31,
+            "status": "exact",
+            "visited": 480
+          },
+          {
+            "modulus": 37,
+            "status": "exact",
+            "visited": 36
+          },
+          {
+            "modulus": 41,
+            "status": "exact",
+            "visited": 840
+          },
+          {
+            "modulus": 43,
+            "status": "exact",
+            "visited": 42
+          },
+          {
+            "modulus": 47,
+            "status": "exact",
+            "visited": 1104
+          }
+        ],
+        "orbitVisits": 3431,
+        "status": "UNKNOWN",
+        "reason": "compatible-observations",
+        "residual": {
+          "prefixWitness": null,
+          "status": "compatible",
+          "witness": "231839",
+          "period": "2550240",
+          "peak": 4,
+          "layers": [
+            {
+              "period": "3",
+              "retainedModulus": "3",
+              "classes": 2
+            },
+            {
+              "period": "24",
+              "retainedModulus": "24",
+              "classes": 4
+            },
+            {
+              "period": "24",
+              "retainedModulus": "24",
+              "classes": 1
+            },
+            {
+              "period": "168",
+              "retainedModulus": "168",
+              "classes": 1
+            },
+            {
+              "period": "840",
+              "retainedModulus": "840",
+              "classes": 2
+            },
+            {
+              "period": "840",
+              "retainedModulus": "840",
+              "classes": 2
+            },
+            {
+              "period": "5040",
+              "retainedModulus": "5040",
+              "classes": 2
+            },
+            {
+              "period": "5040",
+              "retainedModulus": "5040",
+              "classes": 1
+            },
+            {
+              "period": "55440",
+              "retainedModulus": "5040",
+              "classes": 1
+            },
+            {
+              "period": "55440",
+              "retainedModulus": "5040",
+              "classes": 1
+            },
+            {
+              "period": "110880",
+              "retainedModulus": "5040",
+              "classes": 1
+            },
+            {
+              "period": "110880",
+              "retainedModulus": "1680",
+              "classes": 1
+            },
+            {
+              "period": "110880",
+              "retainedModulus": "336",
+              "classes": 1
+            },
+            {
+              "period": "110880",
+              "retainedModulus": "48",
+              "classes": 1
+            },
+            {
+              "period": "2550240",
+              "retainedModulus": "1",
+              "classes": 1
+            }
+          ],
+          "work": 145
+        },
+        "joinWork": 988
+      },
+      {
+        "source": "{\"coeff\":[\"-2\",\"1\",\"-1\",\"-2\",\"1\"],\"initial\":[\"5\",\"2\",\"-2\",\"-3\",\"4\"]}",
+        "status": "UNKNOWN",
+        "reason": "non-polynomial-law"
+      },
+      {
+        "status": "UNKNOWN",
+        "source": "{\"coeff\":[\"-2\",\"1\",\"-1\",\"-2\",\"1\"],\"initial\":[\"5\",\"2\",\"-2\",\"-3\",\"4\"]}",
+        "reason": "non-cyclotomic-factor",
+        "residual": [
+          "2",
+          "-1",
+          "1"
+        ],
+        "orders": [
+          [
+            2,
+            1
+          ],
+          [
+            6,
+            1
+          ]
+        ],
+        "work": 8613
+      },
+      {
+        "source": "{\"coeff\":[\"-2\",\"1\",\"-1\",\"-2\",\"1\"],\"initial\":[\"5\",\"2\",\"-2\",\"-3\",\"4\"]}",
+        "status": "UNKNOWN",
+        "residual": [
+          "2",
+          "-3",
+          "4",
+          "-2",
+          "1"
+        ],
+        "reason": "non-integer-or-out-of-range-root",
+        "work": 389
+      },
+      {
+        "status": "UNKNOWN",
+        "source": "{\"coeff\":[\"-2\",\"1\",\"-1\",\"-2\",\"1\"],\"initial\":[\"5\",\"2\",\"-2\",\"-3\",\"4\"]}",
+        "reason": "unrecognized-spectral-factor",
+        "residual": [
+          "2",
+          "-1",
+          "1"
+        ],
+        "factors": [
+          {
+            "a": 1,
+            "k": 2,
+            "e": 1
+          },
+          {
+            "a": 1,
+            "k": 6,
+            "e": 1
+          }
+        ],
+        "work": 8918
+      }
+    ]
+  },
+  "zero": {
+    "source": {
+      "coeff": [
+        "-2",
+        "1",
+        "-1",
+        "-2",
+        "1"
+      ],
+      "initial": [
+        "5",
+        "20",
+        "-2",
+        "-3",
+        "-14"
+      ]
+    },
+    "certificate": {
+      "status": "proved-zero",
+      "time": "7",
+      "proof": {
+        "a": 1,
+        "period": 6,
+        "D": "2",
+        "initial": [
+          "1",
+          "-5"
+        ],
+        "periodic": [
+          "9",
+          "45",
+          "3",
+          "-9",
+          "-45",
+          "-3"
+        ],
+        "norm": "128",
+        "squareOddPart": "1",
+        "twos": 7,
+        "rows": [
+          {
+            "prime": 3,
+            "cutoff": 10
+          },
+          {
+            "prime": null,
+            "cutoff": 19
+          },
+          {
+            "prime": 3,
+            "cutoff": 4
+          },
+          {
+            "prime": null,
+            "cutoff": 10
+          },
+          {
+            "prime": 3,
+            "cutoff": 19
+          },
+          {
+            "prime": null,
+            "cutoff": 4
+          }
+        ],
+        "cutoff": 19
+      },
+      "metrics": {
+        "work": 389
+      },
+      "source": "{\"coeff\":[\"-2\",\"1\",\"-1\",\"-2\",\"1\"],\"initial\":[\"5\",\"20\",\"-2\",\"-3\",\"-14\"]}"
+    },
+    "adaptive": {
+      "source": "{\"coeff\":[\"-2\",\"1\",\"-1\",\"-2\",\"1\"],\"initial\":[\"5\",\"20\",\"-2\",\"-3\",\"-14\"]}",
+      "status": "proved-zero",
+      "method": "quadratic-norm",
+      "certificate": {
+        "status": "proved-zero",
+        "time": "7",
+        "proof": {
+          "a": 1,
+          "period": 6,
+          "D": "2",
+          "initial": [
+            "1",
+            "-5"
+          ],
+          "periodic": [
+            "9",
+            "45",
+            "3",
+            "-9",
+            "-45",
+            "-3"
+          ],
+          "norm": "128",
+          "squareOddPart": "1",
+          "twos": 7,
+          "rows": [
+            {
+              "prime": 3,
+              "cutoff": 10
+            },
+            {
+              "prime": null,
+              "cutoff": 19
+            },
+            {
+              "prime": 3,
+              "cutoff": 4
+            },
+            {
+              "prime": null,
+              "cutoff": 10
+            },
+            {
+              "prime": 3,
+              "cutoff": 19
+            },
+            {
+              "prime": null,
+              "cutoff": 4
+            }
+          ],
+          "cutoff": 19
+        },
+        "metrics": {
+          "work": 389
+        },
+        "source": "{\"coeff\":[\"-2\",\"1\",\"-1\",\"-2\",\"1\"],\"initial\":[\"5\",\"20\",\"-2\",\"-3\",\"-14\"]}"
+      },
+      "time": "7",
+      "attempts": [
+        {
+          "source": "{\"coeff\":[\"-2\",\"1\",\"-1\",\"-2\",\"1\"],\"initial\":[\"5\",\"20\",\"-2\",\"-3\",\"-14\"]}",
+          "attempts": [
+            {
+              "modulus": 2,
+              "status": "exact",
+              "visited": 3
+            },
+            {
+              "modulus": 3,
+              "status": "exact",
+              "visited": 8
+            },
+            {
+              "modulus": 5,
+              "status": "exact",
+              "visited": 24
+            }
+          ],
+          "orbitVisits": 35,
+          "status": "UNKNOWN",
+          "reason": "compatible-observations",
+          "residual": {
+            "prefixWitness": null,
+            "status": "compatible",
+            "witness": "19",
+            "period": "24",
+            "peak": 4,
+            "layers": [
+              {
+                "period": "3",
+                "retainedModulus": "3",
+                "classes": 2
+              },
+              {
+                "period": "24",
+                "retainedModulus": "24",
+                "classes": 4
+              },
+              {
+                "period": "24",
+                "retainedModulus": "1",
+                "classes": 1
+              }
+            ],
+            "work": 21
+          },
+          "joinWork": 33
+        },
+        {
+          "source": "{\"coeff\":[\"-2\",\"1\",\"-1\",\"-2\",\"1\"],\"initial\":[\"5\",\"20\",\"-2\",\"-3\",\"-14\"]}",
+          "status": "UNKNOWN",
+          "reason": "non-polynomial-law"
+        },
+        {
+          "status": "UNKNOWN",
+          "source": "{\"coeff\":[\"-2\",\"1\",\"-1\",\"-2\",\"1\"],\"initial\":[\"5\",\"20\",\"-2\",\"-3\",\"-14\"]}",
+          "reason": "non-cyclotomic-factor",
+          "residual": [
+            "2",
+            "-1",
+            "1"
+          ],
+          "orders": [
+            [
+              2,
+              1
+            ],
+            [
+              6,
+              1
+            ]
+          ],
+          "work": 8613
+        },
+        {
+          "source": "{\"coeff\":[\"-2\",\"1\",\"-1\",\"-2\",\"1\"],\"initial\":[\"5\",\"20\",\"-2\",\"-3\",\"-14\"]}",
+          "status": "UNKNOWN",
+          "residual": [
+            "2",
+            "-3",
+            "4",
+            "-2",
+            "1"
+          ],
+          "reason": "non-integer-or-out-of-range-root",
+          "work": 389
+        },
+        {
+          "status": "UNKNOWN",
+          "source": "{\"coeff\":[\"-2\",\"1\",\"-1\",\"-2\",\"1\"],\"initial\":[\"5\",\"20\",\"-2\",\"-3\",\"-14\"]}",
+          "reason": "unrecognized-spectral-factor",
+          "residual": [
+            "2",
+            "-1",
+            "1"
+          ],
+          "factors": [
+            {
+              "a": 1,
+              "k": 2,
+              "e": 1
+            },
+            {
+              "a": 1,
+              "k": 6,
+              "e": 1
+            }
+          ],
+          "work": 8918
+        }
+      ]
+    }
+  },
+  "tamperRejections": 7,
+  "differential": 24,
+  "admitted": 24,
+  "refused": 0
+}
