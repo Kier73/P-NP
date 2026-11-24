@@ -1,0 +1,152 @@
+{
+  "algebraChecks": 276,
+  "closureChecks": 138,
+  "roundTrips": 690,
+  "corruptRejected": 138,
+  "fullSchmidtExamples": [
+    {
+      "p": 2,
+      "d": 2,
+      "e": 2,
+      "rank": 2,
+      "ambient": 4,
+      "quotient": 3,
+      "fullFactorAlgebra": 4,
+      "descendedLeft": 1,
+      "descendedRight": 1,
+      "additionalCoordinates": 1
+    },
+    {
+      "p": 2,
+      "d": 3,
+      "e": 3,
+      "rank": 3,
+      "ambient": 9,
+      "quotient": 8,
+      "fullFactorAlgebra": 9,
+      "descendedLeft": 1,
+      "descendedRight": 1,
+      "additionalCoordinates": 1
+    },
+    {
+      "p": 2,
+      "d": 4,
+      "e": 4,
+      "rank": 4,
+      "ambient": 16,
+      "quotient": 15,
+      "fullFactorAlgebra": 16,
+      "descendedLeft": 1,
+      "descendedRight": 1,
+      "additionalCoordinates": 1
+    },
+    {
+      "p": 2,
+      "d": 5,
+      "e": 5,
+      "rank": 5,
+      "ambient": 25,
+      "quotient": 24,
+      "fullFactorAlgebra": 25,
+      "descendedLeft": 1,
+      "descendedRight": 1,
+      "additionalCoordinates": 1
+    },
+    {
+      "p": 3,
+      "d": 2,
+      "e": 2,
+      "rank": 2,
+      "ambient": 4,
+      "quotient": 3,
+      "fullFactorAlgebra": 4,
+      "descendedLeft": 1,
+      "descendedRight": 1,
+      "additionalCoordinates": 1
+    },
+    {
+      "p": 3,
+      "d": 3,
+      "e": 3,
+      "rank": 3,
+      "ambient": 9,
+      "quotient": 8,
+      "fullFactorAlgebra": 9,
+      "descendedLeft": 1,
+      "descendedRight": 1,
+      "additionalCoordinates": 1
+    },
+    {
+      "p": 3,
+      "d": 4,
+      "e": 4,
+      "rank": 4,
+      "ambient": 16,
+      "quotient": 15,
+      "fullFactorAlgebra": 16,
+      "descendedLeft": 1,
+      "descendedRight": 1,
+      "additionalCoordinates": 1
+    },
+    {
+      "p": 3,
+      "d": 5,
+      "e": 5,
+      "rank": 5,
+      "ambient": 25,
+      "quotient": 24,
+      "fullFactorAlgebra": 25,
+      "descendedLeft": 1,
+      "descendedRight": 1,
+      "additionalCoordinates": 1
+    },
+    {
+      "p": 5,
+      "d": 2,
+      "e": 2,
+      "rank": 2,
+      "ambient": 4,
+      "quotient": 3,
+      "fullFactorAlgebra": 4,
+      "descendedLeft": 1,
+      "descendedRight": 1,
+      "additionalCoordinates": 1
+    },
+    {
+      "p": 5,
+      "d": 3,
+      "e": 3,
+      "rank": 3,
+      "ambient": 9,
+      "quotient": 8,
+      "fullFactorAlgebra": 9,
+      "descendedLeft": 1,
+      "descendedRight": 1,
+      "additionalCoordinates": 1
+    },
+    {
+      "p": 5,
+      "d": 4,
+      "e": 4,
+      "rank": 4,
+      "ambient": 16,
+      "quotient": 15,
+      "fullFactorAlgebra": 16,
+      "descendedLeft": 1,
+      "descendedRight": 1,
+      "additionalCoordinates": 1
+    },
+    {
+      "p": 5,
+      "d": 5,
+      "e": 5,
+      "rank": 5,
+      "ambient": 25,
+      "quotient": 24,
+      "fullFactorAlgebra": 25,
+      "descendedLeft": 1,
+      "descendedRight": 1,
+      "additionalCoordinates": 1
+    }
+  ]
+}
