@@ -11,7 +11,7 @@ The root README is intentionally title-only. This file is the navigational entry
 | Approach | Current studies | Current direction |
 |---|---|---|
 | [Spectral Grounds](approaches/spectral-grounds/) | SG-001–010 | Exact constraints on spectral points; rank geometry and observer composition; price-closure navigation |
-| [Adaptive interpreter](approaches/adaptive-interpreter/) | SG-011–013 | Source-qualified portfolio, persistent relational Grounds and temporal composition |
+| [Adaptive interpreter](approaches/adaptive-interpreter/) | SG-011–014 | Source-qualified portfolio, persistent relational Grounds and collective observers |
 
 ## Papers and research results
 
@@ -30,7 +30,8 @@ The root README is intentionally title-only. This file is the navigational entry
 | SG-011 | [Source-qualified adaptive interpretation](approaches/adaptive-interpreter/papers/SG-011.md) | Unified interpreter; resolution-to-Hall bridge, independent checkers, symbolic arithmetic circuits |
 | SG-012 | [Composed relational Grounds](approaches/adaptive-interpreter/papers/SG-012.md) | Affine chart, nonlinear residual contraction, four observation algebras and mixed-CNF recovery |
 | SG-013 | [Persistent and temporal Grounds](approaches/adaptive-interpreter/papers/SG-013.md) | Reusable boundary DAG, incremental evaluation, temporal powers and modular Skolem certificates |
-| SG-014 | [Research plan](approaches/adaptive-interpreter/papers/SG-013.md#4-cross-repository-relationships-and-development-direction) | Adaptive modular observers, heterogeneous time composition and factored tensor maps; in development |
+| SG-014 | [Collective temporal observers](approaches/adaptive-interpreter/papers/SG-014.md) | Projected CRT frontiers, all-modulus obstruction and algebraic fallback |
+| SG-015 | [Development targets](approaches/adaptive-interpreter/papers/SG-014.md#5-evidence-and-subsequent-obligations) | Integer-root isolation and cyclotomic time decomposition |
 
 ## Organization convention
 
@@ -40,7 +41,7 @@ Research artifacts distinguish theorem derivations, finite exact tests, numerica
 
 ## Verification
 
-Each approach README lists commands. Evidence files are reproducible outputs, not independent proofs of general theorems. The current work concerns the observer geometry used in an algebraic separation claim; no classical P vs NP resolution or counterexample to the external VP/VNP theorem is claimed.
+Each approach README lists commands. Evidence files are reproducible outputs, not independent proofs of general theorems. [Research obligations](docs/RESEARCH_OBLIGATIONS.md) records exact acceptance criteria, concrete targets and the evidence directing each next experiment.
 
 ## Direct conjecture checkpoints
 
