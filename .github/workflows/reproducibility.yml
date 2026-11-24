@@ -99,6 +99,12 @@ jobs:
           diff -u approaches/adaptive-interpreter/evidence/SG-016.json "$RUNNER_TEMP/SG-016.json"
           node approaches/adaptive-interpreter/experiments/norm_cone_campaign.js > "$RUNNER_TEMP/norm-cone.json"
           diff -u approaches/adaptive-interpreter/evidence/norm-cone.json "$RUNNER_TEMP/norm-cone.json"
+      - name: SG-017 collective projective and mixed time certificates
+        run: |
+          node approaches/adaptive-interpreter/experiments/projective_campaign.js > "$RUNNER_TEMP/SG-017.json"
+          diff -u approaches/adaptive-interpreter/evidence/SG-017.json "$RUNNER_TEMP/SG-017.json"
+          node approaches/adaptive-interpreter/experiments/mixed_time_campaign.js > "$RUNNER_TEMP/mixed-time.json"
+          diff -u approaches/adaptive-interpreter/evidence/mixed-time.json "$RUNNER_TEMP/mixed-time.json"
       - name: Preserve title-only root README
         run: |
           printf '# P vs NP in the Virtual Layer\n' > "$RUNNER_TEMP/expected-readme"
