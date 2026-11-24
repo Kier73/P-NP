@@ -1,0 +1,458 @@
+{
+  "differential": 360,
+  "tamper": 363,
+  "chartTamper": 90,
+  "contradictions": 19,
+  "cnfChecks": 72,
+  "records": [
+    {
+      "name": "typed-transition-16",
+      "variables": 49,
+      "goal": "decision",
+      "status": "exact",
+      "value": "1",
+      "decision": "SAT",
+      "metrics": {
+        "free": 33,
+        "peak": 18
+      },
+      "attempts": [
+        {
+          "method": "affine-relation",
+          "status": "verified",
+          "work": 10185,
+          "verificationWork": 2671
+        }
+      ]
+    },
+    {
+      "name": "typed-transition-16",
+      "variables": 49,
+      "goal": "count",
+      "status": "exact",
+      "value": "1431655765",
+      "decision": null,
+      "metrics": {
+        "free": 33,
+        "peak": 18
+      },
+      "attempts": [
+        {
+          "method": "affine-relation",
+          "status": "verified",
+          "work": 10185,
+          "verificationWork": 2671
+        }
+      ]
+    },
+    {
+      "name": "typed-transition-16",
+      "variables": 49,
+      "goal": "partition",
+      "status": "exact",
+      "value": "4043767968",
+      "decision": null,
+      "metrics": {
+        "free": 33,
+        "peak": 18
+      },
+      "attempts": [
+        {
+          "method": "affine-relation",
+          "status": "verified",
+          "work": 10185,
+          "verificationWork": 2671
+        }
+      ]
+    },
+    {
+      "name": "typed-transition-16",
+      "variables": 49,
+      "goal": "min-cost",
+      "status": "exact",
+      "value": "-38",
+      "decision": null,
+      "metrics": {
+        "free": 33,
+        "peak": 18
+      },
+      "attempts": [
+        {
+          "method": "affine-relation",
+          "status": "verified",
+          "work": 10185,
+          "verificationWork": 2671
+        }
+      ]
+    },
+    {
+      "name": "typed-transition-64",
+      "variables": 193,
+      "goal": "decision",
+      "status": "exact",
+      "value": "1",
+      "decision": "SAT",
+      "metrics": {
+        "free": 129,
+        "peak": 18
+      },
+      "attempts": [
+        {
+          "method": "affine-relation",
+          "status": "verified",
+          "work": 391361,
+          "verificationWork": 10591
+        }
+      ]
+    },
+    {
+      "name": "typed-transition-64",
+      "variables": 193,
+      "goal": "count",
+      "status": "exact",
+      "value": "113427455640312821154458202477256070485",
+      "decision": null,
+      "metrics": {
+        "free": 129,
+        "peak": 18
+      },
+      "attempts": [
+        {
+          "method": "affine-relation",
+          "status": "verified",
+          "work": 391361,
+          "verificationWork": 10591
+        }
+      ]
+    },
+    {
+      "name": "typed-transition-64",
+      "variables": 193,
+      "goal": "partition",
+      "status": "exact",
+      "value": "1423965025875891819006333073361891229696",
+      "decision": null,
+      "metrics": {
+        "free": 129,
+        "peak": 18
+      },
+      "attempts": [
+        {
+          "method": "affine-relation",
+          "status": "verified",
+          "work": 391361,
+          "verificationWork": 10591
+        }
+      ]
+    },
+    {
+      "name": "typed-transition-64",
+      "variables": 193,
+      "goal": "min-cost",
+      "status": "exact",
+      "value": "-169",
+      "decision": null,
+      "metrics": {
+        "free": 129,
+        "peak": 18
+      },
+      "attempts": [
+        {
+          "method": "affine-relation",
+          "status": "verified",
+          "work": 391361,
+          "verificationWork": 10591
+        }
+      ]
+    },
+    {
+      "name": "typed-transition-128",
+      "variables": 385,
+      "goal": "decision",
+      "status": "exact",
+      "value": "1",
+      "decision": "SAT",
+      "metrics": {
+        "free": 257,
+        "peak": 18
+      },
+      "attempts": [
+        {
+          "method": "affine-relation",
+          "status": "verified",
+          "work": 2941281,
+          "verificationWork": 21151
+        }
+      ]
+    },
+    {
+      "name": "typed-transition-128",
+      "variables": 385,
+      "goal": "count",
+      "status": "exact",
+      "value": "38597363079105398474523661669562635951089994888546854679819194669304376546646",
+      "decision": null,
+      "metrics": {
+        "free": 257,
+        "peak": 18
+      },
+      "attempts": [
+        {
+          "method": "affine-relation",
+          "status": "verified",
+          "work": 2941281,
+          "verificationWork": 21151
+        }
+      ]
+    },
+    {
+      "name": "typed-transition-128",
+      "variables": 385,
+      "goal": "partition",
+      "status": "exact",
+      "value": "22868678568028493500120968193545668173327809013640092627385098173350306390212608",
+      "decision": null,
+      "metrics": {
+        "free": 257,
+        "peak": 18
+      },
+      "attempts": [
+        {
+          "method": "affine-relation",
+          "status": "verified",
+          "work": 2941281,
+          "verificationWork": 21151
+        }
+      ]
+    },
+    {
+      "name": "typed-transition-128",
+      "variables": 385,
+      "goal": "min-cost",
+      "status": "exact",
+      "value": "-342",
+      "decision": null,
+      "metrics": {
+        "free": 257,
+        "peak": 18
+      },
+      "attempts": [
+        {
+          "method": "affine-relation",
+          "status": "verified",
+          "work": 2941281,
+          "verificationWork": 21151
+        }
+      ]
+    },
+    {
+      "name": "signed-cancellation",
+      "variables": 1,
+      "goal": "decision",
+      "status": "exact",
+      "value": "1",
+      "decision": "SAT",
+      "metrics": {
+        "free": 1,
+        "peak": 2
+      },
+      "attempts": [
+        {
+          "method": "affine-relation",
+          "status": "verified",
+          "work": 14,
+          "verificationWork": 12
+        }
+      ]
+    },
+    {
+      "name": "signed-cancellation",
+      "variables": 1,
+      "goal": "count",
+      "status": "exact",
+      "value": "2",
+      "decision": null,
+      "metrics": {
+        "free": 1,
+        "peak": 2
+      },
+      "attempts": [
+        {
+          "method": "affine-relation",
+          "status": "verified",
+          "work": 14,
+          "verificationWork": 12
+        }
+      ]
+    },
+    {
+      "name": "signed-cancellation",
+      "variables": 1,
+      "goal": "partition",
+      "status": "exact",
+      "value": "0",
+      "decision": null,
+      "metrics": {
+        "free": 1,
+        "peak": 2
+      },
+      "attempts": [
+        {
+          "method": "affine-relation",
+          "status": "verified",
+          "work": 14,
+          "verificationWork": 12
+        }
+      ]
+    },
+    {
+      "name": "signed-cancellation",
+      "variables": 1,
+      "goal": "min-cost",
+      "status": "exact",
+      "value": "-1",
+      "decision": null,
+      "metrics": {
+        "free": 1,
+        "peak": 2
+      },
+      "attempts": [
+        {
+          "method": "affine-relation",
+          "status": "verified",
+          "work": 14,
+          "verificationWork": 12
+        }
+      ]
+    },
+    {
+      "name": "dense-width-refusal",
+      "variables": 20,
+      "goal": "count",
+      "status": "UNKNOWN",
+      "value": null,
+      "decision": null,
+      "metrics": null,
+      "attempts": [
+        {
+          "method": "affine-relation",
+          "status": "width",
+          "work": 7240,
+          "verificationWork": 0
+        }
+      ]
+    },
+    {
+      "name": "verification-refusal",
+      "variables": 1,
+      "goal": "count",
+      "status": "UNKNOWN",
+      "value": null,
+      "decision": null,
+      "metrics": null,
+      "attempts": [
+        {
+          "method": "affine-relation",
+          "status": "verification-refused",
+          "work": 14,
+          "verificationWork": 0
+        }
+      ]
+    }
+  ],
+  "mixed": [
+    {
+      "name": "mixed-alias-chain-16",
+      "variables": 96,
+      "goal": "count",
+      "status": "exact",
+      "value": "151",
+      "decision": null,
+      "metrics": {
+        "affine": 80,
+        "residualFactors": 29,
+        "free": 16,
+        "peak": 8
+      },
+      "attempts": [
+        {
+          "method": "mixed-cnf",
+          "status": "verified",
+          "work": 3129,
+          "verificationWork": 3053
+        },
+        {
+          "method": "affine-relation",
+          "status": "verified",
+          "work": 4683,
+          "verificationWork": 1849
+        }
+      ],
+      "clauses": 189,
+      "legacy": "UNKNOWN",
+      "oracle": "151"
+    },
+    {
+      "name": "mixed-alias-chain-32",
+      "variables": 192,
+      "goal": "count",
+      "status": "exact",
+      "value": "13581",
+      "decision": null,
+      "metrics": {
+        "affine": 160,
+        "residualFactors": 61,
+        "free": 32,
+        "peak": 8
+      },
+      "attempts": [
+        {
+          "method": "mixed-cnf",
+          "status": "verified",
+          "work": 6345,
+          "verificationWork": 6290
+        },
+        {
+          "method": "affine-relation",
+          "status": "verified",
+          "work": 26404,
+          "verificationWork": 3854
+        }
+      ],
+      "clauses": 381,
+      "legacy": "UNKNOWN",
+      "oracle": "13581"
+    },
+    {
+      "name": "mixed-alias-chain-64",
+      "variables": 384,
+      "goal": "count",
+      "status": "exact",
+      "value": "109870576",
+      "decision": null,
+      "metrics": {
+        "affine": 320,
+        "residualFactors": 125,
+        "free": 64,
+        "peak": 8
+      },
+      "attempts": [
+        {
+          "method": "mixed-cnf",
+          "status": "verified",
+          "work": 12777,
+          "verificationWork": 12751
+        },
+        {
+          "method": "affine-relation",
+          "status": "verified",
+          "work": 186154,
+          "verificationWork": 7851
+        }
+      ],
+      "clauses": 765,
+      "legacy": "UNKNOWN",
+      "oracle": "109870576"
+    }
+  ]
+}
