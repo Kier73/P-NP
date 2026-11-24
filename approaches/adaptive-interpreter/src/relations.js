@@ -30,13 +30,23 @@ function lift(s,chart,A,M,cap){
  let out=[];for(let f of s.factors){let scope=dependencies(f,chart.expressions),n=size(scope,s.domains);if(n>cap)throw Error("width");let table=[];for(let k=0;k<n;k++){M.charge(1+f.scope.length);table.push(A.read(evaluateOriginal(f,decode(k,scope,s.domains),chart.expressions,s.domains)))}out.push({scope,table})}return out
 }
 function eliminate(s,chart,A,M,cap){
- let d=s.domains,F=lift(s,chart,A,M,cap),todo=new Set(chart.free),order=[],peak=0;
- // incidence-aware candidate selection; no full assignment array.
- while(todo.size){let best=null;for(let v of todo){M.charge(1+F.length);let fs=F.filter(f=>f.scope.includes(v)),scope=unique([v,...fs.flatMap(f=>f.scope)]),n=size(scope,d);if(!best||n<best.n||n===best.n&&v<best.v)best={v,fs,scope,n}}
- let {v,fs,scope,n}=best;if(n>cap)throw Error("width");peak=Math.max(peak,n);let remain=scope.filter(i=>i!==v),B=Array(size(remain,d)).fill(A.zero);
- for(let k=0;k<n;k++){M.charge(1+fs.length);let a=decode(k,scope,d),value=A.one;for(let f of fs)value=A.times(value,f.table[index(a,f.scope,d)]);let j=index(a,remain,d);B[j]=A.plus(B[j],value)}
- F=F.filter(f=>!fs.includes(f));F.push({scope:remain,table:B});todo.delete(v);order.push(v)}
- let value=A.one;for(let f of F){M.charge();value=A.times(value,f.table[0])}return {value,order,peak}
+ const d=s.domains,F=new Map(),inc=new Map(chart.free.map(v=>[v,new Set()])),todo=new Set(chart.free),cache=new Map(),order=[];
+ let next=0,peak=0;
+ function add(f){let id=next++;F.set(id,f);for(let v of f.scope){M.charge();inc.get(v).add(id)}peak=Math.max(peak,f.table.length);return id}
+ function remove(id){let f=F.get(id);for(let v of f.scope){M.charge();inc.get(v).delete(id)}F.delete(id)}
+ function score(v){let ids=[...inc.get(v)],scope=new Set([v]);M.charge(1+ids.length);for(let id of ids)for(let w of F.get(id).scope){M.charge();scope.add(w)}let ordered=unique([...scope]);cache.set(v,{v,ids,scope:ordered,n:size(ordered,d)})}
+ for(let f of lift(s,chart,A,M,cap))add(f);
+ for(let v of todo)score(v);
+ // Only neighbors whose incident factors change need a new scope score.
+ while(todo.size){
+  let best=null;for(let v of todo){M.charge();let c=cache.get(v);if(!best||c.n<best.n||c.n===best.n&&c.v<best.v)best=c}
+  let {v,ids,scope,n}=best;if(n>cap)throw Error("width");peak=Math.max(peak,n);
+  let fs=ids.map(id=>F.get(id)),remain=scope.filter(i=>i!==v),B=Array(size(remain,d)).fill(A.zero);
+  for(let k=0;k<n;k++){M.charge(1+fs.length);let a=decode(k,scope,d),value=A.one;for(let f of fs)value=A.times(value,f.table[index(a,f.scope,d)]);let j=index(a,remain,d);B[j]=A.plus(B[j],value)}
+  for(let id of ids)remove(id);add({scope:remain,table:B});todo.delete(v);cache.delete(v);order.push(v);
+  for(let w of remain)score(w);
+ }
+ let value=A.one;for(let f of F.values()){M.charge();value=A.times(value,f.table[0])}return {value,order,peak}
 }
 function verify(s,goal,r,limit=10000000,telemetry=null,cap=65536){
  let M=meter(limit);try{
