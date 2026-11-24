@@ -20,7 +20,7 @@
         {
           "method": "affine-relation",
           "status": "verified",
-          "work": 10185,
+          "work": 3939,
           "verificationWork": 2671
         }
       ]
@@ -40,7 +40,7 @@
         {
           "method": "affine-relation",
           "status": "verified",
-          "work": 10185,
+          "work": 3939,
           "verificationWork": 2671
         }
       ]
@@ -60,7 +60,7 @@
         {
           "method": "affine-relation",
           "status": "verified",
-          "work": 10185,
+          "work": 3939,
           "verificationWork": 2671
         }
       ]
@@ -80,7 +80,7 @@
         {
           "method": "affine-relation",
           "status": "verified",
-          "work": 10185,
+          "work": 3939,
           "verificationWork": 2671
         }
       ]
@@ -100,7 +100,7 @@
         {
           "method": "affine-relation",
           "status": "verified",
-          "work": 391361,
+          "work": 21795,
           "verificationWork": 10591
         }
       ]
@@ -120,7 +120,7 @@
         {
           "method": "affine-relation",
           "status": "verified",
-          "work": 391361,
+          "work": 21795,
           "verificationWork": 10591
         }
       ]
@@ -140,7 +140,7 @@
         {
           "method": "affine-relation",
           "status": "verified",
-          "work": 391361,
+          "work": 21795,
           "verificationWork": 10591
         }
       ]
@@ -160,7 +160,7 @@
         {
           "method": "affine-relation",
           "status": "verified",
-          "work": 391361,
+          "work": 21795,
           "verificationWork": 10591
         }
       ]
@@ -180,7 +180,7 @@
         {
           "method": "affine-relation",
           "status": "verified",
-          "work": 2941281,
+          "work": 59939,
           "verificationWork": 21151
         }
       ]
@@ -200,7 +200,7 @@
         {
           "method": "affine-relation",
           "status": "verified",
-          "work": 2941281,
+          "work": 59939,
           "verificationWork": 21151
         }
       ]
@@ -220,7 +220,7 @@
         {
           "method": "affine-relation",
           "status": "verified",
-          "work": 2941281,
+          "work": 59939,
           "verificationWork": 21151
         }
       ]
@@ -240,7 +240,7 @@
         {
           "method": "affine-relation",
           "status": "verified",
-          "work": 2941281,
+          "work": 59939,
           "verificationWork": 21151
         }
       ]
@@ -260,7 +260,7 @@
         {
           "method": "affine-relation",
           "status": "verified",
-          "work": 14,
+          "work": 18,
           "verificationWork": 12
         }
       ]
@@ -280,7 +280,7 @@
         {
           "method": "affine-relation",
           "status": "verified",
-          "work": 14,
+          "work": 18,
           "verificationWork": 12
         }
       ]
@@ -300,7 +300,7 @@
         {
           "method": "affine-relation",
           "status": "verified",
-          "work": 14,
+          "work": 18,
           "verificationWork": 12
         }
       ]
@@ -320,7 +320,7 @@
         {
           "method": "affine-relation",
           "status": "verified",
-          "work": 14,
+          "work": 18,
           "verificationWork": 12
         }
       ]
@@ -337,7 +337,7 @@
         {
           "method": "affine-relation",
           "status": "width",
-          "work": 7240,
+          "work": 4980,
           "verificationWork": 0
         }
       ]
@@ -354,7 +354,7 @@
         {
           "method": "affine-relation",
           "status": "verification-refused",
-          "work": 14,
+          "work": 18,
           "verificationWork": 0
         }
       ]
@@ -384,7 +384,7 @@
         {
           "method": "affine-relation",
           "status": "verified",
-          "work": 4683,
+          "work": 2763,
           "verificationWork": 1849
         }
       ],
@@ -415,7 +415,7 @@
         {
           "method": "affine-relation",
           "status": "verified",
-          "work": 26404,
+          "work": 6065,
           "verificationWork": 3854
         }
       ],
@@ -446,7 +446,7 @@
         {
           "method": "affine-relation",
           "status": "verified",
-          "work": 186154,
+          "work": 13450,
           "verificationWork": 7851
         }
       ],
