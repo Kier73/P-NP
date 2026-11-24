@@ -132,6 +132,11 @@ jobs:
           node approaches/adaptive-interpreter/experiments/cost_fabric_campaign.js > "$RUNNER_TEMP/SG-021.json"
           diff -u approaches/adaptive-interpreter/evidence/SG-021.json "$RUNNER_TEMP/SG-021.json"
           node -e 'const I=require("./approaches/adaptive-interpreter/src");const s={kind:"cnf",n:4,clauses:[[1,2],[-2,3],[1,4],[-4,3]]};const g=I.projectionFabric.prepare(s,[1,3],{policy:"growth"});const h=I.projectionFabric.admit(s,g);const q=h.query([-1,-2]);if(q.status!=="impossible"||!I.projectionFabric.verifyQuery(s,g,q))throw Error("fabric");'
+      - name: SG-022 discovered separators and exact model multiplicity
+        run: |
+          node approaches/adaptive-interpreter/experiments/separator_campaign.js > "$RUNNER_TEMP/SG-022.json"
+          diff -u approaches/adaptive-interpreter/evidence/SG-022.json "$RUNNER_TEMP/SG-022.json"
+          node -e 'const I=require("./approaches/adaptive-interpreter/src");const s={kind:"cnf",n:2,clauses:[[1,2]]};const p=I.separatorGround.plan(s,[1]);const c=I.separatorCount.prepare(s,p);if(c.count!=="3"||!I.separatorCount.verify(s,c))throw Error("count");'
       - name: Preserve title-only root README
         run: |
           printf '# P vs NP in the Virtual Layer\n' > "$RUNNER_TEMP/expected-readme"
