@@ -10,3 +10,5 @@ exports.evaluateCircuit = symbolic.evaluate;
 exports.prepared = require("./prepared.js");
 exports.temporal = require("./temporal.js");
 exports.transition = require("./transition.js");
+exports.recurrence = require("./recurrence.js");
+exports.observers = require("./observers.js");
