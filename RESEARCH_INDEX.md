@@ -10,7 +10,7 @@ The root README is intentionally title-only. This file is the navigational entry
 
 | Approach | Current studies | Current direction |
 |---|---|---|
-| [Spectral Grounds](approaches/spectral-grounds/) | SG-001, SG-002, SG-003 | Exact constraints on spectral points; rank geometry and observer composition; price-closure navigation |
+| [Spectral Grounds](approaches/spectral-grounds/) | SG-001, SG-002, SG-003, SG-004 | Exact constraints on spectral points; rank geometry and observer composition; price-closure navigation |
 
 ## Papers and research results
 
@@ -19,7 +19,8 @@ The root README is intentionally title-only. This file is the navigational entry
 | SG-001 | [Spectral Grounds](docs/SG_001_SPECTRAL_GROUNDS.md) | Sharp Hilbert-observer contraction and rank-metric distortion; analytical proof and finite checks |
 | SG-002 | [Witness-checked spectral constraint Grounds](approaches/spectral-grounds/papers/SG-002.md) | Finite exact propagation, general cut-fusion obstruction; analytical proof and executable evidence |
 | SG-003 | [Rank geometry beyond Hilbert and cut observers](approaches/spectral-grounds/papers/SG-003.md) | Exact CAT(0) building realization and sharp dimension-three cut distortion; analytical proof and executable evidence |
-| SG-004 | [Research plan](approaches/spectral-grounds/papers/SG-003.md#8-to-do-sg-004) | Higher-dimensional cut distortion and tensor-specific price-closure constraints; in development |
+| SG-004 | [Closed-form cut distortion and a compressed spectral-network target](approaches/spectral-grounds/papers/SG-004.md) | Sharp all-dimension cut distortion; exact symbolic Fourier recurrence; eight-party graph-tensor target and route exclusions |
+| SG-005 | [Research plan](approaches/spectral-grounds/papers/SG-004.md#8-to-do-sg-005) | General tensor restrictions and asymptotic certificates; in development |
 
 ## Organization convention
 
