@@ -26,9 +26,9 @@ function verify(s,r,limit=10000000){try{
 }catch{return false}}
 function solve(s,{work=5000000,verification=10000000,width=5,colors=null,nodeCap=100000,scopeCap=50000}={}){
  ok(valid(s)&&Number.isInteger(width)&&width>=1&&width<=8&&Number.isInteger(nodeCap)&&nodeCap>=1&&nodeCap<=200000&&Number.isInteger(scopeCap)&&scopeCap>=1&&scopeCap<=100000&&(colors===null||Number.isInteger(colors)&&colors>=2&&colors<=12),"source");
- let M=meter(work),nodes=[],facts=[],clauses=new Map(),occ=new Map(),units=[],basis=new Map(),scopes=new Map(),queue=[],metrics={localTests:0,affineRows:0,units:0,resolutions:0,charts:0,graphWork:0},terminal=null;
+ let M=meter(work),nodes=[],facts=[],clauses=new Map(),occ=new Map(),byScope=new Map(),units=[],basis=new Map(),scopes=new Map(),queue=[],metrics={localTests:0,affineRows:0,units:0,resolutions:0,charts:0,graphWork:0},terminal=null;
  function push(q,v){if(nodes.length>=nodeCap)throw Error("node-cap");let id=nodes.length;nodes.push(q);facts.push(v);return id}
- function addClause(q,c){c=canon(c);let k=key(c);if(clauses.has(k))return clauses.get(k);if(c.some(l=>c.includes(-l)))return null;let id=push(q,{clause:c});clauses.set(k,id);for(let l of c){let a=occ.get(l)||[];a.push(id);occ.set(l,a)}if(c.length===1)units.push(id);if(!c.length)terminal={kind:"empty",id};return id}
+ function addClause(q,c){c=canon(c);let k=key(c);if(clauses.has(k))return clauses.get(k);if(c.some(l=>c.includes(-l)))return null;let id=push(q,{clause:c});clauses.set(k,id);let sk=scope(c).join(','),sl=byScope.get(sk)||[];sl.push(id);byScope.set(sk,sl);for(let l of c){let a=occ.get(l)||[];a.push(id);occ.set(l,a)}if(c.length===1)units.push(id);if(!c.length)terminal={kind:"empty",id};return id}
  function addScope(V){let k=V.join(",");if(V.length>width||scopes.has(k))return;if(scopes.size>=scopeCap)throw Error("scope-cap");scopes.set(k,V);queue.push(V)}
  function xor(a,b){M.tick();return push({op:"xor",a,b},{row:facts[a].row^facts[b].row})}
  function insert(id){let row=facts[id].row;while(row){let p=row.toString(2).length-1;if(!basis.has(p)){if(!p){terminal={kind:"affine",id};return}basis.set(p,id);return}id=xor(id,basis.get(p));row=facts[id].row}}
@@ -44,19 +44,21 @@ function solve(s,{work=5000000,verification=10000000,width=5,colors=null,nodeCap
  }}
  try{for(let i=0;i<s.clauses.length;i++){M.tick(s.clauses[i].length+1);let id=addClause({op:"source",index:i},s.clauses[i]);if(id!==null)addScope(scope(s.clauses[i]));if(terminal)return finish()}
  // Discover local affine implications from the original clause ledger.
- for(let j=0;j<queue.length;j++){let V=queue[j],set=new Set(V),ids=new Set();for(let v of V)for(let l of [v,-v])for(let id of occ.get(l)||[]){M.tick();ids.add(id)}
- let parents=[...ids].filter(id=>facts[id].clause.every(l=>set.has(Math.abs(l)))),A=[];for(let u=0;u<2**V.length;u++){let a=1n;for(let i=0;i<V.length;i++)if(u&(1<<i))a|=bit(V[i]);let sat=true;for(let id of parents){let c=facts[id].clause;M.tick(c.length+1);if(!c.some(l=>Boolean(a&bit(Math.abs(l)))===(l>0))){sat=false;break}}if(sat)A.push(a)}metrics.localTests++;
- if(!A.length){let id=push({op:"local",scope:V,parents,row:"1"},{row:1n});terminal={kind:"affine",id};return finish()}
- for(let m=1;m<2**V.length;m++){let row=0n;for(let i=0;i<V.length;i++)if(m&(1<<i))row|=bit(V[i]);let rhs=par(row&A[0]),yes=true;for(let a of A){M.tick();if(par(row&a)!==rhs){yes=false;break}}if(yes){row|=BigInt(rhs);metrics.affineRows++;insert(push({op:"local",scope:V,parents,row:String(row)},{row}));if(terminal)return finish()}}
- for(let id of ids){M.tick();let W=scope(facts[id].clause);if(W.filter(x=>set.has(x)).length>=2)addScope([...new Set([...V,...W])].sort((a,b)=>a-b))}
+ function observe(V){let parents=[];for(let m=0;m<2**V.length;m++){M.tick();let W=V.filter((_,i)=>m&(1<<i));parents.push(...(byScope.get(W.join(","))||[]))}let A=[];for(let u=0;u<2**V.length;u++){let a=1n;for(let i=0;i<V.length;i++)if(u&(1<<i))a|=bit(V[i]);let sat=true;for(let id of parents){let c=facts[id].clause;M.tick(c.length+1);if(!c.some(l=>Boolean(a&bit(Math.abs(l)))===(l>0))){sat=false;break}}if(sat)A.push(a)}metrics.localTests++;
+ if(!A.length){let id=push({op:"local",scope:V,parents,row:"1"},{row:1n});terminal={kind:"affine",id};return}
+ for(let m=1;m<2**V.length;m++){let row=0n;for(let i=0;i<V.length;i++)if(m&(1<<i))row|=bit(V[i]);let rhs=par(row&A[0]),yes=true;for(let a of A){M.tick();if(par(row&a)!==rhs){yes=false;break}}if(yes){row|=BigInt(rhs);metrics.affineRows++;insert(push({op:"local",scope:V,parents,row:String(row)},{row}));if(terminal)return}}
  }
  // Reduce pivots against previously reduced lower pivots. Singleton rows
  // become clauses in the shared ledger, not assumptions.
- let reduced=new Map();for(let [p,id0] of [...basis].sort((a,b)=>a[0]-b[0])){let id=id0;for(let [q,j] of reduced){M.tick();if(facts[id].row&bit(q))id=xor(id,j)}reduced.set(p,id);if((facts[id].row>>1n)===1n<<BigInt(p-1)){let l=facts[id].row&1n?p:-p;let before=clauses.size;addClause({op:"unit",a:id},[l]);metrics.units+=Number(clauses.size>before)}}
+ let unitAt=0;function compose(){let reduced=new Map();for(let [p,id0] of [...basis].sort((a,b)=>a[0]-b[0])){let id=id0;let remaining=facts[id].row&((1n<<BigInt(p))-2n);while(remaining){M.tick();let q=remaining.toString(2).length-1;remaining^=bit(q);if(reduced.has(q)){id=xor(id,reduced.get(q));remaining=facts[id].row&((1n<<BigInt(q))-2n)}}reduced.set(p,id);if((facts[id].row>>1n)===1n<<BigInt(p-1)){let l=facts[id].row&1n?p:-p;let before=clauses.size;addClause({op:"unit",a:id},[l]);metrics.units+=Number(clauses.size>before)}}
  // Unit resolution retains the original clauses and every derived consequence.
- for(let i=0;i<units.length;i++){let a=units[i],l=facts[a].clause[0];for(let b of (occ.get(-l)||[]).slice()){M.tick();let c=facts[b].clause.filter(x=>x!==-l),before=clauses.size;addClause({op:"resolve",a:l>0?a:b,b:l>0?b:a,v:Math.abs(l)},c);metrics.resolutions+=Number(clauses.size>before);if(terminal)return finish()}}
+ for(;unitAt<units.length;unitAt++){let a=units[unitAt],l=facts[a].clause[0];for(let b of (occ.get(-l)||[]).slice()){M.tick();let c=facts[b].clause.filter(x=>x!==-l),before=clauses.size;addClause({op:"resolve",a:l>0?a:b,b:l>0?b:a,v:Math.abs(l)},c);metrics.resolutions+=Number(clauses.size>before);if(terminal)return}}
  let K=colors===null?[...new Set([...clauses.values()].map(i=>facts[i].clause).filter(c=>c.length>=2&&c.every(l=>l>0)).map(c=>c.length))].sort((a,b)=>a-b):[colors];
- for(let k of K){graph(k);if(terminal)return finish()}
+ for(let k of K){graph(k);if(terminal)return}}
+ let first=queue.length;for(let j=0;j<first;j++){observe(queue[j]);if(terminal)return finish()}compose();if(terminal)return finish();
+ // Expand shared scopes only after consuming the initial admitted implications.
+ for(let j=0;j<queue.length;j++){let V=queue[j],set=new Set(V),ids=new Set();if(j>=first){observe(V);if(terminal)return finish()}for(let v of V)for(let l of [v,-v])for(let id of occ.get(l)||[]){M.tick();ids.add(id)}for(let id of ids){M.tick();let W=scope(facts[id].clause);if(W.filter(x=>set.has(x)).length>=2)addScope([...new Set([...V,...W])].sort((a,b)=>a-b))}}
+ compose();if(terminal)return finish();
  return {source:bind(s),status:"UNKNOWN",reason:"composed-language-compatible",metrics:{...metrics,work:M.work,ledgerNodes:nodes.length},residual:{rank:basis.size,scopes:scopes.size,clauses:clauses.size}}
  }catch(e){if(["work","node-cap","scope-cap"].includes(e.message))return {source:bind(s),status:"UNKNOWN",reason:e.message,metrics:{...metrics,work:M.work,ledgerNodes:nodes.length}};throw e}
 }
