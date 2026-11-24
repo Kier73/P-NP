@@ -15,7 +15,8 @@
 | SG-007: stabilizer translation rate | [Paper](papers/SG-007.md) | [Experiment](experiments/stabilizer_translation.js) |
 | SG-008: nullity budgets and ordered Pauli Grounds | [Paper](papers/SG-008.md) | [Moving frame](experiments/ordered_pauli_ground.js), [routing controls](experiments/nullity_routing_control.js) |
 | SG-009: intention-conditioned Pauli frontiers | [Paper](papers/SG-009.md) | [Experiment](experiments/intentional_frontier.js) |
-| SG-010: certified frontier decomposition and joint observations | Planned in [SG-009, section 8](papers/SG-009.md#8-to-do-sg-010) | In development |
+| SG-010: joint affine observations and whole-state identity | [Paper](papers/SG-010.md) | [Joint observations](experiments/joint_observation.js), [benchmarks](experiments/conjecture_benchmarks.js), [adaptive](experiments/adaptive_checkpoint.js), [graph identity](experiments/graph_identity_checkpoint.js) |
+| SG-011: source-qualified adaptive portfolio | Planned in [SG-010, section 8](papers/SG-010.md#8-scope-and-next-frontier) | In development |
 
 ## Run
 
@@ -33,7 +34,14 @@ From the repository root, with Node.js:
     node approaches/spectral-grounds/experiments/ordered_pauli_ground.js
     node approaches/spectral-grounds/experiments/nullity_routing_control.js
     node approaches/spectral-grounds/experiments/intentional_frontier.js
+    node approaches/spectral-grounds/experiments/joint_observation.js
+    node approaches/spectral-grounds/experiments/conjecture_benchmarks.js
+    node approaches/spectral-grounds/experiments/adaptive_checkpoint.js
+    node approaches/spectral-grounds/experiments/graph_identity_checkpoint.js
+    node checkpoints/verify_cp001.js
 
-No third-party dependencies. [Evidence](evidence/) contains exact JSON outputs of the SG-002 through SG-009 experiments. A compatible partial assignment is not a globally admitted spectral function.
+No third-party dependencies. [Evidence](evidence/) contains exact JSON outputs of the SG-002 through SG-010 experiments. A compatible partial assignment is not a globally admitted spectral function.
 
 [Research index](../../RESEARCH_INDEX.md)
+
+Direct conjecture status and benchmark ledger: [CP-001](../../checkpoints/CP-001.md).
