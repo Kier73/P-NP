@@ -1,0 +1,51 @@
+{
+  "cases": 175,
+  "coefficientComparisons": 2170,
+  "zeroOutputs": 24,
+  "rotationChecks": 588,
+  "projectionChecks": 331,
+  "cliffordChecks": 995,
+  "ordering": {
+    "HThenFilter": {
+      "nu": 1,
+      "amplitudes": [
+        [
+          "3",
+          "0"
+        ],
+        [
+          "-1",
+          "0"
+        ]
+      ]
+    },
+    "filterThenH": {
+      "nu": 0,
+      "amplitudes": [
+        [
+          "3",
+          "0"
+        ],
+        [
+          "3",
+          "0"
+        ]
+      ]
+    },
+    "injectionThenProjection": 0,
+    "projectionThenInjection": 1
+  },
+  "mapCases": 160,
+  "nonzero": 160,
+  "compatChecks": 1075,
+  "deficitChecks": 160,
+  "splitCases": 0,
+  "large": {
+    "qubits": 256,
+    "insertions": 240,
+    "flipRank": 3,
+    "peak": 8,
+    "branchVisits": 1903,
+    "finalSupport": 8
+  }
+}
