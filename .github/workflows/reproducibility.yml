@@ -38,6 +38,12 @@ jobs:
         run: |
           node approaches/spectral-grounds/experiments/shared_operator_algebra.js > "$RUNNER_TEMP/SG-005.json"
           diff -u approaches/spectral-grounds/evidence/SG-005.json "$RUNNER_TEMP/SG-005.json"
+      - name: SG-006 sparse translation and quotient checks
+        run: |
+          node approaches/spectral-grounds/experiments/sparse_translation.js > "$RUNNER_TEMP/SG-006.json"
+          diff -u approaches/spectral-grounds/evidence/SG-006.json "$RUNNER_TEMP/SG-006.json"
+          node approaches/spectral-grounds/experiments/quotient_algebra.js > "$RUNNER_TEMP/quotient-algebra.json"
+          diff -u approaches/spectral-grounds/evidence/quotient-algebra.json "$RUNNER_TEMP/quotient-algebra.json"
       - name: Preserve title-only root README
         run: |
           printf '# P vs NP in the Virtual Layer\n' > "$RUNNER_TEMP/expected-readme"
