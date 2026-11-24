@@ -107,6 +107,22 @@ console.log(I.recurrence.verify(s,r)); // true
 
 The recurrence portfolio now adds exact discrete polynomial sign isolation, cyclotomic period decomposition, integer exponential dominance, scaled cyclotomic projection and quadratic norm certificates. Each fallback retains the earlier refusal. The first four additional paths use source characteristic identities; the norm path uses a quadratic-plus-periodic decomposition and an effective integer-square bound. See the paper for source formats, charged work, per-layer budgets, and residual factors. Zero witnesses need not identify the first zero except where a complete prefix scan is explicitly certified.
 
+## Spectral projectors and prime-power time (SG-016)
+
+[Research paper](papers/SG-016.md) · [general evidence](evidence/SG-016.json) · [norm cone evidence](evidence/norm-cone.json).
+
+```js
+const I = require("./approaches/adaptive-interpreter/src");
+const s = {coeff:["3","-1","-2","1"],initial:["9","12","-27","-60"]};
+const r = I.recurrence.run(s,{moduli:[2,3,5,7,11,13],factorLimit:50});
+console.log(r.method); // general-norm
+console.log(I.recurrence.verify(s,r)); // true
+const p = I.padicTime.solve({A:"3",a:"1",x:"1",y:"1",target:"1",p:3,k:128});
+console.log(p.period, p.residue); // exact tail time congruence, not an integer zero witness
+```
+
+The projector interface takes a source and monic coprime characteristic factors, producing exact scaled components. General norm certificates combine square bounds, valuation stabilization, modular norm orbits and lifted prime-power time observations. Equal-determinant quadratic pairs admit a homogeneous cancellation cone with primitive local certificates. Read the paper for source conditions, cutoffs and diagnostic cost accounting.
+
 ## Reproduce
 
 ```sh
@@ -117,6 +133,8 @@ node approaches/adaptive-interpreter/experiments/prepared_temporal_campaign.js
 node approaches/adaptive-interpreter/experiments/observer_campaign.js
 node approaches/adaptive-interpreter/experiments/root_isolation_campaign.js
 node approaches/adaptive-interpreter/experiments/quadratic_norm_campaign.js
+node approaches/adaptive-interpreter/experiments/general_norm_campaign.js
+node approaches/adaptive-interpreter/experiments/norm_cone_campaign.js
 ```
 
 The CI workflow compares the exact JSON to the committed evidence. See the [CP-001 checkpoint](../../checkpoints/CP-001.md) for original refusal cases and scope of the conjectures. See [research obligations](../../docs/RESEARCH_OBLIGATIONS.md) for acceptance criteria and concrete realization targets.
