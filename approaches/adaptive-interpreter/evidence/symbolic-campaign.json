@@ -1,0 +1,119 @@
+{
+  "patterns": 84,
+  "substitutions": 350,
+  "tamperRejections": 159,
+  "records": [
+    {
+      "name": "tridiagonal-32",
+      "n": 32,
+      "status": "exact",
+      "width": 3,
+      "peak": 2,
+      "gates": 221,
+      "arithmeticGates": 125,
+      "attempts": [
+        {
+          "method": "symbolic-frontier",
+          "work": 311,
+          "verificationWork": 1431,
+          "status": "verified"
+        }
+      ]
+    },
+    {
+      "name": "tridiagonal-128",
+      "n": 128,
+      "status": "exact",
+      "width": 3,
+      "peak": 2,
+      "gates": 893,
+      "arithmeticGates": 509,
+      "attempts": [
+        {
+          "method": "symbolic-frontier",
+          "work": 1271,
+          "verificationWork": 18039,
+          "status": "verified"
+        }
+      ]
+    },
+    {
+      "name": "tridiagonal-256",
+      "n": 256,
+      "status": "exact",
+      "width": 3,
+      "peak": 2,
+      "gates": 1789,
+      "arithmeticGates": 1021,
+      "attempts": [
+        {
+          "method": "symbolic-frontier",
+          "work": 2551,
+          "verificationWork": 68855,
+          "status": "verified"
+        }
+      ]
+    },
+    {
+      "name": "unrestricted-8",
+      "n": 8,
+      "status": "exact",
+      "width": 8,
+      "peak": 70,
+      "gates": 1859,
+      "arithmeticGates": 1793,
+      "attempts": [
+        {
+          "method": "symbolic-frontier",
+          "work": 2873,
+          "verificationWork": 3963,
+          "status": "verified"
+        }
+      ]
+    },
+    {
+      "name": "unrestricted-12",
+      "n": 12,
+      "status": "exact",
+      "width": 12,
+      "peak": 924,
+      "gates": 45203,
+      "arithmeticGates": 45057,
+      "attempts": [
+        {
+          "method": "symbolic-frontier",
+          "work": 69765,
+          "verificationWork": 94487,
+          "status": "verified"
+        }
+      ]
+    },
+    {
+      "name": "unrestricted-24",
+      "n": 24,
+      "status": "UNKNOWN",
+      "attempts": [
+        {
+          "method": "symbolic-frontier",
+          "work": 576,
+          "verificationWork": 0,
+          "status": "width"
+        }
+      ]
+    },
+    {
+      "name": "unrestricted-48",
+      "n": 48,
+      "status": "UNKNOWN",
+      "attempts": [
+        {
+          "method": "symbolic-frontier",
+          "work": 2304,
+          "verificationWork": 0,
+          "status": "width"
+        }
+      ]
+    }
+  ],
+  "verificationRefused": true
+}
