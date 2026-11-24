@@ -51,12 +51,38 @@ console.log(interpreter.verify(s, "min-cost", r)); // true
 
 Relation coordinates are zero-based, domains are cardinalities 2..16, and affine equations use binary coordinates only. Factor scope indices are strictly increasing; the first coordinate varies fastest in the table. A null cell forbids a tuple; an integer zero permits a tuple with value zero. Goals: `decision` (existence), `count` (number of allowed assignments), `partition` (signed sum-product), `min-cost` (minimum additive cost, exact null if infeasible). The relation backend returns scalar observations, not an optimizing witness. Use `{strategy:"composed"}` for CNF decision/count to enable partial parity recognition and affine pullback of nonlinear residuals; default CNF dispatch remains SG-011. The relation cell budget bounds each individual lifted/contracted table; it is not aggregate memory.
 
+## Persistent and temporal Grounds (SG-013)
+
+[Research paper](papers/SG-013.md) · [evidence](evidence/SG-013.json).
+
+```js
+const I = require("./approaches/adaptive-interpreter/src");
+const prepared = I.prepared.prepare(source, [0,1], {cells:64});
+if (prepared.status === "prepared") {
+  const h = I.prepared.open(source, prepared.plan);
+  const r = h.query(source, "count");
+  console.log(I.prepared.verifyObservation(source, prepared.plan, r));
+  // For a stationary relation with equal-sized input/output boundary domains:
+  const t = I.transition.openTransition(source, prepared.plan,
+    "count-mod", {modulus:"1000000007"});
+  if (t.status === "prepared") {
+    const q = t.jump("340282366920938463463374607431768223801");
+    console.log(I.transition.verifyTransition(source, prepared.plan, q));
+  }
+}
+```
+
+Prepared plans bind domains, affine equations and scopes, not cell values. Query receipts bind current values. A handle caches observations separately for each algebra. Changed factor cells invalidate dependent nodes. Boundary variables must be independent free coordinates (or the affine source contradictory). The time bridge interprets the two sorted boundary coordinates as input then output; hidden coordinates are fresh at every repeated stationary step. Modular counts are residues, not integer counts.
+
+`I.temporal.exclude({coeff,initial}, moduli, limit)` constructs a finite modular orbit nonzero certificate for an integer recurrence; `verifyExclusion` independently replays it. Coefficients and initial terms are decimal strings, ordered by increasing lag. UNKNOWN is not a zero witness.
+
 ## Reproduce
 
 ```sh
 node approaches/adaptive-interpreter/experiments/campaign.js
 node approaches/adaptive-interpreter/experiments/symbolic_campaign.js
 node approaches/adaptive-interpreter/experiments/composed_campaign.js
+node approaches/adaptive-interpreter/experiments/prepared_temporal_campaign.js
 ```
 
 The CI workflow compares the exact JSON to the committed evidence. See the [CP-001 checkpoint](../../checkpoints/CP-001.md) for original refusal cases and scope of the conjectures. Neither conjecture is resolved by SG-011.
