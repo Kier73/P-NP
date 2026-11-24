@@ -12,7 +12,7 @@ function test(C,p,k,M){let n=p**k,m=BigInt(n),sets=C.map(c=>{let S=[new Set(),ne
  for(let a=0;a<2;a++)for(let b=0;b<2;b++)for(let x of sets[0][a])for(let y of sets[1][b]){M.tick();pairs++;let z=(n-(x+y)%n)%n;if(sets[2][1].has(z)||((a||b)&&sets[2][0].has(z)))return {empty:false,pairs}}
  return {empty:true,pairs}
 }
-function verify(s,r,limit=10000000){try{let M=meter(limit);if(!valid(s)||r?.status!=="proved-no-zero"||r.source!==bind(s)||!r.proof)return false;let q=r.proof,V=data(s,q.decomposition);if(!V||q.coefficients.join(",")!==V.C.map(String).join(",")||!prime(q.prime)||!Number.isInteger(q.depth)||q.depth<1||q.depth>8||q.prime**q.depth>4096)return false;
+function verify(s,r,limit=10000000){try{let M=meter(limit);if(!valid(s)||r?.status!=="proved-no-zero"||r.source!==bind(s)||!r.proof)return false;let q=r.proof,V=data(s,q.decomposition);if(!V||!Array.isArray(q.coefficients)||q.coefficients.join(",")!==V.C.map(String).join(",")||!Array.isArray(q.norms)||q.norms.join(",")!==[V.N,V.K].map(String).join(",")||!prime(q.prime)||!Number.isInteger(q.depth)||q.depth<1||q.depth>8||q.prime**q.depth>4096)return false;
  // Independent checker: for every pair of square residues and primitive flag,
  // search the complementary residue of the third coordinate.
  let n=q.prime**q.depth,m=BigInt(n),p=q.prime,table=Array.from({length:n},()=>0),A=new Map(),B=new Map();
