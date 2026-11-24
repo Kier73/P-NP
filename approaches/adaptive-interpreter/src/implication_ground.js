@@ -22,8 +22,8 @@ if(!chosen)return {source,status:"UNKNOWN",reason:"projection-frontier",interfac
 let {v,pos,neg,R}=chosen;for(let i of [...pos,...neg])del(i);let added=[];for(let q of R.values()){let i=N.length;N.push(q);add(i);added.push(i)}steps.push({v,removed:[...pos,...neg],added});left.delete(v);peak=Math.max(peak,active.size)}
 let r={source,status:"exact",interface:V,nodes:N,steps,active:[...active].sort((a,b)=>a-b),projection:project(N,active,V),metrics:{work:M.work,pairs,peak,base,nodes:N.length}};return verify(s,r,verification)?r:{source,status:"UNKNOWN",reason:"verification-refused",metrics:r.metrics}
 }catch(e){if(["work","node-cap"].includes(e.message))return{source,status:"UNKNOWN",reason:e.message,steps,refusals,metrics:{work:M.work,pairs,peak}};throw e}}
-function verify(s,r,limit=10000000){try{
-let M=meter(limit);if(!valid(s)||r?.source!==bind(s)||r.status!=="exact"||!iface(s,r.interface)||!Array.isArray(r.nodes)||r.nodes.length>200000||!Array.isArray(r.steps)||r.steps.length!==s.n-r.interface.length)return false;
+function verify(s,r,limit=10000000,audit=null){let M;try{
+M=meter(limit);if(!valid(s)||r?.source!==bind(s)||r.status!=="exact"||!iface(s,r.interface)||!Array.isArray(r.nodes)||r.nodes.length>200000||!Array.isArray(r.steps)||r.steps.length!==s.n-r.interface.length)return false;
 let N=initial(s,M),base=N.length;if(r.nodes.length<base||N.some((q,i)=>!same(q,r.nodes[i])))return false;let A=new Set(N.map((_,i)=>i)),done=new Set(r.interface),occ=new Map(),keys=new Map();
 function add(i){A.add(i);keys.set(key(N[i].clause),i);for(let l of N[i].clause){M.tick();let t=occ.get(l)||new Set();t.add(i);occ.set(l,t)}}
 function del(i){A.delete(i);keys.delete(key(N[i].clause));for(let l of N[i].clause){M.tick();occ.get(l).delete(i)}}
@@ -35,12 +35,14 @@ for(let i of removed)del(i);
 for(let i of t.added){if(i!==N.length||i>=r.nodes.length)return false;let q=r.nodes[i];if(!q||!p.includes(q.a)||!n.includes(q.b)||!Array.isArray(q.clause)||q.clause.length>12)return false;let c=canon([...N[q.a].clause.filter(l=>l!==v),...N[q.b].clause.filter(l=>l!==-v)]);if(taut(c)||!same(c,q.clause)||keys.has(key(c))||!expected.has(key(c)))return false;N.push(q);add(i)}
 for(let k of expected){M.tick();if(!keys.has(k))return false}}
 return N.length===r.nodes.length&&same([...A].sort((a,b)=>a-b),r.active)&&same(project(N,A,r.interface),r.projection)
-}catch{return false}}
+}catch{return false}finally{if(audit&&M)audit.work=M.work}}
 function holds(c,a){return c.some(l=>a[Math.abs(l)-1]===Number(l>0))}
-function observe(s,r,values,{verification=10000000,work=3000000}={}){ok(Array.isArray(values)&&values.length===r?.interface?.length&&values.every(v=>v===0||v===1),"intention");if(!verify(s,r,verification))return {status:"UNKNOWN",reason:"ground-refused"};let M=meter(work);try{
+function evaluate(s,r,values,{work=3000000}={}){ok(Array.isArray(values)&&values.length===r?.interface?.length&&values.every(v=>v===0||v===1),"intention");let M=meter(work);try{
 for(let i=0;i<r.projection.clauses.length;i++){let c=r.projection.clauses[i];M.tick(c.length+1);if(!holds(c,values))return {status:"impossible",clause:r.active[i],metrics:{work:M.work}}}
 let a=Array(s.n).fill(null);r.interface.forEach((v,i)=>a[v-1]=values[i]);for(let t of [...r.steps].reverse()){let need=null;for(let i of t.removed){let c=r.nodes[i].clause;M.tick(c.length+1);if(c.some(l=>Math.abs(l)!==t.v&&a[Math.abs(l)-1]===Number(l>0)))continue;let b=Number(c.includes(t.v));if(need!==null&&need!==b)throw Error("reconstruction");need=b}a[t.v-1]=need??0}for(let c of s.clauses){M.tick(c.length+1);ok(holds(c,a),"witness")}return {status:"possible",witness:a,metrics:{work:M.work}}
 }catch(e){if(e.message==="work")return {status:"UNKNOWN",reason:"work",metrics:{work:M.work}};throw e}}
-return {prepare,verify,observe}
+function observe(s,r,values,{verification=10000000,work=3000000}={}){let audit={work:0};if(!verify(s,r,verification,audit))return {status:"UNKNOWN",reason:"ground-refused",verificationWork:audit.work};return {...evaluate(s,r,values,{work}),verificationWork:audit.work}}
+function admit(s,r,verification=10000000){let S=JSON.parse(JSON.stringify(s)),R=JSON.parse(JSON.stringify(r)),audit={work:0};if(!verify(S,R,verification,audit))return {status:"UNKNOWN",reason:"ground-refused",verificationWork:audit.work};return {status:"admitted",verificationWork:audit.work,projection:()=>JSON.parse(JSON.stringify(R.projection)),observe:(values,options)=>evaluate(S,R,values,options)}}
+return {prepare,verify,observe,admit}
 }
 module.exports=makeGround();
