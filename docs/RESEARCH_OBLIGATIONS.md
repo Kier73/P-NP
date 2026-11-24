@@ -32,6 +32,8 @@ Pinned source definitions and accumulated spectral results: [CP-001](../checkpoi
 - SG-018 compares coupled projective phases against the scalar modular baseline on the identical 64-source corpus. It obtains 58 nonzero certificates versus 59 for scalar, with five initial zero witnesses. Continue on held-out sources with no early zeros and with baseline refusals; use smaller representations only where the measured total cost improves.
 - Extend CRT frontiers with adaptive modulus selection and resource accounting. A compatible modular class is a residual search space, not a zero witness.
 
+SG-019 composes affine, resolution, graph and Hall proof languages in a single source-checked ledger, including variable-renamed guarded coloring instances through 191 vertices. Next generalize bounded nonlinear implication certificates, proof-directed scope selection and cross-intention prefix reuse; compare against conventional SAT baselines on held-out high-width sources. See [SG-019](../approaches/adaptive-interpreter/papers/SG-019.md).
+
 ## 4. General Virtual Layer
 
 **Acceptance for each computation:** exact source identity; intention specifying observation and output representation; qualified translation or reconstruction; executable realization; independently replayable evidence; declared construction, observation, materialization and verification costs. Compare languages on identical source and intention. For persistence, verify source revisions, cache invalidation and composition across changed environments. Evaluate the framework by its admissible source/goal pairs and actual Ground construction work.
