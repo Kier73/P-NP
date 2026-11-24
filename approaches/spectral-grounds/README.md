@@ -13,7 +13,8 @@
 | SG-005: intrinsic shared operator algebras | [Paper](papers/SG-005.md) | [Experiment](experiments/shared_operator_algebra.js) |
 | SG-006: sparse translation and quotient algebras | [Paper](papers/SG-006.md) | [Sparse translation](experiments/sparse_translation.js), [quotient recovery](experiments/quotient_algebra.js) |
 | SG-007: stabilizer translation rate | [Paper](papers/SG-007.md) | [Experiment](experiments/stabilizer_translation.js) |
-| SG-008: nonstabilizer translation | Planned in [SG-007, section 8](papers/SG-007.md#8-cross-repository-use-and-next-frontier) | In development |
+| SG-008: nullity budgets and ordered Pauli Grounds | [Paper](papers/SG-008.md) | [Moving frame](experiments/ordered_pauli_ground.js), [routing controls](experiments/nullity_routing_control.js) |
+| SG-009: graph-specific nonstabilizer structure | Planned in [SG-008, section 8](papers/SG-008.md#8-to-do-sg-009) | In development |
 
 ## Run
 
@@ -28,7 +29,9 @@ From the repository root, with Node.js:
     node approaches/spectral-grounds/experiments/sparse_translation.js
     node approaches/spectral-grounds/experiments/quotient_algebra.js
     node approaches/spectral-grounds/experiments/stabilizer_translation.js
+    node approaches/spectral-grounds/experiments/ordered_pauli_ground.js
+    node approaches/spectral-grounds/experiments/nullity_routing_control.js
 
-No third-party dependencies. [Evidence](evidence/) contains exact JSON outputs of the SG-002 through SG-007 experiments. A compatible partial assignment is not a globally admitted spectral function.
+No third-party dependencies. [Evidence](evidence/) contains exact JSON outputs of the SG-002 through SG-008 experiments. A compatible partial assignment is not a globally admitted spectral function.
 
 [Research index](../../RESEARCH_INDEX.md)
