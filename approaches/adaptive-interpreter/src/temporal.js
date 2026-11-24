@@ -1,0 +1,33 @@
+// SG-013: semiring time composition and modular recurrence nonzero certificates.
+function makeTemporal(){
+"use strict";
+const goals=["decision","count","partition","min-cost","count-mod","partition-mod"];
+const dec=x=>typeof x==="string"&&/^(0|-?[1-9][0-9]*)$/.test(x),nat=x=>dec(x)&&x[0]!=="-",same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+function meter(limit){if(!Number.isSafeInteger(limit)||limit<0||limit>20000000)throw Error("budget-config");return {work:0,tick(n=1){if(this.work+n>limit)throw Error("budget");this.work+=n}}}
+function config(K,t,g,opt){if(!goals.includes(g)||!Array.isArray(K)||!K.length||K.length>64||!K.every(r=>Array.isArray(r)&&r.length===K.length&&r.every(x=>g==="min-cost"?x===null||dec(x):dec(x)&&(g!=="decision"||["0","1"].includes(x))&&(!["count","count-mod"].includes(g)||nat(x))))||!nat(t)||t.length>155)throw Error("source");let {bits=4096,modulus=null}=opt;if(!Number.isInteger(bits)||bits<1||bits>65536||K.some(r=>r.some(x=>x!==null&&x.length>20000)))throw Error("bits");if(g.endsWith("-mod")&&(!nat(modulus)||modulus.length>80||BigInt(modulus)<2n)||!g.endsWith("-mod")&&modulus!==null)throw Error("modulus");return {bits,modulus}}
+function alg(g,c){let m=c.modulus===null?null:BigInt(c.modulus);function bound(x){if(x===null)return x;if(m!==null)return (x%m+m)%m;if((x<0n?-x:x).toString(2).length>c.bits)throw Error("bit-budget");return x}
+ if(g==="decision")return {z:0n,o:1n,read:x=>BigInt(x),add:(a,b)=>a||b?1n:0n,mul:(a,b)=>a&&b?1n:0n};
+ if(g==="min-cost")return {z:null,o:0n,read:x=>x===null?null:bound(BigInt(x)),add:(a,b)=>a===null?b:b===null?a:a<b?a:b,mul:(a,b)=>a===null||b===null?null:bound(a+b)};
+ return {z:0n,o:1n,read:x=>bound(BigInt(x)),add:(a,b)=>bound(a+b),mul:(a,b)=>bound(a*b)}
+}
+const encode=K=>K.map(r=>r.map(x=>x===null?null:String(x)));
+function id(n,A){return Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>i===j?A.o:A.z))}
+function product(X,Y,A,M,alternate=false){let n=X.length,Z=Array.from({length:n},()=>Array(n).fill(A.z));if(alternate){for(let i=0;i<n;i++)for(let j=0;j<n;j++){let z=A.z;for(let k=0;k<n;k++){M.tick();z=A.add(z,A.mul(X[i][k],Y[k][j]))}Z[i][j]=z}}else{for(let i=0;i<n;i++)for(let k=0;k<n;k++)for(let j=0;j<n;j++){M.tick();Z[i][j]=A.add(Z[i][j],A.mul(X[i][k],Y[k][j]))}}return Z}
+function open(K,g,opt={}){
+ let c=config(K,"0",g,opt),A=alg(g,c),binding=JSON.stringify(K),base=K.map(r=>r.map(A.read)),powers=[base],n=K.length;
+ return {jump(t,{work=3000000}={}){config(K,t,g,opt);let M=meter(work),newPowers=powers.slice(),built=0,used=0,mults=0;try{let x=BigInt(t),i=0,R=id(n,A);while(x){if(i>=newPowers.length){let p=newPowers.at(-1);newPowers.push(product(p,p,A,M));built++;mults++}else used++;if(x&1n){R=product(R,newPowers[i],A,M);mults++}i++;x>>=1n}powers=newPowers;return {status:"exact",source:binding,goal:g,time:t,config:c,matrix:encode(R),metrics:{work:M.work,builtPowers:built,reusedPowers:used,multiplications:mults}}}catch(e){if(["budget","bit-budget"].includes(e.message))return {status:"UNKNOWN",reason:e.message,goal:g,time:t,work:M.work};throw e}}}
+}
+function verify(K,r,limit=10000000){try{if(r?.status!=="exact"||r.source!==JSON.stringify(K))return false;let c=config(K,r.time,r.goal,r.config),A=alg(r.goal,c),M=meter(limit),B=K.map(row=>row.map(A.read)),R=id(K.length,A);for(let b of BigInt(r.time).toString(2)){R=product(R,R,A,M,true);if(b==="1")R=product(R,B,A,M,true)}return same(encode(R),r.matrix)}catch{return false}}
+// Order-d integer recurrence: u_(n+d)=sum_j c_j u_(n+j).
+function validRec(s){return s&&Array.isArray(s.coeff)&&s.coeff.length>=1&&s.coeff.length<=12&&Array.isArray(s.initial)&&s.initial.length===s.coeff.length&&[...s.coeff,...s.initial].every(x=>dec(x)&&x.length<=40)}
+const recbind=s=>JSON.stringify({coeff:s.coeff,initial:s.initial});
+function modOrbit(s,p,limit=50000){if(!validRec(s)||!Number.isInteger(p)||p<2||p>1000||!Number.isInteger(limit)||limit<1||limit>1000000)throw Error("source");let m=BigInt(p),norm=x=>Number((BigInt(x)%m+m)%m),c=s.coeff.map(norm),x=s.initial.map(norm),seen=new Map(),states=[];while(states.length<limit){let k=x.join(",");if(seen.has(k))return {status:"exact",modulus:p,states,mu:seen.get(k),period:states.length-seen.get(k)};seen.set(k,states.length);states.push(x);let y=c.reduce((v,w,i)=>(v+w*x[i])%p,0);x=[...x.slice(1),y]}return {status:"UNKNOWN",reason:"orbit-budget",modulus:p,visited:states.length}}
+function checkOrbit(s,o){if(!validRec(s)||o?.status!=="exact"||!Number.isInteger(o.modulus)||o.modulus<2||o.modulus>1000||!Number.isInteger(o.mu)||o.mu<0||!Number.isInteger(o.period)||o.period<1||!Array.isArray(o.states)||o.states.length!==o.mu+o.period||o.states.length>1000000)return false;let p=o.modulus,m=BigInt(p),norm=x=>Number((BigInt(x)%m+m)%m),c=s.coeff.map(norm),seen=new Set();if(!same(o.states[0],s.initial.map(norm)))return false;for(let i=0;i<o.states.length;i++){let x=o.states[i];if(!Array.isArray(x)||x.length!==c.length||!x.every(v=>Number.isInteger(v)&&v>=0&&v<p))return false;let k=x.join(",");if(seen.has(k))return false;seen.add(k);let next=o.states[i+1]??o.states[o.mu],y=0n;for(let j=0;j<c.length;j++)y+=BigInt(c[j])*BigInt(x[j]);if(!same(next,[...x.slice(1),Number(y%m)]))return false}return true}
+const gcd=(a,b)=>{while(b)[a,b]=[b,a%b];return a};
+function pairExcludes(a,b){let start=Math.max(a.mu,b.mu),at=(o,t)=>o.states[t<o.states.length?t:o.mu+(t-o.mu)%o.period][0];for(let t=0;t<start;t++)if(at(a,t)===0&&at(b,t)===0)return false;let g=gcd(a.period,b.period),r=new Set();for(let i=a.mu;i<a.states.length;i++)if(a.states[i][0]===0)r.add(i%g);for(let j=b.mu;j<b.states.length;j++)if(b.states[j][0]===0&&r.has(j%g))return false;return true}
+function exclude(s,moduli,limit=50000){if(!validRec(s)||!Array.isArray(moduli)||moduli.length>32)throw Error("source");let orbits=moduli.map(p=>modOrbit(s,p,limit)).filter(o=>o.status==="exact");for(let i=0;i<orbits.length;i++)for(let j=i;j<orbits.length;j++)if(pairExcludes(orbits[i],orbits[j]))return {status:"proved-no-zero",source:recbind(s),orbits:i===j?[orbits[i]]:[orbits[i],orbits[j]]};return {status:"UNKNOWN",source:recbind(s),closedOrbits:orbits.length}}
+function verifyExclusion(s,r){return r?.status==="proved-no-zero"&&r.source===recbind(s)&&Array.isArray(r.orbits)&&r.orbits.length>=1&&r.orbits.length<=2&&r.orbits.every(o=>checkOrbit(s,o))&&pairExcludes(r.orbits[0],r.orbits.at(-1))}
+function companion(s){if(!validRec(s))throw Error("source");let n=s.coeff.length;return Array.from({length:n},(_,i)=>i===n-1?s.coeff.slice():Array.from({length:n},(_,j)=>j===i+1?"1":"0"))}
+return {open,verify,modOrbit,checkOrbit,exclude,verifyExclusion,companion}
+}
+module.exports = makeTemporal();
