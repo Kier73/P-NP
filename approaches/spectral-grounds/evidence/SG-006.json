@@ -1,0 +1,135 @@
+{
+  "cases": 80,
+  "sourceVisits": 549248,
+  "cancelled": 235,
+  "cauchyChecks": 80,
+  "records": [
+    {
+      "m": 2,
+      "p": 2,
+      "branch": 1,
+      "trials": 12,
+      "maxCoverage": 3,
+      "maxNonzero": 2,
+      "unionChecks": 11,
+      "sumCancellations": 10
+    },
+    {
+      "m": 2,
+      "p": 3,
+      "branch": 2,
+      "trials": 12,
+      "maxCoverage": 4,
+      "maxNonzero": 4,
+      "unionChecks": 11,
+      "sumCancellations": 17
+    },
+    {
+      "m": 3,
+      "p": 2,
+      "branch": 1,
+      "trials": 20,
+      "maxCoverage": 9,
+      "maxNonzero": 8,
+      "unionChecks": 19,
+      "sumCancellations": 13
+    },
+    {
+      "m": 3,
+      "p": 3,
+      "branch": 2,
+      "trials": 20,
+      "maxCoverage": 55,
+      "maxNonzero": 46,
+      "unionChecks": 19,
+      "sumCancellations": 175
+    },
+    {
+      "m": 3,
+      "p": 5,
+      "branch": 4,
+      "trials": 8,
+      "maxCoverage": 64,
+      "maxNonzero": 55,
+      "unionChecks": 7,
+      "sumCancellations": 75
+    },
+    {
+      "m": 4,
+      "p": 2,
+      "branch": 1,
+      "trials": 4,
+      "maxCoverage": 19,
+      "maxNonzero": 18,
+      "unionChecks": 3,
+      "sumCancellations": 5
+    },
+    {
+      "m": 4,
+      "p": 3,
+      "branch": 1,
+      "trials": 4,
+      "maxCoverage": 19,
+      "maxNonzero": 18,
+      "unionChecks": 3,
+      "sumCancellations": 2
+    }
+  ],
+  "routes": [
+    {
+      "m": 2,
+      "a": 2,
+      "b": 2,
+      "sourceBits": 8,
+      "targetBits": 4,
+      "acceptedDimension": 4,
+      "constraintRank": 4,
+      "augmentedRank": 8,
+      "paths": 4
+    },
+    {
+      "m": 3,
+      "a": 4,
+      "b": 3,
+      "sourceBits": 36,
+      "targetBits": 18,
+      "acceptedDimension": 18,
+      "constraintRank": 18,
+      "augmentedRank": 36,
+      "paths": 18
+    },
+    {
+      "m": 4,
+      "a": 6,
+      "b": 4,
+      "sourceBits": 96,
+      "targetBits": 48,
+      "acceptedDimension": 48,
+      "constraintRank": 48,
+      "augmentedRank": 96,
+      "paths": 48
+    },
+    {
+      "m": 5,
+      "a": 8,
+      "b": 5,
+      "sourceBits": 200,
+      "targetBits": 100,
+      "acceptedDimension": 100,
+      "constraintRank": 100,
+      "augmentedRank": 200,
+      "paths": 100
+    },
+    {
+      "m": 6,
+      "a": 10,
+      "b": 6,
+      "sourceBits": 360,
+      "targetBits": 180,
+      "acceptedDimension": 180,
+      "constraintRank": 180,
+      "augmentedRank": 360,
+      "paths": 180
+    }
+  ]
+}
