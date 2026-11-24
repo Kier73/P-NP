@@ -1,0 +1,101 @@
+{
+  "schema": "p-np.research-checkpoint.v1",
+  "id": "CP-001",
+  "date": "2026-11-24",
+  "source": {
+    "repository": "anthropics/formal-math",
+    "commit": "11b6c7e3c927df2658f513b6b68ea7f8929c62c5",
+    "statement": "vp-vnp/Statement.lean",
+    "alternative": "vp-vnp/Paper/Alternative.lean",
+    "solution": "vp-vnp/Solution.lean"
+  },
+  "conjectures": {
+    "classical": "unresolved",
+    "algebraic": "no-counterexample-found",
+    "rankPrice": "full-spectral-price-exclusion-unresolved",
+    "network": "no-near-unit-unequal-power-restriction-found"
+  },
+  "artifacts": [
+    {
+      "path": "approaches/spectral-grounds/evidence/SG-010.json",
+      "gitBlobSha": "6dd4617523183ad9bdd163488116e43546a824ae"
+    },
+    {
+      "path": "approaches/spectral-grounds/evidence/conjecture-benchmarks.json",
+      "gitBlobSha": "f7f83c15dc47c4aa3c8d94193fac63b77fe412fc"
+    },
+    {
+      "path": "approaches/spectral-grounds/evidence/adaptive-checkpoint.json",
+      "gitBlobSha": "41926ca88a65003ad70b6b7369a16ffa3a56b9c0"
+    },
+    {
+      "path": "approaches/spectral-grounds/evidence/graph-identity-checkpoint.json",
+      "gitBlobSha": "31dc749572859e9dac58471f984e1701747c8650"
+    },
+    {
+      "path": "approaches/spectral-grounds/experiments/joint_observation.js",
+      "gitBlobSha": "142f4c6d5f919fb63326dd5afeafcc04a2968dae"
+    },
+    {
+      "path": "approaches/spectral-grounds/experiments/conjecture_benchmarks.js",
+      "gitBlobSha": "f4641fd1acd3dab7c58c479fb781c4f2165ec561"
+    },
+    {
+      "path": "approaches/spectral-grounds/experiments/adaptive_checkpoint.js",
+      "gitBlobSha": "539a9cbe01ff6d29967891a09f2852763854cc28"
+    },
+    {
+      "path": "approaches/spectral-grounds/experiments/graph_identity_checkpoint.js",
+      "gitBlobSha": "8dbe33842c3b17687166d4925e0909ec198bf23a"
+    },
+    {
+      "path": "approaches/spectral-grounds/papers/SG-010.md",
+      "gitBlobSha": "d8c53d81c3f984138e29b7dc34dbc26ef139426e"
+    }
+  ],
+  "outcomes": {
+    "joint": {
+      "cases": 90,
+      "affineQueries": 660,
+      "norms": 90,
+      "rankChecks": 810
+    },
+    "frontier": {
+      "satExact": 17,
+      "satUnknown": 10,
+      "permanentExact": 7,
+      "permanentUnknown": 3
+    },
+    "adaptive": {
+      "parityExact": 6,
+      "permanentExact": 9,
+      "permanentUnknown": 3
+    },
+    "graph": {
+      "positiveControls": 2,
+      "rejectedCandidates": 4,
+      "nearUnitM4Residual": 7631,
+      "modulus": 65521
+    }
+  },
+  "priorExternalEvidence": [
+    {
+      "repository": "Kier73/In-Formation-Space",
+      "path": "experiments/pnp-ground-navigation/cut_intention/CIG-007-summary.json",
+      "gitBlobSha": "e11c2d6621338a913cc3cc309fd5621f5f5b719b",
+      "status": "inspected-saved-evidence-not-rerun",
+      "largest": {
+        "pigeons": 64,
+        "holes": 63,
+        "variables": 4032,
+        "clauses": 127072,
+        "status": "UNSAT"
+      }
+    }
+  ],
+  "budget": {
+    "frontierWidth": 12,
+    "candidateTransitions": 6000000
+  },
+  "next": "SG-011: source-qualified adaptive portfolio; independent frontier certificates; symbolic algebraic circuits and factored unequal-power graph maps"
+}
