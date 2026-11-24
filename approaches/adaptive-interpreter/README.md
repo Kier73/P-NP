@@ -137,6 +137,19 @@ console.log(r.status, I.stateNorm.verify(s,r)); // proved-no-zero, true
 
 `multiNorm` contracts primitive common-norm relations. `stateNorm` retains the actual state coordinates and source-allowed scale residues. `normalizedBlocks` removes a checked common transition scale, optionally in an admitted spectral projector chart. `mixedTime` joins finite source orbits and lifted time classes. Compatible residues are necessary conditions, not integer zero witnesses. The paper and evidence retain the 64-source comparative corpus and its residuals.
 
+## Coupled phase and proof languages (SG-018)
+
+[Research paper](papers/SG-018.md) · [phase evidence](evidence/SG-018.json) · [logic evidence](evidence/logic-closure.json) · [coloring evidence](evidence/color-logic.json).
+
+```js
+const I = require("./approaches/adaptive-interpreter/src");
+const s = {kind:"cnf", n:2, clauses:[[1,2],[-1,2],[1,-2],[-1,-2]]};
+const r = I.run(s, "decision", {strategy:"proof"});
+console.log(r.decision, r.method, I.verify(s,"decision",r)); // UNSAT, local-affine, true
+```
+
+The opt-in proof strategy tries source-qualified local affine implications, graph coloring charts, and restricted Boolean quotient closure. It returns exact UNSAT only on an independently checked certificate; otherwise UNKNOWN. `I.phaseOrbit` joins coupled projective phase observations for the admitted recurrence family. The existing decision, count, symbolic and recurrence interfaces retain their earlier semantics. See the paper for proof-rule restrictions, cost accounting and direct comparisons.
+
 ## Reproduce
 
 ```sh
@@ -151,6 +164,9 @@ node approaches/adaptive-interpreter/experiments/general_norm_campaign.js
 node approaches/adaptive-interpreter/experiments/norm_cone_campaign.js
 node approaches/adaptive-interpreter/experiments/projective_campaign.js
 node approaches/adaptive-interpreter/experiments/mixed_time_campaign.js
+node approaches/adaptive-interpreter/experiments/phase_campaign.js
+node approaches/adaptive-interpreter/experiments/logic_campaign.js
+node approaches/adaptive-interpreter/experiments/color_campaign.js
 ```
 
 The CI workflow compares the exact JSON to the committed evidence. See the [CP-001 checkpoint](../../checkpoints/CP-001.md) for original refusal cases and scope of the conjectures. See [research obligations](../../docs/RESEARCH_OBLIGATIONS.md) for acceptance criteria and concrete realization targets.
