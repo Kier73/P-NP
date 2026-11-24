@@ -190,6 +190,23 @@ console.log(q.status, I.projectionFabric.verifyQuery(s,g,q));
 
 The optional `policy:"growth"` uses subsumption, bounded candidate probes and literal-growth scoring. The fabric partitions hidden components, verifies exact coverage, and joins child projections and witnesses. Partial decisions may certify existence without a materialized witness. This is a local compositional prototype, not network dispatch.
 
+## Discovered separators and exact multiplicity (SG-022)
+
+[Paper](papers/SG-022.md) · [Evidence](evidence/SG-022.json).
+
+```js
+const I = require("./approaches/adaptive-interpreter/src");
+const s = {kind:"cnf",n:4,clauses:[[1,2],[-2,3],[1,4],[-4,3]]};
+const p = I.separatorGround.plan(s,[1,3]);
+const g = I.separatorGround.prepare(s,[1,3]);
+const h = I.separatorGround.admit(s,g);
+const q = h.query([-1,-3]); // original variable identities
+const c = I.separatorCount.prepare(s,p);
+console.log(q.status, c.count, I.separatorCount.verify(s,c));
+```
+
+The planner discovers bounded cuts and verifies source coverage. Child requests may be realized independently and joined in arbitrary order. The count Ground preserves the number of original models, including shared-coordinate multiplicity, and supports repeated conditional counts. Local scope and shared interface widths are bounded. The local omission/retry campaign does not exercise remote hosts.
+
 ## Reproduce
 
 ```sh
@@ -212,6 +229,7 @@ node approaches/adaptive-interpreter/experiments/implication_campaign.js
 node approaches/adaptive-interpreter/experiments/projected_proof_campaign.js
 node approaches/adaptive-interpreter/experiments/projection_residual_campaign.js
 node approaches/adaptive-interpreter/experiments/cost_fabric_campaign.js
+node approaches/adaptive-interpreter/experiments/separator_campaign.js
 ```
 
 The CI workflow compares the exact JSON to the committed evidence. See the [CP-001 checkpoint](../../checkpoints/CP-001.md) for original refusal cases and scope of the conjectures. See [research obligations](../../docs/RESEARCH_OBLIGATIONS.md) for acceptance criteria and concrete realization targets.
