@@ -1,0 +1,78 @@
+{
+  "campaigns": 120,
+  "comparisons": 5040,
+  "reordered": 2520,
+  "frontierChecks": 1320,
+  "zeroQueries": 139,
+  "improved": 21,
+  "worsened": 0,
+  "noncommutingSwapRejected": true,
+  "scales": [
+    {
+      "n": 8,
+      "insertions": 16,
+      "orbitRank": 8,
+      "originalFrontier": 8,
+      "scheduledFrontier": 1,
+      "peak": 2,
+      "visits": 24,
+      "greedyCandidates": 136,
+      "result": "390625"
+    },
+    {
+      "n": 16,
+      "insertions": 32,
+      "orbitRank": 16,
+      "originalFrontier": 16,
+      "scheduledFrontier": 1,
+      "peak": 2,
+      "visits": 48,
+      "greedyCandidates": 528,
+      "result": "152587890625"
+    },
+    {
+      "n": 32,
+      "insertions": 64,
+      "orbitRank": 32,
+      "originalFrontier": 32,
+      "scheduledFrontier": 1,
+      "peak": 2,
+      "visits": 96,
+      "greedyCandidates": null,
+      "result": "23283064365386962890625"
+    },
+    {
+      "n": 64,
+      "insertions": 128,
+      "orbitRank": 64,
+      "originalFrontier": 64,
+      "scheduledFrontier": 1,
+      "peak": 2,
+      "visits": 192,
+      "greedyCandidates": null,
+      "result": "542101086242752217003726400434970855712890625"
+    },
+    {
+      "n": 128,
+      "insertions": 256,
+      "orbitRank": 128,
+      "originalFrontier": 128,
+      "scheduledFrontier": 1,
+      "peak": 2,
+      "visits": 384,
+      "greedyCandidates": null,
+      "result": "293873587705571876992184134305561419454666389193021880377187926569604314863681793212890625"
+    },
+    {
+      "n": 256,
+      "insertions": 512,
+      "orbitRank": 256,
+      "originalFrontier": 256,
+      "scheduledFrontier": 1,
+      "peak": 2,
+      "visits": 768,
+      "greedyCandidates": null,
+      "result": "86361685550944446253863518628003995711160003644362813850237034701685918031624270579715075034722882265605472939461496635969950989468319466936530037770580747746862471103668212890625"
+    }
+  ]
+}
