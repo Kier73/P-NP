@@ -10,7 +10,7 @@ The root README is intentionally title-only. This file is the navigational entry
 
 | Approach | Current studies | Current direction |
 |---|---|---|
-| [Spectral Grounds](approaches/spectral-grounds/) | SG-001, SG-002, SG-003, SG-004, SG-005 | Exact constraints on spectral points; rank geometry and observer composition; price-closure navigation |
+| [Spectral Grounds](approaches/spectral-grounds/) | SG-001, SG-002, SG-003, SG-004, SG-005, SG-006 | Exact constraints on spectral points; rank geometry and observer composition; price-closure navigation |
 
 ## Papers and research results
 
@@ -21,7 +21,8 @@ The root README is intentionally title-only. This file is the navigational entry
 | SG-003 | [Rank geometry beyond Hilbert and cut observers](approaches/spectral-grounds/papers/SG-003.md) | Exact CAT(0) building realization and sharp dimension-three cut distortion; analytical proof and executable evidence |
 | SG-004 | [Closed-form cut distortion and a compressed spectral-network target](approaches/spectral-grounds/papers/SG-004.md) | Sharp all-dimension cut distortion; exact symbolic Fourier recurrence; eight-party graph-tensor target and route exclusions |
 | SG-005 | [Shared operator algebras](approaches/spectral-grounds/papers/SG-005.md) | General exact equal-power graph-tensor restriction obstruction beyond cut ranks; analytical proof and finite checks |
-| SG-006 | [Research plan](approaches/spectral-grounds/papers/SG-005.md#7-scope-and-next-research-question) | Rectangular grouped maps and asymptotic shared-algebra preservation; in development |
+| SG-006 | [Sparse translation budgets and shared-algebra loss](approaches/spectral-grounds/papers/SG-006.md) | General sparse support bound, unequal-power restrictions and exact quotient recovery; analytical proofs and executable evidence |
+| SG-007 | [Research plan](approaches/spectral-grounds/papers/SG-006.md#8-to-do-sg-007) | Dense tensor maps and tensor-induced kernel structure; in development |
 
 ## Organization convention
 
