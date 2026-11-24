@@ -1,0 +1,19 @@
+const D=require('../src/spectral_projectors.js'),X=require('../src/multi_norm.js'),S=require('../src/state_norm.js'),P=require('../src/phase_orbit.js'),T=require('../src/temporal.js'),O=require('../src/observers.js');
+function campaign(D,X,S,P,T,O){
+const ok=(b,m)=>{if(!b)throw Error(m)},same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);let seed=74013,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n};
+function source(A,a,x,y){let C=[1n],V=[];for(let i=0;i<a.length;i++){let q=[BigInt(A),-BigInt(a[i]),1n],R=Array(C.length+2).fill(0n);for(let j=0;j<C.length;j++)for(let k=0;k<3;k++)R[j+k]+=C[j]*q[k];C=R;let v=[BigInt(x[i]),BigInt(y[i])];while(v.length<2*a.length)v.push(BigInt(a[i])*v.at(-1)-BigInt(A)*v.at(-2));V.push(v)}return {coeff:C.slice(0,-1).map(x=>String(-x)),initial:V[0].map((_,j)=>String(V.reduce((z,v)=>z+v[j],0n)))}}
+function seq(s,n){let a=s.initial.map(BigInt);while(a.length<n)a.push(s.coeff.reduce((v,c,j)=>v+BigInt(c)*a[a.length-s.coeff.length+j],0n));return a}
+// Replay SG-017 RNG consumption exactly.
+for(let t=0;t<72;t++){let k=2+rnd(3);for(let i=0;i<k;i++){rnd(25);rnd(15)}}
+let cases=[],stats={},tamper=0,scalarComparisons=0,oldResolved=0,newResolved=0;let moduli=[[2,1],[2,2],[2,3],[2,4],[3,1],[3,2],[5,1]],primes=[2,3,5,7,11,13,17,19,23,29,31];
+for(let k of [3,4,5,6]){let counts={old:0,phase:0,union:0,scalar:0,resolvedOnlyPhase:0,UNKNOWN:0};for(let t=0;t<16;t++){let A=19+rnd(7),a=Array.from({length:k},(_,i)=>i-2),s=source(A,a,a.map(()=>rnd(15)-7),a.map(()=>rnd(15)-7)),d=X.decompose(s);ok(d.status==="exact","decomposition");let v=S.solve(s,{moduli,work:1000000,decomposition:d.decomposition}),p=P.solve(s,{primes,orbitLimit:5000,decomposition:d.decomposition}),o=O.exclude(s,primes,{orbitLimit:5000});
+let yes=v.status==="proved-no-zero",py=p.status==="proved-no-zero",oy=o.status==="proved-no-zero";counts.old+=Number(yes);counts.phase+=Number(py);counts.union+=Number(yes||py);counts.scalar+=Number(oy);counts.resolvedOnlyPhase+=Number(py&&!oy);counts.UNKNOWN+=Number(!yes&&!py);oldResolved+=Number(yes);newResolved+=Number(!yes&&py);
+if(py){ok(P.verify(s,p)&&seq(s,128).every(x=>x!==0n),"phase proof");let bad=JSON.parse(JSON.stringify(p));bad.proof.orbits[0].states[0][0]=(bad.proof.orbits[0].states[0][0]+1)%bad.proof.orbits[0].p;ok(!P.verify(s,bad),"corrupt orbit");tamper++;for(let h of p.proof.orbits){let q=T.modOrbit(s,h.p,100000);if(q.status!=="exact")continue;let hit=i=>q.states[i<q.states.length?i:q.mu+(i-q.mu)%q.period][0]===0; // Projector scale may have prime factors: projected zero implies necessary, not equivalent then.
+if(BigInt(d.decomposition.D)%BigInt(h.p)===0n)continue;for(let i=0;i<q.states.length+h.period;i++){let proj=h.states[i%h.period].filter((_,j)=>j%2===0).reduce((a,b)=>a+b,0)%h.p===0; // common initial content may divide D but could be nonunit. test scale after reduction.
+let g=d.decomposition.components.flatMap(c=>c.initial.map(BigInt)).reduce((a,b)=>{if(a<0n)a=-a;if(b<0n)b=-b;while(b)[a,b]=[b,a%b];return a},0n);if(g%BigInt(h.p)===0n)continue;ok(proj===hit(i),"scalar phase differential");scalarComparisons++}}}
+cases.push({components:k,source:s,previous:v.status,scalar:o.status,scalarOrbitVisits:o.orbitVisits,phase:p.status,metrics:p.metrics??null,attempts:p.attempts,certificate:py?p:null,residual:py?null:p.residual??null})}stats[k]=counts}
+let saved=cases[0];ok(same(saved.source,{coeff:["-10648","-1452","-1496","-132","-68","-3"],initial:["16","-12","-337","615","6441","-19519"]}),"corpus identity");ok(oldResolved===1&&saved.phase==="proved-no-zero","prior corpus outcome");
+let zero={coeff:saved.source.coeff,initial:["0","-12","-337","615","6441","-19519"]},zr=P.solve(zero,{primes:[3,5,7,13]});ok(zr.status==="UNKNOWN","zero excluded");
+return {stats,oldResolved,newResolved,scalarComparisons,tamperRejections:tamper,cases,zeroControl:zr.status}
+}
+console.log(JSON.stringify(campaign(D,X,S,P,T,O),null,2));
