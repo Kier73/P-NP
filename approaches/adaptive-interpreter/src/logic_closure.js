@@ -38,6 +38,13 @@ else return false;if([...A].some(a=>degree(a)>cap)||!same(enc(A),p.terms))return
 return P.at(-1).size===1&&P.at(-1).has(0n)
 }catch{return false}}
 function verifyWitness(s,w){return valid(s)&&Array.isArray(w)&&w.length===s.n&&w.every(x=>x===0||x===1)&&s.clauses.every(c=>c.some(x=>w[Math.abs(x)-1]===Number(x>0)))}
-return {solve,verify,verifyWitness}
+function verifyObstruction(s,r,limit=10000000){try{if(!valid(s)||r?.source!==bind(s)||r.status!=="UNKNOWN"||r.reason!=="saturated-truncated-closure"||!Number.isInteger(r.degreeCap)||r.degreeCap<0||r.degreeCap>8||!Array.isArray(r.basis)||r.basis.length>100000)return false;let M=meter(limit),B=new Map(),cap=r.degreeCap;
+ for(let row of r.basis){if(!Array.isArray(row)||!row.length||!row.every(x=>typeof x==="string"&&/^(0|[1-9][0-9]*)$/.test(x)))return false;let A=new Set(row.map(BigInt));if(A.size!==row.length||[...A].some(x=>x>=1n<<BigInt(s.n)||degree(x)>cap))return false;let p=lead(A);if(B.has(p)||p===0n)return false;B.set(p,A)}
+ function contains(A){while(A.size){let p=lead(A),b=B.get(p);if(!b)return false;A=xor(A,b,M)}return true}
+ for(let c of s.clauses){let A=clause(c);M.tick(A.size+1);if(A.size&&degree(lead(A))<=cap&&!contains(A))return false}
+ for(let [p,A] of B)if(degree(p)<cap)for(let x=1;x<=s.n;x++){M.tick();if(!contains(mult(A,bit(x),M)))return false}
+ return true
+}catch{return false}}
+return {solve,verify,verifyWitness,verifyObstruction}
 }
 module.exports=makeLogic();
