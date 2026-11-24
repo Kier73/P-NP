@@ -25,9 +25,9 @@ Pinned source definitions and accumulated spectral results: [CP-001](../checkpoi
 **Evidence determining the next language:** [SG-014](../approaches/adaptive-interpreter/papers/SG-014.md) establishes a concrete order-seven source with nonzero integer values but a zero modulo every positive modulus. No finite modular-zero intersection excludes a zero on that source. The algebraic fallback solves it by a checked polynomial identity.
 
 **Next experiments:**
-- Replace bounded quadratic-factor discovery with exact general integer-root isolation for polynomial recurrence sources.
-- Recognize cyclotomic characteristic factors, construct finite residue-class decomposition into polynomial-in-time subsequences, and certify every class.
-- Add algebraic-number dominance and cancellation certificates for competing exponential-polynomial terms; measure remaining candidate time sets and seek effective bounds. Start with explicit order-five oscillatory sources with multiple dominant roots.
+- SG-015 implements general discrete polynomial root isolation and cyclotomic decomposition, including repeated factors; verify the full integer sign partition and the characteristic identity. Extend the admitted degree and period budgets with efficient factor construction.
+- SG-015 implements integer spectral dominance and scaled cyclotomic composition. Extend to non-integer algebraic spectral magnitudes and equal-modulus non-root-of-unity cancellation.
+- SG-015 resolves the actual order-five refusal via a quadratic norm with square parity and ten-time bound. Generalize to coprime characteristic-factor decomposition and generalized norm equations with nonsquare odd parts, zero periodic values, and arbitrary determinants. Preserve concrete residual equations and measure candidate-time bounds. See [SG-015](../approaches/adaptive-interpreter/papers/SG-015.md).
 - Extend CRT frontiers with adaptive modulus selection and resource accounting. A compatible modular class is a residual search space, not a zero witness.
 
 ## 4. General Virtual Layer
