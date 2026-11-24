@@ -30,6 +30,10 @@ jobs:
         run: |
           node approaches/spectral-grounds/experiments/building_and_cut.js > "$RUNNER_TEMP/SG-003.json"
           diff -u approaches/spectral-grounds/evidence/SG-003.json "$RUNNER_TEMP/SG-003.json"
+      - name: SG-004 symbolic Fourier and network target checks
+        run: |
+          node approaches/spectral-grounds/experiments/symbolic_cut_distortion.js > "$RUNNER_TEMP/SG-004.json"
+          diff -u approaches/spectral-grounds/evidence/SG-004.json "$RUNNER_TEMP/SG-004.json"
       - name: Preserve title-only root README
         run: |
           printf '# P vs NP in the Virtual Layer\n' > "$RUNNER_TEMP/expected-readme"
