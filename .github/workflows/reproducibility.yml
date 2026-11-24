@@ -26,6 +26,10 @@ jobs:
         run: |
           node approaches/spectral-grounds/experiments/cut_fusion.js > "$RUNNER_TEMP/cut-fusion.json"
           diff -u approaches/spectral-grounds/evidence/cut-fusion.json "$RUNNER_TEMP/cut-fusion.json"
+      - name: SG-003 exact building and cut geometry checks
+        run: |
+          node approaches/spectral-grounds/experiments/building_and_cut.js > "$RUNNER_TEMP/SG-003.json"
+          diff -u approaches/spectral-grounds/evidence/SG-003.json "$RUNNER_TEMP/SG-003.json"
       - name: Preserve title-only root README
         run: |
           printf '# P vs NP in the Virtual Layer\n' > "$RUNNER_TEMP/expected-readme"
