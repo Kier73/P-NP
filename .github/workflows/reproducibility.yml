@@ -75,6 +75,10 @@ jobs:
           diff -u approaches/adaptive-interpreter/evidence/SG-011.json "$RUNNER_TEMP/SG-011.json"
           node approaches/adaptive-interpreter/experiments/symbolic_campaign.js > "$RUNNER_TEMP/symbolic-campaign.json"
           diff -u approaches/adaptive-interpreter/evidence/symbolic-campaign.json "$RUNNER_TEMP/symbolic-campaign.json"
+      - name: SG-012 composed relational Grounds and mixed-source checks
+        run: |
+          node approaches/adaptive-interpreter/experiments/composed_campaign.js > "$RUNNER_TEMP/SG-012.json"
+          diff -u approaches/adaptive-interpreter/evidence/SG-012.json "$RUNNER_TEMP/SG-012.json"
       - name: Preserve title-only root README
         run: |
           printf '# P vs NP in the Virtual Layer\n' > "$RUNNER_TEMP/expected-readme"
