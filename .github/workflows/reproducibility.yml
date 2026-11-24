@@ -69,6 +69,12 @@ jobs:
           node approaches/spectral-grounds/experiments/graph_identity_checkpoint.js > "$RUNNER_TEMP/graph-identity-checkpoint.json"
           diff -u approaches/spectral-grounds/evidence/graph-identity-checkpoint.json "$RUNNER_TEMP/graph-identity-checkpoint.json"
           node checkpoints/verify_cp001.js
+      - name: SG-011 unified adaptive interpreter and symbolic circuit checks
+        run: |
+          node approaches/adaptive-interpreter/experiments/campaign.js > "$RUNNER_TEMP/SG-011.json"
+          diff -u approaches/adaptive-interpreter/evidence/SG-011.json "$RUNNER_TEMP/SG-011.json"
+          node approaches/adaptive-interpreter/experiments/symbolic_campaign.js > "$RUNNER_TEMP/symbolic-campaign.json"
+          diff -u approaches/adaptive-interpreter/evidence/symbolic-campaign.json "$RUNNER_TEMP/symbolic-campaign.json"
       - name: Preserve title-only root README
         run: |
           printf '# P vs NP in the Virtual Layer\n' > "$RUNNER_TEMP/expected-readme"
