@@ -1,0 +1,1667 @@
+{
+  "source": {
+    "coeff": [
+      "3",
+      "-1",
+      "-2",
+      "1"
+    ],
+    "initial": [
+      "6",
+      "-9",
+      "-30",
+      "-6"
+    ]
+  },
+  "options": {
+    "moduli": [
+      2,
+      3,
+      5,
+      7
+    ],
+    "depth": 8,
+    "orbitLimit": 2000
+  },
+  "modularOnly": {
+    "source": "{\"coeff\":[\"3\",\"-1\",\"-2\",\"1\"],\"initial\":[\"6\",\"-9\",\"-30\",\"-6\"]}",
+    "attempts": [
+      {
+        "modulus": 2,
+        "status": "exact",
+        "visited": 3
+      },
+      {
+        "modulus": 3,
+        "status": "exact",
+        "visited": 1
+      },
+      {
+        "modulus": 5,
+        "status": "exact",
+        "visited": 4
+      },
+      {
+        "modulus": 7,
+        "status": "exact",
+        "visited": 48
+      }
+    ],
+    "orbitVisits": 56,
+    "status": "UNKNOWN",
+    "reason": "compatible-observations",
+    "residual": {
+      "prefixWitness": null,
+      "status": "compatible",
+      "witness": "14",
+      "period": "48",
+      "peak": 2,
+      "layers": [
+        {
+          "period": "3",
+          "retainedModulus": "3",
+          "classes": 2
+        },
+        {
+          "period": "3",
+          "retainedModulus": "3",
+          "classes": 2
+        },
+        {
+          "period": "12",
+          "retainedModulus": "12",
+          "classes": 2
+        },
+        {
+          "period": "48",
+          "retainedModulus": "1",
+          "classes": 1
+        }
+      ],
+      "work": 19
+    },
+    "joinWork": 37
+  },
+  "padicOnly": {
+    "source": "{\"coeff\":[\"3\",\"-1\",\"-2\",\"1\"],\"initial\":[\"6\",\"-9\",\"-30\",\"-6\"]}",
+    "status": "UNKNOWN",
+    "reason": "compatible-mixed-time-classes",
+    "proof": {
+      "decomposition": {
+        "source": "{\"coeff\":[\"3\",\"-1\",\"-2\",\"1\"],\"initial\":[\"6\",\"-9\",\"-30\",\"-6\"]}",
+        "status": "exact",
+        "D": "15",
+        "factors": [
+          [
+            "3",
+            "-1",
+            "1"
+          ],
+          [
+            "-1",
+            "0",
+            "1"
+          ]
+        ],
+        "components": [
+          {
+            "projector": [
+              "3",
+              "1",
+              "-3",
+              "-1"
+            ],
+            "initial": [
+              "105",
+              "-120"
+            ]
+          },
+          {
+            "projector": [
+              "12",
+              "-1",
+              "3",
+              "1"
+            ],
+            "initial": [
+              "-15",
+              "-15"
+            ]
+          }
+        ],
+        "work": 141
+      },
+      "period": 2,
+      "orbits": [],
+      "cutoff": 8,
+      "branches": [
+        {
+          "padic": [
+            {
+              "p": 3,
+              "k": 8,
+              "receipt": {
+                "source": "{\"A\":\"3\",\"a\":\"1\",\"x\":\"105\",\"y\":\"-120\",\"target\":\"15\",\"p\":3,\"k\":8}",
+                "status": "exact",
+                "lambda": "4876",
+                "coefficient": "870",
+                "cutoff": 8,
+                "levels": [
+                  {
+                    "order": "1",
+                    "residue": "0"
+                  },
+                  {
+                    "order": "3",
+                    "residue": "1"
+                  },
+                  {
+                    "order": "9",
+                    "residue": "4"
+                  },
+                  {
+                    "order": "27",
+                    "residue": "4"
+                  },
+                  {
+                    "order": "81",
+                    "residue": "31"
+                  },
+                  {
+                    "order": "243",
+                    "residue": "112"
+                  },
+                  {
+                    "order": "729",
+                    "residue": "355"
+                  }
+                ],
+                "kind": "class",
+                "period": "729",
+                "residue": "355",
+                "work": 72
+              }
+            }
+          ],
+          "layers": [
+            {
+              "period": "2",
+              "retainedModulus": "1",
+              "classes": 1
+            },
+            {
+              "period": "1458",
+              "retainedModulus": "1",
+              "classes": 1
+            }
+          ]
+        },
+        {
+          "padic": [
+            {
+              "p": 3,
+              "k": 8,
+              "receipt": {
+                "source": "{\"A\":\"3\",\"a\":\"1\",\"x\":\"105\",\"y\":\"-120\",\"target\":\"15\",\"p\":3,\"k\":8}",
+                "status": "exact",
+                "lambda": "4876",
+                "coefficient": "870",
+                "cutoff": 8,
+                "levels": [
+                  {
+                    "order": "1",
+                    "residue": "0"
+                  },
+                  {
+                    "order": "3",
+                    "residue": "1"
+                  },
+                  {
+                    "order": "9",
+                    "residue": "4"
+                  },
+                  {
+                    "order": "27",
+                    "residue": "4"
+                  },
+                  {
+                    "order": "81",
+                    "residue": "31"
+                  },
+                  {
+                    "order": "243",
+                    "residue": "112"
+                  },
+                  {
+                    "order": "729",
+                    "residue": "355"
+                  }
+                ],
+                "kind": "class",
+                "period": "729",
+                "residue": "355",
+                "work": 72
+              }
+            }
+          ],
+          "layers": [
+            {
+              "period": "2",
+              "retainedModulus": "1",
+              "classes": 1
+            },
+            {
+              "period": "1458",
+              "retainedModulus": "1",
+              "classes": 1
+            }
+          ]
+        }
+      ]
+    },
+    "residual": [
+      {
+        "residue": 0,
+        "status": "compatible",
+        "witness": "1084",
+        "period": "1458",
+        "peak": 1,
+        "layers": [
+          {
+            "period": "2",
+            "retainedModulus": "1",
+            "classes": 1
+          },
+          {
+            "period": "1458",
+            "retainedModulus": "1",
+            "classes": 1
+          }
+        ],
+        "work": 4
+      },
+      {
+        "residue": 1,
+        "status": "compatible",
+        "witness": "355",
+        "period": "1458",
+        "peak": 1,
+        "layers": [
+          {
+            "period": "2",
+            "retainedModulus": "1",
+            "classes": 1
+          },
+          {
+            "period": "1458",
+            "retainedModulus": "1",
+            "classes": 1
+          }
+        ],
+        "work": 4
+      }
+    ],
+    "attempts": [],
+    "work": 378
+  },
+  "combined": {
+    "source": "{\"coeff\":[\"3\",\"-1\",\"-2\",\"1\"],\"initial\":[\"6\",\"-9\",\"-30\",\"-6\"]}",
+    "status": "proved-no-zero",
+    "proof": {
+      "decomposition": {
+        "source": "{\"coeff\":[\"3\",\"-1\",\"-2\",\"1\"],\"initial\":[\"6\",\"-9\",\"-30\",\"-6\"]}",
+        "status": "exact",
+        "D": "15",
+        "factors": [
+          [
+            "3",
+            "-1",
+            "1"
+          ],
+          [
+            "-1",
+            "0",
+            "1"
+          ]
+        ],
+        "components": [
+          {
+            "projector": [
+              "3",
+              "1",
+              "-3",
+              "-1"
+            ],
+            "initial": [
+              "105",
+              "-120"
+            ]
+          },
+          {
+            "projector": [
+              "12",
+              "-1",
+              "3",
+              "1"
+            ],
+            "initial": [
+              "-15",
+              "-15"
+            ]
+          }
+        ],
+        "work": 141
+      },
+      "period": 2,
+      "orbits": [
+        {
+          "status": "exact",
+          "modulus": 2,
+          "states": [
+            [
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              0
+            ]
+          ],
+          "mu": 0,
+          "period": 3
+        },
+        {
+          "status": "exact",
+          "modulus": 3,
+          "states": [
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "mu": 0,
+          "period": 1
+        },
+        {
+          "status": "exact",
+          "modulus": 5,
+          "states": [
+            [
+              1,
+              1,
+              0,
+              4
+            ],
+            [
+              1,
+              0,
+              4,
+              1
+            ],
+            [
+              0,
+              4,
+              1,
+              1
+            ],
+            [
+              4,
+              1,
+              1,
+              0
+            ]
+          ],
+          "mu": 0,
+          "period": 4
+        },
+        {
+          "status": "exact",
+          "modulus": 7,
+          "states": [
+            [
+              6,
+              5,
+              5,
+              1
+            ],
+            [
+              5,
+              5,
+              1,
+              4
+            ],
+            [
+              5,
+              1,
+              4,
+              5
+            ],
+            [
+              1,
+              4,
+              5,
+              4
+            ],
+            [
+              4,
+              5,
+              4,
+              0
+            ],
+            [
+              5,
+              4,
+              0,
+              6
+            ],
+            [
+              4,
+              0,
+              6,
+              3
+            ],
+            [
+              0,
+              6,
+              3,
+              3
+            ],
+            [
+              6,
+              3,
+              3,
+              5
+            ],
+            [
+              3,
+              3,
+              5,
+              0
+            ],
+            [
+              3,
+              5,
+              0,
+              3
+            ],
+            [
+              5,
+              0,
+              3,
+              0
+            ],
+            [
+              0,
+              3,
+              0,
+              2
+            ],
+            [
+              3,
+              0,
+              2,
+              6
+            ],
+            [
+              0,
+              2,
+              6,
+              4
+            ],
+            [
+              2,
+              6,
+              4,
+              4
+            ],
+            [
+              6,
+              4,
+              4,
+              3
+            ],
+            [
+              4,
+              4,
+              3,
+              2
+            ],
+            [
+              4,
+              3,
+              2,
+              4
+            ],
+            [
+              3,
+              2,
+              4,
+              2
+            ],
+            [
+              2,
+              4,
+              2,
+              1
+            ],
+            [
+              4,
+              2,
+              1,
+              6
+            ],
+            [
+              2,
+              1,
+              6,
+              0
+            ],
+            [
+              1,
+              6,
+              0,
+              0
+            ],
+            [
+              6,
+              0,
+              0,
+              4
+            ],
+            [
+              0,
+              0,
+              4,
+              1
+            ],
+            [
+              0,
+              4,
+              1,
+              0
+            ],
+            [
+              4,
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              1,
+              5
+            ],
+            [
+              0,
+              1,
+              5,
+              6
+            ],
+            [
+              1,
+              5,
+              6,
+              2
+            ],
+            [
+              5,
+              6,
+              2,
+              2
+            ],
+            [
+              6,
+              2,
+              2,
+              0
+            ],
+            [
+              2,
+              2,
+              0,
+              5
+            ],
+            [
+              2,
+              0,
+              5,
+              2
+            ],
+            [
+              0,
+              5,
+              2,
+              5
+            ],
+            [
+              5,
+              2,
+              5,
+              3
+            ],
+            [
+              2,
+              5,
+              3,
+              6
+            ],
+            [
+              5,
+              3,
+              6,
+              1
+            ],
+            [
+              3,
+              6,
+              1,
+              1
+            ],
+            [
+              6,
+              1,
+              1,
+              2
+            ],
+            [
+              1,
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              2,
+              3,
+              1
+            ],
+            [
+              2,
+              3,
+              1,
+              3
+            ],
+            [
+              3,
+              1,
+              3,
+              4
+            ],
+            [
+              1,
+              3,
+              4,
+              6
+            ],
+            [
+              3,
+              4,
+              6,
+              5
+            ],
+            [
+              4,
+              6,
+              5,
+              5
+            ]
+          ],
+          "mu": 0,
+          "period": 48
+        }
+      ],
+      "cutoff": 8,
+      "branches": [
+        {
+          "padic": [
+            {
+              "p": 3,
+              "k": 8,
+              "receipt": {
+                "source": "{\"A\":\"3\",\"a\":\"1\",\"x\":\"105\",\"y\":\"-120\",\"target\":\"15\",\"p\":3,\"k\":8}",
+                "status": "exact",
+                "lambda": "4876",
+                "coefficient": "870",
+                "cutoff": 8,
+                "levels": [
+                  {
+                    "order": "1",
+                    "residue": "0"
+                  },
+                  {
+                    "order": "3",
+                    "residue": "1"
+                  },
+                  {
+                    "order": "9",
+                    "residue": "4"
+                  },
+                  {
+                    "order": "27",
+                    "residue": "4"
+                  },
+                  {
+                    "order": "81",
+                    "residue": "31"
+                  },
+                  {
+                    "order": "243",
+                    "residue": "112"
+                  },
+                  {
+                    "order": "729",
+                    "residue": "355"
+                  }
+                ],
+                "kind": "class",
+                "period": "729",
+                "residue": "355",
+                "work": 72
+              }
+            }
+          ],
+          "layers": [
+            {
+              "period": "2",
+              "retainedModulus": "2",
+              "classes": 1
+            },
+            {
+              "period": "6",
+              "retainedModulus": "6",
+              "classes": 2
+            },
+            {
+              "period": "6",
+              "retainedModulus": "6",
+              "classes": 2
+            },
+            {
+              "period": "12",
+              "retainedModulus": "12",
+              "classes": 2
+            },
+            {
+              "period": "48",
+              "retainedModulus": "3",
+              "classes": 1
+            },
+            {
+              "period": "11664",
+              "retainedModulus": "1",
+              "classes": 0
+            }
+          ]
+        },
+        {
+          "padic": [
+            {
+              "p": 3,
+              "k": 8,
+              "receipt": {
+                "source": "{\"A\":\"3\",\"a\":\"1\",\"x\":\"105\",\"y\":\"-120\",\"target\":\"15\",\"p\":3,\"k\":8}",
+                "status": "exact",
+                "lambda": "4876",
+                "coefficient": "870",
+                "cutoff": 8,
+                "levels": [
+                  {
+                    "order": "1",
+                    "residue": "0"
+                  },
+                  {
+                    "order": "3",
+                    "residue": "1"
+                  },
+                  {
+                    "order": "9",
+                    "residue": "4"
+                  },
+                  {
+                    "order": "27",
+                    "residue": "4"
+                  },
+                  {
+                    "order": "81",
+                    "residue": "31"
+                  },
+                  {
+                    "order": "243",
+                    "residue": "112"
+                  },
+                  {
+                    "order": "729",
+                    "residue": "355"
+                  }
+                ],
+                "kind": "class",
+                "period": "729",
+                "residue": "355",
+                "work": 72
+              }
+            }
+          ],
+          "layers": [
+            {
+              "period": "2",
+              "retainedModulus": "2",
+              "classes": 1
+            },
+            {
+              "period": "6",
+              "retainedModulus": "6",
+              "classes": 2
+            },
+            {
+              "period": "6",
+              "retainedModulus": "6",
+              "classes": 2
+            },
+            {
+              "period": "12",
+              "retainedModulus": "12",
+              "classes": 0
+            }
+          ]
+        }
+      ]
+    },
+    "attempts": [
+      {
+        "modulus": 2,
+        "status": "exact",
+        "visited": 3
+      },
+      {
+        "modulus": 3,
+        "status": "exact",
+        "visited": 1
+      },
+      {
+        "modulus": 5,
+        "status": "exact",
+        "visited": 4
+      },
+      {
+        "modulus": 7,
+        "status": "exact",
+        "visited": 48
+      }
+    ],
+    "metrics": {
+      "work": 474
+    }
+  },
+  "zeroControl": {
+    "source": "{\"coeff\":[\"3\",\"-1\",\"-2\",\"1\"],\"initial\":[\"6\",\"-9\",\"-30\",\"0\"]}",
+    "status": "UNKNOWN",
+    "reason": "compatible-mixed-time-classes",
+    "proof": {
+      "decomposition": {
+        "source": "{\"coeff\":[\"3\",\"-1\",\"-2\",\"1\"],\"initial\":[\"6\",\"-9\",\"-30\",\"0\"]}",
+        "status": "exact",
+        "D": "15",
+        "factors": [
+          [
+            "3",
+            "-1",
+            "1"
+          ],
+          [
+            "-1",
+            "0",
+            "1"
+          ]
+        ],
+        "components": [
+          {
+            "projector": [
+              "3",
+              "1",
+              "-3",
+              "-1"
+            ],
+            "initial": [
+              "99",
+              "-144"
+            ]
+          },
+          {
+            "projector": [
+              "12",
+              "-1",
+              "3",
+              "1"
+            ],
+            "initial": [
+              "-9",
+              "9"
+            ]
+          }
+        ],
+        "work": 141
+      },
+      "period": 2,
+      "orbits": [
+        {
+          "status": "exact",
+          "modulus": 2,
+          "states": [
+            [
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              0
+            ]
+          ],
+          "mu": 0,
+          "period": 3
+        },
+        {
+          "status": "exact",
+          "modulus": 3,
+          "states": [
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "mu": 0,
+          "period": 1
+        },
+        {
+          "status": "exact",
+          "modulus": 5,
+          "states": [
+            [
+              1,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              2
+            ],
+            [
+              0,
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              2,
+              0,
+              1
+            ],
+            [
+              2,
+              0,
+              1,
+              4
+            ],
+            [
+              0,
+              1,
+              4,
+              3
+            ],
+            [
+              1,
+              4,
+              3,
+              4
+            ],
+            [
+              4,
+              3,
+              4,
+              2
+            ],
+            [
+              3,
+              4,
+              2,
+              3
+            ],
+            [
+              4,
+              2,
+              3,
+              4
+            ],
+            [
+              2,
+              3,
+              4,
+              3
+            ],
+            [
+              3,
+              4,
+              3,
+              3
+            ],
+            [
+              4,
+              3,
+              3,
+              2
+            ],
+            [
+              3,
+              3,
+              2,
+              0
+            ],
+            [
+              3,
+              2,
+              0,
+              2
+            ],
+            [
+              2,
+              0,
+              2,
+              4
+            ],
+            [
+              0,
+              2,
+              4,
+              1
+            ],
+            [
+              2,
+              4,
+              1,
+              1
+            ],
+            [
+              4,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              0
+            ]
+          ],
+          "mu": 0,
+          "period": 20
+        },
+        {
+          "status": "exact",
+          "modulus": 7,
+          "states": [
+            [
+              6,
+              5,
+              5,
+              0
+            ],
+            [
+              5,
+              5,
+              0,
+              3
+            ],
+            [
+              5,
+              0,
+              3,
+              6
+            ],
+            [
+              0,
+              3,
+              6,
+              1
+            ],
+            [
+              3,
+              6,
+              1,
+              0
+            ],
+            [
+              6,
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              1,
+              4
+            ],
+            [
+              0,
+              1,
+              4,
+              5
+            ],
+            [
+              1,
+              4,
+              5,
+              3
+            ],
+            [
+              4,
+              5,
+              3,
+              6
+            ],
+            [
+              5,
+              3,
+              6,
+              0
+            ],
+            [
+              3,
+              6,
+              0,
+              0
+            ],
+            [
+              6,
+              0,
+              0,
+              3
+            ],
+            [
+              0,
+              0,
+              3,
+              0
+            ],
+            [
+              0,
+              3,
+              0,
+              1
+            ],
+            [
+              3,
+              0,
+              1,
+              5
+            ],
+            [
+              0,
+              1,
+              5,
+              5
+            ],
+            [
+              1,
+              5,
+              5,
+              1
+            ],
+            [
+              5,
+              5,
+              1,
+              3
+            ],
+            [
+              5,
+              1,
+              3,
+              4
+            ],
+            [
+              1,
+              3,
+              4,
+              5
+            ],
+            [
+              3,
+              4,
+              5,
+              4
+            ],
+            [
+              4,
+              5,
+              4,
+              6
+            ],
+            [
+              5,
+              4,
+              6,
+              5
+            ],
+            [
+              4,
+              6,
+              5,
+              4
+            ],
+            [
+              6,
+              5,
+              4,
+              0
+            ],
+            [
+              5,
+              4,
+              0,
+              5
+            ],
+            [
+              4,
+              0,
+              5,
+              2
+            ],
+            [
+              0,
+              5,
+              2,
+              4
+            ],
+            [
+              5,
+              2,
+              4,
+              2
+            ],
+            [
+              2,
+              4,
+              2,
+              0
+            ],
+            [
+              4,
+              2,
+              0,
+              5
+            ],
+            [
+              2,
+              0,
+              5,
+              1
+            ],
+            [
+              0,
+              5,
+              1,
+              4
+            ],
+            [
+              5,
+              1,
+              4,
+              4
+            ],
+            [
+              1,
+              4,
+              4,
+              3
+            ],
+            [
+              4,
+              4,
+              3,
+              1
+            ],
+            [
+              4,
+              3,
+              1,
+              3
+            ],
+            [
+              3,
+              1,
+              3,
+              3
+            ],
+            [
+              1,
+              3,
+              3,
+              5
+            ],
+            [
+              3,
+              3,
+              5,
+              6
+            ],
+            [
+              3,
+              5,
+              6,
+              2
+            ],
+            [
+              5,
+              6,
+              2,
+              1
+            ],
+            [
+              6,
+              2,
+              1,
+              6
+            ],
+            [
+              2,
+              1,
+              6,
+              6
+            ],
+            [
+              1,
+              6,
+              6,
+              6
+            ],
+            [
+              6,
+              6,
+              6,
+              5
+            ],
+            [
+              6,
+              6,
+              5,
+              5
+            ]
+          ],
+          "mu": 0,
+          "period": 48
+        }
+      ],
+      "cutoff": 8,
+      "branches": [
+        {
+          "padic": [
+            {
+              "p": 3,
+              "k": 8,
+              "receipt": {
+                "source": "{\"A\":\"3\",\"a\":\"1\",\"x\":\"99\",\"y\":\"-144\",\"target\":\"9\",\"p\":3,\"k\":8}",
+                "status": "exact",
+                "lambda": "4876",
+                "coefficient": "396",
+                "cutoff": 8,
+                "levels": [
+                  {
+                    "order": "1",
+                    "residue": null
+                  }
+                ],
+                "kind": "empty",
+                "work": 8
+              }
+            }
+          ],
+          "layers": [
+            {
+              "period": "2",
+              "retainedModulus": "2",
+              "classes": 1
+            },
+            {
+              "period": "6",
+              "retainedModulus": "6",
+              "classes": 2
+            },
+            {
+              "period": "6",
+              "retainedModulus": "6",
+              "classes": 2
+            },
+            {
+              "period": "60",
+              "retainedModulus": "12",
+              "classes": 4
+            },
+            {
+              "period": "240",
+              "retainedModulus": "1",
+              "classes": 1
+            },
+            {
+              "period": "240",
+              "retainedModulus": "1",
+              "classes": 0
+            }
+          ]
+        },
+        {
+          "padic": [
+            {
+              "p": 3,
+              "k": 8,
+              "receipt": {
+                "source": "{\"A\":\"3\",\"a\":\"1\",\"x\":\"99\",\"y\":\"-144\",\"target\":\"-9\",\"p\":3,\"k\":8}",
+                "status": "exact",
+                "lambda": "4876",
+                "coefficient": "396",
+                "cutoff": 8,
+                "levels": [
+                  {
+                    "order": "1",
+                    "residue": "0"
+                  },
+                  {
+                    "order": "3",
+                    "residue": "0"
+                  },
+                  {
+                    "order": "9",
+                    "residue": "3"
+                  },
+                  {
+                    "order": "27",
+                    "residue": "3"
+                  },
+                  {
+                    "order": "81",
+                    "residue": "30"
+                  },
+                  {
+                    "order": "243",
+                    "residue": "111"
+                  }
+                ],
+                "kind": "class",
+                "period": "243",
+                "residue": "111",
+                "work": 51
+              }
+            }
+          ],
+          "layers": [
+            {
+              "period": "2",
+              "retainedModulus": "2",
+              "classes": 1
+            },
+            {
+              "period": "6",
+              "retainedModulus": "6",
+              "classes": 2
+            },
+            {
+              "period": "6",
+              "retainedModulus": "6",
+              "classes": 2
+            },
+            {
+              "period": "60",
+              "retainedModulus": "12",
+              "classes": 4
+            },
+            {
+              "period": "240",
+              "retainedModulus": "3",
+              "classes": 1
+            },
+            {
+              "period": "19440",
+              "retainedModulus": "1",
+              "classes": 1
+            }
+          ]
+        }
+      ]
+    },
+    "residual": [
+      {
+        "residue": 1,
+        "status": "compatible",
+        "witness": "10803",
+        "period": "19440",
+        "peak": 4,
+        "layers": [
+          {
+            "period": "2",
+            "retainedModulus": "2",
+            "classes": 1
+          },
+          {
+            "period": "6",
+            "retainedModulus": "6",
+            "classes": 2
+          },
+          {
+            "period": "6",
+            "retainedModulus": "6",
+            "classes": 2
+          },
+          {
+            "period": "60",
+            "retainedModulus": "12",
+            "classes": 4
+          },
+          {
+            "period": "240",
+            "retainedModulus": "3",
+            "classes": 1
+          },
+          {
+            "period": "19440",
+            "retainedModulus": "1",
+            "classes": 1
+          }
+        ],
+        "work": 28
+      }
+    ],
+    "attempts": [
+      {
+        "modulus": 2,
+        "status": "exact",
+        "visited": 3
+      },
+      {
+        "modulus": 3,
+        "status": "exact",
+        "visited": 1
+      },
+      {
+        "modulus": 5,
+        "status": "exact",
+        "visited": 20
+      },
+      {
+        "modulus": 7,
+        "status": "exact",
+        "visited": 48
+      }
+    ],
+    "work": 410
+  },
+  "tamperRejections": 5,
+  "adaptive": [
+    {
+      "source": {
+        "coeff": [
+          "3",
+          "-1",
+          "-2",
+          "1"
+        ],
+        "initial": [
+          "6",
+          "-9",
+          "-30",
+          "-6"
+        ]
+      },
+      "method": "mixed-time"
+    },
+    {
+      "source": {
+        "coeff": [
+          "-6859",
+          "2888",
+          "-1311",
+          "304",
+          "-69",
+          "8"
+        ],
+        "initial": [
+          "3",
+          "-1",
+          "-67",
+          "231",
+          "2823",
+          "1667"
+        ]
+      },
+      "method": "modular-frontier"
+    }
+  ]
+}
