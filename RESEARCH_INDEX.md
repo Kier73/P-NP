@@ -38,7 +38,8 @@ The root README is intentionally title-only. This file is the navigational entry
 | SG-019 | [Shared mathematical consequence ledger](approaches/adaptive-interpreter/papers/SG-019.md) | Renaming-independent graph charts, affine-to-resolution-to-graph/Hall composition and checked proof DAGs |
 | SG-020 | [Nonlinear implication Grounds](approaches/adaptive-interpreter/papers/SG-020.md) | Exact existential projection, reusable witness reconstruction, automatic nonlinear interfaces and retained residuals |
 | SG-021 | [Cost-aware projection and compositional complexity](approaches/adaptive-interpreter/papers/SG-021.md) | Subsumption, bounded candidate growth, exact child Grounds and partial-intention receipts |
-| SG-022 | [Development targets](approaches/adaptive-interpreter/papers/SG-021.md#4-evidence-and-next-construction) | Checked separators, persistent alternative Grounds and measured fabric execution |
+| SG-022 | [Discovered separators and exact multiplicity](approaches/adaptive-interpreter/papers/SG-022.md) | Automatic multi-variable cut discovery, independent child realization and exact conditional model counts |
+| SG-023 | [Development targets](approaches/adaptive-interpreter/papers/SG-022.md#4-residuals-and-next-experiment) | Hierarchical separators, weighted contraction, alternative Grounds and typed fabric execution |
 
 ## Organization convention
 
