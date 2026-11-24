@@ -1,0 +1,27 @@
+// SG-018: coupled projective phase orbits with CRT time certificates.
+function makePhase(D,X,O){
+"use strict";
+const ok=(b,m)=>{if(!b)throw Error(m)},mod=(a,p)=>(a%p+p)%p,gcd=(a,b)=>{a=a<0n?-a:a;b=b<0n?-b:b;while(b)[a,b]=[b,a%b];return a},same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const bind=s=>JSON.stringify({coeff:s.coeff,initial:s.initial}),valid=s=>s&&Array.isArray(s.coeff)&&s.coeff.length>=4&&s.coeff.length<=12&&s.coeff.length%2===0&&Array.isArray(s.initial)&&s.initial.length===s.coeff.length&&[...s.coeff,...s.initial].every(x=>typeof x==="string"&&/^(0|-?[1-9][0-9]{0,39})$/.test(x));
+function meter(limit){ok(Number.isSafeInteger(limit)&&limit>=0&&limit<=20000000,"budget");return {work:0,tick(n=1){if(this.work+n>limit)throw Error("work");this.work+=n}}}
+function prime(p){if(!Number.isInteger(p)||p<2||p>257)return false;for(let j=2;j*j<=p;j++)if(p%j===0)return false;return true}
+function frame(s,P){if(!D.verify(s,P)||P.factors.length*2!==s.coeff.length||P.factors.some(f=>f.length!==3))return null;let A=BigInt(P.factors[0][0]),a=P.factors.map(f=>-BigInt(f[1]));if(A<2n||P.factors.some(f=>BigInt(f[0])!==A)||new Set(a).size!==a.length||a.some(x=>x*x>=4n*A))return null;let v=P.components.flatMap(c=>c.initial.map(BigInt)),g=v.reduce(gcd,0n);if(!g)return null;return {A,a,v:v.map(x=>x/g)}}
+function inv(x,p){for(let y=1;y<p;y++)if(x*y%p===1)return y;throw Error("inverse")}
+function canonical(x,p){let v=x.find(a=>a!==0);if(v===undefined)return x;let k=inv(v,p);return x.map(a=>a*k%p)}
+function step(V,x,p,M){let a=V.a.map(z=>Number(mod(z,BigInt(p)))),A=Number(mod(V.A,BigInt(p))),y=[];for(let i=0;i<a.length;i++){M.tick();y.push(x[2*i+1],(a[i]*x[2*i+1]-A*x[2*i]+p*p)%p)}return canonical(y,p)}
+function initial(V,p){return canonical(V.v.map(x=>Number(mod(x,BigInt(p)))),p)}
+function zero(x,p){return x.filter((_,i)=>i%2===0).reduce((a,b)=>a+b,0)%p===0}
+function orbit(V,p,limit,M){let x=initial(V,p),states=[],seen=new Map();while(states.length<=limit){let k=x.join(",");if(seen.has(k))return {p,states,mu:seen.get(k),period:states.length-seen.get(k)};if(states.length===limit)return null;seen.set(k,states.length);states.push(x);x=step(V,x,p,M)}}
+function check(V,o,M){if(!o||!prime(o.p)||V.A%BigInt(o.p)===0n||!Array.isArray(o.states)||!o.states.length||o.states.length>100000||o.mu!==0||o.period!==o.states.length||!same(o.states[0],initial(V,o.p)))return false;let p=o.p,m=BigInt(p),seen=new Set();
+ // Verify projective equality by cross-products, with raw block transitions.
+ for(let i=0;i<o.states.length;i++){let x=o.states[i],y=o.states[(i+1)%o.states.length];if(!Array.isArray(x)||x.length!==V.v.length||!x.every(a=>Number.isInteger(a)&&a>=0&&a<p)||x.find(a=>a)!==1||seen.has(x.join(",")))return false;seen.add(x.join(","));let w=[];for(let j=0;j<V.a.length;j++){M.tick();w.push(BigInt(x[2*j+1]),mod(V.a[j]*BigInt(x[2*j+1])-V.A*BigInt(x[2*j]),m))}let pivot=y.findIndex(a=>a!==0);if(pivot<0||w[pivot]===0n)return false;for(let j=0;j<w.length;j++){M.tick();if(mod(w[j]-w[pivot]*BigInt(y[j]),m)!==0n)return false}}
+ return true}
+function constraints(os){return os.map(o=>({m:BigInt(o.period),r:o.states.flatMap((x,i)=>zero(x,o.p)?[BigInt(i)]:[])}))}
+function verify(s,r,{work=10000000,joinWork=5000000,frontier=100000}={}){try{let M=meter(work);if(!valid(s)||r?.source!==bind(s)||r.status!=="proved-no-zero"||!r.proof)return false;let V=frame(s,r.proof.decomposition),os=r.proof.orbits;if(!V||!Array.isArray(os)||!os.length||os.length>32||new Set(os.map(o=>o.p)).size!==os.length||!os.every(o=>check(V,o,M)))return false;return O.replay(constraints(os),r.proof.layers,joinWork,frontier)}catch{return false}}
+function solve(s,{decomposition=null,primes=[2,3,5,7,11,13,17,19,23,29,31],orbitLimit=5000,work=3000000,verification=10000000,joinWork=1000000,frontier=100000}={}){ok(valid(s)&&Array.isArray(primes)&&primes.length<=32&&new Set(primes).size===primes.length&&primes.every(prime)&&Number.isInteger(orbitLimit)&&orbitLimit>=1&&orbitLimit<=100000,"source");let M=meter(work),source=bind(s),attempts=[];try{let P=decomposition;if(!P){let d=X.decompose(s,{work,verification});M.tick(d.work);if(d.status!=="exact")return {source,status:"UNKNOWN",reason:d.reason,work:M.work};P=d.decomposition}let V=frame(s,P);if(!V)return {source,status:"UNKNOWN",reason:"invalid-frame",work:M.work};let os=[],residual=null;
+ for(let p of primes){if(V.A%BigInt(p)===0n){attempts.push({p,status:"nonunit-determinant"});continue}let o=orbit(V,p,orbitLimit,M);if(!o){attempts.push({p,status:"orbit-budget",visited:orbitLimit});continue}os.push(o);let hits=o.states.filter(x=>zero(x,p)).length;attempts.push({p,status:"closed",period:o.period,zeroPhases:hits});let J=O.join(constraints(os),joinWork,frontier);M.tick(J.work);residual=J;if(J.status==="empty"){let r={source,status:"proved-no-zero",proof:{decomposition:P,orbits:os,layers:J.layers},attempts,metrics:{work:M.work,states:os.reduce((a,o)=>a+o.states.length,0),combinedPeriod:J.period}};return verify(s,r,{work:verification,joinWork:verification,frontier})?r:{source,status:"UNKNOWN",reason:"verification-refused",work:M.work,attempts}}}
+ return {source,status:"UNKNOWN",reason:"phase-compatible",proof:{decomposition:P,orbits:os},attempts,residual,work:M.work}
+ }catch(e){if(e.message==="work")return {source,status:"UNKNOWN",reason:"work",attempts,work:M.work};throw e}}
+return {solve,verify}
+}
+module.exports=makePhase(require('./spectral_projectors.js'),require('./multi_norm.js'),require('./observers.js'));
