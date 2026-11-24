@@ -44,6 +44,10 @@ jobs:
           diff -u approaches/spectral-grounds/evidence/SG-006.json "$RUNNER_TEMP/SG-006.json"
           node approaches/spectral-grounds/experiments/quotient_algebra.js > "$RUNNER_TEMP/quotient-algebra.json"
           diff -u approaches/spectral-grounds/evidence/quotient-algebra.json "$RUNNER_TEMP/quotient-algebra.json"
+      - name: SG-007 symplectic translation and direct coefficient oracle
+        run: |
+          node approaches/spectral-grounds/experiments/stabilizer_translation.js > "$RUNNER_TEMP/SG-007.json"
+          diff -u approaches/spectral-grounds/evidence/SG-007.json "$RUNNER_TEMP/SG-007.json"
       - name: Preserve title-only root README
         run: |
           printf '# P vs NP in the Virtual Layer\n' > "$RUNNER_TEMP/expected-readme"
