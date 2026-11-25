@@ -249,3 +249,7 @@ jobs:
         run: |
           node approaches/weighted-fiber-grounds/experiments/shared_ground_campaign.js > "$RUNNER_TEMP/DGN-017.json"
           diff -u approaches/weighted-fiber-grounds/evidence/DGN-017.json "$RUNNER_TEMP/DGN-017.json"
+      - name: DGN-018 residual exchange replay
+        run: |
+          node approaches/weighted-fiber-grounds/experiments/residual_exchange_campaign.js > "$RUNNER_TEMP/DGN-018.json"
+          diff -u approaches/weighted-fiber-grounds/evidence/DGN-018.json "$RUNNER_TEMP/DGN-018.json"
