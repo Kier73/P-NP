@@ -69,6 +69,15 @@ function run(s,{work=P.cap(s),pilot=true,seed=33033}={}){
  if(q.status==="UNSAT")return {source,status:"UNSAT",method:"consensus-horn",translation:t,obstruction,decision:q,metrics:{work:used,cap:work,attempts}};
  return unknown(q.reason??"fiber-refusal",{obstruction,translationMetrics:t.metrics,backdoor:q.backdoor});
 }
-return {contract,verifyTranslation,run,verify};
+function verifyFailure(s,r,work=P.cap(s),audit={}){
+ audit.work=0;try{
+ if(!valid(s)||!Number.isSafeInteger(work)||work<0||work>P.cap(s)||r?.source!==bind(s)||r.status!=="UNKNOWN"||r.reason!=="language-excluded"||r.gate?.status!=="OBSTRUCTION")return false;
+ const a={};const yes=verifyTranslation(s,r.translation,work,a);audit.work=a.work;if(!yes)return false;
+ const t=r.translation.reduced,b={};const bound=Math.min(12,Math.floor(Math.log2(P.length(t))));
+ if(r.gate.lower<=bound)return false;
+ const ok=A.verify(t,r.gate,Math.min(P.cap(t),work-a.work),b);audit.work+=b.work??0;return ok;
+ }catch{return false;}
+}
+return {contract,verifyTranslation,run,verify,verifyFailure};
 }
 module.exports=makeFormation(require('./intention_portfolio.js'),require('./residual_potential.js'),require('./language_obstruction.js'));
