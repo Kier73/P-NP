@@ -49,3 +49,6 @@ exports.projectionFabric = require("./projection_fabric.js");
 
 exports.separatorGround = require("./separator_ground.js");
 exports.separatorCount = require("./separator_count.js");
+
+exports.hierarchicalCount = require("./hierarchical_count.js");
+exports.conflictGround = require("./conflict_ground.js");
