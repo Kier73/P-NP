@@ -1,5 +1,5 @@
 // TSP-001: exact proof-carrying edge Ground, independent verifier and counterexamples.
-const T=require('./tsp_ground.js');
+const T=require('../src/tsp_ground.js');
 function campaign(){
   const check=(v,m)=>{if(!v)throw Error(m)};
   let seed=41041;const rand=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return (seed>>>8)%n};
