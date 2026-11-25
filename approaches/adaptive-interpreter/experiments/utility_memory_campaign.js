@@ -49,6 +49,9 @@ function campaign(H,saved,prev){
  const bad=copy(cp);bad.source="modified";ok(H.restore(s,bad).status!=="admitted","source swap");diff.tamper++;
  // A returned checkpoint is detached from the admitted closure.
  cp.rows[0].status="UNKNOWN";ok(h.checkpoint().rows[0].status==="SAT","alias isolation");
- return {diff,workloads:workloads.map(w=>({...w,options:{...w.options,ledger:w.options.ledger?{clauses:w.options.ledger.clauses.length}:null}})),sensitivity,control:{...stat(r),restoredRevision:restored.revision()}};
+ const stress={kind:"cnf",n:48,clauses:Array.from({length:48},(_,i)=>[i+1])},SQ=Array.from({length:24},(_,i)=>({target:i+1,inputs:Array.from({length:48},(_,j)=>j+1).filter(v=>v!==i+1&&((v+i*7)%48)<36)}));
+ const stressResults={};for(const mode of modes){const r=H.run(stress,SQ,{mode,capacity:4,proofCapacity:4,work:100000,batchSize:8});ok(r.status==="verified"&&r.observations.every(q=>q.status==="UNSAT"),"stress");stressResults[mode]=stat(r);}
+ ok(stressResults.utility.memory.skipped>0,"utility skip control");
+ return {diff,stress:{intentions:SQ,results:stressResults},workloads:workloads.map(w=>({...w,options:{...w.options,ledger:w.options.ledger?{clauses:w.options.ledger.clauses.length}:null}})),sensitivity,control:{...stat(r),restoredRevision:restored.revision()}};
 }
 console.log(JSON.stringify(campaign(H,saved,prev),null,2));
