@@ -74,7 +74,7 @@ function open(s,p,{verification=10000000}={}){
  }
  return {query,admissionWork:audit.work}
 }
-function verifyObservation(s,p,r,limit=10000000){
+function verifyObservation(s,p,r,limit=10000000,telemetry=null){
  let M=meter(limit);try{
  let audit={work:0};if(!verifyPlan(s,p,limit,audit))return false;M.tick(audit.work);
  if(r?.status!=="exact"||!goals.includes(r.goal)||r.source!==source(s)||!same(r.boundary,p.boundary)||!Array.isArray(r.values)||r.values.length!==size(p.boundary,s.domains))return false;
@@ -84,7 +84,7 @@ function verifyObservation(s,p,r,limit=10000000){
  let B=[];for(let k=0;k<size(n.scope,d);k++){let a=assignment(k,n.scope,d),z=A.z;
  for(let v=0;v<(n.kind==="eliminate"?d[n.v]:1);v++){if(n.kind==="eliminate")a[n.v]=v;let y=A.o;for(let j of n.inputs){M.tick();y=A.mul(y,arr[j][idx(a,p.nodes[j].scope,d)])}M.tick();z=A.add(z,y)}B.push(z)}arr.push(B)}
  return same(arr.at(-1).map(x=>x===null?null:String(x)),r.values)
- }catch{return false}
+ }catch{return false}finally{if(telemetry)telemetry.work=M.work}
 }
 return {prepare,verifyPlan,open,verifyObservation}
 }

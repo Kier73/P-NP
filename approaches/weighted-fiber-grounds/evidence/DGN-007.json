@@ -1,0 +1,150 @@
+{
+  "study": "DGN-007",
+  "small": 60,
+  "tamperRejected": 7,
+  "budgetControls": 3,
+  "dependentBoundaryFallback": true,
+  "privateBankMutationRejected": true,
+  "rows": [
+    {
+      "n": 25,
+      "regions": 8,
+      "count": "13122",
+      "cold": {
+        "producer": 831,
+        "verification": 237,
+        "prepared": 1,
+        "reused": 0,
+        "shared": 7,
+        "bankSize": 1
+      },
+      "warm": {
+        "producer": 590,
+        "verification": 75,
+        "prepared": 0,
+        "reused": 1,
+        "shared": 7,
+        "bankSize": 1
+      },
+      "edited": {
+        "producer": 816,
+        "verification": 211,
+        "prepared": 1,
+        "reused": 1,
+        "shared": 6,
+        "bankSize": 2
+      },
+      "fresh": {
+        "producer": 1894,
+        "verification": 1179
+      },
+      "templates": 1,
+      "receiptBytes": 2870
+    },
+    {
+      "n": 73,
+      "regions": 24,
+      "count": "564859072962",
+      "cold": {
+        "producer": 1999,
+        "verification": 381,
+        "prepared": 1,
+        "reused": 0,
+        "shared": 23,
+        "bankSize": 1
+      },
+      "warm": {
+        "producer": 1758,
+        "verification": 219,
+        "prepared": 0,
+        "reused": 1,
+        "shared": 23,
+        "bankSize": 1
+      },
+      "edited": {
+        "producer": 1984,
+        "verification": 355,
+        "prepared": 1,
+        "reused": 1,
+        "shared": 22,
+        "bankSize": 2
+      },
+      "fresh": {
+        "producer": 5670,
+        "verification": 3531
+      },
+      "templates": 1,
+      "receiptBytes": 5580
+    },
+    {
+      "n": 241,
+      "regions": 80,
+      "count": "295617658828691846632166420412766595202",
+      "cold": {
+        "producer": 6087,
+        "verification": 885,
+        "prepared": 1,
+        "reused": 0,
+        "shared": 79,
+        "bankSize": 1
+      },
+      "warm": {
+        "producer": 5846,
+        "verification": 723,
+        "prepared": 0,
+        "reused": 1,
+        "shared": 79,
+        "bankSize": 1
+      },
+      "edited": {
+        "producer": 6072,
+        "verification": 859,
+        "prepared": 1,
+        "reused": 1,
+        "shared": 78,
+        "bankSize": 2
+      },
+      "fresh": {
+        "producer": 18886,
+        "verification": 11763
+      },
+      "templates": 1,
+      "receiptBytes": 15881
+    },
+    {
+      "n": 451,
+      "regions": 150,
+      "count": "739976970070253945849401564903393288372946200779445947630368810603496498",
+      "cold": {
+        "producer": 11197,
+        "verification": 1515,
+        "prepared": 1,
+        "reused": 0,
+        "shared": 149,
+        "bankSize": 1
+      },
+      "warm": {
+        "producer": 10956,
+        "verification": 1353,
+        "prepared": 0,
+        "reused": 1,
+        "shared": 149,
+        "bankSize": 1
+      },
+      "edited": {
+        "producer": 11182,
+        "verification": 1489,
+        "prepared": 1,
+        "reused": 1,
+        "shared": 148,
+        "bankSize": 2
+      },
+      "fresh": {
+        "producer": 35406,
+        "verification": 22053
+      },
+      "templates": 1,
+      "receiptBytes": 28901
+    }
+  ]
+}

@@ -201,3 +201,7 @@ jobs:
         run: |
           node approaches/weighted-fiber-grounds/experiments/articulation_campaign.js > "$RUNNER_TEMP/DGN-006.json"
           diff -u approaches/weighted-fiber-grounds/evidence/DGN-006.json "$RUNNER_TEMP/DGN-006.json"
+      - name: DGN-007 persistent regional Ground replay
+        run: |
+          node approaches/weighted-fiber-grounds/experiments/persistent_campaign.js > "$RUNNER_TEMP/DGN-007.json"
+          diff -u approaches/weighted-fiber-grounds/evidence/DGN-007.json "$RUNNER_TEMP/DGN-007.json"
