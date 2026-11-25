@@ -1,0 +1,1157 @@
+{
+  "study": "DGN-019",
+  "small": 48,
+  "tamperRejected": 6,
+  "budgetControls": 3,
+  "workCap": 1200000,
+  "verificationCap": 4000000,
+  "guarded": [
+    {
+      "n": 23,
+      "clauses": 88,
+      "expected": "16",
+      "chosen": {
+        "status": "exact",
+        "count": "16",
+        "covered": 8,
+        "producer": 54176,
+        "verification": 56776,
+        "planning": 17397,
+        "distinct": 1,
+        "lanes": 8,
+        "executed": 1,
+        "coordinates": [
+          21,
+          22,
+          23
+        ],
+        "bytes": 10330
+      },
+      "empty": {
+        "status": "exact",
+        "count": "16",
+        "covered": 1,
+        "producer": 38549,
+        "verification": 60702,
+        "planning": 0,
+        "distinct": 1,
+        "lanes": 1,
+        "executed": 1,
+        "coordinates": [],
+        "bytes": 10652
+      },
+      "fixed": {
+        "status": "exact",
+        "count": "16",
+        "covered": 8,
+        "producer": 43308,
+        "verification": 70936,
+        "planning": 0,
+        "distinct": 8,
+        "lanes": 8,
+        "executed": 8,
+        "coordinates": [
+          3,
+          12,
+          19
+        ],
+        "bytes": 28491
+      },
+      "direct": {
+        "status": "exact",
+        "count": "16",
+        "producer": 37789,
+        "verification": 29973
+      },
+      "candidates": [
+        {
+          "coordinates": [],
+          "distinct": 1,
+          "lanes": 1,
+          "score": 8671
+        },
+        {
+          "coordinates": [
+            21
+          ],
+          "distinct": 1,
+          "lanes": 2,
+          "score": 8140
+        },
+        {
+          "coordinates": [
+            21,
+            22
+          ],
+          "distinct": 1,
+          "lanes": 4,
+          "score": 7623
+        },
+        {
+          "coordinates": [
+            21,
+            22,
+            23
+          ],
+          "distinct": 1,
+          "lanes": 8,
+          "score": 7120
+        },
+        {
+          "coordinates": [
+            3
+          ],
+          "distinct": 2,
+          "lanes": 2,
+          "score": 14410
+        },
+        {
+          "coordinates": [
+            3,
+            12
+          ],
+          "distinct": 4,
+          "lanes": 4,
+          "score": 24024
+        },
+        {
+          "coordinates": [
+            3,
+            12,
+            19
+          ],
+          "distinct": 8,
+          "lanes": 8,
+          "score": 39080
+        }
+      ],
+      "external": 30109
+    },
+    {
+      "n": 31,
+      "clauses": 122,
+      "expected": "112",
+      "chosen": {
+        "status": "exact",
+        "count": "112",
+        "covered": 8,
+        "producer": 105616,
+        "verification": 132056,
+        "planning": 24637,
+        "distinct": 1,
+        "lanes": 8,
+        "executed": 1,
+        "coordinates": [
+          29,
+          30,
+          31
+        ],
+        "bytes": 15098
+      },
+      "empty": {
+        "status": "exact",
+        "count": "112",
+        "covered": 1,
+        "producer": 74680,
+        "verification": 123332,
+        "planning": 0,
+        "distinct": 1,
+        "lanes": 1,
+        "executed": 1,
+        "coordinates": [],
+        "bytes": 14298
+      },
+      "fixed": {
+        "status": "exact",
+        "count": "112",
+        "covered": 8,
+        "producer": 90578,
+        "verification": 160204,
+        "planning": 0,
+        "distinct": 8,
+        "lanes": 8,
+        "executed": 8,
+        "coordinates": [
+          12,
+          13,
+          28
+        ],
+        "bytes": 39258
+      },
+      "direct": {
+        "status": "exact",
+        "count": "112",
+        "producer": 73628,
+        "verification": 61140
+      },
+      "candidates": [
+        {
+          "coordinates": [],
+          "distinct": 1,
+          "lanes": 1,
+          "score": 16275
+        },
+        {
+          "coordinates": [
+            29
+          ],
+          "distinct": 1,
+          "lanes": 2,
+          "score": 15540
+        },
+        {
+          "coordinates": [
+            29,
+            30
+          ],
+          "distinct": 1,
+          "lanes": 4,
+          "score": 14819
+        },
+        {
+          "coordinates": [
+            29,
+            30,
+            31
+          ],
+          "distinct": 1,
+          "lanes": 8,
+          "score": 14112
+        },
+        {
+          "coordinates": [
+            28
+          ],
+          "distinct": 2,
+          "lanes": 2,
+          "score": 28230
+        },
+        {
+          "coordinates": [
+            12,
+            28
+          ],
+          "distinct": 4,
+          "lanes": 4,
+          "score": 50228
+        },
+        {
+          "coordinates": [
+            12,
+            13,
+            28
+          ],
+          "distinct": 8,
+          "lanes": 8,
+          "score": 88256
+        }
+      ],
+      "external": 68397
+    },
+    {
+      "n": 39,
+      "clauses": 156,
+      "expected": "656",
+      "chosen": {
+        "status": "exact",
+        "count": "656",
+        "covered": 8,
+        "producer": 215628,
+        "verification": 309422,
+        "planning": 31692,
+        "distinct": 1,
+        "lanes": 8,
+        "executed": 1,
+        "coordinates": [
+          37,
+          38,
+          39
+        ],
+        "bytes": 29174
+      },
+      "empty": {
+        "status": "exact",
+        "count": "656",
+        "covered": 1,
+        "producer": 184717,
+        "verification": 314850,
+        "planning": 0,
+        "distinct": 1,
+        "lanes": 1,
+        "executed": 1,
+        "coordinates": [],
+        "bytes": 30047
+      },
+      "fixed": {
+        "status": "exact",
+        "count": "656",
+        "covered": 8,
+        "producer": 217590,
+        "verification": 379738,
+        "planning": 0,
+        "distinct": 8,
+        "lanes": 8,
+        "executed": 8,
+        "coordinates": [
+          1,
+          11,
+          16
+        ],
+        "bytes": 59514
+      },
+      "direct": {
+        "status": "exact",
+        "count": "656",
+        "producer": 183377,
+        "verification": 156755
+      },
+      "candidates": [
+        {
+          "coordinates": [],
+          "distinct": 1,
+          "lanes": 1,
+          "score": 26091
+        },
+        {
+          "coordinates": [
+            37
+          ],
+          "distinct": 1,
+          "lanes": 2,
+          "score": 25156
+        },
+        {
+          "coordinates": [
+            37,
+            38
+          ],
+          "distinct": 1,
+          "lanes": 4,
+          "score": 24235
+        },
+        {
+          "coordinates": [
+            37,
+            38,
+            39
+          ],
+          "distinct": 1,
+          "lanes": 8,
+          "score": 23328
+        },
+        {
+          "coordinates": [
+            1
+          ],
+          "distinct": 2,
+          "lanes": 2,
+          "score": 46968
+        },
+        {
+          "coordinates": [
+            1,
+            11
+          ],
+          "distinct": 4,
+          "lanes": 4,
+          "score": 84804
+        },
+        {
+          "coordinates": [
+            1,
+            11,
+            16
+          ],
+          "distinct": 8,
+          "lanes": 8,
+          "score": 151200
+        }
+      ],
+      "external": 157728
+    },
+    {
+      "n": 47,
+      "clauses": 190,
+      "expected": "0",
+      "chosen": {
+        "status": "exact",
+        "count": "0",
+        "covered": 8,
+        "producer": 405271,
+        "verification": 636890,
+        "planning": 38719,
+        "distinct": 1,
+        "lanes": 8,
+        "executed": 1,
+        "coordinates": [
+          45,
+          46,
+          47
+        ],
+        "bytes": 33424
+      },
+      "empty": {
+        "status": "exact",
+        "count": "0",
+        "covered": 1,
+        "producer": 396153,
+        "verification": 691166,
+        "planning": 0,
+        "distinct": 1,
+        "lanes": 1,
+        "executed": 1,
+        "coordinates": [],
+        "bytes": 36414
+      },
+      "fixed": {
+        "status": "exact",
+        "count": "0",
+        "covered": 8,
+        "producer": 410247,
+        "verification": 731030,
+        "planning": 0,
+        "distinct": 8,
+        "lanes": 8,
+        "executed": 8,
+        "coordinates": [
+          5,
+          27,
+          42
+        ],
+        "bytes": 69792
+      },
+      "direct": {
+        "status": "exact",
+        "count": "0",
+        "producer": 394525,
+        "verification": 344769
+      },
+      "candidates": [
+        {
+          "coordinates": [],
+          "distinct": 1,
+          "lanes": 1,
+          "score": 38211
+        },
+        {
+          "coordinates": [
+            45
+          ],
+          "distinct": 1,
+          "lanes": 2,
+          "score": 37076
+        },
+        {
+          "coordinates": [
+            45,
+            46
+          ],
+          "distinct": 1,
+          "lanes": 4,
+          "score": 35955
+        },
+        {
+          "coordinates": [
+            45,
+            46,
+            47
+          ],
+          "distinct": 1,
+          "lanes": 8,
+          "score": 34848
+        },
+        {
+          "coordinates": [
+            42
+          ],
+          "distinct": 2,
+          "lanes": 2,
+          "score": 69322
+        },
+        {
+          "coordinates": [
+            5,
+            42
+          ],
+          "distinct": 4,
+          "lanes": 4,
+          "score": 126900
+        },
+        {
+          "coordinates": [
+            5,
+            27,
+            42
+          ],
+          "distinct": 8,
+          "lanes": 8,
+          "score": 232144
+        }
+      ],
+      "external": 322110
+    },
+    {
+      "n": 55,
+      "clauses": 224,
+      "expected": "6368",
+      "chosen": {
+        "status": "exact",
+        "count": "6368",
+        "covered": 8,
+        "producer": 753391,
+        "verification": 1256298,
+        "planning": 45884,
+        "distinct": 1,
+        "lanes": 8,
+        "executed": 1,
+        "coordinates": [
+          53,
+          54,
+          55
+        ],
+        "bytes": 52163
+      },
+      "empty": {
+        "status": "exact",
+        "count": "6368",
+        "covered": 1,
+        "producer": 707661,
+        "verification": 1260152,
+        "planning": 0,
+        "distinct": 1,
+        "lanes": 1,
+        "executed": 1,
+        "coordinates": [],
+        "bytes": 51144
+      },
+      "fixed": {
+        "status": "UNKNOWN",
+        "count": null,
+        "covered": 7,
+        "producer": 825823,
+        "verification": 1200460,
+        "planning": 0,
+        "distinct": 8,
+        "lanes": 8,
+        "executed": 8,
+        "coordinates": [
+          5,
+          20,
+          28
+        ],
+        "bytes": 77434
+      },
+      "direct": {
+        "status": "exact",
+        "count": "6368",
+        "producer": 705745,
+        "verification": 629118
+      },
+      "candidates": [
+        {
+          "coordinates": [],
+          "distinct": 1,
+          "lanes": 1,
+          "score": 52635
+        },
+        {
+          "coordinates": [
+            53
+          ],
+          "distinct": 1,
+          "lanes": 2,
+          "score": 51300
+        },
+        {
+          "coordinates": [
+            53,
+            54
+          ],
+          "distinct": 1,
+          "lanes": 4,
+          "score": 49979
+        },
+        {
+          "coordinates": [
+            53,
+            54,
+            55
+          ],
+          "distinct": 1,
+          "lanes": 8,
+          "score": 48672
+        },
+        {
+          "coordinates": [
+            28
+          ],
+          "distinct": 2,
+          "lanes": 2,
+          "score": 97200
+        },
+        {
+          "coordinates": [
+            20,
+            28
+          ],
+          "distinct": 4,
+          "lanes": 4,
+          "score": 179988
+        },
+        {
+          "coordinates": [
+            5,
+            20,
+            28
+          ],
+          "distinct": 8,
+          "lanes": 8,
+          "score": 333840
+        }
+      ],
+      "external": 632462
+    }
+  ],
+  "ordinary": [
+    {
+      "n": 28,
+      "clauses": 119,
+      "expected": "60",
+      "chosen": {
+        "status": "exact",
+        "count": "60",
+        "covered": 1,
+        "producer": 73422,
+        "verification": 99160,
+        "planning": 14877,
+        "distinct": 1,
+        "lanes": 1,
+        "executed": 1,
+        "coordinates": [],
+        "bytes": 14561
+      },
+      "empty": {
+        "status": "exact",
+        "count": "60",
+        "covered": 1,
+        "producer": 58545,
+        "verification": 99160,
+        "planning": 0,
+        "distinct": 1,
+        "lanes": 1,
+        "executed": 1,
+        "coordinates": [],
+        "bytes": 14280
+      },
+      "fixed": {
+        "status": "exact",
+        "count": "60",
+        "covered": 8,
+        "producer": 79081,
+        "verification": 138266,
+        "planning": 0,
+        "distinct": 8,
+        "lanes": 8,
+        "executed": 8,
+        "coordinates": [
+          7,
+          18,
+          20
+        ],
+        "bytes": 36803
+      },
+      "direct": {
+        "status": "exact",
+        "count": "60",
+        "producer": 57539,
+        "verification": 49079
+      },
+      "candidates": [
+        {
+          "coordinates": [],
+          "distinct": 1,
+          "lanes": 1,
+          "score": 14000
+        },
+        {
+          "coordinates": [
+            20
+          ],
+          "distinct": 2,
+          "lanes": 2,
+          "score": 24111
+        },
+        {
+          "coordinates": [
+            7,
+            20
+          ],
+          "distinct": 4,
+          "lanes": 4,
+          "score": 41210
+        },
+        {
+          "coordinates": [
+            7,
+            18,
+            20
+          ],
+          "distinct": 8,
+          "lanes": 8,
+          "score": 70000
+        }
+      ],
+      "external": 50087
+    },
+    {
+      "n": 36,
+      "clauses": 153,
+      "expected": "1655",
+      "chosen": {
+        "status": "exact",
+        "count": "1655",
+        "covered": 1,
+        "producer": 236709,
+        "verification": 364242,
+        "planning": 19812,
+        "distinct": 1,
+        "lanes": 1,
+        "executed": 1,
+        "coordinates": [],
+        "bytes": 36345
+      },
+      "empty": {
+        "status": "exact",
+        "count": "1655",
+        "covered": 1,
+        "producer": 216897,
+        "verification": 364242,
+        "planning": 0,
+        "distinct": 1,
+        "lanes": 1,
+        "executed": 1,
+        "coordinates": [],
+        "bytes": 36067
+      },
+      "fixed": {
+        "status": "exact",
+        "count": "1655",
+        "covered": 8,
+        "producer": 259603,
+        "verification": 445698,
+        "planning": 0,
+        "distinct": 8,
+        "lanes": 8,
+        "executed": 8,
+        "coordinates": [
+          4,
+          7,
+          8
+        ],
+        "bytes": 66447
+      },
+      "direct": {
+        "status": "exact",
+        "count": "1655",
+        "producer": 215599,
+        "verification": 181472
+      },
+      "candidates": [
+        {
+          "coordinates": [],
+          "distinct": 1,
+          "lanes": 1,
+          "score": 23328
+        },
+        {
+          "coordinates": [
+            4
+          ],
+          "distinct": 2,
+          "lanes": 2,
+          "score": 41965
+        },
+        {
+          "coordinates": [
+            4,
+            8
+          ],
+          "distinct": 4,
+          "lanes": 4,
+          "score": 74936
+        },
+        {
+          "coordinates": [
+            4,
+            7,
+            8
+          ],
+          "distinct": 8,
+          "lanes": 8,
+          "score": 134574
+        }
+      ],
+      "external": 182772
+    },
+    {
+      "n": 44,
+      "clauses": 187,
+      "expected": "226",
+      "chosen": {
+        "status": "exact",
+        "count": "226",
+        "covered": 1,
+        "producer": 312749,
+        "verification": 501764,
+        "planning": 24474,
+        "distinct": 1,
+        "lanes": 1,
+        "executed": 1,
+        "coordinates": [],
+        "bytes": 29550
+      },
+      "empty": {
+        "status": "exact",
+        "count": "226",
+        "covered": 1,
+        "producer": 288275,
+        "verification": 501764,
+        "planning": 0,
+        "distinct": 1,
+        "lanes": 1,
+        "executed": 1,
+        "coordinates": [],
+        "bytes": 29268
+      },
+      "fixed": {
+        "status": "exact",
+        "count": "226",
+        "covered": 8,
+        "producer": 325375,
+        "verification": 581470,
+        "planning": 0,
+        "distinct": 8,
+        "lanes": 8,
+        "executed": 8,
+        "coordinates": [
+          1,
+          6,
+          34
+        ],
+        "bytes": 64821
+      },
+      "direct": {
+        "status": "exact",
+        "count": "226",
+        "producer": 286689,
+        "verification": 250089
+      },
+      "candidates": [
+        {
+          "coordinates": [],
+          "distinct": 1,
+          "lanes": 1,
+          "score": 34848
+        },
+        {
+          "coordinates": [
+            34
+          ],
+          "distinct": 2,
+          "lanes": 2,
+          "score": 63081
+        },
+        {
+          "coordinates": [
+            1,
+            34
+          ],
+          "distinct": 4,
+          "lanes": 4,
+          "score": 116256
+        },
+        {
+          "coordinates": [
+            1,
+            6,
+            34
+          ],
+          "distinct": 8,
+          "lanes": 8,
+          "score": 212380
+        }
+      ],
+      "external": 251677
+    },
+    {
+      "n": 52,
+      "clauses": 221,
+      "expected": "2",
+      "chosen": {
+        "status": "exact",
+        "count": "2",
+        "covered": 1,
+        "producer": 803088,
+        "verification": 1383990,
+        "planning": 29340,
+        "distinct": 1,
+        "lanes": 1,
+        "executed": 1,
+        "coordinates": [],
+        "bytes": 50767
+      },
+      "empty": {
+        "status": "exact",
+        "count": "2",
+        "covered": 1,
+        "producer": 773748,
+        "verification": 1383990,
+        "planning": 0,
+        "distinct": 1,
+        "lanes": 1,
+        "executed": 1,
+        "coordinates": [],
+        "bytes": 50482
+      },
+      "fixed": {
+        "status": "exact",
+        "count": "2",
+        "covered": 8,
+        "producer": 947095,
+        "verification": 1711430,
+        "planning": 0,
+        "distinct": 8,
+        "lanes": 8,
+        "executed": 8,
+        "coordinates": [
+          14,
+          32,
+          48
+        ],
+        "bytes": 97255
+      },
+      "direct": {
+        "status": "exact",
+        "count": "2",
+        "producer": 771874,
+        "verification": 691058
+      },
+      "candidates": [
+        {
+          "coordinates": [],
+          "distinct": 1,
+          "lanes": 1,
+          "score": 48672
+        },
+        {
+          "coordinates": [
+            14
+          ],
+          "distinct": 2,
+          "lanes": 2,
+          "score": 90525
+        },
+        {
+          "coordinates": [
+            14,
+            48
+          ],
+          "distinct": 4,
+          "lanes": 4,
+          "score": 168700
+        },
+        {
+          "coordinates": [
+            14,
+            32,
+            48
+          ],
+          "distinct": 8,
+          "lanes": 8,
+          "score": 313796
+        }
+      ],
+      "external": 692934
+    },
+    {
+      "n": 60,
+      "clauses": 255,
+      "expected": "0",
+      "chosen": {
+        "status": "exact",
+        "count": "0",
+        "covered": 1,
+        "producer": 940640,
+        "verification": 1623818,
+        "planning": 33910,
+        "distinct": 1,
+        "lanes": 1,
+        "executed": 1,
+        "coordinates": [],
+        "bytes": 50494
+      },
+      "empty": {
+        "status": "exact",
+        "count": "0",
+        "covered": 1,
+        "producer": 906730,
+        "verification": 1623818,
+        "planning": 0,
+        "distinct": 1,
+        "lanes": 1,
+        "executed": 1,
+        "coordinates": [],
+        "bytes": 50208
+      },
+      "fixed": {
+        "status": "exact",
+        "count": "0",
+        "covered": 8,
+        "producer": 1117146,
+        "verification": 2019220,
+        "planning": 0,
+        "distinct": 8,
+        "lanes": 8,
+        "executed": 8,
+        "coordinates": [
+          11,
+          49,
+          56
+        ],
+        "bytes": 101466
+      },
+      "direct": {
+        "status": "exact",
+        "count": "0",
+        "producer": 904568,
+        "verification": 810828
+      },
+      "candidates": [
+        {
+          "coordinates": [],
+          "distinct": 1,
+          "lanes": 1,
+          "score": 64800
+        },
+        {
+          "coordinates": [
+            49
+          ],
+          "distinct": 2,
+          "lanes": 2,
+          "score": 121127
+        },
+        {
+          "coordinates": [
+            49,
+            56
+          ],
+          "distinct": 4,
+          "lanes": 4,
+          "score": 226084
+        },
+        {
+          "coordinates": [
+            11,
+            49,
+            56
+          ],
+          "distinct": 8,
+          "lanes": 8,
+          "score": 424308
+        }
+      ],
+      "external": 812992
+    },
+    {
+      "n": 68,
+      "clauses": 289,
+      "expected": null,
+      "chosen": {
+        "status": "UNKNOWN",
+        "count": null,
+        "covered": 0,
+        "producer": 1199947,
+        "verification": 1225,
+        "planning": 38713,
+        "distinct": 1,
+        "lanes": 1,
+        "executed": 1,
+        "coordinates": [],
+        "bytes": 8183
+      },
+      "empty": {
+        "status": "UNKNOWN",
+        "count": null,
+        "covered": 0,
+        "producer": 1199998,
+        "verification": 1225,
+        "planning": 0,
+        "distinct": 1,
+        "lanes": 1,
+        "executed": 1,
+        "coordinates": [],
+        "bytes": 7897
+      },
+      "fixed": {
+        "status": "UNKNOWN",
+        "count": null,
+        "covered": 2,
+        "producer": 1187183,
+        "verification": 464078,
+        "planning": 0,
+        "distinct": 8,
+        "lanes": 8,
+        "executed": 8,
+        "coordinates": [
+          11,
+          14,
+          66
+        ],
+        "bytes": 32145
+      },
+      "direct": {
+        "status": "UNKNOWN",
+        "count": null,
+        "producer": 1199999,
+        "verification": 0
+      },
+      "candidates": [
+        {
+          "coordinates": [],
+          "distinct": 1,
+          "lanes": 1,
+          "score": 83232
+        },
+        {
+          "coordinates": [
+            11
+          ],
+          "distinct": 2,
+          "lanes": 2,
+          "score": 157182
+        },
+        {
+          "coordinates": [
+            11,
+            66
+          ],
+          "distinct": 4,
+          "lanes": 4,
+          "score": 297000
+        },
+        {
+          "coordinates": [
+            11,
+            14,
+            66
+          ],
+          "distinct": 8,
+          "lanes": 8,
+          "score": 560560
+        }
+      ],
+      "external": 1225
+    }
+  ]
+}

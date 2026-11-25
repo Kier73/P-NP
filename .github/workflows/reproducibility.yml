@@ -253,3 +253,7 @@ jobs:
         run: |
           node approaches/weighted-fiber-grounds/experiments/residual_exchange_campaign.js > "$RUNNER_TEMP/DGN-018.json"
           diff -u approaches/weighted-fiber-grounds/evidence/DGN-018.json "$RUNNER_TEMP/DGN-018.json"
+      - name: DGN-019 intention-formed frontier replay
+        run: |
+          node approaches/weighted-fiber-grounds/experiments/intention_partition_campaign.js > "$RUNNER_TEMP/DGN-019.json"
+          diff -u approaches/weighted-fiber-grounds/evidence/DGN-019.json "$RUNNER_TEMP/DGN-019.json"
