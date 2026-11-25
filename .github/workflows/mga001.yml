@@ -28,3 +28,8 @@ jobs:
         run: |
           node approaches/spectral-grounds/experiments/mga001_planar_prices.js > "$RUNNER_TEMP/mga001.json"
           diff --strip-trailing-cr -u approaches/spectral-grounds/evidence/MGA-001.json "$RUNNER_TEMP/mga001.json"
+      - name: Reproduce dual-certified cut repair
+        shell: bash
+        run: |
+          node approaches/spectral-grounds/experiments/mga001_cut_repair.js > "$RUNNER_TEMP/mga001-cut-repair.json"
+          diff --strip-trailing-cr -u approaches/spectral-grounds/evidence/MGA-001-B.json "$RUNNER_TEMP/mga001-cut-repair.json"
