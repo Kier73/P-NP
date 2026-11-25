@@ -137,6 +137,29 @@ Two constructed eight-city sources, under explicitly supplied and independently 
 node approaches/tsp-grounds/experiments/threshold_path_campaign.js
 ```
 
+## TSP-007 — Revision-bound moving-agent Ground
+
+[Mathematical contract](TSP-007.md) · [Processor](src/moving_agent_ground.js) · [Campaign](experiments/moving_agent_campaign.js) · [Evidence](evidence/TSP-007.json).
+
+A moving agent now commits its travelled prefix and retains an exact completion DAG indexed by current city and remaining cities. A trusted ordered cost delta identifies affected states directly; repair propagates only changed minimum values through the active future cone. Movement selects an existing child state. Revision-bound plans cannot be committed after an intervening observation or move. Invalid and work-exhausted updates leave the previous admitted state intact.
+
+```js
+const A=require('./approaches/tsp-grounds/src/moving_agent_ground.js');
+const agent=A.createAgent(source);
+const state=agent.status();
+const revision=agent.revise({
+  kind:'revision', parent:state.head, seq:state.revision+1,
+  changes:[[1,2,source.costs[1][2],42]]
+});
+if(revision.ok) console.log(agent.commit(agent.plan()));
+```
+
+On a deliberately disruptive fixed schedule of 12-city cost changes, actual travelled cost is **776** for the causal adaptive agent, versus **3,628** for a frozen initial route and **372** with full foresight. Each movement independently matches fresh exact completion optimization. A reactive environment targeting the agent's proposed edge instead makes the adaptive agent pay **781**, with a frozen-route evaluation of 511 on that realized schedule; this is a negative control, not a comparison of independently rerun feedback policies. The initial completion table is exponential and bounded to 16 cities. No live telemetry, authentication, wall-clock sensing latency, or unknown-future optimality is claimed.
+
+```sh
+node approaches/tsp-grounds/experiments/moving_agent_campaign.js
+```
+
 ## Contract
 
 The source is a complete undirected symmetric, nonnegative *safe integer* cost matrix, with depot 0. The solver does **not** assume metricity or Euclidean geometry. `solve(source,{maxWork,rounds,skipThreshold,forceDP})` returns `OPTIMAL` with a proof or `UNKNOWN` with a scoped reason. `verify(source,receipt,{maxWork})` replays the source, tour, all edge exclusions, and the final optimality proof. `denseReference(source)` supplies a complete-graph Held–Karp benchmark.
@@ -145,4 +168,4 @@ Three realization methods: `degree-two-ground`, `sparse-held-karp`, and `dense-h
 
 The input parser currently permits 3–128 cities and the demonstration DP implementation supports 3–19; source-certified degree-two structural proofs work on larger instances. These are engineering envelopes, not mathematical limits. Charged work counts selected operations, not elapsed seconds, full bit complexity, or a universal runtime bound.
 
-**Next task:** integrate authoritative revision streams with dependency-indexed guard checks and a committed visited/current-city state; derive a source-qualified completion Ground for a navigating agent in a changing city.
+**Next task:** form a source-priced layered completion Ground conditioned on a committed travelled prefix, combine it with sparse dependency certificates and authenticated revision transport, and evaluate action-dependent environmental feedback under common causal dynamics.
