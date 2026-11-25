@@ -1,0 +1,307 @@
+{
+  "study": "DGN-012",
+  "small": 72,
+  "tamperRejected": 5,
+  "budgetControls": 2,
+  "workCap": 600000,
+  "verificationCap": 1200000,
+  "rows": [
+    {
+      "vertices": 8,
+      "variables": 20,
+      "clauses": 64,
+      "odd": false,
+      "expected": "80",
+      "overlap": {
+        "status": "exact",
+        "count": "80",
+        "producer": 15999,
+        "verification": 9238,
+        "groups": 24,
+        "affine": 8,
+        "nonlinearHulls": 0,
+        "residualFactors": 24,
+        "overlapGroups": 8,
+        "free": 13,
+        "contradiction": false
+      },
+      "sameScope": {
+        "status": "exact",
+        "count": "80",
+        "producer": 8154,
+        "verification": 6594,
+        "groups": 24,
+        "affine": 0,
+        "nonlinearHulls": 0,
+        "residualFactors": 24,
+        "free": 20,
+        "contradiction": false
+      },
+      "dense": {
+        "status": "exact",
+        "count": "80",
+        "producer": 26830,
+        "verification": 19563
+      },
+      "affineProof": {
+        "status": "UNKNOWN",
+        "producer": 3779,
+        "verification": null
+      }
+    },
+    {
+      "vertices": 12,
+      "variables": 30,
+      "clauses": 96,
+      "odd": false,
+      "expected": "672",
+      "overlap": {
+        "status": "exact",
+        "count": "672",
+        "producer": 24011,
+        "verification": 13006,
+        "groups": 36,
+        "affine": 12,
+        "nonlinearHulls": 0,
+        "residualFactors": 36,
+        "overlapGroups": 12,
+        "free": 19,
+        "contradiction": false
+      },
+      "sameScope": {
+        "status": "exact",
+        "count": "672",
+        "producer": 14313,
+        "verification": 13318,
+        "groups": 36,
+        "affine": 0,
+        "nonlinearHulls": 0,
+        "residualFactors": 36,
+        "free": 30,
+        "contradiction": false
+      },
+      "dense": {
+        "status": "exact",
+        "count": "672",
+        "producer": 71005,
+        "verification": 54476
+      },
+      "affineProof": {
+        "status": "UNKNOWN",
+        "producer": 5659,
+        "verification": null
+      }
+    },
+    {
+      "vertices": 16,
+      "variables": 40,
+      "clauses": 128,
+      "odd": false,
+      "expected": "4608",
+      "overlap": {
+        "status": "exact",
+        "count": "4608",
+        "producer": 53127,
+        "verification": 50310,
+        "groups": 48,
+        "affine": 16,
+        "nonlinearHulls": 0,
+        "residualFactors": 48,
+        "overlapGroups": 16,
+        "free": 25,
+        "contradiction": false
+      },
+      "sameScope": {
+        "status": "exact",
+        "count": "4608",
+        "producer": 18728,
+        "verification": 16650,
+        "groups": 48,
+        "affine": 0,
+        "nonlinearHulls": 0,
+        "residualFactors": 48,
+        "free": 40,
+        "contradiction": false
+      },
+      "dense": {
+        "status": "exact",
+        "count": "4608",
+        "producer": 229461,
+        "verification": 181686
+      },
+      "affineProof": {
+        "status": "UNKNOWN",
+        "producer": 7556,
+        "verification": null
+      }
+    },
+    {
+      "vertices": 20,
+      "variables": 50,
+      "clauses": 160,
+      "odd": false,
+      "expected": "150016",
+      "overlap": {
+        "status": "exact",
+        "count": "150016",
+        "producer": 60777,
+        "verification": 51262,
+        "groups": 60,
+        "affine": 20,
+        "nonlinearHulls": 0,
+        "residualFactors": 60,
+        "overlapGroups": 20,
+        "free": 31,
+        "contradiction": false
+      },
+      "sameScope": {
+        "status": "exact",
+        "count": "150016",
+        "producer": 42547,
+        "verification": 56846,
+        "groups": 60,
+        "affine": 0,
+        "nonlinearHulls": 0,
+        "residualFactors": 60,
+        "free": 50,
+        "contradiction": false
+      },
+      "dense": {
+        "status": "UNKNOWN",
+        "count": null,
+        "producer": 600000,
+        "verification": 0
+      },
+      "affineProof": {
+        "status": "UNKNOWN",
+        "producer": 9437,
+        "verification": null
+      }
+    },
+    {
+      "vertices": 32,
+      "variables": 80,
+      "clauses": 256,
+      "odd": true,
+      "expected": "0",
+      "overlap": {
+        "status": "exact",
+        "count": "0",
+        "producer": 43897,
+        "verification": 12288,
+        "groups": 96,
+        "affine": 32,
+        "nonlinearHulls": 0,
+        "residualFactors": 96,
+        "overlapGroups": 32,
+        "free": null,
+        "contradiction": true
+      },
+      "sameScope": {
+        "status": "exact",
+        "count": "0",
+        "producer": 69255,
+        "verification": 91162,
+        "groups": 96,
+        "affine": 0,
+        "nonlinearHulls": 0,
+        "residualFactors": 96,
+        "free": 80,
+        "contradiction": false
+      },
+      "dense": {
+        "status": "UNKNOWN",
+        "count": null,
+        "producer": 599999,
+        "verification": 0
+      },
+      "affineProof": {
+        "status": "proved-unsat",
+        "producer": 14895,
+        "verification": null
+      }
+    },
+    {
+      "vertices": 64,
+      "variables": 160,
+      "clauses": 512,
+      "odd": true,
+      "expected": "0",
+      "overlap": {
+        "status": "exact",
+        "count": "0",
+        "producer": 87796,
+        "verification": 24576,
+        "groups": 192,
+        "affine": 64,
+        "nonlinearHulls": 0,
+        "residualFactors": 192,
+        "overlapGroups": 64,
+        "free": null,
+        "contradiction": true
+      },
+      "sameScope": {
+        "status": "UNKNOWN",
+        "count": null,
+        "producer": 298549,
+        "verification": 0,
+        "groups": 192,
+        "affine": 0,
+        "nonlinearHulls": 0,
+        "residualFactors": 192
+      },
+      "dense": {
+        "status": "UNKNOWN",
+        "count": null,
+        "producer": 600000,
+        "verification": 0
+      },
+      "affineProof": {
+        "status": "proved-unsat",
+        "producer": 29994,
+        "verification": null
+      }
+    },
+    {
+      "vertices": 128,
+      "variables": 320,
+      "clauses": 1024,
+      "odd": true,
+      "expected": "0",
+      "overlap": {
+        "status": "exact",
+        "count": "0",
+        "producer": 175587,
+        "verification": 49152,
+        "groups": 384,
+        "affine": 128,
+        "nonlinearHulls": 0,
+        "residualFactors": 384,
+        "overlapGroups": 128,
+        "free": null,
+        "contradiction": true
+      },
+      "sameScope": {
+        "status": "UNKNOWN",
+        "count": null,
+        "producer": 600000,
+        "verification": 0,
+        "groups": 384,
+        "affine": 0,
+        "nonlinearHulls": 0,
+        "residualFactors": 384
+      },
+      "dense": {
+        "status": "UNKNOWN",
+        "count": null,
+        "producer": 600000,
+        "verification": 0
+      },
+      "affineProof": {
+        "status": "proved-unsat",
+        "producer": 60199,
+        "verification": null
+      }
+    }
+  ]
+}
