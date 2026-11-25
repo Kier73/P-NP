@@ -85,6 +85,11 @@ function verify(g,proof,Q,{verification=12000000,telemetry=null,rowCap=128}={}){
  const a={work:0},ok=O.verifyBatch(g.sources[g.root],proof,events,{verification:T.left(),telemetry:a});T.tick(a.work);return ok;
  }catch{return false}finally{if(telemetry&&T)telemetry.work=T.work}
 }
-return {open,verify};
+function qualifyGraph(g,{verification=4000000}={}){
+ const T=meter(verification);
+ try{return {status:"exact",adjacency:graph(g,T),work:T.work}}
+ catch(e){if(["budget","graph","edge","projection","map"].includes(e.message))return {status:"UNKNOWN",reason:e.message,work:T.work};throw e}
+}
+return {open,verify,qualifyGraph};
 }
 module.exports=makeNetwork(require('./functional_transport.js'),require('./coordinate_transport.js').transport,require('./computation_observer.js'));

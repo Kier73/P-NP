@@ -1,0 +1,341 @@
+{
+  "study": "DGN-023",
+  "small": 48,
+  "observations": 384,
+  "tamperRejected": 5,
+  "controls": 6,
+  "workCap": 1200000,
+  "verificationCap": 4000000,
+  "rows": [
+    {
+      "pairs": 4,
+      "sourceN": 22,
+      "rootN": 8,
+      "expected": "20",
+      "theoreticalUnmergedRows": "81",
+      "formation": 1169,
+      "symbolic": {
+        "status": "exact",
+        "variables": 12,
+        "clauses": 23,
+        "kept": 4,
+        "dropped": 10,
+        "scale": "4",
+        "edgeVerification": 1330,
+        "producer": 1376,
+        "verification": 477,
+        "formation": 641,
+        "peak": 4,
+        "total": 4352,
+        "external": 3014,
+        "receiptBytes": 2211
+      },
+      "row": {
+        "status": "exact",
+        "reason": null,
+        "rows": 81,
+        "query": 31146,
+        "total": 35980
+      },
+      "direct": {
+        "status": "exact",
+        "producer": 6772,
+        "verification": 6040
+      }
+    },
+    {
+      "pairs": 6,
+      "sourceN": 32,
+      "rootN": 12,
+      "expected": "28",
+      "theoreticalUnmergedRows": "729",
+      "formation": 1753,
+      "symbolic": {
+        "status": "exact",
+        "variables": 18,
+        "clauses": 35,
+        "kept": 6,
+        "dropped": 14,
+        "scale": "4",
+        "edgeVerification": 2142,
+        "producer": 2122,
+        "verification": 731,
+        "formation": 967,
+        "peak": 4,
+        "total": 6748,
+        "external": 5064,
+        "receiptBytes": 3100
+      },
+      "row": {
+        "status": "UNKNOWN",
+        "reason": "row-cap",
+        "rows": null,
+        "query": 6444,
+        "total": 16585
+      },
+      "direct": {
+        "status": "exact",
+        "producer": 17237,
+        "verification": 15665
+      }
+    },
+    {
+      "pairs": 8,
+      "sourceN": 42,
+      "rootN": 16,
+      "expected": "36",
+      "theoreticalUnmergedRows": "6561",
+      "formation": 2337,
+      "symbolic": {
+        "status": "exact",
+        "variables": 24,
+        "clauses": 47,
+        "kept": 8,
+        "dropped": 18,
+        "scale": "4",
+        "edgeVerification": 3050,
+        "producer": 2884,
+        "verification": 985,
+        "formation": 1293,
+        "peak": 4,
+        "total": 9256,
+        "external": 7458,
+        "receiptBytes": 3997
+      },
+      "row": {
+        "status": "UNKNOWN",
+        "reason": "row-cap",
+        "rows": null,
+        "query": 6852,
+        "total": 24446
+      },
+      "direct": {
+        "status": "exact",
+        "producer": 33703,
+        "verification": 30971
+      }
+    },
+    {
+      "pairs": 12,
+      "sourceN": 62,
+      "rootN": 24,
+      "expected": "52",
+      "theoreticalUnmergedRows": "531441",
+      "formation": 3505,
+      "symbolic": {
+        "status": "exact",
+        "variables": 36,
+        "clauses": 71,
+        "kept": 12,
+        "dropped": 26,
+        "scale": "4",
+        "edgeVerification": 5154,
+        "producer": 4456,
+        "verification": 1493,
+        "formation": 1945,
+        "peak": 4,
+        "total": 14608,
+        "external": 13278,
+        "receiptBytes": 5808
+      },
+      "row": {
+        "status": "UNKNOWN",
+        "reason": "row-cap",
+        "rows": null,
+        "query": 7668,
+        "total": 46518
+      },
+      "direct": {
+        "status": "exact",
+        "producer": 92475,
+        "verification": 86463
+      }
+    },
+    {
+      "pairs": 20,
+      "sourceN": 102,
+      "rootN": 40,
+      "expected": "84",
+      "theoreticalUnmergedRows": "3486784401",
+      "formation": 5841,
+      "symbolic": {
+        "status": "exact",
+        "variables": 60,
+        "clauses": 119,
+        "kept": 20,
+        "dropped": 42,
+        "scale": "4",
+        "edgeVerification": 10514,
+        "producer": 7792,
+        "verification": 2509,
+        "formation": 3249,
+        "peak": 4,
+        "total": 26656,
+        "external": 29046,
+        "receiptBytes": 9480
+      },
+      "row": {
+        "status": "UNKNOWN",
+        "reason": "row-cap",
+        "rows": null,
+        "query": 9300,
+        "total": 116006
+      },
+      "direct": {
+        "status": "exact",
+        "producer": 368880,
+        "verification": 352468
+      }
+    },
+    {
+      "pairs": 32,
+      "sourceN": 162,
+      "rootN": 64,
+      "expected": "132",
+      "theoreticalUnmergedRows": "1853020188851841",
+      "formation": 9345,
+      "symbolic": {
+        "status": "exact",
+        "variables": 96,
+        "clauses": 191,
+        "kept": 32,
+        "dropped": 66,
+        "scale": "4",
+        "edgeVerification": 21434,
+        "producer": 13276,
+        "verification": 4033,
+        "formation": 5205,
+        "peak": 4,
+        "total": 48088,
+        "external": 63018,
+        "receiptBytes": 15134
+      },
+      "row": {
+        "status": "UNKNOWN",
+        "reason": "row-cap",
+        "rows": null,
+        "query": 11748,
+        "total": 283598
+      },
+      "direct": {
+        "status": "exact",
+        "producer": 803510,
+        "verification": 761898
+      }
+    },
+    {
+      "pairs": 48,
+      "sourceN": 242,
+      "rootN": 96,
+      "expected": "196",
+      "theoreticalUnmergedRows": "79766443076872509863361",
+      "formation": 14017,
+      "symbolic": {
+        "status": "exact",
+        "variables": 144,
+        "clauses": 287,
+        "kept": 48,
+        "dropped": 98,
+        "scale": "4",
+        "edgeVerification": 41370,
+        "producer": 21484,
+        "verification": 6065,
+        "formation": 7813,
+        "peak": 4,
+        "total": 82936,
+        "external": 127578,
+        "receiptBytes": 23342
+      },
+      "row": {
+        "status": "UNKNOWN",
+        "reason": "row-cap",
+        "rows": null,
+        "query": 15012,
+        "total": 625326
+      },
+      "direct": {
+        "status": "UNKNOWN",
+        "producer": 1199998,
+        "verification": 0
+      }
+    }
+  ],
+  "random": [
+    {
+      "n": 20,
+      "formation": 1159,
+      "edgeVerification": 31170,
+      "symbolic": {
+        "status": "UNKNOWN",
+        "reason": "budget",
+        "count": null,
+        "producer": 1199985,
+        "verification": 0,
+        "formation": 4787
+      },
+      "direct": {
+        "status": "exact",
+        "count": "0",
+        "producer": 29436,
+        "verification": 24912
+      }
+    },
+    {
+      "n": 28,
+      "formation": 1397,
+      "edgeVerification": 59610,
+      "symbolic": {
+        "status": "UNKNOWN",
+        "reason": "budget",
+        "count": null,
+        "producer": 1199987,
+        "verification": 0,
+        "formation": 6451
+      },
+      "direct": {
+        "status": "exact",
+        "count": "49",
+        "producer": 67783,
+        "verification": 58934
+      }
+    },
+    {
+      "n": 36,
+      "formation": 1635,
+      "edgeVerification": 97298,
+      "symbolic": {
+        "status": "UNKNOWN",
+        "reason": "budget",
+        "count": null,
+        "producer": 1199989,
+        "verification": 0,
+        "formation": 8115
+      },
+      "direct": {
+        "status": "exact",
+        "count": "0",
+        "producer": 115945,
+        "verification": 103941
+      }
+    },
+    {
+      "n": 44,
+      "formation": 1873,
+      "edgeVerification": 144234,
+      "symbolic": {
+        "status": "UNKNOWN",
+        "reason": "width",
+        "count": null,
+        "producer": 984410,
+        "verification": 0,
+        "formation": 9779
+      },
+      "direct": {
+        "status": "exact",
+        "count": "5",
+        "producer": 226080,
+        "verification": 202988
+      }
+    }
+  ]
+}
