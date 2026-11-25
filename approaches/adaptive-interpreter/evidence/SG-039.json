@@ -1,0 +1,141 @@
+{
+  "schema": "sg-039",
+  "controls": [
+    {
+      "variant": "positive",
+      "status": "SAT",
+      "originalVariables": 74,
+      "clauses": 138,
+      "oldStatus": "UNKNOWN",
+      "oldWork": 51221,
+      "backdoorLower": 10,
+      "quotientVariables": 73,
+      "certifiedRelations": 1,
+      "affineConflict": false,
+      "inspectedPivots": 1,
+      "largestComponent": 6,
+      "branchSummary": [
+        {
+          "value": 0,
+          "status": "SAT",
+          "checkedFactors": 12
+        }
+      ],
+      "totalWork": 36516,
+      "symbolicWork": 7721,
+      "consumerReplay": 6107
+    },
+    {
+      "variant": "negative",
+      "status": "UNSAT",
+      "originalVariables": 79,
+      "clauses": 152,
+      "oldStatus": "UNKNOWN",
+      "oldWork": 56937,
+      "backdoorLower": 10,
+      "quotientVariables": 76,
+      "certifiedRelations": 3,
+      "affineConflict": false,
+      "inspectedPivots": 1,
+      "largestComponent": 6,
+      "branchSummary": [
+        {
+          "value": 0,
+          "status": "UNSAT",
+          "checkedFactors": 1
+        },
+        {
+          "value": 1,
+          "status": "UNSAT",
+          "checkedFactors": 1
+        }
+      ],
+      "totalWork": 39055,
+      "symbolicWork": 6830,
+      "consumerReplay": 6396
+    },
+    {
+      "variant": "conflict",
+      "status": "UNSAT",
+      "originalVariables": 75,
+      "clauses": 142,
+      "oldStatus": "UNKNOWN",
+      "oldWork": 52349,
+      "backdoorLower": 10,
+      "quotientVariables": null,
+      "certifiedRelations": 2,
+      "affineConflict": true,
+      "inspectedPivots": 0,
+      "largestComponent": null,
+      "branchSummary": [],
+      "totalWork": 30501,
+      "symbolicWork": 1118,
+      "consumerReplay": 1934
+    }
+  ],
+  "forgeries": {
+    "gate": 3,
+    "formation": 3,
+    "plan": 2,
+    "factor": 2,
+    "witness": 1,
+    "negative": 1,
+    "conflict": 1
+  },
+  "differential": {
+    "sources": 90,
+    "sourceModels": 543,
+    "quotientModels": 543,
+    "unions": 61,
+    "conflicting": 0,
+    "assignmentChecks": 2912
+  },
+  "dense": [
+    {
+      "source": "192/0",
+      "originalVariables": 192,
+      "certifiedRelations": 0,
+      "status": "UNKNOWN",
+      "reason": "no-affine-ground",
+      "sharedWork": 490266,
+      "symbolicWork": 7482,
+      "consumerReplay": 7482,
+      "verifiedRefusal": true
+    },
+    {
+      "source": "192/1",
+      "originalVariables": 192,
+      "certifiedRelations": 0,
+      "status": "UNKNOWN",
+      "reason": "no-affine-ground",
+      "sharedWork": 487604,
+      "symbolicWork": 7497,
+      "consumerReplay": 7497,
+      "verifiedRefusal": true
+    },
+    {
+      "source": "384/0",
+      "originalVariables": 384,
+      "certifiedRelations": 0,
+      "status": "UNKNOWN",
+      "reason": "no-affine-ground",
+      "sharedWork": 875082,
+      "symbolicWork": 14657,
+      "consumerReplay": 14657,
+      "verifiedRefusal": true
+    },
+    {
+      "source": "384/1",
+      "originalVariables": 384,
+      "certifiedRelations": 0,
+      "status": "UNKNOWN",
+      "reason": "no-affine-ground",
+      "sharedWork": 890044,
+      "symbolicWork": 14672,
+      "consumerReplay": 14672,
+      "verifiedRefusal": true
+    }
+  ],
+  "zeroWork": "UNKNOWN",
+  "invalidPolicy": "rejected"
+}

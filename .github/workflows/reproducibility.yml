@@ -226,6 +226,11 @@ jobs:
           node approaches/adaptive-interpreter/experiments/conditional_product_campaign.js > "$RUNNER_TEMP/SG-038.json"
           diff -u approaches/adaptive-interpreter/evidence/SG-038.json "$RUNNER_TEMP/SG-038.json"
           node -e 'const I=require("./approaches/adaptive-interpreter/src");if(typeof I.conditionalProductGround.partition!=="function")throw Error("conditional-product export");'
+      - name: SG-039 certified affine quotient and symbolic separator replay
+        run: |
+          node approaches/adaptive-interpreter/experiments/symbolic_separator_campaign.js > "$RUNNER_TEMP/SG-039.json"
+          diff -u approaches/adaptive-interpreter/evidence/SG-039.json "$RUNNER_TEMP/SG-039.json"
+          node -e 'const I=require("./approaches/adaptive-interpreter/src");if(typeof I.symbolicSeparatorGround.form!=="function")throw Error("symbolic export");'
       - name: Preserve title-only root README
         run: |
           printf '# P vs NP in the Virtual Layer\n' > "$RUNNER_TEMP/expected-readme"
