@@ -137,6 +137,11 @@ jobs:
           node approaches/adaptive-interpreter/experiments/separator_campaign.js > "$RUNNER_TEMP/SG-022.json"
           diff -u approaches/adaptive-interpreter/evidence/SG-022.json "$RUNNER_TEMP/SG-022.json"
           node -e 'const I=require("./approaches/adaptive-interpreter/src");const s={kind:"cnf",n:2,clauses:[[1,2]]};const p=I.separatorGround.plan(s,[1]);const c=I.separatorCount.prepare(s,p);if(c.count!=="3"||!I.separatorCount.verify(s,c))throw Error("count");'
+      - name: SG-023 hierarchical weighted Grounds and conflict certificates
+        run: |
+          node approaches/adaptive-interpreter/experiments/hierarchy_campaign.js > "$RUNNER_TEMP/SG-023.json"
+          diff -u approaches/adaptive-interpreter/evidence/SG-023.json "$RUNNER_TEMP/SG-023.json"
+          node -e 'const I=require("./approaches/adaptive-interpreter/src");const s={kind:"cnf",n:3,clauses:[[1,2],[2,3]]};const p=I.hierarchicalCount.plan(s);const h=I.hierarchicalCount.admit(s,p);const q=h.query([-1]);const w=h.unrank("0");if(q.count!=="2"||!I.hierarchicalCount.verifyRank(s,p,q,w))throw Error("rank");const d=I.conflictGround.solve(s);if(d.decision!=="SAT"||!I.conflictGround.verify(s,d))throw Error("conflict");'
       - name: Preserve title-only root README
         run: |
           printf '# P vs NP in the Virtual Layer\n' > "$RUNNER_TEMP/expected-readme"
