@@ -9,6 +9,7 @@
     {
       "index": 0,
       "n": 24,
+      "expanded": null,
       "planted": false,
       "decision": "SAT",
       "baseline": {
@@ -53,6 +54,7 @@
     {
       "index": 1,
       "n": 24,
+      "expanded": null,
       "planted": false,
       "decision": "UNSAT",
       "baseline": {
@@ -97,6 +99,7 @@
     {
       "index": 2,
       "n": 24,
+      "expanded": null,
       "planted": true,
       "decision": "SAT",
       "baseline": {
@@ -141,6 +144,7 @@
     {
       "index": 3,
       "n": 24,
+      "expanded": null,
       "planted": true,
       "decision": "SAT",
       "baseline": {
@@ -185,6 +189,7 @@
     {
       "index": 4,
       "n": 48,
+      "expanded": null,
       "planted": false,
       "decision": "SAT",
       "baseline": {
@@ -229,6 +234,7 @@
     {
       "index": 5,
       "n": 48,
+      "expanded": null,
       "planted": false,
       "decision": "SAT",
       "baseline": {
@@ -273,6 +279,7 @@
     {
       "index": 6,
       "n": 48,
+      "expanded": null,
       "planted": true,
       "decision": "SAT",
       "baseline": {
@@ -317,6 +324,7 @@
     {
       "index": 7,
       "n": 48,
+      "expanded": null,
       "planted": true,
       "decision": "SAT",
       "baseline": {
@@ -361,6 +369,7 @@
     {
       "index": 8,
       "n": 96,
+      "expanded": null,
       "planted": false,
       "decision": "SAT",
       "baseline": {
@@ -9025,6 +9034,7 @@
     {
       "index": 9,
       "n": 96,
+      "expanded": null,
       "planted": false,
       "decision": "UNSAT",
       "baseline": {
@@ -12578,6 +12588,18 @@
     {
       "index": 10,
       "n": 96,
+      "expanded": {
+        "status": "UNKNOWN",
+        "reason": "work",
+        "metrics": {
+          "work": 5000000,
+          "nodes": 2996,
+          "hits": 0,
+          "branches": 121,
+          "splits": 0,
+          "units": 2749
+        }
+      },
       "planted": true,
       "decision": "SAT",
       "baseline": {
@@ -12622,6 +12644,18 @@
     {
       "index": 11,
       "n": 96,
+      "expanded": {
+        "status": "UNKNOWN",
+        "reason": "work",
+        "metrics": {
+          "work": 4999997,
+          "nodes": 3008,
+          "hits": 12,
+          "branches": 116,
+          "splits": 4,
+          "units": 2740
+        }
+      },
       "planted": true,
       "decision": "SAT",
       "baseline": {
