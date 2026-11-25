@@ -98,17 +98,36 @@ function test(s,T,O,{ledger=null,work=5000000,verification=20000000}={}){
 function verifyTest(s,r,verification=20000000,audit={}){
  let used=0;try{if(!limit(verification)||!valid(s)||r?.source!==bind(s)||!coords(s,r.outputs)||!r.outputs.length)return false;const a={work:0},S=effective(s,r.ledger,verification,a);used=a.work;if(!S)return false;const b={work:0},ok=checkQuery(S,r.outputs,r,verification-used,b);used+=b.work;return ok;}catch{return false;}finally{audit.work=used;}
 }
+
+ function contraction(S,T,work,proof=null){
+  if(!limit(work))return null;
+  let used=0;const A=new Map(),steps=[],keep=new Set(T);
+  const tick=n=>{if(used+n>work)throw Error("work");used+=n;};
+  function residual(c){tick(c.length+1);const D=new Set();for(const l of c){if(A.get(Math.abs(l))===Number(l>0)||c.includes(-l))return null;if(!A.has(Math.abs(l)))D.add(l);}return [...D];}
+  function put(l,i){if(!Number.isInteger(l)||!l||Math.abs(l)>S.n||keep.has(Math.abs(l))||A.has(Math.abs(l))||!Number.isInteger(i)||i<0||i>=S.clauses.length)return false;const c=residual(S.clauses[i]);if(c===null||c.length!==1||c[0]!==l)return false;A.set(Math.abs(l),Number(l>0));steps.push({l,clause:i});return true;}
+  try{
+   if(proof!==null){if(!Array.isArray(proof)||proof.length>S.n)return null;for(const q of proof)if(!q||!put(q.l,q.clause))return null;}
+   else{while(true){let picked=null;for(let i=0;i<S.clauses.length;i++){const c=residual(S.clauses[i]);if(c?.length===1&&!keep.has(Math.abs(c[0]))){picked={l:c[0],clause:i};break;}}if(!picked)break;if(!put(picked.l,picked.clause))return null;}}
+   const remaining=all(S).filter(v=>!A.has(v)),map=new Map(remaining.map((v,i)=>[v,i+1])),clauses=[];
+   for(const c of S.clauses){const d=residual(c);if(d!==null)clauses.push(d.map(l=>Math.sign(l)*map.get(Math.abs(l))));}
+   if(!remaining.length)clauses.push([-1]);
+   return {steps,remaining,interface:T.map(v=>map.get(v)),source:{kind:"cnf",n:Math.max(1,remaining.length),clauses},work:used};
+  }catch{return null;}
+ }
+
 // A proven key plus exact existential projection is a bijective Ground.
 // Unlike ordinary projection it preserves multiplicity.
-function compile(s,key,{projectionWork=5000000,coverWork=5000000,verification=20000000,width=8}={}){
+function compile(s,key,{projectionWork=5000000,coverWork=5000000,verification=20000000,width=8,unitContract=false,contractionWork=5000000}={}){
  if(!valid(s)||key?.status!=="determined"||!coords(s,key.inputs)||!same(key.outputs,all(s).filter(v=>!key.inputs.includes(v)))||!verifyTest(s,key,verification))return {status:"UNKNOWN",reason:"key-refused"};
  const a={work:0},S=effective(s,key.ledger,verification,a);if(!S)return {status:"UNKNOWN",reason:"ledger-refused"};
- const projection=P.prepare(S,key.inputs,{width,work:projectionWork,verification,policy:"growth"});
+ const reduced=unitContract?contraction(S,key.inputs,contractionWork):null;
+ if(unitContract&&!reduced)return {status:"UNKNOWN",reason:"contraction-refused"};
+ const projection=P.prepare(reduced?.source??S,reduced?.interface??key.inputs,{width,work:projectionWork,verification,policy:"growth"});
  if(projection.status!=="exact")return {status:"UNKNOWN",reason:projection.reason??"projection-refused",projectionMetrics:projection.metrics};
  const residual=key.inputs.length?projection.projection:{kind:"cnf",n:1,clauses:[...projection.projection.clauses,[-1]]};
  const cover=G.discover(residual,{work:coverWork,verification});
  if(!cover.geometry)return {status:"UNKNOWN",reason:"cover-refused",projectionMetrics:projection.metrics};
- const {status,count,lower,upper}=cover.geometry,r={source:bind(s),key,projection,residual,cover,status,count,lower,upper};
+ const {status,count,lower,upper}=cover.geometry,r={source:bind(s),key,...(reduced?{contraction:reduced}:{}),projection,residual,cover,status,count,lower,upper};
  const audit={};if(!verifyChart(s,r,verification,audit))return {status:"UNKNOWN",reason:"verification-refused",verificationWork:audit.work};
  return {...r,verificationWork:audit.work};
 }
@@ -118,7 +137,13 @@ function verifyChart(s,r,verification=20000000,audit={}){
   const a={work:0};if(!verifyTest(s,r.key,verification,a))return false;used+=a.work;
   // Ledger was already independently checked by verifyTest.
   const S=r.key.ledger===null?s:{kind:"cnf",n:s.n,clauses:[...s.clauses,...r.key.ledger.clauses.filter(c=>c.length<=12)]};
-  const b={work:0};if(!same(r.projection.interface,r.key.inputs)||!P.verify(S,r.projection,verification-used,b))return false;used+=b.work;
+  let reduced=null;
+  if(r.contraction!==undefined){
+   reduced=contraction(S,r.key.inputs,verification-used,r.contraction.steps);
+   if(!reduced||!same(reduced.steps,r.contraction.steps)||!same(reduced.remaining,r.contraction.remaining)||!same(reduced.interface,r.contraction.interface)||!same(reduced.source,r.contraction.source))return false;
+   used+=reduced.work;
+  }
+  const b={work:0};if(!same(r.projection.interface,reduced?.interface??r.key.inputs)||!P.verify(reduced?.source??S,r.projection,verification-used,b))return false;used+=b.work;
   const residual=r.key.inputs.length?r.projection.projection:{kind:"cnf",n:1,clauses:[...r.projection.projection.clauses,[-1]]};
   const c={work:0};if(!same(residual,r.residual)||!G.verify(residual,r.cover,{verification:verification-used},c))return false;used+=c.work;
   const g=r.cover.geometry;return r.status===g.status&&r.count===g.count&&r.lower===g.lower&&r.upper===g.upper;
@@ -126,7 +151,7 @@ function verifyChart(s,r,verification=20000000,audit={}){
 }
 function admit(s,r,verification=20000000){
  const S=copy(s),R=copy(r),a={};if(R.status!=="exact"||!verifyChart(S,R,verification,a))return {status:"UNKNOWN",reason:"exact-chart-required",verificationWork:a.work};
- const E=R.key.ledger===null?S:{kind:"cnf",n:S.n,clauses:[...S.clauses,...R.key.ledger.clauses.filter(c=>c.length<=12)]},h=P.admit(E,R.projection,verification);
+ const E=R.key.ledger===null?S:{kind:"cnf",n:S.n,clauses:[...S.clauses,...R.key.ledger.clauses.filter(c=>c.length<=12)]},h=P.admit(R.contraction?.source??E,R.projection,verification);
  if(h.status!=="admitted")return h;
  let count=0n,segments=[];const n=R.residual.n;
  for(const cube of R.cover.geometry.cubes){const fixed=new Map(cube.map(l=>[Math.abs(l),Number(l>0)])),V=Array.from({length:n},(_,i)=>i+1).filter(v=>!fixed.has(v)),size=1n<<BigInt(V.length);segments.push({fixed,V,start:count,end:count+size});count+=size;}
@@ -134,7 +159,10 @@ function admit(s,r,verification=20000000){
   if(typeof k!=="string"||!/^(0|[1-9][0-9]*)$/.test(k)||k.length>1234||BigInt(k)>=count)return null;
   const t=BigInt(k),q=segments.find(q=>t>=q.start&&t<q.end),b=Array(n).fill(0);let j=t-q.start;
   for(const [v,x] of q.fixed)b[v-1]=x;for(const v of q.V){b[v-1]=Number(j&1n);j>>=1n;}
-  const w=h.observe(R.key.inputs.length?b:[],options);return w.status==="possible"&&holds(S,w.witness)?w.witness:null;
+  const w=h.observe(R.key.inputs.length?b:[],options);if(w.status!=="possible")return null;
+  let original=w.witness;
+  if(R.contraction){original=Array(S.n).fill(null);R.contraction.remaining.forEach((v,i)=>original[v-1]=w.witness[i]);for(const q of R.contraction.steps)original[Math.abs(q.l)-1]=Number(q.l>0);}
+  return holds(S,original)?original:null;
  }
  function rank(w){if(!holds(S,w))return null;const b=R.key.inputs.length?R.key.inputs.map(v=>w[v-1]):[0],q=segments.find(q=>[...q.fixed].every(([v,x])=>b[v-1]===x));if(!q)return null;let k=q.start;for(let j=0;j<q.V.length;j++)if(b[q.V[j]-1])k+=1n<<BigInt(j);return String(k);}
  return {status:"admitted",count:String(count),rank,unrank,verificationWork:a.work+h.verificationWork};
