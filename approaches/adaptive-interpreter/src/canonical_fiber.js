@@ -20,8 +20,8 @@ function ordering(s,policy,M){
 // Nodes have two distinct children, each strictly later in that order.
 function run(s,{policy="min-degree",work=contract(s)}={}){
  if(!valid(s)||!["forward","occurrence","min-degree"].includes(policy)||!Number.isSafeInteger(work)||work<0||work>contract(s))throw Error("contract");
- const M=meter(work),N=[null,null],S=[0n,0n],K=new Map(),cache=new Map(),stages=[];let order=[],initial=[],active=new Set(),peak=0,mergeCalls=0,hits=0,allocated=0,peakFactorCount=0;
- const metrics=()=>({work:M.work,nodes:N.length,stages:stages.length,peakFactorCount,peakJoinedNodes:peak,mergeCalls,hits,allocated,contract:contract(s)});
+ const M=meter(work),N=[null,null],S=[0n,0n],K=new Map(),cache=new Map(),stages=[];let order=[],initial=[],active=new Set(),peak=0,mergeCalls=0,hits=0,allocated=0,peakFactorCount=0,stageStats=[];
+ const metrics=()=>({work:M.work,nodes:N.length,stages:stages.length,peakFactorCount,peakJoinedNodes:peak,mergeCalls,hits,allocated,contract:contract(s),lastCompleted:stageStats.at(-1)??null});
  try{
   order=ordering(s,policy,M);const rank=new Map(order.map((v,i)=>[v,i]));
   function mk(v,lo,hi){M.tick();if(lo===hi)return lo;const k=v+":"+lo+":"+hi;if(K.has(k))return K.get(k);const i=N.length;N.push({v,lo,hi});S.push(bit(v)|S[lo]|S[hi]);K.set(k,i);allocated++;return i;}
@@ -47,12 +47,12 @@ function run(s,{policy="min-degree",work=contract(s)}={}){
    bucket.sort((a,b)=>{M.tick();return a-b});
    for(const i of bucket)active.delete(i);
    let A=bucket.slice();while(A.length>1){let B=[];for(let i=0;i<A.length;i+=2)B.push(i+1===A.length?A[i]:apply("and",A[i],A[i+1]));A=B;}
-   const joined=A[0];peak=Math.max(peak,size(joined));
+   const joined=A[0],joinedNodes=size(joined);peak=Math.max(peak,joinedNodes);
    // All earlier coordinates are already abstracted. If v is still in
    // the support, it must be the first decision node.
    if(S[joined]&bit(v)&&N[joined]?.v!==v)throw Error("order");
    const after=N[joined]?.v===v?apply("or",N[joined].lo,N[joined].hi):joined;
-   stages.push({v,bucket,joined,after});absorb(after);
+   const afterNodes=after<2?0:size(after);stages.push({v,bucket,joined,after});absorb(after);stageStats.push({v,bucket:bucket.length,joinedNodes,afterNodes,allocated:N.length-2,work:M.work});
   }
   if(active.size&&!active.has(0))throw Error("residual");
   const status=active.has(0)?"UNSAT":"SAT";let witness=null;
@@ -60,7 +60,7 @@ function run(s,{policy="min-degree",work=contract(s)}={}){
    for(let i=stages.length-1;i>=0;i--){const q=stages[i];if(!ev(q.joined))witness[q.v-1]=1;}
    for(const c of s.clauses)M.tick(c.length+1);if(!holds(s,witness))throw Error("witness");
   }
-  const r={source:bind(s),status,policy,order,nodes:N,initial,stages,witness,metrics:metrics()},a={};
+  const r={source:bind(s),status,policy,order,nodes:N,initial,stages,stageStats,witness,metrics:metrics()},a={};
   if(!verify(s,r,work-M.work,a))return {status:"UNKNOWN",reason:"verification-cap",metrics:{...metrics(),verificationWork:a.work}};
   return {...r,metrics:{...metrics(),verificationWork:a.work,total:M.work+a.work}};
  }catch(e){if(e.message==="work"||e instanceof RangeError)return {status:"UNKNOWN",reason:e instanceof RangeError?"stack-cap":"work",metrics:metrics()};throw e;}
