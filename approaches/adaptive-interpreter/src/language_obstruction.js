@@ -71,8 +71,8 @@ function verify(s,r,work=P.cap(s),audit={}){
  return true;
  }catch{return false;}finally{audit.work=M.work;}
 }
-function run(s,{work=P.cap(s),maxBackdoor=Math.min(12,Math.floor(Math.log2(P.length(s)))),mode="learn"}={}){
- if(!valid(s)||!Number.isSafeInteger(work)||work<0||work>P.cap(s)||!Number.isInteger(maxBackdoor)||maxBackdoor<0||maxBackdoor>20||!["learn","packing"].includes(mode))throw Error("options");
+function run(s,{work=P.cap(s),maxBackdoor=Math.min(12,Math.floor(Math.log2(P.length(s)))),mode="learn",stopAfter=s.n}={}){
+ if(!valid(s)||!Number.isSafeInteger(work)||work<0||work>P.cap(s)||!Number.isInteger(maxBackdoor)||maxBackdoor<0||maxBackdoor>20||!["learn","packing"].includes(mode)||!Number.isInteger(stopAfter)||stopAfter<1||stopAfter>s.n)throw Error("options");
  const M=meter(work),removed=new Set(),cores=[],steps=[];let analyses=0,fibers=0;const source=bind(s),metrics=()=>({work:M.work,analyses,fibers,steps});
  function finish(r){const a={};if(!verify(s,r,work-M.work,a))return {status:"UNKNOWN",reason:"verification-cap",metrics:{...metrics(),verification:a.work,total:M.work+a.work}};return {...r,metrics:{...metrics(),verification:a.work,total:M.work+a.work}};}
  try{const C=normalize(s,M),degree=new Int32Array(s.n+1);for(const {c} of C)for(const l of c){M.tick();degree[Math.abs(l)]++;}
@@ -83,7 +83,7 @@ function run(s,{work=P.cap(s),maxBackdoor=Math.min(12,Math.floor(Math.log2(P.len
   for(let mask=0;mask<2**backdoor.length;mask++){M.tick();const f=fiber(s,C,backdoor,a.signs,mask,M);fibers++;if(f.kind==="witness")return finish({source,status:"SAT",method:"horn-backdoor",witness:f.witness,backdoor,signs:a.signs,obstructions:cores});rows.push(f);}
   return finish({source,status:"UNSAT",method:"horn-backdoor",backdoor,signs:a.signs,fibers:rows,obstructions:cores});
  }
- if(mode==="packing"){cores.push(a);for(const v of a.support)removed.add(v);steps.push({support:a.support});continue;}
+ if(mode==="packing"){cores.push(a);for(const v of a.support)removed.add(v);steps.push({support:a.support});if(cores.length>=stopAfter)return finish({source,status:"OBSTRUCTION",cores,lower:cores.length});continue;}
  // Core is an exact necessary condition on a deletion backdoor:
  // it must hit at least one variable on the two contradictory paths.
  if(removed.size===maxBackdoor)return {status:"UNKNOWN",reason:"backdoor-cap",obstructions:[...cores,a],backdoor:[...removed],metrics:{...metrics(),total:M.work}};
