@@ -1,0 +1,4623 @@
+{
+  "diff": {
+    "sources": 48,
+    "observations": 2304,
+    "tamper": 204,
+    "totals": {
+      "cold": 793229,
+      "all": 391640,
+      "bounded": 428066,
+      "utility": 428066
+    },
+    "heldOut": {
+      "cold": 447210,
+      "all": 135707,
+      "bounded": 170274,
+      "utility": 170274
+    },
+    "reused": {
+      "cold": 0,
+      "all": 349,
+      "bounded": 321,
+      "utility": 321
+    },
+    "skipped": 0
+  },
+  "workloads": [
+    {
+      "name": "saved-3",
+      "n": 24,
+      "options": {
+        "work": 300000,
+        "ledger": null
+      },
+      "intentions": [
+        {
+          "inputs": [],
+          "target": 1
+        },
+        {
+          "inputs": [
+            2
+          ],
+          "target": 1
+        },
+        {
+          "inputs": [
+            3
+          ],
+          "target": 1
+        },
+        {
+          "inputs": [
+            2,
+            3
+          ],
+          "target": 1
+        },
+        {
+          "inputs": [],
+          "target": 2
+        },
+        {
+          "inputs": [],
+          "target": 3
+        },
+        {
+          "inputs": [
+            1
+          ],
+          "target": 2
+        },
+        {
+          "inputs": [
+            1,
+            2
+          ],
+          "target": null
+        },
+        {
+          "inputs": [
+            3
+          ],
+          "target": 2
+        },
+        {
+          "inputs": [
+            1,
+            4
+          ],
+          "target": 3
+        },
+        {
+          "inputs": [
+            2,
+            4
+          ],
+          "target": null
+        },
+        {
+          "inputs": [
+            1,
+            2,
+            3
+          ],
+          "target": 4
+        }
+      ],
+      "results": {
+        "cold": {
+          "status": "verified",
+          "exact": 12,
+          "reused": 0,
+          "total": 566855,
+          "withIndependentObserver": 750292,
+          "heldOut": {
+            "exact": 8,
+            "reused": 0,
+            "work": 488844
+          },
+          "memory": {
+            "models": 0,
+            "proofs": 0,
+            "highModels": 0,
+            "highProofs": 0,
+            "evicted": 0,
+            "duplicates": 0,
+            "dominated": 0,
+            "skipped": 0,
+            "activeBytes": 25,
+            "checkpointBytes": 8824
+          },
+          "cost": {
+            "construction": 1959,
+            "ledgerAdmission": 0,
+            "preparation": 18374,
+            "producer": 179112,
+            "solverVerification": 185932,
+            "admission": 181478,
+            "lookup": 0,
+            "maintenance": 0,
+            "policy": 0
+          },
+          "peer": {
+            "construction": 1959,
+            "ledgerAdmission": 0,
+            "preparation": 0,
+            "producer": 0,
+            "solverVerification": 0,
+            "admission": 181478,
+            "lookup": 0,
+            "maintenance": 0,
+            "policy": 0
+          },
+          "repeatedReplay": 198045,
+          "batch": [
+            {
+              "revision": 4,
+              "incremental": 5523,
+              "repeated": 5523
+            },
+            {
+              "revision": 8,
+              "incremental": 9085,
+              "repeated": 14608
+            },
+            {
+              "revision": 12,
+              "incremental": 183437,
+              "repeated": 198045
+            }
+          ],
+          "observations": [
+            {
+              "revision": 1,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": false,
+              "predicted": null,
+              "work": 12518
+            },
+            {
+              "revision": 2,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": false,
+              "predicted": null,
+              "work": 13897
+            },
+            {
+              "revision": 3,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": false,
+              "predicted": null,
+              "work": 25200
+            },
+            {
+              "revision": 4,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": false,
+              "predicted": null,
+              "work": 24437
+            },
+            {
+              "revision": 5,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": false,
+              "predicted": null,
+              "work": 18235
+            },
+            {
+              "revision": 6,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": false,
+              "predicted": null,
+              "work": 13592
+            },
+            {
+              "revision": 7,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": false,
+              "predicted": null,
+              "work": 17704
+            },
+            {
+              "revision": 8,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": false,
+              "predicted": null,
+              "work": 10829
+            },
+            {
+              "revision": 9,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": false,
+              "predicted": null,
+              "work": 18051
+            },
+            {
+              "revision": 10,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": false,
+              "predicted": null,
+              "work": 22526
+            },
+            {
+              "revision": 11,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": false,
+              "predicted": null,
+              "work": 10896
+            },
+            {
+              "revision": 12,
+              "status": "UNSAT",
+              "kind": "root",
+              "attempt": false,
+              "predicted": null,
+              "work": 377011
+            }
+          ]
+        },
+        "all": {
+          "status": "verified",
+          "exact": 12,
+          "reused": 8,
+          "total": 435547,
+          "withIndependentObserver": 612089,
+          "heldOut": {
+            "exact": 8,
+            "reused": 6,
+            "work": 395663
+          },
+          "memory": {
+            "models": 6,
+            "proofs": 1,
+            "highModels": 6,
+            "highProofs": 1,
+            "evicted": 0,
+            "duplicates": 0,
+            "dominated": 0,
+            "skipped": 0,
+            "activeBytes": 910,
+            "checkpointBytes": 8448
+          },
+          "cost": {
+            "construction": 1959,
+            "ledgerAdmission": 0,
+            "preparation": 6124,
+            "producer": 78049,
+            "solverVerification": 174442,
+            "admission": 174583,
+            "lookup": 168,
+            "maintenance": 150,
+            "policy": 72
+          },
+          "peer": {
+            "construction": 1959,
+            "ledgerAdmission": 0,
+            "preparation": 0,
+            "producer": 0,
+            "solverVerification": 0,
+            "admission": 174583,
+            "lookup": 0,
+            "maintenance": 0,
+            "policy": 0
+          },
+          "repeatedReplay": 185117,
+          "batch": [
+            {
+              "revision": 4,
+              "incremental": 3800,
+              "repeated": 3800
+            },
+            {
+              "revision": 8,
+              "incremental": 4775,
+              "repeated": 8575
+            },
+            {
+              "revision": 12,
+              "incremental": 176542,
+              "repeated": 185117
+            }
+          ],
+          "observations": [
+            {
+              "revision": 1,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": false,
+              "predicted": null,
+              "work": 12574
+            },
+            {
+              "revision": 2,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": null,
+              "work": 40
+            },
+            {
+              "revision": 3,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": true,
+              "predicted": null,
+              "work": 25260
+            },
+            {
+              "revision": 4,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": null,
+              "work": 51
+            },
+            {
+              "revision": 5,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": true,
+              "predicted": null,
+              "work": 18298
+            },
+            {
+              "revision": 6,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": null,
+              "work": 36
+            },
+            {
+              "revision": 7,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": null,
+              "work": 51
+            },
+            {
+              "revision": 8,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": null,
+              "work": 68
+            },
+            {
+              "revision": 9,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": null,
+              "work": 51
+            },
+            {
+              "revision": 10,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": null,
+              "work": 51
+            },
+            {
+              "revision": 11,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": null,
+              "work": 65
+            },
+            {
+              "revision": 12,
+              "status": "UNSAT",
+              "kind": "root",
+              "attempt": true,
+              "predicted": null,
+              "work": 377043
+            }
+          ]
+        },
+        "bounded": {
+          "status": "verified",
+          "exact": 12,
+          "reused": 8,
+          "total": 435531,
+          "withIndependentObserver": 612073,
+          "heldOut": {
+            "exact": 8,
+            "reused": 6,
+            "work": 395647
+          },
+          "memory": {
+            "models": 4,
+            "proofs": 1,
+            "highModels": 4,
+            "highProofs": 1,
+            "evicted": 2,
+            "duplicates": 0,
+            "dominated": 0,
+            "skipped": 0,
+            "activeBytes": 632,
+            "checkpointBytes": 8448
+          },
+          "cost": {
+            "construction": 1959,
+            "ledgerAdmission": 0,
+            "preparation": 6124,
+            "producer": 78049,
+            "solverVerification": 174442,
+            "admission": 174583,
+            "lookup": 142,
+            "maintenance": 160,
+            "policy": 72
+          },
+          "peer": {
+            "construction": 1959,
+            "ledgerAdmission": 0,
+            "preparation": 0,
+            "producer": 0,
+            "solverVerification": 0,
+            "admission": 174583,
+            "lookup": 0,
+            "maintenance": 0,
+            "policy": 0
+          },
+          "repeatedReplay": 185117,
+          "batch": [
+            {
+              "revision": 4,
+              "incremental": 3800,
+              "repeated": 3800
+            },
+            {
+              "revision": 8,
+              "incremental": 4775,
+              "repeated": 8575
+            },
+            {
+              "revision": 12,
+              "incremental": 176542,
+              "repeated": 185117
+            }
+          ],
+          "observations": [
+            {
+              "revision": 1,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": false,
+              "predicted": null,
+              "work": 12574
+            },
+            {
+              "revision": 2,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": null,
+              "work": 40
+            },
+            {
+              "revision": 3,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": true,
+              "predicted": null,
+              "work": 25260
+            },
+            {
+              "revision": 4,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": null,
+              "work": 51
+            },
+            {
+              "revision": 5,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": true,
+              "predicted": null,
+              "work": 18308
+            },
+            {
+              "revision": 6,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": null,
+              "work": 36
+            },
+            {
+              "revision": 7,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": null,
+              "work": 45
+            },
+            {
+              "revision": 8,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": null,
+              "work": 68
+            },
+            {
+              "revision": 9,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": null,
+              "work": 45
+            },
+            {
+              "revision": 10,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": null,
+              "work": 47
+            },
+            {
+              "revision": 11,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": null,
+              "work": 65
+            },
+            {
+              "revision": 12,
+              "status": "UNSAT",
+              "kind": "root",
+              "attempt": true,
+              "predicted": null,
+              "work": 377033
+            }
+          ]
+        },
+        "utility": {
+          "status": "verified",
+          "exact": 12,
+          "reused": 8,
+          "total": 435531,
+          "withIndependentObserver": 612073,
+          "heldOut": {
+            "exact": 8,
+            "reused": 6,
+            "work": 395647
+          },
+          "memory": {
+            "models": 4,
+            "proofs": 1,
+            "highModels": 4,
+            "highProofs": 1,
+            "evicted": 2,
+            "duplicates": 0,
+            "dominated": 0,
+            "skipped": 0,
+            "activeBytes": 632,
+            "checkpointBytes": 8448
+          },
+          "cost": {
+            "construction": 1959,
+            "ledgerAdmission": 0,
+            "preparation": 6124,
+            "producer": 78049,
+            "solverVerification": 174442,
+            "admission": 174583,
+            "lookup": 142,
+            "maintenance": 160,
+            "policy": 72
+          },
+          "peer": {
+            "construction": 1959,
+            "ledgerAdmission": 0,
+            "preparation": 0,
+            "producer": 0,
+            "solverVerification": 0,
+            "admission": 174583,
+            "lookup": 0,
+            "maintenance": 0,
+            "policy": 0
+          },
+          "repeatedReplay": 185117,
+          "batch": [
+            {
+              "revision": 4,
+              "incremental": 3800,
+              "repeated": 3800
+            },
+            {
+              "revision": 8,
+              "incremental": 4775,
+              "repeated": 8575
+            },
+            {
+              "revision": 12,
+              "incremental": 176542,
+              "repeated": 185117
+            }
+          ],
+          "observations": [
+            {
+              "revision": 1,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": false,
+              "predicted": 0,
+              "work": 12574
+            },
+            {
+              "revision": 2,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": 5814,
+              "work": 40
+            },
+            {
+              "revision": 3,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": true,
+              "predicted": 7747,
+              "work": 25260
+            },
+            {
+              "revision": 4,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": 8980,
+              "work": 51
+            },
+            {
+              "revision": 5,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": true,
+              "predicted": 10773,
+              "work": 18308
+            },
+            {
+              "revision": 6,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": 8873,
+              "work": 36
+            },
+            {
+              "revision": 7,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": 10142,
+              "work": 45
+            },
+            {
+              "revision": 8,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": 11093,
+              "work": 68
+            },
+            {
+              "revision": 9,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": 11830,
+              "work": 45
+            },
+            {
+              "revision": 10,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": 12422,
+              "work": 47
+            },
+            {
+              "revision": 11,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": 12906,
+              "work": 65
+            },
+            {
+              "revision": 12,
+              "status": "UNSAT",
+              "kind": "root",
+              "attempt": true,
+              "predicted": 13308,
+              "work": 377033
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "saved-6",
+      "n": 48,
+      "options": {
+        "work": 300000,
+        "ledger": null
+      },
+      "intentions": [
+        {
+          "inputs": [],
+          "target": 1
+        },
+        {
+          "inputs": [
+            2
+          ],
+          "target": 1
+        },
+        {
+          "inputs": [
+            3
+          ],
+          "target": 1
+        },
+        {
+          "inputs": [
+            2,
+            3
+          ],
+          "target": 1
+        },
+        {
+          "inputs": [],
+          "target": 2
+        },
+        {
+          "inputs": [],
+          "target": 3
+        },
+        {
+          "inputs": [
+            1
+          ],
+          "target": 2
+        },
+        {
+          "inputs": [
+            1,
+            2
+          ],
+          "target": null
+        },
+        {
+          "inputs": [
+            3
+          ],
+          "target": 2
+        },
+        {
+          "inputs": [
+            1,
+            4
+          ],
+          "target": 3
+        },
+        {
+          "inputs": [
+            2,
+            4
+          ],
+          "target": null
+        },
+        {
+          "inputs": [
+            1,
+            2,
+            3
+          ],
+          "target": 4
+        }
+      ],
+      "results": {
+        "cold": {
+          "status": "verified",
+          "exact": 12,
+          "reused": 0,
+          "total": 5876063,
+          "withIndependentObserver": 8441040,
+          "heldOut": {
+            "exact": 8,
+            "reused": 0,
+            "work": 5769827
+          },
+          "memory": {
+            "models": 0,
+            "proofs": 0,
+            "highModels": 0,
+            "highProofs": 0,
+            "evicted": 0,
+            "duplicates": 0,
+            "dominated": 0,
+            "skipped": 0,
+            "activeBytes": 25,
+            "checkpointBytes": 29290
+          },
+          "cost": {
+            "construction": 3927,
+            "ledgerAdmission": 0,
+            "preparation": 36806,
+            "producer": 708399,
+            "solverVerification": 2565881,
+            "admission": 2561050,
+            "lookup": 0,
+            "maintenance": 0,
+            "policy": 0
+          },
+          "peer": {
+            "construction": 3927,
+            "ledgerAdmission": 0,
+            "preparation": 0,
+            "producer": 0,
+            "solverVerification": 0,
+            "admission": 2561050,
+            "lookup": 0,
+            "maintenance": 0,
+            "policy": 0
+          },
+          "repeatedReplay": 3523280,
+          "batch": [
+            {
+              "revision": 4,
+              "incremental": 11043,
+              "repeated": 11043
+            },
+            {
+              "revision": 8,
+              "incremental": 947260,
+              "repeated": 958303
+            },
+            {
+              "revision": 12,
+              "incremental": 2564977,
+              "repeated": 3523280
+            }
+          ],
+          "observations": [
+            {
+              "revision": 1,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": false,
+              "predicted": null,
+              "work": 26104
+            },
+            {
+              "revision": 2,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": false,
+              "predicted": null,
+              "work": 24959
+            },
+            {
+              "revision": 3,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": false,
+              "predicted": null,
+              "work": 26198
+            },
+            {
+              "revision": 4,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": false,
+              "predicted": null,
+              "work": 25048
+            },
+            {
+              "revision": 5,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": false,
+              "predicted": null,
+              "work": 87445
+            },
+            {
+              "revision": 6,
+              "status": "UNSAT",
+              "kind": "root",
+              "attempt": false,
+              "predicted": null,
+              "work": 2010684
+            },
+            {
+              "revision": 7,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": false,
+              "predicted": null,
+              "work": 107105
+            },
+            {
+              "revision": 8,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": false,
+              "predicted": null,
+              "work": 23725
+            },
+            {
+              "revision": 9,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": false,
+              "predicted": null,
+              "work": 70507
+            },
+            {
+              "revision": 10,
+              "status": "UNSAT",
+              "kind": "root",
+              "attempt": false,
+              "predicted": null,
+              "work": 3417123
+            },
+            {
+              "revision": 11,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": false,
+              "predicted": null,
+              "work": 24451
+            },
+            {
+              "revision": 12,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": false,
+              "predicted": null,
+              "work": 28787
+            }
+          ]
+        },
+        "all": {
+          "status": "verified",
+          "exact": 12,
+          "reused": 8,
+          "total": 2157891,
+          "withIndependentObserver": 3098417,
+          "heldOut": {
+            "exact": 8,
+            "reused": 5,
+            "work": 2127560
+          },
+          "memory": {
+            "models": 5,
+            "proofs": 1,
+            "highModels": 5,
+            "highProofs": 1,
+            "evicted": 0,
+            "duplicates": 1,
+            "dominated": 0,
+            "skipped": 0,
+            "activeBytes": 1119,
+            "checkpointBytes": 15899
+          },
+          "cost": {
+            "construction": 3927,
+            "ledgerAdmission": 0,
+            "preparation": 12266,
+            "producer": 268094,
+            "solverVerification": 936442,
+            "admission": 936599,
+            "lookup": 197,
+            "maintenance": 294,
+            "policy": 72
+          },
+          "peer": {
+            "construction": 3927,
+            "ledgerAdmission": 0,
+            "preparation": 0,
+            "producer": 0,
+            "solverVerification": 0,
+            "admission": 936599,
+            "lookup": 0,
+            "maintenance": 0,
+            "policy": 0
+          },
+          "repeatedReplay": 1885023,
+          "batch": [
+            {
+              "revision": 4,
+              "incremental": 5866,
+              "repeated": 5866
+            },
+            {
+              "revision": 8,
+              "incremental": 938631,
+              "repeated": 944497
+            },
+            {
+              "revision": 12,
+              "incremental": 940526,
+              "repeated": 1885023
+            }
+          ],
+          "observations": [
+            {
+              "revision": 1,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": false,
+              "predicted": null,
+              "work": 26208
+            },
+            {
+              "revision": 2,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": null,
+              "work": 64
+            },
+            {
+              "revision": 3,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": null,
+              "work": 64
+            },
+            {
+              "revision": 4,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": null,
+              "work": 68
+            },
+            {
+              "revision": 5,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": true,
+              "predicted": null,
+              "work": 87552
+            },
+            {
+              "revision": 6,
+              "status": "UNSAT",
+              "kind": "root",
+              "attempt": true,
+              "predicted": null,
+              "work": 2010697
+            },
+            {
+              "revision": 7,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": null,
+              "work": 72
+            },
+            {
+              "revision": 8,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": null,
+              "work": 119
+            },
+            {
+              "revision": 9,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": null,
+              "work": 73
+            },
+            {
+              "revision": 10,
+              "status": "UNSAT",
+              "kind": "implication",
+              "attempt": true,
+              "predicted": null,
+              "work": 18
+            },
+            {
+              "revision": 11,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": null,
+              "work": 116
+            },
+            {
+              "revision": 12,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": true,
+              "predicted": null,
+              "work": 28913
+            }
+          ]
+        },
+        "bounded": {
+          "status": "verified",
+          "exact": 12,
+          "reused": 8,
+          "total": 2157896,
+          "withIndependentObserver": 3098422,
+          "heldOut": {
+            "exact": 8,
+            "reused": 5,
+            "work": 2127565
+          },
+          "memory": {
+            "models": 4,
+            "proofs": 1,
+            "highModels": 4,
+            "highProofs": 1,
+            "evicted": 1,
+            "duplicates": 1,
+            "dominated": 0,
+            "skipped": 0,
+            "activeBytes": 906,
+            "checkpointBytes": 15899
+          },
+          "cost": {
+            "construction": 3927,
+            "ledgerAdmission": 0,
+            "preparation": 12266,
+            "producer": 268094,
+            "solverVerification": 936442,
+            "admission": 936599,
+            "lookup": 197,
+            "maintenance": 299,
+            "policy": 72
+          },
+          "peer": {
+            "construction": 3927,
+            "ledgerAdmission": 0,
+            "preparation": 0,
+            "producer": 0,
+            "solverVerification": 0,
+            "admission": 936599,
+            "lookup": 0,
+            "maintenance": 0,
+            "policy": 0
+          },
+          "repeatedReplay": 1885023,
+          "batch": [
+            {
+              "revision": 4,
+              "incremental": 5866,
+              "repeated": 5866
+            },
+            {
+              "revision": 8,
+              "incremental": 938631,
+              "repeated": 944497
+            },
+            {
+              "revision": 12,
+              "incremental": 940526,
+              "repeated": 1885023
+            }
+          ],
+          "observations": [
+            {
+              "revision": 1,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": false,
+              "predicted": null,
+              "work": 26208
+            },
+            {
+              "revision": 2,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": null,
+              "work": 64
+            },
+            {
+              "revision": 3,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": null,
+              "work": 64
+            },
+            {
+              "revision": 4,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": null,
+              "work": 68
+            },
+            {
+              "revision": 5,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": true,
+              "predicted": null,
+              "work": 87552
+            },
+            {
+              "revision": 6,
+              "status": "UNSAT",
+              "kind": "root",
+              "attempt": true,
+              "predicted": null,
+              "work": 2010697
+            },
+            {
+              "revision": 7,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": null,
+              "work": 72
+            },
+            {
+              "revision": 8,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": null,
+              "work": 119
+            },
+            {
+              "revision": 9,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": null,
+              "work": 73
+            },
+            {
+              "revision": 10,
+              "status": "UNSAT",
+              "kind": "implication",
+              "attempt": true,
+              "predicted": null,
+              "work": 18
+            },
+            {
+              "revision": 11,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": null,
+              "work": 116
+            },
+            {
+              "revision": 12,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": true,
+              "predicted": null,
+              "work": 28918
+            }
+          ]
+        },
+        "utility": {
+          "status": "verified",
+          "exact": 12,
+          "reused": 8,
+          "total": 2157896,
+          "withIndependentObserver": 3098422,
+          "heldOut": {
+            "exact": 8,
+            "reused": 5,
+            "work": 2127565
+          },
+          "memory": {
+            "models": 4,
+            "proofs": 1,
+            "highModels": 4,
+            "highProofs": 1,
+            "evicted": 1,
+            "duplicates": 1,
+            "dominated": 0,
+            "skipped": 0,
+            "activeBytes": 906,
+            "checkpointBytes": 15899
+          },
+          "cost": {
+            "construction": 3927,
+            "ledgerAdmission": 0,
+            "preparation": 12266,
+            "producer": 268094,
+            "solverVerification": 936442,
+            "admission": 936599,
+            "lookup": 197,
+            "maintenance": 299,
+            "policy": 72
+          },
+          "peer": {
+            "construction": 3927,
+            "ledgerAdmission": 0,
+            "preparation": 0,
+            "producer": 0,
+            "solverVerification": 0,
+            "admission": 936599,
+            "lookup": 0,
+            "maintenance": 0,
+            "policy": 0
+          },
+          "repeatedReplay": 1885023,
+          "batch": [
+            {
+              "revision": 4,
+              "incremental": 5866,
+              "repeated": 5866
+            },
+            {
+              "revision": 8,
+              "incremental": 938631,
+              "repeated": 944497
+            },
+            {
+              "revision": 12,
+              "incremental": 940526,
+              "repeated": 1885023
+            }
+          ],
+          "observations": [
+            {
+              "revision": 1,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": false,
+              "predicted": 0,
+              "work": 26208
+            },
+            {
+              "revision": 2,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": 12163,
+              "work": 64
+            },
+            {
+              "revision": 3,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": 16212,
+              "work": 64
+            },
+            {
+              "revision": 4,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": 18240,
+              "work": 68
+            },
+            {
+              "revision": 5,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": true,
+              "predicted": 19455,
+              "work": 87552
+            },
+            {
+              "revision": 6,
+              "status": "UNSAT",
+              "kind": "root",
+              "attempt": true,
+              "predicted": 36659,
+              "work": 2010697
+            },
+            {
+              "revision": 7,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": 226622,
+              "work": 72
+            },
+            {
+              "revision": 8,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": 247868,
+              "work": 119
+            },
+            {
+              "revision": 9,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": 264385,
+              "work": 73
+            },
+            {
+              "revision": 10,
+              "status": "UNSAT",
+              "kind": "implication",
+              "attempt": true,
+              "predicted": 277605,
+              "work": 18
+            },
+            {
+              "revision": 11,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": 288422,
+              "work": 116
+            },
+            {
+              "revision": 12,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": true,
+              "predicted": 297432,
+              "work": 28918
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "saved-10",
+      "n": 96,
+      "options": {
+        "work": 1000000,
+        "ledger": null
+      },
+      "intentions": [
+        {
+          "inputs": [],
+          "target": 1
+        },
+        {
+          "inputs": [
+            35
+          ],
+          "target": 1
+        },
+        {
+          "inputs": [
+            53
+          ],
+          "target": 1
+        },
+        {
+          "inputs": [
+            53,
+            61
+          ],
+          "target": 1
+        },
+        {
+          "inputs": [],
+          "target": 2
+        },
+        {
+          "inputs": [],
+          "target": 3
+        },
+        {
+          "inputs": [
+            1
+          ],
+          "target": 2
+        },
+        {
+          "inputs": [
+            1,
+            2
+          ],
+          "target": null
+        },
+        {
+          "inputs": [
+            53
+          ],
+          "target": 2
+        },
+        {
+          "inputs": [
+            1,
+            61
+          ],
+          "target": 3
+        },
+        {
+          "inputs": [
+            2,
+            35
+          ],
+          "target": null
+        },
+        {
+          "inputs": [
+            1,
+            2,
+            53
+          ],
+          "target": 61
+        }
+      ],
+      "results": {
+        "cold": {
+          "status": "verified",
+          "exact": 6,
+          "reused": 0,
+          "total": 7183833,
+          "withIndependentObserver": 7213045,
+          "heldOut": {
+            "exact": 6,
+            "reused": 0,
+            "work": 3151410
+          },
+          "memory": {
+            "models": 0,
+            "proofs": 0,
+            "highModels": 0,
+            "highProofs": 0,
+            "evicted": 0,
+            "duplicates": 0,
+            "dominated": 0,
+            "skipped": 0,
+            "activeBytes": 25,
+            "checkpointBytes": 8468
+          },
+          "cost": {
+            "construction": 7863,
+            "ledgerAdmission": 0,
+            "preparation": 73670,
+            "producer": 7046413,
+            "solverVerification": 34538,
+            "admission": 21349,
+            "lookup": 0,
+            "maintenance": 0,
+            "policy": 0
+          },
+          "peer": {
+            "construction": 7863,
+            "ledgerAdmission": 0,
+            "preparation": 0,
+            "producer": 0,
+            "solverVerification": 0,
+            "admission": 21349,
+            "lookup": 0,
+            "maintenance": 0,
+            "policy": 0
+          },
+          "repeatedReplay": 55628,
+          "batch": [
+            {
+              "revision": 4,
+              "incremental": 7875,
+              "repeated": 7875
+            },
+            {
+              "revision": 8,
+              "incremental": 18541,
+              "repeated": 26416
+            },
+            {
+              "revision": 12,
+              "incremental": 29212,
+              "repeated": 55628
+            }
+          ],
+          "observations": [
+            {
+              "revision": 1,
+              "status": "UNKNOWN",
+              "kind": "root",
+              "attempt": false,
+              "predicted": null,
+              "work": 1006136
+            },
+            {
+              "revision": 2,
+              "status": "UNKNOWN",
+              "kind": "root",
+              "attempt": false,
+              "predicted": null,
+              "work": 1006141
+            },
+            {
+              "revision": 3,
+              "status": "UNKNOWN",
+              "kind": "root",
+              "attempt": false,
+              "predicted": null,
+              "work": 1006139
+            },
+            {
+              "revision": 4,
+              "status": "UNKNOWN",
+              "kind": "root",
+              "attempt": false,
+              "predicted": null,
+              "work": 1006144
+            },
+            {
+              "revision": 5,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": false,
+              "predicted": null,
+              "work": 90366
+            },
+            {
+              "revision": 6,
+              "status": "UNKNOWN",
+              "kind": "root",
+              "attempt": false,
+              "predicted": null,
+              "work": 1006139
+            },
+            {
+              "revision": 7,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": false,
+              "predicted": null,
+              "work": 406868
+            },
+            {
+              "revision": 8,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": false,
+              "predicted": null,
+              "work": 171766
+            },
+            {
+              "revision": 9,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": false,
+              "predicted": null,
+              "work": 102045
+            },
+            {
+              "revision": 10,
+              "status": "UNKNOWN",
+              "kind": "root",
+              "attempt": false,
+              "predicted": null,
+              "work": 1006143
+            },
+            {
+              "revision": 11,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": false,
+              "predicted": null,
+              "work": 177080
+            },
+            {
+              "revision": 12,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": false,
+              "predicted": null,
+              "work": 191003
+            }
+          ]
+        },
+        "all": {
+          "status": "verified",
+          "exact": 6,
+          "reused": 3,
+          "total": 6498954,
+          "withIndependentObserver": 6517804,
+          "heldOut": {
+            "exact": 6,
+            "reused": 3,
+            "work": 2466507
+          },
+          "memory": {
+            "models": 5,
+            "proofs": 0,
+            "highModels": 5,
+            "highProofs": 0,
+            "evicted": 0,
+            "duplicates": 1,
+            "dominated": 0,
+            "skipped": 0,
+            "activeBytes": 1803,
+            "checkpointBytes": 7463
+          },
+          "cost": {
+            "construction": 7863,
+            "ledgerAdmission": 0,
+            "preparation": 55253,
+            "producer": 6406770,
+            "solverVerification": 17270,
+            "admission": 10987,
+            "lookup": 157,
+            "maintenance": 582,
+            "policy": 72
+          },
+          "peer": {
+            "construction": 7863,
+            "ledgerAdmission": 0,
+            "preparation": 0,
+            "producer": 0,
+            "solverVerification": 0,
+            "admission": 10987,
+            "lookup": 0,
+            "maintenance": 0,
+            "policy": 0
+          },
+          "repeatedReplay": 41812,
+          "batch": [
+            {
+              "revision": 4,
+              "incremental": 7875,
+              "repeated": 7875
+            },
+            {
+              "revision": 8,
+              "incremental": 15087,
+              "repeated": 22962
+            },
+            {
+              "revision": 12,
+              "incremental": 18850,
+              "repeated": 41812
+            }
+          ],
+          "observations": [
+            {
+              "revision": 1,
+              "status": "UNKNOWN",
+              "kind": "root",
+              "attempt": false,
+              "predicted": null,
+              "work": 1006142
+            },
+            {
+              "revision": 2,
+              "status": "UNKNOWN",
+              "kind": "root",
+              "attempt": false,
+              "predicted": null,
+              "work": 1006147
+            },
+            {
+              "revision": 3,
+              "status": "UNKNOWN",
+              "kind": "root",
+              "attempt": false,
+              "predicted": null,
+              "work": 1006145
+            },
+            {
+              "revision": 4,
+              "status": "UNKNOWN",
+              "kind": "root",
+              "attempt": false,
+              "predicted": null,
+              "work": 1006150
+            },
+            {
+              "revision": 5,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": false,
+              "predicted": null,
+              "work": 90566
+            },
+            {
+              "revision": 6,
+              "status": "UNKNOWN",
+              "kind": "root",
+              "attempt": true,
+              "predicted": null,
+              "work": 1006148
+            },
+            {
+              "revision": 7,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": null,
+              "work": 112
+            },
+            {
+              "revision": 8,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": true,
+              "predicted": null,
+              "work": 171972
+            },
+            {
+              "revision": 9,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": null,
+              "work": 112
+            },
+            {
+              "revision": 10,
+              "status": "UNKNOWN",
+              "kind": "root",
+              "attempt": true,
+              "predicted": null,
+              "work": 1006164
+            },
+            {
+              "revision": 11,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": null,
+              "work": 212
+            },
+            {
+              "revision": 12,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": true,
+              "predicted": null,
+              "work": 191221
+            }
+          ]
+        },
+        "bounded": {
+          "status": "verified",
+          "exact": 6,
+          "reused": 3,
+          "total": 6498959,
+          "withIndependentObserver": 6517809,
+          "heldOut": {
+            "exact": 6,
+            "reused": 3,
+            "work": 2466512
+          },
+          "memory": {
+            "models": 4,
+            "proofs": 0,
+            "highModels": 4,
+            "highProofs": 0,
+            "evicted": 1,
+            "duplicates": 1,
+            "dominated": 0,
+            "skipped": 0,
+            "activeBytes": 1448,
+            "checkpointBytes": 7463
+          },
+          "cost": {
+            "construction": 7863,
+            "ledgerAdmission": 0,
+            "preparation": 55253,
+            "producer": 6406770,
+            "solverVerification": 17270,
+            "admission": 10987,
+            "lookup": 157,
+            "maintenance": 587,
+            "policy": 72
+          },
+          "peer": {
+            "construction": 7863,
+            "ledgerAdmission": 0,
+            "preparation": 0,
+            "producer": 0,
+            "solverVerification": 0,
+            "admission": 10987,
+            "lookup": 0,
+            "maintenance": 0,
+            "policy": 0
+          },
+          "repeatedReplay": 41812,
+          "batch": [
+            {
+              "revision": 4,
+              "incremental": 7875,
+              "repeated": 7875
+            },
+            {
+              "revision": 8,
+              "incremental": 15087,
+              "repeated": 22962
+            },
+            {
+              "revision": 12,
+              "incremental": 18850,
+              "repeated": 41812
+            }
+          ],
+          "observations": [
+            {
+              "revision": 1,
+              "status": "UNKNOWN",
+              "kind": "root",
+              "attempt": false,
+              "predicted": null,
+              "work": 1006142
+            },
+            {
+              "revision": 2,
+              "status": "UNKNOWN",
+              "kind": "root",
+              "attempt": false,
+              "predicted": null,
+              "work": 1006147
+            },
+            {
+              "revision": 3,
+              "status": "UNKNOWN",
+              "kind": "root",
+              "attempt": false,
+              "predicted": null,
+              "work": 1006145
+            },
+            {
+              "revision": 4,
+              "status": "UNKNOWN",
+              "kind": "root",
+              "attempt": false,
+              "predicted": null,
+              "work": 1006150
+            },
+            {
+              "revision": 5,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": false,
+              "predicted": null,
+              "work": 90566
+            },
+            {
+              "revision": 6,
+              "status": "UNKNOWN",
+              "kind": "root",
+              "attempt": true,
+              "predicted": null,
+              "work": 1006148
+            },
+            {
+              "revision": 7,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": null,
+              "work": 112
+            },
+            {
+              "revision": 8,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": true,
+              "predicted": null,
+              "work": 171972
+            },
+            {
+              "revision": 9,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": null,
+              "work": 112
+            },
+            {
+              "revision": 10,
+              "status": "UNKNOWN",
+              "kind": "root",
+              "attempt": true,
+              "predicted": null,
+              "work": 1006164
+            },
+            {
+              "revision": 11,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": null,
+              "work": 212
+            },
+            {
+              "revision": 12,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": true,
+              "predicted": null,
+              "work": 191226
+            }
+          ]
+        },
+        "utility": {
+          "status": "verified",
+          "exact": 6,
+          "reused": 3,
+          "total": 6498959,
+          "withIndependentObserver": 6517809,
+          "heldOut": {
+            "exact": 6,
+            "reused": 3,
+            "work": 2466512
+          },
+          "memory": {
+            "models": 4,
+            "proofs": 0,
+            "highModels": 4,
+            "highProofs": 0,
+            "evicted": 1,
+            "duplicates": 1,
+            "dominated": 0,
+            "skipped": 0,
+            "activeBytes": 1448,
+            "checkpointBytes": 7463
+          },
+          "cost": {
+            "construction": 7863,
+            "ledgerAdmission": 0,
+            "preparation": 55253,
+            "producer": 6406770,
+            "solverVerification": 17270,
+            "admission": 10987,
+            "lookup": 157,
+            "maintenance": 587,
+            "policy": 72
+          },
+          "peer": {
+            "construction": 7863,
+            "ledgerAdmission": 0,
+            "preparation": 0,
+            "producer": 0,
+            "solverVerification": 0,
+            "admission": 10987,
+            "lookup": 0,
+            "maintenance": 0,
+            "policy": 0
+          },
+          "repeatedReplay": 41812,
+          "batch": [
+            {
+              "revision": 4,
+              "incremental": 7875,
+              "repeated": 7875
+            },
+            {
+              "revision": 8,
+              "incremental": 15087,
+              "repeated": 22962
+            },
+            {
+              "revision": 12,
+              "incremental": 18850,
+              "repeated": 41812
+            }
+          ],
+          "observations": [
+            {
+              "revision": 1,
+              "status": "UNKNOWN",
+              "kind": "root",
+              "attempt": false,
+              "predicted": 0,
+              "work": 1006142
+            },
+            {
+              "revision": 2,
+              "status": "UNKNOWN",
+              "kind": "root",
+              "attempt": false,
+              "predicted": 503067,
+              "work": 1006147
+            },
+            {
+              "revision": 3,
+              "status": "UNKNOWN",
+              "kind": "root",
+              "attempt": false,
+              "predicted": 503068,
+              "work": 1006145
+            },
+            {
+              "revision": 4,
+              "status": "UNKNOWN",
+              "kind": "root",
+              "attempt": false,
+              "predicted": 503068,
+              "work": 1006150
+            },
+            {
+              "revision": 5,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": false,
+              "predicted": 503069,
+              "work": 90566
+            },
+            {
+              "revision": 6,
+              "status": "UNKNOWN",
+              "kind": "root",
+              "attempt": true,
+              "predicted": 411136,
+              "work": 1006148
+            },
+            {
+              "revision": 7,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": 284302,
+              "work": 112
+            },
+            {
+              "revision": 8,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": true,
+              "predicted": 426454,
+              "work": 171972
+            },
+            {
+              "revision": 9,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": 302036,
+              "work": 112
+            },
+            {
+              "revision": 10,
+              "status": "UNKNOWN",
+              "kind": "root",
+              "attempt": true,
+              "predicted": 377546,
+              "work": 1006164
+            },
+            {
+              "revision": 11,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": 337056,
+              "work": 212
+            },
+            {
+              "revision": 12,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": true,
+              "predicted": 393217,
+              "work": 191226
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "saved-11",
+      "n": 96,
+      "options": {
+        "work": 1000000,
+        "ledger": null
+      },
+      "intentions": [
+        {
+          "inputs": [],
+          "target": 1
+        },
+        {
+          "inputs": [
+            35
+          ],
+          "target": 1
+        },
+        {
+          "inputs": [
+            53
+          ],
+          "target": 1
+        },
+        {
+          "inputs": [
+            53,
+            61
+          ],
+          "target": 1
+        },
+        {
+          "inputs": [],
+          "target": 2
+        },
+        {
+          "inputs": [],
+          "target": 3
+        },
+        {
+          "inputs": [
+            1
+          ],
+          "target": 2
+        },
+        {
+          "inputs": [
+            1,
+            2
+          ],
+          "target": null
+        },
+        {
+          "inputs": [
+            53
+          ],
+          "target": 2
+        },
+        {
+          "inputs": [
+            1,
+            61
+          ],
+          "target": 3
+        },
+        {
+          "inputs": [
+            2,
+            35
+          ],
+          "target": null
+        },
+        {
+          "inputs": [
+            1,
+            2,
+            53
+          ],
+          "target": 61
+        }
+      ],
+      "results": {
+        "cold": {
+          "status": "verified",
+          "exact": 9,
+          "reused": 0,
+          "total": 10312509,
+          "withIndependentObserver": 10352377,
+          "heldOut": {
+            "exact": 5,
+            "reused": 0,
+            "work": 7062359
+          },
+          "memory": {
+            "models": 0,
+            "proofs": 0,
+            "highModels": 0,
+            "highProofs": 0,
+            "evicted": 0,
+            "duplicates": 0,
+            "dominated": 0,
+            "skipped": 0,
+            "activeBytes": 25,
+            "checkpointBytes": 9665
+          },
+          "cost": {
+            "construction": 7863,
+            "ledgerAdmission": 0,
+            "preparation": 73670,
+            "producer": 10147163,
+            "solverVerification": 51808,
+            "admission": 32005,
+            "lookup": 0,
+            "maintenance": 0,
+            "policy": 0
+          },
+          "peer": {
+            "construction": 7863,
+            "ledgerAdmission": 0,
+            "preparation": 0,
+            "producer": 0,
+            "solverVerification": 0,
+            "admission": 32005,
+            "lookup": 0,
+            "maintenance": 0,
+            "policy": 0
+          },
+          "repeatedReplay": 91148,
+          "batch": [
+            {
+              "revision": 4,
+              "incremental": 22083,
+              "repeated": 22083
+            },
+            {
+              "revision": 8,
+              "incremental": 29197,
+              "repeated": 51280
+            },
+            {
+              "revision": 12,
+              "incremental": 39868,
+              "repeated": 91148
+            }
+          ],
+          "observations": [
+            {
+              "revision": 1,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": false,
+              "predicted": null,
+              "work": 765688
+            },
+            {
+              "revision": 2,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": false,
+              "predicted": null,
+              "work": 830695
+            },
+            {
+              "revision": 3,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": false,
+              "predicted": null,
+              "work": 795246
+            },
+            {
+              "revision": 4,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": false,
+              "predicted": null,
+              "work": 850658
+            },
+            {
+              "revision": 5,
+              "status": "UNKNOWN",
+              "kind": "root",
+              "attempt": false,
+              "predicted": null,
+              "work": 1006139
+            },
+            {
+              "revision": 6,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": false,
+              "predicted": null,
+              "work": 812487
+            },
+            {
+              "revision": 7,
+              "status": "UNKNOWN",
+              "kind": "root",
+              "attempt": false,
+              "predicted": null,
+              "work": 1006135
+            },
+            {
+              "revision": 8,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": false,
+              "predicted": null,
+              "work": 839926
+            },
+            {
+              "revision": 9,
+              "status": "UNKNOWN",
+              "kind": "root",
+              "attempt": false,
+              "predicted": null,
+              "work": 1006134
+            },
+            {
+              "revision": 10,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": false,
+              "predicted": null,
+              "work": 730386
+            },
+            {
+              "revision": 11,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": false,
+              "predicted": null,
+              "work": 688488
+            },
+            {
+              "revision": 12,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": false,
+              "predicted": null,
+              "work": 972664
+            }
+          ]
+        },
+        "all": {
+          "status": "verified",
+          "exact": 9,
+          "reused": 5,
+          "total": 6232072,
+          "withIndependentObserver": 6254674,
+          "heldOut": {
+            "exact": 5,
+            "reused": 4,
+            "work": 3831847
+          },
+          "memory": {
+            "models": 7,
+            "proofs": 0,
+            "highModels": 7,
+            "highProofs": 0,
+            "evicted": 0,
+            "duplicates": 1,
+            "dominated": 0,
+            "skipped": 0,
+            "activeBytes": 2512,
+            "checkpointBytes": 7990
+          },
+          "cost": {
+            "construction": 7863,
+            "ledgerAdmission": 0,
+            "preparation": 42967,
+            "producer": 6142311,
+            "solverVerification": 23020,
+            "admission": 14739,
+            "lookup": 324,
+            "maintenance": 776,
+            "policy": 72
+          },
+          "peer": {
+            "construction": 7863,
+            "ledgerAdmission": 0,
+            "preparation": 0,
+            "producer": 0,
+            "solverVerification": 0,
+            "admission": 14739,
+            "lookup": 0,
+            "maintenance": 0,
+            "policy": 0
+          },
+          "repeatedReplay": 63522,
+          "batch": [
+            {
+              "revision": 4,
+              "incremental": 18630,
+              "repeated": 18630
+            },
+            {
+              "revision": 8,
+              "incremental": 22290,
+              "repeated": 40920
+            },
+            {
+              "revision": 12,
+              "incremental": 22602,
+              "repeated": 63522
+            }
+          ],
+          "observations": [
+            {
+              "revision": 1,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": false,
+              "predicted": null,
+              "work": 765888
+            },
+            {
+              "revision": 2,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": true,
+              "predicted": null,
+              "work": 830899
+            },
+            {
+              "revision": 3,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": true,
+              "predicted": null,
+              "work": 795453
+            },
+            {
+              "revision": 4,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": null,
+              "work": 122
+            },
+            {
+              "revision": 5,
+              "status": "UNKNOWN",
+              "kind": "root",
+              "attempt": true,
+              "predicted": null,
+              "work": 1006154
+            },
+            {
+              "revision": 6,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": true,
+              "predicted": null,
+              "work": 812696
+            },
+            {
+              "revision": 7,
+              "status": "UNKNOWN",
+              "kind": "root",
+              "attempt": true,
+              "predicted": null,
+              "work": 1006160
+            },
+            {
+              "revision": 8,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": null,
+              "work": 212
+            },
+            {
+              "revision": 9,
+              "status": "UNKNOWN",
+              "kind": "root",
+              "attempt": true,
+              "predicted": null,
+              "work": 1006159
+            },
+            {
+              "revision": 10,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": null,
+              "work": 130
+            },
+            {
+              "revision": 11,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": null,
+              "work": 212
+            },
+            {
+              "revision": 12,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": null,
+              "work": 124
+            }
+          ]
+        },
+        "bounded": {
+          "status": "verified",
+          "exact": 9,
+          "reused": 5,
+          "total": 6232057,
+          "withIndependentObserver": 6254659,
+          "heldOut": {
+            "exact": 5,
+            "reused": 4,
+            "work": 3831830
+          },
+          "memory": {
+            "models": 4,
+            "proofs": 0,
+            "highModels": 4,
+            "highProofs": 0,
+            "evicted": 3,
+            "duplicates": 1,
+            "dominated": 0,
+            "skipped": 0,
+            "activeBytes": 1447,
+            "checkpointBytes": 7990
+          },
+          "cost": {
+            "construction": 7863,
+            "ledgerAdmission": 0,
+            "preparation": 42967,
+            "producer": 6142311,
+            "solverVerification": 23020,
+            "admission": 14739,
+            "lookup": 294,
+            "maintenance": 791,
+            "policy": 72
+          },
+          "peer": {
+            "construction": 7863,
+            "ledgerAdmission": 0,
+            "preparation": 0,
+            "producer": 0,
+            "solverVerification": 0,
+            "admission": 14739,
+            "lookup": 0,
+            "maintenance": 0,
+            "policy": 0
+          },
+          "repeatedReplay": 63522,
+          "batch": [
+            {
+              "revision": 4,
+              "incremental": 18630,
+              "repeated": 18630
+            },
+            {
+              "revision": 8,
+              "incremental": 22290,
+              "repeated": 40920
+            },
+            {
+              "revision": 12,
+              "incremental": 22602,
+              "repeated": 63522
+            }
+          ],
+          "observations": [
+            {
+              "revision": 1,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": false,
+              "predicted": null,
+              "work": 765888
+            },
+            {
+              "revision": 2,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": true,
+              "predicted": null,
+              "work": 830899
+            },
+            {
+              "revision": 3,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": true,
+              "predicted": null,
+              "work": 795458
+            },
+            {
+              "revision": 4,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": null,
+              "work": 119
+            },
+            {
+              "revision": 5,
+              "status": "UNKNOWN",
+              "kind": "root",
+              "attempt": true,
+              "predicted": null,
+              "work": 1006152
+            },
+            {
+              "revision": 6,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": true,
+              "predicted": null,
+              "work": 812704
+            },
+            {
+              "revision": 7,
+              "status": "UNKNOWN",
+              "kind": "root",
+              "attempt": true,
+              "predicted": null,
+              "work": 1006151
+            },
+            {
+              "revision": 8,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": null,
+              "work": 212
+            },
+            {
+              "revision": 9,
+              "status": "UNKNOWN",
+              "kind": "root",
+              "attempt": true,
+              "predicted": null,
+              "work": 1006151
+            },
+            {
+              "revision": 10,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": null,
+              "work": 119
+            },
+            {
+              "revision": 11,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": null,
+              "work": 212
+            },
+            {
+              "revision": 12,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": null,
+              "work": 129
+            }
+          ]
+        },
+        "utility": {
+          "status": "verified",
+          "exact": 9,
+          "reused": 5,
+          "total": 6232057,
+          "withIndependentObserver": 6254659,
+          "heldOut": {
+            "exact": 5,
+            "reused": 4,
+            "work": 3831830
+          },
+          "memory": {
+            "models": 4,
+            "proofs": 0,
+            "highModels": 4,
+            "highProofs": 0,
+            "evicted": 3,
+            "duplicates": 1,
+            "dominated": 0,
+            "skipped": 0,
+            "activeBytes": 1447,
+            "checkpointBytes": 7990
+          },
+          "cost": {
+            "construction": 7863,
+            "ledgerAdmission": 0,
+            "preparation": 42967,
+            "producer": 6142311,
+            "solverVerification": 23020,
+            "admission": 14739,
+            "lookup": 294,
+            "maintenance": 791,
+            "policy": 72
+          },
+          "peer": {
+            "construction": 7863,
+            "ledgerAdmission": 0,
+            "preparation": 0,
+            "producer": 0,
+            "solverVerification": 0,
+            "admission": 14739,
+            "lookup": 0,
+            "maintenance": 0,
+            "policy": 0
+          },
+          "repeatedReplay": 63522,
+          "batch": [
+            {
+              "revision": 4,
+              "incremental": 18630,
+              "repeated": 18630
+            },
+            {
+              "revision": 8,
+              "incremental": 22290,
+              "repeated": 40920
+            },
+            {
+              "revision": 12,
+              "incremental": 22602,
+              "repeated": 63522
+            }
+          ],
+          "observations": [
+            {
+              "revision": 1,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": false,
+              "predicted": 0,
+              "work": 765888
+            },
+            {
+              "revision": 2,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": true,
+              "predicted": 381067,
+              "work": 830899
+            },
+            {
+              "revision": 3,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": true,
+              "predicted": 264875,
+              "work": 795458
+            },
+            {
+              "revision": 4,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": 198408,
+              "work": 119
+            },
+            {
+              "revision": 5,
+              "status": "UNKNOWN",
+              "kind": "root",
+              "attempt": true,
+              "predicted": 317455,
+              "work": 1006152
+            },
+            {
+              "revision": 6,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": true,
+              "predicted": 282252,
+              "work": 812704
+            },
+            {
+              "revision": 7,
+              "status": "UNKNOWN",
+              "kind": "root",
+              "attempt": true,
+              "predicted": 239766,
+              "work": 1006151
+            },
+            {
+              "revision": 8,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": 216749,
+              "work": 212
+            },
+            {
+              "revision": 9,
+              "status": "UNKNOWN",
+              "kind": "root",
+              "attempt": true,
+              "predicted": 288988,
+              "work": 1006151
+            },
+            {
+              "revision": 10,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": 266050,
+              "work": 119
+            },
+            {
+              "revision": 11,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": 322490,
+              "work": 212
+            },
+            {
+              "revision": 12,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": 369514,
+              "work": 129
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "saved-8-prior-ledger",
+      "n": 96,
+      "options": {
+        "ledger": {
+          "clauses": 680
+        },
+        "work": 500000
+      },
+      "intentions": [
+        {
+          "inputs": [],
+          "target": null
+        },
+        {
+          "inputs": [
+            50
+          ],
+          "target": null
+        },
+        {
+          "inputs": [
+            50,
+            82
+          ],
+          "target": null
+        },
+        {
+          "inputs": [
+            50,
+            82,
+            83
+          ],
+          "target": null
+        },
+        {
+          "inputs": [
+            1,
+            50,
+            82,
+            83
+          ],
+          "target": null
+        },
+        {
+          "inputs": [],
+          "target": 50
+        },
+        {
+          "inputs": [],
+          "target": 82
+        },
+        {
+          "inputs": [],
+          "target": 83
+        },
+        {
+          "inputs": [
+            50
+          ],
+          "target": 82
+        },
+        {
+          "inputs": [
+            82
+          ],
+          "target": 83
+        },
+        {
+          "inputs": [
+            50,
+            82,
+            83
+          ],
+          "target": 1
+        },
+        {
+          "inputs": [
+            50,
+            82
+          ],
+          "target": 83
+        }
+      ],
+      "results": {
+        "cold": {
+          "status": "verified",
+          "exact": 12,
+          "reused": 0,
+          "total": 13779347,
+          "withIndependentObserver": 23639811,
+          "heldOut": {
+            "exact": 8,
+            "reused": 0,
+            "work": 3560461
+          },
+          "memory": {
+            "models": 0,
+            "proofs": 0,
+            "highModels": 0,
+            "highProofs": 0,
+            "evicted": 0,
+            "duplicates": 0,
+            "dominated": 0,
+            "skipped": 0,
+            "activeBytes": 25,
+            "checkpointBytes": 227264
+          },
+          "cost": {
+            "construction": 24711,
+            "ledgerAdmission": 7684173,
+            "preparation": 208452,
+            "producer": 1490096,
+            "solverVerification": 2220335,
+            "admission": 2151580,
+            "lookup": 0,
+            "maintenance": 0,
+            "policy": 0
+          },
+          "peer": {
+            "construction": 24711,
+            "ledgerAdmission": 7684173,
+            "preparation": 0,
+            "producer": 0,
+            "solverVerification": 0,
+            "admission": 2151580,
+            "lookup": 0,
+            "maintenance": 0,
+            "policy": 0
+          },
+          "repeatedReplay": 28184942,
+          "batch": [
+            {
+              "revision": 4,
+              "incremental": 8637449,
+              "repeated": 8637449
+            },
+            {
+              "revision": 8,
+              "incremental": 9687029,
+              "repeated": 18324478
+            },
+            {
+              "revision": 12,
+              "incremental": 9860464,
+              "repeated": 28184942
+            }
+          ],
+          "observations": [
+            {
+              "revision": 1,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": false,
+              "predicted": null,
+              "work": 138792
+            },
+            {
+              "revision": 2,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": false,
+              "predicted": null,
+              "work": 138517
+            },
+            {
+              "revision": 3,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": false,
+              "predicted": null,
+              "work": 138107
+            },
+            {
+              "revision": 4,
+              "status": "UNSAT",
+              "kind": "root",
+              "attempt": false,
+              "predicted": null,
+              "work": 2094586
+            },
+            {
+              "revision": 5,
+              "status": "UNSAT",
+              "kind": "root",
+              "attempt": false,
+              "predicted": null,
+              "work": 2326508
+            },
+            {
+              "revision": 6,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": false,
+              "predicted": null,
+              "work": 138800
+            },
+            {
+              "revision": 7,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": false,
+              "predicted": null,
+              "work": 138900
+            },
+            {
+              "revision": 8,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": false,
+              "predicted": null,
+              "work": 138865
+            },
+            {
+              "revision": 9,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": false,
+              "predicted": null,
+              "work": 138525
+            },
+            {
+              "revision": 10,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": false,
+              "predicted": null,
+              "work": 138490
+            },
+            {
+              "revision": 11,
+              "status": "UNSAT",
+              "kind": "root",
+              "attempt": false,
+              "predicted": null,
+              "work": 402258
+            },
+            {
+              "revision": 12,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": false,
+              "predicted": null,
+              "work": 138115
+            }
+          ]
+        },
+        "all": {
+          "status": "verified",
+          "exact": 12,
+          "reused": 8,
+          "total": 10220314,
+          "withIndependentObserver": 18858401,
+          "heldOut": {
+            "exact": 8,
+            "reused": 8,
+            "work": 793
+          },
+          "memory": {
+            "models": 4,
+            "proofs": 1,
+            "highModels": 4,
+            "highProofs": 1,
+            "evicted": 0,
+            "duplicates": 2,
+            "dominated": 0,
+            "skipped": 0,
+            "activeBytes": 1495,
+            "checkpointBytes": 99051
+          },
+          "cost": {
+            "construction": 24711,
+            "ledgerAdmission": 7684173,
+            "preparation": 69480,
+            "producer": 560473,
+            "solverVerification": 951484,
+            "admission": 929203,
+            "lookup": 136,
+            "maintenance": 582,
+            "policy": 72
+          },
+          "peer": {
+            "construction": 24711,
+            "ledgerAdmission": 7684173,
+            "preparation": 0,
+            "producer": 0,
+            "solverVerification": 0,
+            "admission": 929203,
+            "lookup": 0,
+            "maintenance": 0,
+            "policy": 0
+          },
+          "repeatedReplay": 25913300,
+          "batch": [
+            {
+              "revision": 4,
+              "incremental": 8637449,
+              "repeated": 8637449
+            },
+            {
+              "revision": 8,
+              "incremental": 8637764,
+              "repeated": 17275213
+            },
+            {
+              "revision": 12,
+              "incremental": 8638087,
+              "repeated": 25913300
+            }
+          ],
+          "observations": [
+            {
+              "revision": 1,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": false,
+              "predicted": null,
+              "work": 138992
+            },
+            {
+              "revision": 2,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": true,
+              "predicted": null,
+              "work": 138721
+            },
+            {
+              "revision": 3,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": true,
+              "predicted": null,
+              "work": 138316
+            },
+            {
+              "revision": 4,
+              "status": "UNSAT",
+              "kind": "root",
+              "attempt": true,
+              "predicted": null,
+              "work": 2094608
+            },
+            {
+              "revision": 5,
+              "status": "UNSAT",
+              "kind": "implication",
+              "attempt": true,
+              "predicted": null,
+              "work": 37
+            },
+            {
+              "revision": 6,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": null,
+              "work": 112
+            },
+            {
+              "revision": 7,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": null,
+              "work": 114
+            },
+            {
+              "revision": 8,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": null,
+              "work": 116
+            },
+            {
+              "revision": 9,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": null,
+              "work": 121
+            },
+            {
+              "revision": 10,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": null,
+              "work": 124
+            },
+            {
+              "revision": 11,
+              "status": "UNSAT",
+              "kind": "implication",
+              "attempt": true,
+              "predicted": null,
+              "work": 37
+            },
+            {
+              "revision": 12,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": null,
+              "work": 132
+            }
+          ]
+        },
+        "bounded": {
+          "status": "verified",
+          "exact": 12,
+          "reused": 8,
+          "total": 10220314,
+          "withIndependentObserver": 18858401,
+          "heldOut": {
+            "exact": 8,
+            "reused": 8,
+            "work": 793
+          },
+          "memory": {
+            "models": 4,
+            "proofs": 1,
+            "highModels": 4,
+            "highProofs": 1,
+            "evicted": 0,
+            "duplicates": 2,
+            "dominated": 0,
+            "skipped": 0,
+            "activeBytes": 1495,
+            "checkpointBytes": 99051
+          },
+          "cost": {
+            "construction": 24711,
+            "ledgerAdmission": 7684173,
+            "preparation": 69480,
+            "producer": 560473,
+            "solverVerification": 951484,
+            "admission": 929203,
+            "lookup": 136,
+            "maintenance": 582,
+            "policy": 72
+          },
+          "peer": {
+            "construction": 24711,
+            "ledgerAdmission": 7684173,
+            "preparation": 0,
+            "producer": 0,
+            "solverVerification": 0,
+            "admission": 929203,
+            "lookup": 0,
+            "maintenance": 0,
+            "policy": 0
+          },
+          "repeatedReplay": 25913300,
+          "batch": [
+            {
+              "revision": 4,
+              "incremental": 8637449,
+              "repeated": 8637449
+            },
+            {
+              "revision": 8,
+              "incremental": 8637764,
+              "repeated": 17275213
+            },
+            {
+              "revision": 12,
+              "incremental": 8638087,
+              "repeated": 25913300
+            }
+          ],
+          "observations": [
+            {
+              "revision": 1,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": false,
+              "predicted": null,
+              "work": 138992
+            },
+            {
+              "revision": 2,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": true,
+              "predicted": null,
+              "work": 138721
+            },
+            {
+              "revision": 3,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": true,
+              "predicted": null,
+              "work": 138316
+            },
+            {
+              "revision": 4,
+              "status": "UNSAT",
+              "kind": "root",
+              "attempt": true,
+              "predicted": null,
+              "work": 2094608
+            },
+            {
+              "revision": 5,
+              "status": "UNSAT",
+              "kind": "implication",
+              "attempt": true,
+              "predicted": null,
+              "work": 37
+            },
+            {
+              "revision": 6,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": null,
+              "work": 112
+            },
+            {
+              "revision": 7,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": null,
+              "work": 114
+            },
+            {
+              "revision": 8,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": null,
+              "work": 116
+            },
+            {
+              "revision": 9,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": null,
+              "work": 121
+            },
+            {
+              "revision": 10,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": null,
+              "work": 124
+            },
+            {
+              "revision": 11,
+              "status": "UNSAT",
+              "kind": "implication",
+              "attempt": true,
+              "predicted": null,
+              "work": 37
+            },
+            {
+              "revision": 12,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": null,
+              "work": 132
+            }
+          ]
+        },
+        "utility": {
+          "status": "verified",
+          "exact": 12,
+          "reused": 8,
+          "total": 10220314,
+          "withIndependentObserver": 18858401,
+          "heldOut": {
+            "exact": 8,
+            "reused": 8,
+            "work": 793
+          },
+          "memory": {
+            "models": 4,
+            "proofs": 1,
+            "highModels": 4,
+            "highProofs": 1,
+            "evicted": 0,
+            "duplicates": 2,
+            "dominated": 0,
+            "skipped": 0,
+            "activeBytes": 1495,
+            "checkpointBytes": 99051
+          },
+          "cost": {
+            "construction": 24711,
+            "ledgerAdmission": 7684173,
+            "preparation": 69480,
+            "producer": 560473,
+            "solverVerification": 951484,
+            "admission": 929203,
+            "lookup": 136,
+            "maintenance": 582,
+            "policy": 72
+          },
+          "peer": {
+            "construction": 24711,
+            "ledgerAdmission": 7684173,
+            "preparation": 0,
+            "producer": 0,
+            "solverVerification": 0,
+            "admission": 929203,
+            "lookup": 0,
+            "maintenance": 0,
+            "policy": 0
+          },
+          "repeatedReplay": 25913300,
+          "batch": [
+            {
+              "revision": 4,
+              "incremental": 8637449,
+              "repeated": 8637449
+            },
+            {
+              "revision": 8,
+              "incremental": 8637764,
+              "repeated": 17275213
+            },
+            {
+              "revision": 12,
+              "incremental": 8638087,
+              "repeated": 25913300
+            }
+          ],
+          "observations": [
+            {
+              "revision": 1,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": false,
+              "predicted": 0,
+              "work": 138992
+            },
+            {
+              "revision": 2,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": true,
+              "predicted": 67620,
+              "work": 138721
+            },
+            {
+              "revision": 3,
+              "status": "SAT",
+              "kind": "root",
+              "attempt": true,
+              "predicted": 45030,
+              "work": 138316
+            },
+            {
+              "revision": 4,
+              "status": "UNSAT",
+              "kind": "root",
+              "attempt": true,
+              "predicted": 33723,
+              "work": 2094608
+            },
+            {
+              "revision": 5,
+              "status": "UNSAT",
+              "kind": "implication",
+              "attempt": true,
+              "predicted": 79062,
+              "work": 37
+            },
+            {
+              "revision": 6,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": 131776,
+              "work": 112
+            },
+            {
+              "revision": 7,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": 169430,
+              "work": 114
+            },
+            {
+              "revision": 8,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": 197670,
+              "work": 116
+            },
+            {
+              "revision": 9,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": 219634,
+              "work": 121
+            },
+            {
+              "revision": 10,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": 237205,
+              "work": 124
+            },
+            {
+              "revision": 11,
+              "status": "UNSAT",
+              "kind": "implication",
+              "attempt": true,
+              "predicted": 251581,
+              "work": 37
+            },
+            {
+              "revision": 12,
+              "status": "SAT",
+              "kind": "pair",
+              "attempt": true,
+              "predicted": 263562,
+              "work": 132
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sensitivity": [
+    {
+      "capacity": 1,
+      "status": "verified",
+      "exact": 9,
+      "reused": 0,
+      "total": 10314387,
+      "withIndependentObserver": 10354255,
+      "heldOut": {
+        "exact": 5,
+        "reused": 0,
+        "work": 7063416
+      },
+      "memory": {
+        "models": 1,
+        "proofs": 0,
+        "highModels": 1,
+        "highProofs": 0,
+        "evicted": 17,
+        "duplicates": 0,
+        "dominated": 0,
+        "skipped": 0,
+        "activeBytes": 381,
+        "checkpointBytes": 9665
+      },
+      "cost": {
+        "construction": 7863,
+        "ledgerAdmission": 0,
+        "preparation": 73670,
+        "producer": 10147163,
+        "solverVerification": 51808,
+        "admission": 32005,
+        "lookup": 26,
+        "maintenance": 1780,
+        "policy": 72
+      },
+      "peer": {
+        "construction": 7863,
+        "ledgerAdmission": 0,
+        "preparation": 0,
+        "producer": 0,
+        "solverVerification": 0,
+        "admission": 32005,
+        "lookup": 0,
+        "maintenance": 0,
+        "policy": 0
+      },
+      "repeatedReplay": 91148,
+      "batch": [
+        {
+          "revision": 4,
+          "incremental": 22083,
+          "repeated": 22083
+        },
+        {
+          "revision": 8,
+          "incremental": 29197,
+          "repeated": 51280
+        },
+        {
+          "revision": 12,
+          "incremental": 39868,
+          "repeated": 91148
+        }
+      ],
+      "observations": [
+        {
+          "revision": 1,
+          "status": "SAT",
+          "kind": "root",
+          "attempt": false,
+          "predicted": 0,
+          "work": 765890
+        },
+        {
+          "revision": 2,
+          "status": "SAT",
+          "kind": "root",
+          "attempt": true,
+          "predicted": 381067,
+          "work": 830901
+        },
+        {
+          "revision": 3,
+          "status": "SAT",
+          "kind": "root",
+          "attempt": true,
+          "predicted": 264877,
+          "work": 795452
+        },
+        {
+          "revision": 4,
+          "status": "SAT",
+          "kind": "root",
+          "attempt": true,
+          "predicted": 198412,
+          "work": 850865
+        },
+        {
+          "revision": 5,
+          "status": "UNKNOWN",
+          "kind": "root",
+          "attempt": true,
+          "predicted": 161401,
+          "work": 1006146
+        },
+        {
+          "revision": 6,
+          "status": "SAT",
+          "kind": "root",
+          "attempt": true,
+          "predicted": 141138,
+          "work": 812692
+        },
+        {
+          "revision": 7,
+          "status": "UNKNOWN",
+          "kind": "root",
+          "attempt": true,
+          "predicted": 120073,
+          "work": 1006143
+        },
+        {
+          "revision": 8,
+          "status": "SAT",
+          "kind": "root",
+          "attempt": true,
+          "predicted": 108021,
+          "work": 840133
+        },
+        {
+          "revision": 9,
+          "status": "UNKNOWN",
+          "kind": "root",
+          "attempt": true,
+          "predicted": 95632,
+          "work": 1006142
+        },
+        {
+          "revision": 10,
+          "status": "SAT",
+          "kind": "root",
+          "attempt": true,
+          "predicted": 87684,
+          "work": 730593
+        },
+        {
+          "revision": 11,
+          "status": "SAT",
+          "kind": "root",
+          "attempt": true,
+          "predicted": 78349,
+          "work": 688695
+        },
+        {
+          "revision": 12,
+          "status": "SAT",
+          "kind": "root",
+          "attempt": true,
+          "predicted": 70479,
+          "work": 972872
+        }
+      ]
+    },
+    {
+      "capacity": 2,
+      "status": "verified",
+      "exact": 9,
+      "reused": 2,
+      "total": 8813349,
+      "withIndependentObserver": 8846308,
+      "heldOut": {
+        "exact": 5,
+        "reused": 2,
+        "work": 5562369
+      },
+      "memory": {
+        "models": 2,
+        "proofs": 0,
+        "highModels": 2,
+        "highProofs": 0,
+        "evicted": 11,
+        "duplicates": 1,
+        "dominated": 0,
+        "skipped": 0,
+        "activeBytes": 736,
+        "checkpointBytes": 8995
+      },
+      "cost": {
+        "construction": 7863,
+        "ledgerAdmission": 0,
+        "preparation": 61394,
+        "producer": 8677083,
+        "solverVerification": 40298,
+        "admission": 25096,
+        "lookup": 152,
+        "maintenance": 1391,
+        "policy": 72
+      },
+      "peer": {
+        "construction": 7863,
+        "ledgerAdmission": 0,
+        "preparation": 0,
+        "producer": 0,
+        "solverVerification": 0,
+        "admission": 25096,
+        "lookup": 0,
+        "maintenance": 0,
+        "policy": 0
+      },
+      "repeatedReplay": 80784,
+      "batch": [
+        {
+          "revision": 4,
+          "incremental": 22083,
+          "repeated": 22083
+        },
+        {
+          "revision": 8,
+          "incremental": 25742,
+          "repeated": 47825
+        },
+        {
+          "revision": 12,
+          "incremental": 32959,
+          "repeated": 80784
+        }
+      ],
+      "observations": [
+        {
+          "revision": 1,
+          "status": "SAT",
+          "kind": "root",
+          "attempt": false,
+          "predicted": 0,
+          "work": 765888
+        },
+        {
+          "revision": 2,
+          "status": "SAT",
+          "kind": "root",
+          "attempt": true,
+          "predicted": 381067,
+          "work": 830902
+        },
+        {
+          "revision": 3,
+          "status": "SAT",
+          "kind": "root",
+          "attempt": true,
+          "predicted": 264875,
+          "work": 795457
+        },
+        {
+          "revision": 4,
+          "status": "SAT",
+          "kind": "root",
+          "attempt": true,
+          "predicted": 198409,
+          "work": 850870
+        },
+        {
+          "revision": 5,
+          "status": "UNKNOWN",
+          "kind": "root",
+          "attempt": true,
+          "predicted": 161398,
+          "work": 1006148
+        },
+        {
+          "revision": 6,
+          "status": "SAT",
+          "kind": "pair",
+          "attempt": true,
+          "predicted": 141136,
+          "work": 108
+        },
+        {
+          "revision": 7,
+          "status": "UNKNOWN",
+          "kind": "root",
+          "attempt": true,
+          "predicted": 241950,
+          "work": 1006145
+        },
+        {
+          "revision": 8,
+          "status": "SAT",
+          "kind": "root",
+          "attempt": true,
+          "predicted": 218343,
+          "work": 840138
+        },
+        {
+          "revision": 9,
+          "status": "UNKNOWN",
+          "kind": "root",
+          "attempt": true,
+          "predicted": 192907,
+          "work": 1006145
+        },
+        {
+          "revision": 10,
+          "status": "SAT",
+          "kind": "root",
+          "attempt": true,
+          "predicted": 177066,
+          "work": 730598
+        },
+        {
+          "revision": 11,
+          "status": "SAT",
+          "kind": "pair",
+          "attempt": true,
+          "predicted": 157766,
+          "work": 209
+        },
+        {
+          "revision": 12,
+          "status": "SAT",
+          "kind": "root",
+          "attempt": true,
+          "predicted": 216921,
+          "work": 972878
+        }
+      ]
+    },
+    {
+      "capacity": 4,
+      "status": "verified",
+      "exact": 9,
+      "reused": 5,
+      "total": 6232057,
+      "withIndependentObserver": 6254659,
+      "heldOut": {
+        "exact": 5,
+        "reused": 4,
+        "work": 3831830
+      },
+      "memory": {
+        "models": 4,
+        "proofs": 0,
+        "highModels": 4,
+        "highProofs": 0,
+        "evicted": 3,
+        "duplicates": 1,
+        "dominated": 0,
+        "skipped": 0,
+        "activeBytes": 1447,
+        "checkpointBytes": 7990
+      },
+      "cost": {
+        "construction": 7863,
+        "ledgerAdmission": 0,
+        "preparation": 42967,
+        "producer": 6142311,
+        "solverVerification": 23020,
+        "admission": 14739,
+        "lookup": 294,
+        "maintenance": 791,
+        "policy": 72
+      },
+      "peer": {
+        "construction": 7863,
+        "ledgerAdmission": 0,
+        "preparation": 0,
+        "producer": 0,
+        "solverVerification": 0,
+        "admission": 14739,
+        "lookup": 0,
+        "maintenance": 0,
+        "policy": 0
+      },
+      "repeatedReplay": 63522,
+      "batch": [
+        {
+          "revision": 4,
+          "incremental": 18630,
+          "repeated": 18630
+        },
+        {
+          "revision": 8,
+          "incremental": 22290,
+          "repeated": 40920
+        },
+        {
+          "revision": 12,
+          "incremental": 22602,
+          "repeated": 63522
+        }
+      ],
+      "observations": [
+        {
+          "revision": 1,
+          "status": "SAT",
+          "kind": "root",
+          "attempt": false,
+          "predicted": 0,
+          "work": 765888
+        },
+        {
+          "revision": 2,
+          "status": "SAT",
+          "kind": "root",
+          "attempt": true,
+          "predicted": 381067,
+          "work": 830899
+        },
+        {
+          "revision": 3,
+          "status": "SAT",
+          "kind": "root",
+          "attempt": true,
+          "predicted": 264875,
+          "work": 795458
+        },
+        {
+          "revision": 4,
+          "status": "SAT",
+          "kind": "pair",
+          "attempt": true,
+          "predicted": 198408,
+          "work": 119
+        },
+        {
+          "revision": 5,
+          "status": "UNKNOWN",
+          "kind": "root",
+          "attempt": true,
+          "predicted": 317455,
+          "work": 1006152
+        },
+        {
+          "revision": 6,
+          "status": "SAT",
+          "kind": "root",
+          "attempt": true,
+          "predicted": 282252,
+          "work": 812704
+        },
+        {
+          "revision": 7,
+          "status": "UNKNOWN",
+          "kind": "root",
+          "attempt": true,
+          "predicted": 239766,
+          "work": 1006151
+        },
+        {
+          "revision": 8,
+          "status": "SAT",
+          "kind": "pair",
+          "attempt": true,
+          "predicted": 216749,
+          "work": 212
+        },
+        {
+          "revision": 9,
+          "status": "UNKNOWN",
+          "kind": "root",
+          "attempt": true,
+          "predicted": 288988,
+          "work": 1006151
+        },
+        {
+          "revision": 10,
+          "status": "SAT",
+          "kind": "pair",
+          "attempt": true,
+          "predicted": 266050,
+          "work": 119
+        },
+        {
+          "revision": 11,
+          "status": "SAT",
+          "kind": "pair",
+          "attempt": true,
+          "predicted": 322490,
+          "work": 212
+        },
+        {
+          "revision": 12,
+          "status": "SAT",
+          "kind": "pair",
+          "attempt": true,
+          "predicted": 369514,
+          "work": 129
+        }
+      ]
+    },
+    {
+      "capacity": 8,
+      "status": "verified",
+      "exact": 9,
+      "reused": 5,
+      "total": 6232072,
+      "withIndependentObserver": 6254674,
+      "heldOut": {
+        "exact": 5,
+        "reused": 4,
+        "work": 3831847
+      },
+      "memory": {
+        "models": 7,
+        "proofs": 0,
+        "highModels": 7,
+        "highProofs": 0,
+        "evicted": 0,
+        "duplicates": 1,
+        "dominated": 0,
+        "skipped": 0,
+        "activeBytes": 2512,
+        "checkpointBytes": 7990
+      },
+      "cost": {
+        "construction": 7863,
+        "ledgerAdmission": 0,
+        "preparation": 42967,
+        "producer": 6142311,
+        "solverVerification": 23020,
+        "admission": 14739,
+        "lookup": 324,
+        "maintenance": 776,
+        "policy": 72
+      },
+      "peer": {
+        "construction": 7863,
+        "ledgerAdmission": 0,
+        "preparation": 0,
+        "producer": 0,
+        "solverVerification": 0,
+        "admission": 14739,
+        "lookup": 0,
+        "maintenance": 0,
+        "policy": 0
+      },
+      "repeatedReplay": 63522,
+      "batch": [
+        {
+          "revision": 4,
+          "incremental": 18630,
+          "repeated": 18630
+        },
+        {
+          "revision": 8,
+          "incremental": 22290,
+          "repeated": 40920
+        },
+        {
+          "revision": 12,
+          "incremental": 22602,
+          "repeated": 63522
+        }
+      ],
+      "observations": [
+        {
+          "revision": 1,
+          "status": "SAT",
+          "kind": "root",
+          "attempt": false,
+          "predicted": 0,
+          "work": 765888
+        },
+        {
+          "revision": 2,
+          "status": "SAT",
+          "kind": "root",
+          "attempt": true,
+          "predicted": 381067,
+          "work": 830899
+        },
+        {
+          "revision": 3,
+          "status": "SAT",
+          "kind": "root",
+          "attempt": true,
+          "predicted": 264875,
+          "work": 795453
+        },
+        {
+          "revision": 4,
+          "status": "SAT",
+          "kind": "pair",
+          "attempt": true,
+          "predicted": 198408,
+          "work": 122
+        },
+        {
+          "revision": 5,
+          "status": "UNKNOWN",
+          "kind": "root",
+          "attempt": true,
+          "predicted": 317454,
+          "work": 1006154
+        },
+        {
+          "revision": 6,
+          "status": "SAT",
+          "kind": "root",
+          "attempt": true,
+          "predicted": 282250,
+          "work": 812696
+        },
+        {
+          "revision": 7,
+          "status": "UNKNOWN",
+          "kind": "root",
+          "attempt": true,
+          "predicted": 239765,
+          "work": 1006160
+        },
+        {
+          "revision": 8,
+          "status": "SAT",
+          "kind": "pair",
+          "attempt": true,
+          "predicted": 216747,
+          "work": 212
+        },
+        {
+          "revision": 9,
+          "status": "UNKNOWN",
+          "kind": "root",
+          "attempt": true,
+          "predicted": 288986,
+          "work": 1006159
+        },
+        {
+          "revision": 10,
+          "status": "SAT",
+          "kind": "pair",
+          "attempt": true,
+          "predicted": 266047,
+          "work": 130
+        },
+        {
+          "revision": 11,
+          "status": "SAT",
+          "kind": "pair",
+          "attempt": true,
+          "predicted": 322486,
+          "work": 212
+        },
+        {
+          "revision": 12,
+          "status": "SAT",
+          "kind": "pair",
+          "attempt": true,
+          "predicted": 369510,
+          "work": 124
+        }
+      ]
+    },
+    {
+      "capacity": 16,
+      "status": "verified",
+      "exact": 9,
+      "reused": 5,
+      "total": 6232072,
+      "withIndependentObserver": 6254674,
+      "heldOut": {
+        "exact": 5,
+        "reused": 4,
+        "work": 3831847
+      },
+      "memory": {
+        "models": 7,
+        "proofs": 0,
+        "highModels": 7,
+        "highProofs": 0,
+        "evicted": 0,
+        "duplicates": 1,
+        "dominated": 0,
+        "skipped": 0,
+        "activeBytes": 2512,
+        "checkpointBytes": 7990
+      },
+      "cost": {
+        "construction": 7863,
+        "ledgerAdmission": 0,
+        "preparation": 42967,
+        "producer": 6142311,
+        "solverVerification": 23020,
+        "admission": 14739,
+        "lookup": 324,
+        "maintenance": 776,
+        "policy": 72
+      },
+      "peer": {
+        "construction": 7863,
+        "ledgerAdmission": 0,
+        "preparation": 0,
+        "producer": 0,
+        "solverVerification": 0,
+        "admission": 14739,
+        "lookup": 0,
+        "maintenance": 0,
+        "policy": 0
+      },
+      "repeatedReplay": 63522,
+      "batch": [
+        {
+          "revision": 4,
+          "incremental": 18630,
+          "repeated": 18630
+        },
+        {
+          "revision": 8,
+          "incremental": 22290,
+          "repeated": 40920
+        },
+        {
+          "revision": 12,
+          "incremental": 22602,
+          "repeated": 63522
+        }
+      ],
+      "observations": [
+        {
+          "revision": 1,
+          "status": "SAT",
+          "kind": "root",
+          "attempt": false,
+          "predicted": 0,
+          "work": 765888
+        },
+        {
+          "revision": 2,
+          "status": "SAT",
+          "kind": "root",
+          "attempt": true,
+          "predicted": 381067,
+          "work": 830899
+        },
+        {
+          "revision": 3,
+          "status": "SAT",
+          "kind": "root",
+          "attempt": true,
+          "predicted": 264875,
+          "work": 795453
+        },
+        {
+          "revision": 4,
+          "status": "SAT",
+          "kind": "pair",
+          "attempt": true,
+          "predicted": 198408,
+          "work": 122
+        },
+        {
+          "revision": 5,
+          "status": "UNKNOWN",
+          "kind": "root",
+          "attempt": true,
+          "predicted": 317454,
+          "work": 1006154
+        },
+        {
+          "revision": 6,
+          "status": "SAT",
+          "kind": "root",
+          "attempt": true,
+          "predicted": 282250,
+          "work": 812696
+        },
+        {
+          "revision": 7,
+          "status": "UNKNOWN",
+          "kind": "root",
+          "attempt": true,
+          "predicted": 239765,
+          "work": 1006160
+        },
+        {
+          "revision": 8,
+          "status": "SAT",
+          "kind": "pair",
+          "attempt": true,
+          "predicted": 216747,
+          "work": 212
+        },
+        {
+          "revision": 9,
+          "status": "UNKNOWN",
+          "kind": "root",
+          "attempt": true,
+          "predicted": 288986,
+          "work": 1006159
+        },
+        {
+          "revision": 10,
+          "status": "SAT",
+          "kind": "pair",
+          "attempt": true,
+          "predicted": 266047,
+          "work": 130
+        },
+        {
+          "revision": 11,
+          "status": "SAT",
+          "kind": "pair",
+          "attempt": true,
+          "predicted": 322486,
+          "work": 212
+        },
+        {
+          "revision": 12,
+          "status": "SAT",
+          "kind": "pair",
+          "attempt": true,
+          "predicted": 369510,
+          "work": 124
+        }
+      ]
+    }
+  ],
+  "control": {
+    "status": "verified",
+    "exact": 6,
+    "reused": 2,
+    "total": 4388,
+    "withIndependentObserver": 5725,
+    "heldOut": {
+      "exact": 2,
+      "reused": 1,
+      "work": 590
+    },
+    "memory": {
+      "models": 3,
+      "proofs": 1,
+      "highModels": 3,
+      "highProofs": 1,
+      "evicted": 0,
+      "duplicates": 1,
+      "dominated": 1,
+      "skipped": 0,
+      "activeBytes": 291,
+      "checkpointBytes": 1718
+    },
+    "cost": {
+      "construction": 114,
+      "ledgerAdmission": 0,
+      "preparation": 420,
+      "producer": 1411,
+      "solverVerification": 1111,
+      "admission": 1223,
+      "lookup": 43,
+      "maintenance": 30,
+      "policy": 36
+    },
+    "peer": {
+      "construction": 114,
+      "ledgerAdmission": 0,
+      "preparation": 0,
+      "producer": 0,
+      "solverVerification": 0,
+      "admission": 1223,
+      "lookup": 0,
+      "maintenance": 0,
+      "policy": 0
+    },
+    "repeatedReplay": 2787,
+    "batch": [
+      {
+        "revision": 2,
+        "incremental": 153,
+        "repeated": 153
+      },
+      {
+        "revision": 4,
+        "incremental": 1297,
+        "repeated": 1450
+      },
+      {
+        "revision": 6,
+        "incremental": 1337,
+        "repeated": 2787
+      }
+    ],
+    "observations": [
+      {
+        "revision": 1,
+        "status": "SAT",
+        "kind": "root",
+        "attempt": false,
+        "predicted": null,
+        "work": 560
+      },
+      {
+        "revision": 2,
+        "status": "SAT",
+        "kind": "pair",
+        "attempt": true,
+        "predicted": null,
+        "work": 19
+      },
+      {
+        "revision": 3,
+        "status": "UNSAT",
+        "kind": "root",
+        "attempt": true,
+        "predicted": null,
+        "work": 1455
+      },
+      {
+        "revision": 4,
+        "status": "UNSAT",
+        "kind": "root",
+        "attempt": true,
+        "predicted": null,
+        "work": 1650
+      },
+      {
+        "revision": 5,
+        "status": "SAT",
+        "kind": "pair",
+        "attempt": true,
+        "predicted": null,
+        "work": 24
+      },
+      {
+        "revision": 6,
+        "status": "SAT",
+        "kind": "root",
+        "attempt": true,
+        "predicted": null,
+        "work": 566
+      }
+    ],
+    "restoredRevision": 6
+  }
+}
