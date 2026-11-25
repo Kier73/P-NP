@@ -2009,7 +2009,9 @@
       "combined": 8821,
       "oneSession": 6346,
       "newReused": 0,
-      "resumeAdmission": 1180
+      "resumeAdmission": 1180,
+      "independentSecond": 3420,
+      "independentCombined": 6665
     },
     "ledger": {
       "first": 4038,
@@ -2017,7 +2019,9 @@
       "combined": 10194,
       "oneSession": 7002,
       "newReused": 0,
-      "resumeAdmission": 1386
+      "resumeAdmission": 1386,
+      "independentSecond": 4352,
+      "independentCombined": 8390
     },
     "cache": {
       "first": 2523,
@@ -2025,7 +2029,9 @@
       "combined": 6959,
       "oneSession": 4930,
       "newReused": 1,
-      "resumeAdmission": 957
+      "resumeAdmission": 957,
+      "independentSecond": 3441,
+      "independentCombined": 5964
     },
     "hybrid": {
       "first": 3226,
@@ -2033,7 +2039,9 @@
       "combined": 8045,
       "oneSession": 5299,
       "newReused": 1,
-      "resumeAdmission": 1163
+      "resumeAdmission": 1163,
+      "independentSecond": 4373,
+      "independentCombined": 7599
     },
     "atlas": {
       "first": 2529,
@@ -2041,7 +2049,9 @@
       "combined": 6975,
       "oneSession": 4946,
       "newReused": 1,
-      "resumeAdmission": 957
+      "resumeAdmission": 957,
+      "independentSecond": 3445,
+      "independentCombined": 5974
     }
   },
   "denseAtlasPairs": [
