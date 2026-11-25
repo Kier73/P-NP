@@ -393,6 +393,19 @@ console.log(r.status,r.metrics,I.intentionPortfolio.verify(s,r));
 
 The composed policy shares one diagnostic meter across signed Hall recognition, bounded incremental witness repair, conflict proposals and independent watched RUP qualification. Native conflict and Hall proposal APIs produce unqualified evidence, not admitted decisions. SAT requires the original-source model; UNSAT requires a qualified contradiction. Demand-directed proof checking is an alternative, not a complete consequence ledger admission. The fixed policy is partial, with saved 192-variable residuals.
 
+## Adaptive residual potential (SG-034)
+
+[Paper](papers/SG-034.md) · [Evidence](evidence/SG-034.json).
+
+```js
+const I = require("./approaches/adaptive-interpreter/src");
+const s = {kind:"cnf",n:3,clauses:[[1,2],[-1,3]]};
+const r = I.residualPotential.run(s,{policy:"composed"});
+console.log(r.status,r.metrics,I.residualPotential.verify(s,r));
+```
+
+Dynamic positive clause weights reorient the witness potential without changing its zero set. A bounded weighted pilot feeds the optional persistent watched conflict producer; original-source witness admission or independent watched RUP qualifies decisions. The composed policy retains signed Hall recognition and shares the SG-033 diagnostic envelope. The original conflict propagation policy remains the default of the earlier API. Four fresh unplanted 192/384-variable residuals are retained.
+
 ## Reproduce
 
 ```sh
@@ -429,6 +442,7 @@ node approaches/adaptive-interpreter/experiments/factored_intention_campaign.js
 node approaches/adaptive-interpreter/experiments/canonical_fiber_campaign.js
 node approaches/adaptive-interpreter/experiments/intention_portfolio_campaign.js
 node approaches/adaptive-interpreter/experiments/intention_portfolio_holdout.js
+node approaches/adaptive-interpreter/experiments/residual_potential_campaign.js
 python approaches/adaptive-interpreter/experiments/rank_transport_campaign.py
 ```
 

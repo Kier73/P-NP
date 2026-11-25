@@ -76,3 +76,5 @@ exports.quotientObstruction = require("./quotient_obstruction.js");
 exports.intentionPortfolio = require("./intention_portfolio.js");
 exports.demandRefutation = require("./demand_refutation.js");
 exports.watchedRefutation = require("./watched_refutation.js");
+
+exports.residualPotential = require("./residual_potential.js");

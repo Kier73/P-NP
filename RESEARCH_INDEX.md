@@ -11,7 +11,7 @@ The root README is intentionally title-only. This file is the navigational entry
 | Approach | Current studies | Current direction |
 |---|---|---|
 | [Spectral Grounds](approaches/spectral-grounds/) | SG-001–010 | Exact constraints on spectral points; rank geometry and observer composition; price-closure navigation |
-| [Adaptive interpreter](approaches/adaptive-interpreter/) | SG-011–033 | Source-qualified proof languages, exact counting, navigable memory and solution geometry |
+| [Adaptive interpreter](approaches/adaptive-interpreter/) | SG-011–034 | Source-qualified proof languages, exact counting, navigable memory and solution geometry |
 
 ## Papers and research results
 
@@ -54,6 +54,8 @@ The root README is intentionally title-only. This file is the navigational entry
 | SG-032 | [Canonical residual-function Ground](approaches/adaptive-interpreter/papers/SG-032.md) | Local semantic quotient, decision-specific admission, representation obstructions and fixed-envelope tests |
 
 | SG-033 | [Complexity-constrained composition](approaches/adaptive-interpreter/papers/SG-033.md) | Signed Hall, witness orientation, independent watched RUP, matched cost contracts and 192-variable residuals |
+
+| SG-034 | [Adaptive residual potential](approaches/adaptive-interpreter/papers/SG-034.md) | Weighted witness potential, watched conflict propagation, retained Hall translation, 192-variable residual realization and fresh 384-variable tests |
 
 ## Organization convention
 
