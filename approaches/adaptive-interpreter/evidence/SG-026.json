@@ -59,8 +59,8 @@
     ],
     "verificationWork": 390,
     "partial": {
-      "lower": "32",
-      "upper": "288"
+      "lower": "28",
+      "upper": "60"
     },
     "rejections": 3
   },
