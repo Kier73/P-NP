@@ -179,6 +179,13 @@ jobs:
           node approaches/adaptive-interpreter/experiments/utility_memory_campaign.js > "$RUNNER_TEMP/SG-030.json"
           diff -u approaches/adaptive-interpreter/evidence/SG-030.json "$RUNNER_TEMP/SG-030.json"
           node -e 'const I=require("./approaches/adaptive-interpreter/src");const s={kind:"cnf",n:3,clauses:[[-1,-2,3],[1,-3],[2,-3]]};const r=I.utilityMemory.run(s,[{inputs:[],target:3},{inputs:[1,2],target:null}],{mode:"utility"});const h=I.utilityMemory.restore(s,r.checkpoint);if(r.status!=="verified"||h.status!=="admitted"||h.revision()!==2)throw Error("utility memory");'
+      - name: SG-031 universal complexity intention and factored abstraction
+        run: |
+          node approaches/adaptive-interpreter/experiments/complexity_intention_campaign.js > "$RUNNER_TEMP/SG-031.json"
+          diff -u approaches/adaptive-interpreter/evidence/SG-031.json "$RUNNER_TEMP/SG-031.json"
+          node approaches/adaptive-interpreter/experiments/factored_intention_campaign.js > "$RUNNER_TEMP/SG-031-factored.json"
+          diff -u approaches/adaptive-interpreter/evidence/SG-031-factored.json "$RUNNER_TEMP/SG-031-factored.json"
+          node -e 'const I=require("./approaches/adaptive-interpreter/src");const s={kind:"cnf",n:5,clauses:[[1,2,3],[-1,4,5]]};const f=I.factoredIntention.run(s);if(f.status!=="SAT"||!I.factoredIntention.verify(s,f))throw Error("factor intention");'
       - name: Preserve title-only root README
         run: |
           printf '# P vs NP in the Virtual Layer\n' > "$RUNNER_TEMP/expected-readme"

@@ -66,3 +66,6 @@ exports.dependencyGeometry = require("./dependency_geometry.js");
 exports.persistentPaired = require("./persistent_paired.js");
 
 exports.utilityMemory = require("./utility_memory.js");
+
+exports.complexityIntention = require("./complexity_intention.js");
+exports.factoredIntention = require("./factored_intention.js");

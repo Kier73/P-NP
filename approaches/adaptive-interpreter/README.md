@@ -346,6 +346,22 @@ const recovered = I.utilityMemory.restore(s,observer.checkpoint());
 
 Bounded active models, implication subsumption, online lookup utility, independent revision admission and full checkpoint import. Active index capacity does not bound the audit history. Local logical observers, not network execution.
 
+## Complexity-constrained mathematical intention (SG-031)
+
+[Paper](papers/SG-031.md) · [Universal evidence](evidence/SG-031.json) · [Factored evidence](evidence/SG-031-factored.json).
+
+```js
+const I = require("./approaches/adaptive-interpreter/src");
+const r = I.complexityIntention.inspect(3,{width:2,routes:["forward"]});
+console.log(r.status,I.complexityIntention.verify(r));
+const s = {kind:"cnf",n:5,clauses:[[1,2,3],[-1,4,5]]};
+const q = I.complexityIntention.navigate(s,{width:3});
+const f = I.factoredIntention.run(s);
+console.log(q.status,f.status,I.factoredIntention.verify(s,f));
+```
+
+The universal witness-generation requirement is equivalent to P=NP when a single uniform polynomial-time algorithm meets it on all 3-CNF inputs. Finite clause-mask circuit miters test the candidate language, not merely selected sources. Exact elimination frontiers expose wide resolvents as checked obligations. Shared Boolean factor abstraction preserves the complete relationship under a fixed quadratic diagnostic meter, refusing excess growth or replay cost. Finite successes and restricted-language obstructions do not settle the universal obligation.
+
 ## Reproduce
 
 ```sh
@@ -377,6 +393,8 @@ node approaches/adaptive-interpreter/experiments/generative_geometry_campaign.js
 node approaches/adaptive-interpreter/experiments/dependency_geometry_campaign.js
 node approaches/adaptive-interpreter/experiments/persistent_paired_campaign.js
 node approaches/adaptive-interpreter/experiments/utility_memory_campaign.js
+node approaches/adaptive-interpreter/experiments/complexity_intention_campaign.js
+node approaches/adaptive-interpreter/experiments/factored_intention_campaign.js
 python approaches/adaptive-interpreter/experiments/rank_transport_campaign.py
 ```
 
