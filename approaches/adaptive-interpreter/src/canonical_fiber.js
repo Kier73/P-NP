@@ -18,10 +18,10 @@ function ordering(s,policy,M){
 }
 // Reduced ordered decision diagrams are canonical for one variable order.
 // Nodes have two distinct children, each strictly later in that order.
-function run(s,{policy="min-degree",work=contract(s)}={}){
- if(!valid(s)||!["forward","occurrence","min-degree"].includes(policy)||!Number.isSafeInteger(work)||work<0||work>contract(s))throw Error("contract");
- const M=meter(work),N=[null,null],S=[0n,0n],K=new Map(),cache=new Map(),stages=[];let order=[],initial=[],active=new Set(),peak=0,mergeCalls=0,hits=0,allocated=0,peakFactorCount=0,stageStats=[];
- const metrics=()=>({work:M.work,nodes:N.length,stages:stages.length,peakFactorCount,peakJoinedNodes:peak,mergeCalls,hits,allocated,contract:contract(s),lastCompleted:stageStats.at(-1)??null});
+function run(s,{policy="min-degree",work=contract(s),joinFirst=false}={}){
+ if(!valid(s)||typeof joinFirst!=="boolean"||!["forward","occurrence","min-degree"].includes(policy)||!Number.isSafeInteger(work)||work<0||work>contract(s))throw Error("contract");
+ const M=meter(work),N=[null,null],S=[0n,0n],K=new Map(),cache=new Map(),stages=[];let order=[],initial=[],active=new Set(),peak=0,mergeCalls=0,hits=0,allocated=0,peakFactorCount=0,stageStats=[],wholeRoot=null;
+ const metrics=()=>({work:M.work,nodes:N.length,stages:stages.length,peakFactorCount,peakJoinedNodes:peak,mergeCalls,hits,allocated,wholeRoot,contract:contract(s),lastCompleted:stageStats.at(-1)??null});
  try{
   order=ordering(s,policy,M);const rank=new Map(order.map((v,i)=>[v,i]));
   function mk(v,lo,hi){M.tick();if(lo===hi)return lo;const k=v+":"+lo+":"+hi;if(K.has(k))return K.get(k);const i=N.length;N.push({v,lo,hi});S.push(bit(v)|S[lo]|S[hi]);K.set(k,i);allocated++;return i;}
@@ -38,6 +38,11 @@ function run(s,{policy="min-degree",work=contract(s)}={}){
   // Source factors are built in the input clause order; duplicates vanish.
   for(const c of s.clauses){M.tick(c.length+1);let r=0;for(const l of c)r=apply("or",r,lit(l));initial.push(r);absorb(r);}
   function size(r){let A=[r],V=new Set();while(A.length){let i=A.pop();M.tick();if(i<2||V.has(i))continue;V.add(i);A.push(N[i].lo,N[i].hi);}return V.size;}
+  if(joinFirst){
+   let A=[...active].sort((a,b)=>{M.tick();return a-b});if(!A.length)A=[1];
+   while(A.length>1){let B=[];for(let i=0;i<A.length;i+=2)B.push(i+1===A.length?A[i]:apply("and",A[i],A[i+1]));A=B;}
+   wholeRoot=A[0];peak=Math.max(peak,size(wholeRoot));active.clear();absorb(wholeRoot);
+  }
   for(const v of order){
    if(active.has(0)||!active.size)break;
    let bucket=[];for(const i of active){M.tick();if(S[i]&bit(v))bucket.push(i);}
@@ -60,14 +65,14 @@ function run(s,{policy="min-degree",work=contract(s)}={}){
    for(let i=stages.length-1;i>=0;i--){const q=stages[i];if(!ev(q.joined))witness[q.v-1]=1;}
    for(const c of s.clauses)M.tick(c.length+1);if(!holds(s,witness))throw Error("witness");
   }
-  const r={source:bind(s),status,policy,order,nodes:N,initial,stages,stageStats,witness,metrics:metrics()},a={};
+  const r={source:bind(s),status,policy,joinFirst,wholeRoot,order,nodes:N,initial,stages,stageStats,witness,metrics:metrics()},a={};
   if(!verify(s,r,work-M.work,a))return {status:"UNKNOWN",reason:"verification-cap",metrics:{...metrics(),verificationWork:a.work}};
   return {...r,metrics:{...metrics(),verificationWork:a.work,total:M.work+a.work}};
  }catch(e){if(e.message==="work"||e instanceof RangeError)return {status:"UNKNOWN",reason:e instanceof RangeError?"stack-cap":"work",metrics:metrics()};throw e;}
 }
 function verify(s,r,work=contract(s),audit={}){
  const M=meter(work);try{
-  if(!valid(s)||!Number.isSafeInteger(work)||work<0||work>contract(s)||r?.source!==bind(s)||!["SAT","UNSAT"].includes(r.status)||!Array.isArray(r.order)||!same(r.order.slice().sort((a,b)=>a-b),vars(s))||!Array.isArray(r.nodes)||r.nodes.length<2||r.nodes.length>contract(s)+2||r.nodes[0]!==null||r.nodes[1]!==null||!Array.isArray(r.stages)||r.stages.length>r.order.length)return false;
+  if(!valid(s)||!Number.isSafeInteger(work)||work<0||work>contract(s)||r?.source!==bind(s)||!["SAT","UNSAT"].includes(r.status)||typeof r.joinFirst!=="boolean"||!Array.isArray(r.order)||!same(r.order.slice().sort((a,b)=>a-b),vars(s))||!Array.isArray(r.nodes)||r.nodes.length<2||r.nodes.length>contract(s)+2||r.nodes[0]!==null||r.nodes[1]!==null||!Array.isArray(r.stages)||r.stages.length>r.order.length)return false;
   const rank=new Map(r.order.map((v,i)=>[v,i])),N=r.nodes,K=new Map(),S=[0n,0n];
   for(let i=2;i<N.length;i++){M.tick();const q=N[i];if(!q||!rank.has(q.v)||![q.lo,q.hi].every(j=>Number.isInteger(j)&&j>=0&&j<i)||q.lo===q.hi||[q.lo,q.hi].some(j=>j>=2&&rank.get(N[j].v)<=rank.get(q.v)))return false;const k=q.v+":"+q.lo+":"+q.hi;if(K.has(k))return false;K.set(k,i);S.push(bit(q.v)|S[q.lo]|S[q.hi]);}
   function find(v,lo,hi){M.tick();if(lo===hi)return lo;const j=K.get(v+":"+lo+":"+hi);if(j===undefined)throw Error("missing node");return j;}
@@ -84,6 +89,10 @@ function verify(s,r,work=contract(s),audit={}){
   let active=new Set();function add(z){M.tick();if(z===0){active.clear();active.add(0);}else if(z!==1&&!active.has(0))active.add(z);}
   const I=[];for(const c of s.clauses){M.tick(c.length+1);let z=0;for(const l of c)z=op("or",z,find(Math.abs(l),Number(l<0),Number(l>0)));I.push(z);add(z);}
   if(!same(I,r.initial))return false;
+  if(r.joinFirst){let layer=[...active].sort((a,b)=>{M.tick();return a-b});if(!layer.length)layer=[1];
+   while(layer.length>1){let next=[];for(let i=0;i<layer.length;i+=2)next.push(i+1===layer.length?layer[i]:op("and",layer[i],layer[i+1]));layer=next;}
+   if(layer[0]!==r.wholeRoot)return false;active.clear();add(layer[0]);
+  }else if(r.wholeRoot!==null)return false;
   let j=0;
   for(const v of r.order){
    if(active.has(0)||!active.size)break;
