@@ -1,0 +1,272 @@
+{
+  "schema": "sg-040",
+  "controls": [
+    {
+      "type": "positive",
+      "n": 76,
+      "clauses": 144,
+      "oldStatus": "UNKNOWN",
+      "oldWork": 32629,
+      "status": "SAT",
+      "work": 42803,
+      "stageWork": 11842,
+      "gateLower": 10,
+      "localRows": 2,
+      "rank": 2,
+      "relations": 1,
+      "formation": "formed",
+      "quotientVariables": 75,
+      "selected": 73,
+      "largestFactor": 6,
+      "checkedFactors": [
+        {
+          "value": 0,
+          "status": "SAT",
+          "count": 13
+        }
+      ],
+      "consumerReplay": 10145,
+      "formationReplay": 5238
+    },
+    {
+      "type": "complement",
+      "n": 76,
+      "clauses": 144,
+      "oldStatus": "UNKNOWN",
+      "oldWork": 32629,
+      "status": "SAT",
+      "work": 43419,
+      "stageWork": 12458,
+      "gateLower": 10,
+      "localRows": 2,
+      "rank": 2,
+      "relations": 1,
+      "formation": "formed",
+      "quotientVariables": 75,
+      "selected": 73,
+      "largestFactor": 6,
+      "checkedFactors": [
+        {
+          "value": 0,
+          "status": "SAT",
+          "count": 13
+        }
+      ],
+      "consumerReplay": 10761,
+      "formationReplay": 5238
+    },
+    {
+      "type": "negative",
+      "n": 82,
+      "clauses": 155,
+      "oldStatus": "UNKNOWN",
+      "oldWork": 34649,
+      "status": "UNSAT",
+      "work": 43110,
+      "stageWork": 10246,
+      "gateLower": 10,
+      "localRows": 2,
+      "rank": 2,
+      "relations": 1,
+      "formation": "formed",
+      "quotientVariables": 81,
+      "selected": 73,
+      "largestFactor": 6,
+      "checkedFactors": [
+        {
+          "value": 0,
+          "status": "UNSAT",
+          "count": 1
+        },
+        {
+          "value": 1,
+          "status": "UNSAT",
+          "count": 1
+        }
+      ],
+      "consumerReplay": 10379,
+      "formationReplay": 5548
+    },
+    {
+      "type": "cycle",
+      "n": 82,
+      "clauses": 162,
+      "oldStatus": "UNKNOWN",
+      "oldWork": 38051,
+      "status": "UNSAT",
+      "work": 40938,
+      "stageWork": 4719,
+      "gateLower": 10,
+      "localRows": 6,
+      "rank": 5,
+      "relations": 0,
+      "formation": "affine-conflict",
+      "quotientVariables": null,
+      "selected": null,
+      "largestFactor": null,
+      "checkedFactors": [],
+      "consumerReplay": 5639,
+      "formationReplay": 4519
+    }
+  ],
+  "scaling": [
+    {
+      "gadgets": 24,
+      "goal": "SAT",
+      "n": 148,
+      "clauses": 288,
+      "status": "SAT",
+      "work": 90467,
+      "cap": 3000000,
+      "consumerReplay": 19629,
+      "checkedFactors": [
+        25
+      ]
+    },
+    {
+      "gadgets": 24,
+      "goal": "UNSAT",
+      "n": 154,
+      "clauses": 299,
+      "status": "UNSAT",
+      "work": 87935,
+      "cap": 3000000,
+      "consumerReplay": 19359,
+      "checkedFactors": [
+        1,
+        1
+      ]
+    },
+    {
+      "gadgets": 48,
+      "goal": "SAT",
+      "n": 292,
+      "clauses": 576,
+      "status": "SAT",
+      "work": 191188,
+      "cap": 3000000,
+      "consumerReplay": 38545,
+      "checkedFactors": [
+        49
+      ]
+    },
+    {
+      "gadgets": 48,
+      "goal": "UNSAT",
+      "n": 298,
+      "clauses": 587,
+      "status": "UNSAT",
+      "work": 182854,
+      "cap": 3000000,
+      "consumerReplay": 37267,
+      "checkedFactors": [
+        1,
+        1
+      ]
+    },
+    {
+      "gadgets": 96,
+      "goal": "SAT",
+      "n": 580,
+      "clauses": 1152,
+      "status": "SAT",
+      "work": 402870,
+      "cap": 3000000,
+      "consumerReplay": 76325,
+      "checkedFactors": [
+        97
+      ]
+    },
+    {
+      "gadgets": 96,
+      "goal": "UNSAT",
+      "n": 586,
+      "clauses": 1163,
+      "status": "UNSAT",
+      "work": 382802,
+      "cap": 3000000,
+      "consumerReplay": 73031,
+      "checkedFactors": [
+        1,
+        1
+      ]
+    }
+  ],
+  "tamper": {
+    "gate": 4,
+    "local": 4,
+    "composition": 3,
+    "quotient": 3,
+    "plan": 3,
+    "factor": 3,
+    "witness": 2,
+    "refutation": 1,
+    "affineConflict": 1
+  },
+  "models": {
+    "sources": 100,
+    "originalModels": 1064,
+    "quotientModels": 578,
+    "quotientAssignments": 1476,
+    "affineConflicts": 0,
+    "localConflicts": 13,
+    "formed": 70,
+    "binaryEdges": 125
+  },
+  "dense": [
+    {
+      "source": "192/0",
+      "n": 192,
+      "localScopes": 817,
+      "localRows": 0,
+      "binaryConsequences": 0,
+      "status": "UNKNOWN",
+      "reason": "no-derived-binary-ground",
+      "higherWork": 34675,
+      "totalWork": 517459,
+      "consumerReplay": 34675,
+      "verifiedRefusal": true
+    },
+    {
+      "source": "192/1",
+      "n": 192,
+      "localScopes": 817,
+      "localRows": 0,
+      "binaryConsequences": 0,
+      "status": "UNKNOWN",
+      "reason": "no-derived-binary-ground",
+      "higherWork": 34676,
+      "totalWork": 514783,
+      "consumerReplay": 34676,
+      "verifiedRefusal": true
+    },
+    {
+      "source": "384/0",
+      "n": 384,
+      "localScopes": 1635,
+      "localRows": 0,
+      "binaryConsequences": 0,
+      "status": "UNKNOWN",
+      "reason": "no-derived-binary-ground",
+      "higherWork": 69050,
+      "totalWork": 929475,
+      "consumerReplay": 69050,
+      "verifiedRefusal": true
+    },
+    {
+      "source": "384/1",
+      "n": 384,
+      "localScopes": 1635,
+      "localRows": 0,
+      "binaryConsequences": 0,
+      "status": "UNKNOWN",
+      "reason": "no-derived-binary-ground",
+      "higherWork": 69059,
+      "totalWork": 944431,
+      "consumerReplay": 69059,
+      "verifiedRefusal": true
+    }
+  ],
+  "zeroWork": "UNKNOWN",
+  "invalidRoutePolicy": "rejected"
+}

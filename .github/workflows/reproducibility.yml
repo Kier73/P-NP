@@ -231,6 +231,11 @@ jobs:
           node approaches/adaptive-interpreter/experiments/symbolic_separator_campaign.js > "$RUNNER_TEMP/SG-039.json"
           diff -u approaches/adaptive-interpreter/evidence/SG-039.json "$RUNNER_TEMP/SG-039.json"
           node -e 'const I=require("./approaches/adaptive-interpreter/src");if(typeof I.symbolicSeparatorGround.form!=="function")throw Error("symbolic export");'
+      - name: SG-040 source-derived higher-arity parity and exact quotient campaigns
+        run: |
+          node approaches/adaptive-interpreter/experiments/higher_affine_campaign.js > "$RUNNER_TEMP/SG-040.json"
+          diff -u approaches/adaptive-interpreter/evidence/SG-040.json "$RUNNER_TEMP/SG-040.json"
+          node -e 'const I=require("./approaches/adaptive-interpreter/src");if(typeof I.higherAffineGround.form!=="function")throw Error("higher affine export");'
       - name: Preserve title-only root README
         run: |
           printf '# P vs NP in the Virtual Layer\n' > "$RUNNER_TEMP/expected-readme"
