@@ -326,6 +326,115 @@ const continuation = I.persistentPaired.run(s,[{inputs:[],target:1}],
 
 The two-copy CNF retains explicit XOR differences and a permanent nonidentity constraint. Null target tests a whole-space key. SAT pairs, assumption-monotone UNSAT proofs and individual models can be reused. Cross-pair atlas observations refer to two qualified root witnesses. Five policies use identical intention schedules and decision caps; admission, maintenance and independent replay diagnostics are charged. These are local mathematical receipts, not network execution.
 
+## Utility-directed semantic memory and revision admission (SG-030)
+
+[Paper](papers/SG-030.md) · [Evidence](evidence/SG-030.json).
+
+```js
+const I = require("./approaches/adaptive-interpreter/src");
+const s = {kind:"cnf",n:3,clauses:[[-1,-2,3],[1,-3],[2,-3]]};
+const r = I.utilityMemory.run(s,[
+  {inputs:[],target:3}, {inputs:[1],target:3},
+  {inputs:[1,2],target:3}, {inputs:[1,2],target:null}
+],{mode:"utility",capacity:4,proofCapacity:4});
+const observer = I.utilityMemory.open(s);
+for (const row of r.checkpoint.rows)
+  console.log(observer.apply(row,{expectedRevision:observer.revision()}));
+console.log(r.heldOut,r.memory,r.withIndependentObserver);
+const recovered = I.utilityMemory.restore(s,observer.checkpoint());
+```
+
+Bounded active models, implication subsumption, online lookup utility, independent revision admission and full checkpoint import. Active index capacity does not bound the audit history. Local logical observers, not network execution.
+
+## Complexity-constrained mathematical intention (SG-031)
+
+[Paper](papers/SG-031.md) · [Universal evidence](evidence/SG-031.json) · [Factored evidence](evidence/SG-031-factored.json).
+
+```js
+const I = require("./approaches/adaptive-interpreter/src");
+const r = I.complexityIntention.inspect(3,{width:2,routes:["forward"]});
+console.log(r.status,I.complexityIntention.verify(r));
+const s = {kind:"cnf",n:5,clauses:[[1,2,3],[-1,4,5]]};
+const q = I.complexityIntention.navigate(s,{width:3});
+const f = I.factoredIntention.run(s);
+console.log(q.status,f.status,I.factoredIntention.verify(s,f));
+```
+
+The universal witness-generation requirement is equivalent to P=NP when a single uniform polynomial-time algorithm meets it on all 3-CNF inputs. Finite clause-mask circuit miters test the candidate language, not merely selected sources. Exact elimination frontiers expose wide resolvents as checked obligations. Shared Boolean factor abstraction preserves the complete relationship under a fixed quadratic diagnostic meter, refusing excess growth or replay cost. Finite successes and restricted-language obstructions do not settle the universal obligation.
+
+## Canonical residual-function Ground (SG-032)
+
+[Paper](papers/SG-032.md) · [Evidence](evidence/SG-032.json).
+
+```js
+const I = require("./approaches/adaptive-interpreter/src");
+const s = {kind:"cnf",n:3,clauses:[[1,2],[-1,3]]};
+const r = I.canonicalFiber.run(s,{policy:"min-degree"});
+console.log(r.status,I.canonicalFiber.verify(s,r),r.metrics);
+const d = I.canonicalFiber.run(s,{policy:"min-fill",joinPolicy:"support",admission:"decision"});
+console.log(I.canonicalFiber.verifyDecision(s,d));
+const g = I.quotientObstruction.grid(8);
+const cut = I.quotientObstruction.cut(g,Array.from({length:32},(_,i)=>i+1));
+console.log(cut.lower,I.quotientObstruction.verify(g,cut));
+```
+
+Canonical ordered decision diagrams identify residual functions in a fixed variable order. Exact local bucket elimination and witness reconstruction operate within the SG-031 charged-work envelope. Decision-only SAT evidence proves existence, not the complete intermediate structural identity. Whole-function and induced-crossing-matching controls expose exponential residual cardinality independently of syntactic sharing. No general polynomial closure follows.
+
+## Complexity-constrained composition (SG-033)
+
+[Paper](papers/SG-033.md) · [Evidence](evidence/SG-033.json) · [Final holdout](evidence/SG-033-holdout.json).
+
+```js
+const I = require("./approaches/adaptive-interpreter/src");
+const s = {kind:"cnf",n:3,clauses:[[1,2],[-1,3]]};
+const r = I.intentionPortfolio.run(s,{policy:"composed"});
+console.log(r.status,r.metrics,I.intentionPortfolio.verify(s,r));
+```
+
+The composed policy shares one diagnostic meter across signed Hall recognition, bounded incremental witness repair, conflict proposals and independent watched RUP qualification. Native conflict and Hall proposal APIs produce unqualified evidence, not admitted decisions. SAT requires the original-source model; UNSAT requires a qualified contradiction. Demand-directed proof checking is an alternative, not a complete consequence ledger admission. The fixed policy is partial, with saved 192-variable residuals.
+
+## Adaptive residual potential (SG-034)
+
+[Paper](papers/SG-034.md) · [Evidence](evidence/SG-034.json).
+
+```js
+const I = require("./approaches/adaptive-interpreter/src");
+const s = {kind:"cnf",n:3,clauses:[[1,2],[-1,3]]};
+const r = I.residualPotential.run(s,{policy:"composed"});
+console.log(r.status,r.metrics,I.residualPotential.verify(s,r));
+```
+
+Dynamic positive clause weights reorient the witness potential without changing its zero set. A bounded weighted pilot feeds the optional persistent watched conflict producer; original-source witness admission or independent watched RUP qualifies decisions. The composed policy retains signed Hall recognition and shares the SG-033 diagnostic envelope. The original conflict propagation policy remains the default of the earlier API. Four fresh unplanted 192/384-variable residuals are retained.
+
+## Source-relative flip algebra and obstruction atlas (SG-035)
+
+[Mathematics](papers/SG-035.md) · [Evidence](evidence/SG-035.json) · [Residual sources](evidence/SG-035-targets.json) · [Live complexity obstruction atlas](../../docs/COMPLEXITY_OBSTRUCTION_ATLAS.md).
+
+```js
+const I = require("./approaches/adaptive-interpreter/src");
+const s = {kind:"cnf",n:3,clauses:[[1,2],[3]]};
+const r = I.radiusGround.run(s,[0,0,0],1);
+console.log(r.status,r.lower,I.radiusGround.verify(s,r));
+console.log(I.radiusGround.inequality(s,r));
+```
+
+Relative flips turn clauses into signed set implications. A bounded monotone flip tree, with checked disjoint-support packing leaves, admits a witness within the ball or an exact radius exclusion. A qualified exclusion is a globally valid signed pseudo-Boolean inequality, not a global UNSAT result. The fixed total envelope charges construction and initial admission; independent consumer transport charges a separate replay. Four residual sources now carry exact lower distance bounds from observed centers.
+
+## Obstruction-directed algorithm formation (SG-036)
+
+[Mathematics](papers/SG-036.md) · [Evidence](evidence/SG-036.json) · [Live atlas](../../docs/COMPLEXITY_OBSTRUCTION_ATLAS.md).
+
+```js
+const I = require("./approaches/adaptive-interpreter/src");
+const s = {kind:"cnf",n:3,clauses:[[1,2,3],[-1,2,3],[1,-2,3],[-1,-2,3],[-3]]};
+const r = I.algorithmFormation.run(s,{pilot:false});
+console.log(r.status,r.metrics,I.algorithmFormation.verify(s,r));
+const q = I.languageObstruction.run(s,{mode:"packing"});
+console.log(q.status,q.lower,I.languageObstruction.verify(s,q));
+```
+
+Renamable-Horn recognition exposes source-indexed contradictory implication paths. Disjoint path supports lower-bound deletion backdoors. Exact consensus contractions can erase the obstruction and compile a different Horn-fiber algorithm. The paid default sequence is weighted pilot, renaming probe, contraction, then bounded backdoor formation or a qualified algorithm-space gate. `verifyFailure` checks a language exclusion independently; it is not a global UNSAT proof. This is a partial language-formation experiment, not a replacement for the general portfolio.
+
 ## Reproduce
 
 ```sh
@@ -356,6 +465,15 @@ node approaches/adaptive-interpreter/experiments/solution_geometry_campaign.js
 node approaches/adaptive-interpreter/experiments/generative_geometry_campaign.js
 node approaches/adaptive-interpreter/experiments/dependency_geometry_campaign.js
 node approaches/adaptive-interpreter/experiments/persistent_paired_campaign.js
+node approaches/adaptive-interpreter/experiments/utility_memory_campaign.js
+node approaches/adaptive-interpreter/experiments/complexity_intention_campaign.js
+node approaches/adaptive-interpreter/experiments/factored_intention_campaign.js
+node approaches/adaptive-interpreter/experiments/canonical_fiber_campaign.js
+node approaches/adaptive-interpreter/experiments/intention_portfolio_campaign.js
+node approaches/adaptive-interpreter/experiments/intention_portfolio_holdout.js
+node approaches/adaptive-interpreter/experiments/residual_potential_campaign.js
+node approaches/adaptive-interpreter/experiments/radius_ground_campaign.js
+node approaches/adaptive-interpreter/experiments/algorithm_formation_campaign.js
 python approaches/adaptive-interpreter/experiments/rank_transport_campaign.py
 ```
 

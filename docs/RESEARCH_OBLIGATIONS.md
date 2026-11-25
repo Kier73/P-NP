@@ -4,9 +4,13 @@ This is the live acceptance ledger. Historical CP-001 is a pinned evidence check
 
 ## 1. Classical complexity
 
+**Live obstruction register:** [Complexity obstruction atlas](COMPLEXITY_OBSTRUCTION_ATLAS.md) records separately the measured refusals, restricted representation obstructions, invalid translations and universal obligations. Each entry has a stable ID, mathematical resource, proposed translation and acceptance test. SG-035 qualifies four source-relative distance bounds and preserves the remaining global residuals; consult A16/N01/N05 before claiming a local navigation result is a global decision.
+
 **Acceptance:** a uniform algorithm deciding every input of a specified NP-complete language correctly within a polynomial in encoded input length, including language discovery, translation, navigation and bit work, would establish P=NP. Exact counting is a stronger optional task. Separation requires a lower bound against every polynomial-time algorithm in the stipulated model.
 
 **Next experiment:** take high-width random and mixed nonlinear sources in [CP-001](../checkpoints/CP-001.md); add source-derived partial translators, certify their composition and preserve original-source witnesses and negative proofs. Record residual dimensions, degree/width, construction costs and search trees. Test adversarial families designed to defeat each language; seek a structural reduction working uniformly rather than a larger fixed budget. [SG-011](../approaches/adaptive-interpreter/papers/SG-011.md) and [SG-012](../approaches/adaptive-interpreter/papers/SG-012.md) give executable controls. [SG-018](../approaches/adaptive-interpreter/papers/SG-018.md) adds exact restricted Boolean proof-space closure, local affine implication discovery, and source-checked graph translations. The next milestone is automatic composition of those languages under arbitrary source renamings and on held-out nonlinear SAT instances; record both successful proof DAGs and independently checked rule-space obstructions.
+
+**SG-036 update:** [Obstruction-directed algorithm formation](../approaches/adaptive-interpreter/papers/SG-036.md) makes atlas A17/A18 executable. Four retained sources admit independently verified deletion-backdoor lower bounds 27,27,48,48 in the renamable-Horn language; a paid early gate excludes the current logarithmic-backdoor compiler without asserting source UNSAT. Exact consensus contraction removes the obstruction on the concealed control family through 1,025 coordinates. Next connect a qualified language gate to another mathematical backend under the remaining shared allowance, and seek nonlocal identities on the dense residuals.
 
 ## 2. Algebraic complexity and the spectral graph target
 
