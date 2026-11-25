@@ -132,7 +132,7 @@ function makeGeometry(G) {
         const audit={};if(!verify(lanes[e.lane].source,e.receipt,{verification:verification-work},audit))return null;
         work+=audit.work;by.set(e.lane,e.receipt.geometry);
       }
-      for(const {lane} of lanes){const g=by.get(lane);cubes.push(...g.cubes);upper+=BigInt(g.upper);frontierCount+=g.frontierCount;}
+      for(const {lane} of lanes){const g=by.get(lane);cubes.push(...g.cubes);const cap=1n<<BigInt(s.n-coordinates.length);upper+=BigInt(g.upper)<cap?BigInt(g.upper):cap;frontierCount+=g.frontierCount;}
       const out=summary(s.n,cubes,[]);
       return {...out,status:frontierCount?"partial":"exact",count:frontierCount?null:out.count,upper:String(upper),backbone:frontierCount?null:out.backbone,frontierCount,verificationWork:work};
     }catch{return null;}
