@@ -67,6 +67,14 @@ function inspect(s,{work=P.cap(s),radius=Math.min(s.n,Math.floor(Math.log2(P.len
  const q=run(s,r.phase,radius,{work:left});
  return {...q,repair:r.metrics,total:r.metrics.work+q.metrics.total};
 }
-return {run,verify,inspect};
+// Transport a qualified exclusion to an original-coordinate
+// pseudo-Boolean consequence. Never treat it as global UNSAT.
+function inequality(s,r,work=P.cap(s)){
+ if(!valid(s)||r?.status!=="EXCLUDED"||!Number.isSafeInteger(work)||work<s.n||work>P.cap(s))return {status:"UNKNOWN",reason:"contract"};
+ const audit={};if(!verify(s,r,work-s.n,audit))return {status:"UNKNOWN",reason:"qualification",work:audit.work};
+ let ones=0;const coefficients=r.center.map(b=>{ones+=b;return 1-2*b;});
+ return {status:"consequence",source:bind(s),coefficients,rhs:r.lower-ones,sense:">=",radius:r.radius,work:audit.work+s.n};
+}
+return {run,verify,inspect,inequality};
 }
 module.exports=makeRadius(require('./residual_potential.js'),require('./intention_portfolio.js'));
