@@ -64,3 +64,5 @@ exports.generativeGeometry = require("./generative_geometry.js");
 exports.dependencyGeometry = require("./dependency_geometry.js");
 
 exports.persistentPaired = require("./persistent_paired.js");
+
+exports.utilityMemory = require("./utility_memory.js");

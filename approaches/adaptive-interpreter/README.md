@@ -326,6 +326,26 @@ const continuation = I.persistentPaired.run(s,[{inputs:[],target:1}],
 
 The two-copy CNF retains explicit XOR differences and a permanent nonidentity constraint. Null target tests a whole-space key. SAT pairs, assumption-monotone UNSAT proofs and individual models can be reused. Cross-pair atlas observations refer to two qualified root witnesses. Five policies use identical intention schedules and decision caps; admission, maintenance and independent replay diagnostics are charged. These are local mathematical receipts, not network execution.
 
+## Utility-directed semantic memory and revision admission (SG-030)
+
+[Paper](papers/SG-030.md) · [Evidence](evidence/SG-030.json).
+
+```js
+const I = require("./approaches/adaptive-interpreter/src");
+const s = {kind:"cnf",n:3,clauses:[[-1,-2,3],[1,-3],[2,-3]]};
+const r = I.utilityMemory.run(s,[
+  {inputs:[],target:3}, {inputs:[1],target:3},
+  {inputs:[1,2],target:3}, {inputs:[1,2],target:null}
+],{mode:"utility",capacity:4,proofCapacity:4});
+const observer = I.utilityMemory.open(s);
+for (const row of r.checkpoint.rows)
+  console.log(observer.apply(row,{expectedRevision:observer.revision()}));
+console.log(r.heldOut,r.memory,r.withIndependentObserver);
+const recovered = I.utilityMemory.restore(s,observer.checkpoint());
+```
+
+Bounded active models, implication subsumption, online lookup utility, independent revision admission and full checkpoint import. Active index capacity does not bound the audit history. Local logical observers, not network execution.
+
 ## Reproduce
 
 ```sh
@@ -356,6 +376,7 @@ node approaches/adaptive-interpreter/experiments/solution_geometry_campaign.js
 node approaches/adaptive-interpreter/experiments/generative_geometry_campaign.js
 node approaches/adaptive-interpreter/experiments/dependency_geometry_campaign.js
 node approaches/adaptive-interpreter/experiments/persistent_paired_campaign.js
+node approaches/adaptive-interpreter/experiments/utility_memory_campaign.js
 python approaches/adaptive-interpreter/experiments/rank_transport_campaign.py
 ```
 
