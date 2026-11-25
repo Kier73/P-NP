@@ -193,3 +193,19 @@ jobs:
         run: |
           node approaches/weighted-fiber-grounds/experiments/policy_campaign.js > "$RUNNER_TEMP/DGN-004.json"
           diff -u approaches/weighted-fiber-grounds/evidence/DGN-004.json "$RUNNER_TEMP/DGN-004.json"
+      - name: DGN-005 heterogeneous conditional Ground replay
+        run: |
+          node approaches/weighted-fiber-grounds/experiments/heterogeneous_campaign.js > "$RUNNER_TEMP/DGN-005.json"
+          diff -u approaches/weighted-fiber-grounds/evidence/DGN-005.json "$RUNNER_TEMP/DGN-005.json"
+      - name: DGN-006 articulation interface replay
+        run: |
+          node approaches/weighted-fiber-grounds/experiments/articulation_campaign.js > "$RUNNER_TEMP/DGN-006.json"
+          diff -u approaches/weighted-fiber-grounds/evidence/DGN-006.json "$RUNNER_TEMP/DGN-006.json"
+      - name: DGN-007 persistent regional Ground replay
+        run: |
+          node approaches/weighted-fiber-grounds/experiments/persistent_campaign.js > "$RUNNER_TEMP/DGN-007.json"
+          diff -u approaches/weighted-fiber-grounds/evidence/DGN-007.json "$RUNNER_TEMP/DGN-007.json"
+      - name: DGN-008 coordinate transport replay
+        run: |
+          node approaches/weighted-fiber-grounds/experiments/transport_campaign.js > "$RUNNER_TEMP/DGN-008.json"
+          diff -u approaches/weighted-fiber-grounds/evidence/DGN-008.json "$RUNNER_TEMP/DGN-008.json"

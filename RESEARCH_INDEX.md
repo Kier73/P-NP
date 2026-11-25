@@ -68,3 +68,7 @@ Each approach README lists commands. Evidence files are reproducible outputs, no
 | DGN-002 | [Weighted interface Grounds](approaches/weighted-fiber-grounds/README.md) · [mathematics](approaches/weighted-fiber-grounds/papers/DGN-002.md) · [evidence](approaches/weighted-fiber-grounds/evidence/DGN-002.json) |
 | DGN-003 | [Navigation of weighted interfaces](approaches/weighted-fiber-grounds/papers/DGN-003.md) · [evidence](approaches/weighted-fiber-grounds/evidence/DGN-003.json) |
 | DGN-004 | [Cost of forming the representation](approaches/weighted-fiber-grounds/papers/DGN-004.md) · [evidence](approaches/weighted-fiber-grounds/evidence/DGN-004.json) |
+| DGN-005 | [Heterogeneous conditional Grounds](approaches/weighted-fiber-grounds/papers/DGN-005.md) · [evidence](approaches/weighted-fiber-grounds/evidence/DGN-005.json) |
+| DGN-006 | [Source-derived heterogeneous interfaces](approaches/weighted-fiber-grounds/papers/DGN-006.md) · [evidence](approaches/weighted-fiber-grounds/evidence/DGN-006.json) |
+| DGN-007 | [Persistent regional observation Grounds](approaches/weighted-fiber-grounds/papers/DGN-007.md) · [evidence](approaches/weighted-fiber-grounds/evidence/DGN-007.json) |
+| DGN-008 | [Certified coordinate transport](approaches/weighted-fiber-grounds/papers/DGN-008.md) · [evidence](approaches/weighted-fiber-grounds/evidence/DGN-008.json) |

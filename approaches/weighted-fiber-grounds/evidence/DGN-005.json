@@ -1,0 +1,62 @@
+{
+  "study": "DGN-005",
+  "small": 64,
+  "tamperRejected": 8,
+  "budgetControls": 4,
+  "cases": [
+    {
+      "n": 76,
+      "clauses": 121,
+      "count": "7195918336",
+      "groups": 5,
+      "rows": 8,
+      "methods": {
+        "mixed:mixed-cnf": 3,
+        "portfolio:xor": 1,
+        "portfolio:frontier-count": 2,
+        "finite:finite": 2
+      },
+      "producer": 9830,
+      "verification": 3835,
+      "old": "UNKNOWN"
+    },
+    {
+      "n": 124,
+      "clauses": 201,
+      "count": "4065635457826816",
+      "groups": 5,
+      "rows": 8,
+      "methods": {
+        "mixed:mixed-cnf": 3,
+        "portfolio:xor": 1,
+        "portfolio:frontier-count": 2,
+        "finite:finite": 2
+      },
+      "producer": 16486,
+      "verification": 6667,
+      "old": "UNKNOWN"
+    },
+    {
+      "n": 244,
+      "clauses": 401,
+      "count": "975515015560174895360288751616",
+      "groups": 5,
+      "rows": 8,
+      "methods": {
+        "mixed:mixed-cnf": 3,
+        "portfolio:xor": 1,
+        "portfolio:frontier-count": 2,
+        "finite:finite": 2
+      },
+      "producer": 33686,
+      "verification": 14867,
+      "old": "UNKNOWN"
+    }
+  ],
+  "largeScale": {
+    "n": 281,
+    "count": "2787593149816327892691964784081045188247552",
+    "scale": "2787593149816327892691964784081045188247552",
+    "method": "xor"
+  }
+}
