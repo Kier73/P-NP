@@ -246,6 +246,21 @@ console.log(q.count, I.groundMemory.verifyLane(s,p,state,lanes,0,w));
 
 Masks 0/1/2/3 admit neither/zero/one/both bits. Snapshots require independent full-cell replay. The bank compares alternative plans only at identical base assumptions and charges selection work. Lifted conflict consequences are independently admitted before reuse under other intentions. Rank manifests are plan-specific; local revision checks are not authenticated distributed storage.
 
+## Rank transport and learned exact counting (SG-025)
+
+[Paper](papers/SG-025.md) · [Exact evidence](evidence/SG-025.json) · [Local transport measurements](evidence/rank-transport-local.json).
+
+```js
+const I = require("./approaches/adaptive-interpreter/src");
+const s = {kind:"cnf", n:3, clauses:[[1,2],[2,3]]};
+const h = I.groundMemory.openConflict(s);
+h.query([]);
+const r = I.denseCount.solve(s,{ledger:h.checkpoint()});
+console.log(r.count, I.denseCount.verify(s,r));
+```
+
+Exact residual counting uses qualified RUP consequences, unit restriction, free factors, component products and disjoint branch sums. The Python transport campaign realizes a specialized path rank Ground over actual local TCP worker processes, with HMAC and a durable SQLite assignment ledger. Its rank order is distinct from the general hierarchical plan. It is a prototype for native E-CPU integration, not native runtime dispatch.
+
 ## Reproduce
 
 ```sh
@@ -271,6 +286,8 @@ node approaches/adaptive-interpreter/experiments/cost_fabric_campaign.js
 node approaches/adaptive-interpreter/experiments/separator_campaign.js
 node approaches/adaptive-interpreter/experiments/hierarchy_campaign.js
 node approaches/adaptive-interpreter/experiments/memory_campaign.js
+node approaches/adaptive-interpreter/experiments/dense_count_campaign.js
+python approaches/adaptive-interpreter/experiments/rank_transport_campaign.py
 ```
 
-The CI workflow compares the exact JSON to the committed evidence. See the [CP-001 checkpoint](../../checkpoints/CP-001.md) for original refusal cases and scope of the conjectures. See [research obligations](../../docs/RESEARCH_OBLIGATIONS.md) for acceptance criteria and concrete realization targets.
+The CI workflow compares deterministic exact JSON to the committed evidence. Transport assertions rerun with fresh timing measurements. See the [CP-001 checkpoint](../../checkpoints/CP-001.md) for original refusal cases and scope of the conjectures. See [research obligations](../../docs/RESEARCH_OBLIGATIONS.md) for acceptance criteria and concrete realization targets.
