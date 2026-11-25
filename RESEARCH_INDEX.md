@@ -79,3 +79,4 @@ Each approach README lists commands. Evidence files are reproducible outputs, no
 | DGN-013 | [Computation as the source of a Virtual Ground](approaches/weighted-fiber-grounds/papers/DGN-013.md) · [evidence](approaches/weighted-fiber-grounds/evidence/DGN-013.json) |
 | DGN-014 | [Second-order observation geometry](approaches/weighted-fiber-grounds/papers/DGN-014.md) · [evidence](approaches/weighted-fiber-grounds/evidence/DGN-014.json) |
 | DGN-015 | [Qualified self-promotion and acquisition-cost navigation](approaches/weighted-fiber-grounds/papers/DGN-015.md) · [evidence](approaches/weighted-fiber-grounds/evidence/DGN-015.json) |
+| DGN-016 | [Candidate Ground execution fabric](approaches/weighted-fiber-grounds/papers/DGN-016.md) · [evidence](approaches/weighted-fiber-grounds/evidence/DGN-016.json) |
