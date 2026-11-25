@@ -38,7 +38,7 @@ function open(s,K,{work=3000000,verification=6000000,hosts=[{id:"cpu-a",modes:["
   const a=lanes[lane];if(a.accepted||a.pending)return {status:"REFUSED",reason:"lane-state"};
   // Reserve a second verifier allowance for receiver qualification.
   if(p>T.left()-reservedP||2*v>V.left()-reservedV)return {status:"REFUSED",reason:"budget"};
-  const q=request(f,lane,++a.epoch,host,mode,p,v);a.pending=q;reservedP+=p;reservedV+=2*v;
+  const q=request(f,lane,++a.epoch,host,mode,p,v);a.pending=q;a.started=false;reservedP+=p;reservedV+=2*v;
   return {status:"assigned",request:copy(q)};
  }
  function abandon(q){
@@ -57,7 +57,8 @@ function open(s,K,{work=3000000,verification=6000000,hosts=[{id:"cpu-a",modes:["
   if(status==="exact")a.accepted=copy(r);
   return {status};
  }
- function run(lane,host,mode,p,v){const a=assign(lane,host,mode,p,v);return a.status==="assigned"?accept(execute(a.request,S)):a}
+ function dispatch(q){const a=lanes[q?.lane];if(!a?.pending||!same(a.pending,q)||a.started)return {status:"REFUSED",reason:"execution-admission"};a.started=true;return execute(q,S)}
+ function run(lane,host,mode,p,v){const a=assign(lane,host,mode,p,v);return a.status==="assigned"?accept(dispatch(a.request)):a}
  function snapshot(){
   const receipts=lanes.flatMap(a=>a.accepted?[copy(a.accepted)]:[]),missing=lanes.flatMap((a,i)=>a.accepted?[]:[i]),lower=receipts.reduce((z,r)=>z+BigInt(r.count),0n);
   return {version:"DGN-016-result-v1",frontier:copy(f),status:missing.length?"UNKNOWN":"exact",count:missing.length?null:String(lower),lowerBound:String(lower),missing,receipts,metrics:{producer:T.work,verification:V.work,reservedP,reservedV,attempts:copy(attempts)}};
@@ -66,7 +67,7 @@ function open(s,K,{work=3000000,verification=6000000,hosts=[{id:"cpu-a",modes:["
   const r=lanes[lane]?.accepted;if(!r||r.request.mode!=="dense")return {status:"UNKNOWN",reason:"no-dense-ground"};
   return O.open(conditioned(S,K,lane),r.proof,{work,verification});
  }
- return {assign,abandon,accept,run,snapshot,observe,execute:q=>execute(q,S)};
+ return {assign,abandon,accept,run,snapshot,observe,execute:dispatch};
 }
 function verify(s,r,{verification=12000000,telemetry=null}={}){
  let V;try{V=meter(verification);if(!valid(s)||r?.version!=="DGN-016-result-v1"||!coordinates(s,r.frontier?.coordinates)||!same(r.frontier,describe(s,r.frontier.coordinates))||!Array.isArray(r.receipts)||r.receipts.length>r.frontier.lanes)return false;

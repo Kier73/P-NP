@@ -1,0 +1,90 @@
+{
+  "study": "DGN-016-extension",
+  "graphs": [
+    {
+      "variables": 48,
+      "clauses": 160,
+      "initialCommitted": 1,
+      "finalCommitted": 4,
+      "affineAccepted": 3,
+      "producer": 80073,
+      "verification": 26450,
+      "affineDirect": {
+        "producer": 5182,
+        "verification": 3136
+      },
+      "denseDirect": {
+        "status": "exact",
+        "producer": 111822,
+        "verification": 83102
+      }
+    },
+    {
+      "variables": 96,
+      "clauses": 320,
+      "initialCommitted": 1,
+      "finalCommitted": 4,
+      "affineAccepted": 3,
+      "producer": 100322,
+      "verification": 53224,
+      "affineDirect": {
+        "producer": 10366,
+        "verification": 6272
+      },
+      "denseDirect": {
+        "status": "UNKNOWN",
+        "producer": 1199999,
+        "verification": 0
+      }
+    },
+    {
+      "variables": 192,
+      "clauses": 640,
+      "initialCommitted": 1,
+      "finalCommitted": 4,
+      "affineAccepted": 3,
+      "producer": 140767,
+      "verification": 106646,
+      "affineDirect": {
+        "producer": 20734,
+        "verification": 12544
+      },
+      "denseDirect": {
+        "status": "UNKNOWN",
+        "producer": 1200000,
+        "verification": 0
+      }
+    },
+    {
+      "variables": 384,
+      "clauses": 1280,
+      "initialCommitted": 0,
+      "finalCommitted": 4,
+      "affineAccepted": 4,
+      "producer": 245932,
+      "verification": 185488,
+      "affineDirect": {
+        "producer": 41470,
+        "verification": 25088
+      },
+      "denseDirect": {
+        "status": "UNKNOWN",
+        "producer": 1199999,
+        "verification": 0
+      }
+    }
+  ],
+  "positivePartial": {
+    "variables": 25,
+    "parentStatus": "UNKNOWN",
+    "lowerBound": "75025",
+    "observations": {
+      "zero": "28657",
+      "one": "46368",
+      "work": 46
+    },
+    "finalCount": "196418",
+    "admissionWork": 13792
+  },
+  "executionAdmissionControls": 2
+}
