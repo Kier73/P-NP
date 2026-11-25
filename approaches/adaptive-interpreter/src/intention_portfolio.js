@@ -1,5 +1,5 @@
 // SG-033: intention-specific witness potential and indexed contradiction admission under a shared envelope.
-function makePortfolio(C,M,D){
+function makePortfolio(C,M,D,P){
 "use strict";
 const valid=s=>s?.kind==="cnf"&&Number.isInteger(s.n)&&s.n>=1&&s.n<=4096&&Array.isArray(s.clauses)&&s.clauses.length<=50000&&s.clauses.every(c=>Array.isArray(c)&&c.length<=3&&c.every(l=>Number.isInteger(l)&&l!==0&&Math.abs(l)<=s.n));
 const bind=s=>JSON.stringify({kind:s.kind,n:s.n,clauses:s.clauses}),length=s=>1+s.n+s.clauses.reduce((a,c)=>a+c.length+1,0),cap=s=>Math.min(20000000,16*length(s)**2,3000000);
@@ -34,20 +34,30 @@ function verify(s,r,work=cap(s),audit={}){
  audit.work=0;try{
   if(!valid(s)||!Number.isSafeInteger(work)||work<0||work>cap(s)||r?.source!==bind(s))return false;
   if(r.status==="SAT"){const cost=length(s)-1;if(cost>work)return false;audit.work=cost;return holds(s,r.witness);}
+  if(r.status==="UNSAT"&&r.method==="hall"){const q=r.hall;if(q?.method!=="hall-resolution"||q.decision!=="UNSAT"||q.status!=="proposal")return false;return P.verify(s,"decision",{...q,status:"exact"},work,audit);}
   if(r.status!=="UNSAT"||!Array.isArray(r.learned)||!r.learned.length||r.learned.at(-1).length!==0)return false;
   return r.proofPolicy==="demand"?D.check(s,r.learned,work,audit):M.verifyLedger(s,{source:bind(s),revision:0,clauses:r.learned},work,audit);
  }catch{return false;}
 }
-function run(s,{work=cap(s),policy="short",seed=33033,proofPolicy="indexed"}={}){
- if(!valid(s)||!Number.isSafeInteger(work)||work<0||work>cap(s)||!["conflict","repair","hybrid","phase","short"].includes(policy)||!["indexed","demand"].includes(proofPolicy)||!Number.isInteger(seed)||seed<0||seed>4294967295)throw Error("options");
+function run(s,{work=cap(s),policy="composed",seed=33033,proofPolicy="indexed"}={}){
+ if(!valid(s)||!Number.isSafeInteger(work)||work<0||work>cap(s)||!["conflict","repair","hybrid","phase","short","hall","composed"].includes(policy)||!["indexed","demand"].includes(proofPolicy)||!Number.isInteger(seed)||seed<0||seed>4294967295)throw Error("options");
  let used=0,attempts=[];const reserve=Math.min(work,length(s)-1);
  function finish(status,body,method){
   const r={source:bind(s),status,...body,method,proofPolicy},a={};let ok=verify(s,r,work-used,a);used+=a.work??0;
   return {status:ok?status:"UNKNOWN",...(ok?r:{reason:"verification-cap"}),metrics:{work:used,cap:work,attempts,verification:a.work??0,...(proofPolicy==="demand"?{proofAudit:a}:{})}};
  }
  let phase=null;
+ if(policy==="hall"||policy==="composed"){
+  const r=P.proposeHall(s,{work:policy==="hall"?Math.max(0,work-reserve):Math.floor(work/32)});used+=r.work;
+  attempts.push({method:"hall",status:r.status,decision:r.decision??null,work:r.work});
+  if(r.status==="proposal"){
+   if(r.decision==="SAT"){const w=BigInt(r.proof.witness);return finish("SAT",{witness:Array.from({length:s.n},(_,i)=>Number((w>>BigInt(i))&1n))},"hall");}
+   return finish("UNSAT",{hall:r},"hall");
+  }
+  if(policy==="hall")return {status:"UNKNOWN",reason:r.reason,metrics:{work:used,cap:work,attempts}};
+ }
  if(policy!=="conflict"){
-  const allowance=policy==="repair"?Math.max(0,work-reserve):Math.floor(work/(policy==="short"?64:8));
+  const allowance=policy==="repair"?Math.max(0,work-reserve):Math.min(Math.max(0,work-used-reserve),Math.floor(work/(policy==="short"||policy==="composed"?64:8)));
   const q=repair(s,allowance,seed);used+=q.metrics.work;attempts.push({method:"repair",status:q.status,...q.metrics});phase=q.phase;
   if(q.status==="SAT"&&policy!=="phase")return finish("SAT",{witness:q.witness},"repair");
   if(policy==="repair")return {status:"UNKNOWN",reason:q.reason,metrics:{work:used,cap:work,attempts}};
@@ -63,4 +73,4 @@ function run(s,{work=cap(s),policy="short",seed=33033,proofPolicy="indexed"}={})
 }
 return {run,verify,repair,length,cap};
 }
-module.exports=makePortfolio(require('./conflict_ground.js'),require('./ground_memory.js'),require('./demand_refutation.js'));
+module.exports=makePortfolio(require('./conflict_ground.js'),require('./ground_memory.js'),require('./demand_refutation.js'),require('./portfolio.js'));
