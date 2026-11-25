@@ -213,3 +213,7 @@ jobs:
         run: |
           node approaches/weighted-fiber-grounds/experiments/functional_campaign.js > "$RUNNER_TEMP/DGN-009.json"
           diff -u approaches/weighted-fiber-grounds/evidence/DGN-009.json "$RUNNER_TEMP/DGN-009.json"
+      - name: DGN-010 adaptive residual complexity replay
+        run: |
+          node approaches/weighted-fiber-grounds/experiments/adaptive_residual_campaign.js > "$RUNNER_TEMP/DGN-010.json"
+          diff -u approaches/weighted-fiber-grounds/evidence/DGN-010.json "$RUNNER_TEMP/DGN-010.json"

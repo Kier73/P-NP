@@ -52,7 +52,7 @@ function check(s,r,V){
  }
  return String(scale)===r.scale&&same(compact(s,active,live,r.interface,V),r.residual);
 }
-function verifyReduction(s,r,{verification=10000000}={}){try{return check(s,r,meter(verification))}catch{return false}}
+function verifyReduction(s,r,{verification=10000000,telemetry=null}={}){let V;try{V=meter(verification);return check(s,r,V)}catch{return false}finally{if(telemetry&&V)telemetry.work=V.work}}
 function bank(){
  const memory=B.bank();
  function run(s,K,{work=5000000,verification=10000000,support=4,width=16}={}){

@@ -1,0 +1,510 @@
+{
+  "study": "DGN-010",
+  "small": 54,
+  "tamperRejected": 4,
+  "budgetControls": 2,
+  "workCap": 600000,
+  "verificationCap": 1200000,
+  "rows": [
+    {
+      "n": 20,
+      "trial": 0,
+      "clauses": 85,
+      "adaptive": {
+        "status": "exact",
+        "count": "74",
+        "mode": "dense",
+        "producer": 35416,
+        "verification": 26498,
+        "eliminated": 0,
+        "residualN": 20,
+        "degree": 18,
+        "attempts": [
+          {
+            "mode": "dense",
+            "status": "exact",
+            "producer": 32931,
+            "verification": 25818,
+            "reason": null
+          }
+        ]
+      },
+      "native": {
+        "status": "exact",
+        "count": "74",
+        "producer": 32931,
+        "verification": 25818
+      }
+    },
+    {
+      "n": 20,
+      "trial": 1,
+      "clauses": 85,
+      "adaptive": {
+        "status": "exact",
+        "count": "15",
+        "mode": "dense",
+        "producer": 37348,
+        "verification": 29047,
+        "eliminated": 0,
+        "residualN": 20,
+        "degree": 18,
+        "attempts": [
+          {
+            "mode": "dense",
+            "status": "exact",
+            "producer": 34863,
+            "verification": 28367,
+            "reason": null
+          }
+        ]
+      },
+      "native": {
+        "status": "exact",
+        "count": "15",
+        "producer": 34863,
+        "verification": 28367
+      }
+    },
+    {
+      "n": 28,
+      "trial": 0,
+      "clauses": 119,
+      "adaptive": {
+        "status": "exact",
+        "count": "0",
+        "mode": "dense",
+        "producer": 74372,
+        "verification": 62017,
+        "eliminated": 0,
+        "residualN": 28,
+        "degree": 22,
+        "attempts": [
+          {
+            "mode": "dense",
+            "status": "exact",
+            "producer": 70893,
+            "verification": 61065,
+            "reason": null
+          }
+        ]
+      },
+      "native": {
+        "status": "exact",
+        "count": "0",
+        "producer": 70893,
+        "verification": 61065
+      }
+    },
+    {
+      "n": 28,
+      "trial": 1,
+      "clauses": 119,
+      "adaptive": {
+        "status": "exact",
+        "count": "0",
+        "mode": "dense",
+        "producer": 67655,
+        "verification": 56464,
+        "eliminated": 0,
+        "residualN": 28,
+        "degree": 23,
+        "attempts": [
+          {
+            "mode": "dense",
+            "status": "exact",
+            "producer": 64176,
+            "verification": 55512,
+            "reason": null
+          }
+        ]
+      },
+      "native": {
+        "status": "exact",
+        "count": "0",
+        "producer": 64176,
+        "verification": 55512
+      }
+    },
+    {
+      "n": 36,
+      "trial": 0,
+      "clauses": 153,
+      "adaptive": {
+        "status": "exact",
+        "count": "1067",
+        "mode": "dense",
+        "producer": 169253,
+        "verification": 143813,
+        "eliminated": 0,
+        "residualN": 36,
+        "degree": 26,
+        "attempts": [
+          {
+            "mode": "dense",
+            "status": "exact",
+            "producer": 164780,
+            "verification": 142589,
+            "reason": null
+          }
+        ]
+      },
+      "native": {
+        "status": "exact",
+        "count": "1067",
+        "producer": 164780,
+        "verification": 142589
+      }
+    },
+    {
+      "n": 36,
+      "trial": 1,
+      "clauses": 153,
+      "adaptive": {
+        "status": "exact",
+        "count": "3",
+        "mode": "dense",
+        "producer": 167396,
+        "verification": 142987,
+        "eliminated": 0,
+        "residualN": 36,
+        "degree": 24,
+        "attempts": [
+          {
+            "mode": "dense",
+            "status": "exact",
+            "producer": 162923,
+            "verification": 141763,
+            "reason": null
+          }
+        ]
+      },
+      "native": {
+        "status": "exact",
+        "count": "3",
+        "producer": 162923,
+        "verification": 141763
+      }
+    },
+    {
+      "n": 44,
+      "trial": 0,
+      "clauses": 187,
+      "adaptive": {
+        "status": "exact",
+        "count": "6",
+        "mode": "dense",
+        "producer": 252872,
+        "verification": 222133,
+        "eliminated": 0,
+        "residualN": 44,
+        "degree": 28,
+        "attempts": [
+          {
+            "mode": "dense",
+            "status": "exact",
+            "producer": 247405,
+            "verification": 220637,
+            "reason": null
+          }
+        ]
+      },
+      "native": {
+        "status": "exact",
+        "count": "6",
+        "producer": 247405,
+        "verification": 220637
+      }
+    },
+    {
+      "n": 44,
+      "trial": 1,
+      "clauses": 187,
+      "adaptive": {
+        "status": "exact",
+        "count": "8",
+        "mode": "dense",
+        "producer": 239878,
+        "verification": 209119,
+        "eliminated": 0,
+        "residualN": 44,
+        "degree": 28,
+        "attempts": [
+          {
+            "mode": "dense",
+            "status": "exact",
+            "producer": 234411,
+            "verification": 207623,
+            "reason": null
+          }
+        ]
+      },
+      "native": {
+        "status": "exact",
+        "count": "8",
+        "producer": 234411,
+        "verification": 207623
+      }
+    },
+    {
+      "n": 52,
+      "trial": 0,
+      "clauses": 221,
+      "adaptive": {
+        "status": "UNKNOWN",
+        "count": null,
+        "mode": null,
+        "producer": 470141,
+        "verification": 1768,
+        "eliminated": 0,
+        "residualN": 52,
+        "degree": 30,
+        "attempts": [
+          {
+            "mode": "dense",
+            "status": "UNKNOWN",
+            "producer": 445147,
+            "verification": 0,
+            "reason": "work"
+          },
+          {
+            "mode": "prepared",
+            "status": "UNKNOWN",
+            "producer": 18533,
+            "verification": 0,
+            "reason": "local-width"
+          }
+        ]
+      },
+      "native": {
+        "status": "UNKNOWN",
+        "count": null,
+        "producer": 599999,
+        "verification": 0
+      }
+    },
+    {
+      "n": 52,
+      "trial": 1,
+      "clauses": 221,
+      "adaptive": {
+        "status": "UNKNOWN",
+        "count": null,
+        "mode": null,
+        "producer": 470192,
+        "verification": 1768,
+        "eliminated": 0,
+        "residualN": 52,
+        "degree": 28,
+        "attempts": [
+          {
+            "mode": "dense",
+            "status": "UNKNOWN",
+            "producer": 445153,
+            "verification": 0,
+            "reason": "work"
+          },
+          {
+            "mode": "prepared",
+            "status": "UNKNOWN",
+            "producer": 18578,
+            "verification": 0,
+            "reason": "local-width"
+          }
+        ]
+      },
+      "native": {
+        "status": "exact",
+        "count": "56",
+        "producer": 456855,
+        "verification": 406747
+      }
+    }
+  ],
+  "lifted": [
+    {
+      "core": 16,
+      "n": 136,
+      "clauses": 428,
+      "reference": {
+        "status": "exact",
+        "count": "16",
+        "producer": 19509,
+        "verification": 15485
+      },
+      "adaptive": {
+        "status": "exact",
+        "count": "16",
+        "mode": "dense",
+        "producer": 34605,
+        "verification": 26589,
+        "eliminated": 120,
+        "residualN": 16,
+        "degree": 15,
+        "attempts": [
+          {
+            "mode": "dense",
+            "status": "exact",
+            "producer": 19509,
+            "verification": 15485,
+            "reason": null
+          }
+        ]
+      },
+      "native": {
+        "status": "UNKNOWN",
+        "count": null,
+        "producer": 599997,
+        "verification": 0
+      }
+    },
+    {
+      "core": 20,
+      "n": 210,
+      "clauses": 655,
+      "reference": {
+        "status": "exact",
+        "count": "33",
+        "producer": 25773,
+        "verification": 20729
+      },
+      "adaptive": {
+        "status": "exact",
+        "count": "33",
+        "mode": "dense",
+        "producer": 48803,
+        "verification": 38129,
+        "eliminated": 190,
+        "residualN": 20,
+        "degree": 18,
+        "attempts": [
+          {
+            "mode": "dense",
+            "status": "exact",
+            "producer": 25773,
+            "verification": 20729,
+            "reason": null
+          }
+        ]
+      },
+      "native": {
+        "status": "UNKNOWN",
+        "count": null,
+        "producer": 600000,
+        "verification": 0
+      }
+    },
+    {
+      "core": 24,
+      "n": 300,
+      "clauses": 930,
+      "reference": {
+        "status": "exact",
+        "count": "5",
+        "producer": 51385,
+        "verification": 42629
+      },
+      "adaptive": {
+        "status": "exact",
+        "count": "5",
+        "mode": "dense",
+        "producer": 84013,
+        "verification": 67733,
+        "eliminated": 276,
+        "residualN": 24,
+        "degree": 21,
+        "attempts": [
+          {
+            "mode": "dense",
+            "status": "exact",
+            "producer": 51385,
+            "verification": 42629,
+            "reason": null
+          }
+        ]
+      },
+      "native": {
+        "status": "UNKNOWN",
+        "count": null,
+        "producer": 599998,
+        "verification": 0
+      }
+    },
+    {
+      "core": 28,
+      "n": 406,
+      "clauses": 1253,
+      "reference": {
+        "status": "exact",
+        "count": "4",
+        "producer": 79561,
+        "verification": 68149
+      },
+      "adaptive": {
+        "status": "exact",
+        "count": "4",
+        "mode": "dense",
+        "producer": 123451,
+        "verification": 102365,
+        "eliminated": 378,
+        "residualN": 28,
+        "degree": 22,
+        "attempts": [
+          {
+            "mode": "dense",
+            "status": "exact",
+            "producer": 79561,
+            "verification": 68149,
+            "reason": null
+          }
+        ]
+      },
+      "native": {
+        "status": "UNKNOWN",
+        "count": null,
+        "producer": 599999,
+        "verification": 0
+      }
+    },
+    {
+      "core": 30,
+      "n": 465,
+      "clauses": 1432,
+      "reference": {
+        "status": "exact",
+        "count": "10",
+        "producer": 101167,
+        "verification": 85619
+      },
+      "adaptive": {
+        "status": "exact",
+        "count": "10",
+        "mode": "dense",
+        "producer": 151293,
+        "verification": 124915,
+        "eliminated": 435,
+        "residualN": 30,
+        "degree": 23,
+        "attempts": [
+          {
+            "mode": "dense",
+            "status": "exact",
+            "producer": 101167,
+            "verification": 85619,
+            "reason": null
+          }
+        ]
+      },
+      "native": {
+        "status": "UNKNOWN",
+        "count": null,
+        "producer": 599998,
+        "verification": 0
+      }
+    }
+  ],
+  "randomExact": 8,
+  "nativeRandomExact": 9,
+  "liftedExact": 5,
+  "nativeLiftedExact": 0
+}
