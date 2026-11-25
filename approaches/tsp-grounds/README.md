@@ -74,6 +74,25 @@ The original **128-city retained refusal** now has a verified exact global optim
 
 This is a source-qualified width-two algorithm, not a generic polynomial-time TSP result. Rejected nonqualifying sources remain explicitly UNKNOWN.
 
+## TSP-004 — Layered weighted path and future-selector Grounds
+
+[Mathematics](TSP-004.md) · [Min-plus operator/compiler](src/layered_path_ground.js) · [Reproducible campaign](experiments/layered_path_campaign.js) · [Evidence](evidence/TSP-004.json).
+
+The cut prices admit two distinct exact computations: **what path-component choices may still be made**, and **which weighted original-edge path transformations realize those choices**. TSP-004 forms the first as a finite *future-action selector quotient*. Two raw budget states are equivalent only when they admit exactly the same remaining sequences of component counts. The second is a layered min-plus operator on endpoint-pair forests and selector class, with a Bellman reduced-cost normalization preserving exact tour cost. The independent verifier reconstructs the selector's future congruence and separately reruns exact original-source path-forest optimization using edge-mask/BFS enumeration.
+
+```js
+const Q=require('./approaches/tsp-grounds/src/layered_path_ground.js');
+const r=Q.solve(source); // source: same symmetric TSP cost matrix as TSP-001
+if(r.status==='OPTIMAL') console.log(r.cost,r.tour,Q.verify(source,r));
+else console.log(r.reason);
+```
+
+```sh
+node approaches/tsp-grounds/experiments/layered_path_campaign.js
+```
+
+The original eight-city separating source retains exact optimum **236**. The unchanged 128-city paired-source control retains optimum **630,491**, with **2,027 raw cumulative selector states reduced to 126 future-distinct classes across 64 layers**; the compiled weighted processor has 1,216 peak frontier states. Producer work is **8,555,671** and separately replayed verifier work is **5,907,641** diagnostic operations. The generic layered implementation is not yet faster than TSP-003's specialized implementation; its key capability is certified future-selector normalization and reusable ordered min-plus layers. No general-TSP uniform complexity claim is made.
+
 ## Contract
 
 The source is a complete undirected symmetric, nonnegative *safe integer* cost matrix, with depot 0. The solver does **not** assume metricity or Euclidean geometry. `solve(source,{maxWork,rounds,skipThreshold,forceDP})` returns `OPTIMAL` with a proof or `UNKNOWN` with a scoped reason. `verify(source,receipt,{maxWork})` replays the source, tour, all edge exclusions, and the final optimality proof. `denseReference(source)` supplies a complete-graph Held–Karp benchmark.
@@ -82,4 +101,4 @@ Three realization methods: `degree-two-ground`, `sparse-held-karp`, and `dense-h
 
 The input parser currently permits 3–128 cities and the demonstration DP implementation supports 3–19; source-certified degree-two structural proofs work on larger instances. These are engineering envelopes, not mathematical limits. Charged work counts selected operations, not elapsed seconds, full bit complexity, or a universal runtime bound.
 
-**Next task:** the width budget generalizes to `2*sum_j(r_j-1)*lambda_j <= U-L`. Form and verify a multi-exception, cost-limited path-forest interface on sources where the single-exception certificate is insufficient; retain dense and arbitrary-nonmetric source controls.
+**Next task:** lift finite future-selector formation to symbolic guards, and discover certified reusable min-plus operator classes. Then generalize the original-cost width budget to multiple exceptions, keeping independent source-level optimality proofs and failed cases.
