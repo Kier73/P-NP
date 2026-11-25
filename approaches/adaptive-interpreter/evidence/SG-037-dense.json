@@ -1,0 +1,53 @@
+{
+  "schema": "sg-037-dense",
+  "targets": [
+    {
+      "source": "192/0",
+      "gate": 12,
+      "baselineWork": 482784,
+      "fallbackWork": 2510288,
+      "totalWork": 2993072,
+      "cap": 3000000,
+      "status": "UNKNOWN",
+      "reason": "language-excluded",
+      "fallbackStatus": "UNKNOWN",
+      "fallbackReason": "work"
+    },
+    {
+      "source": "192/1",
+      "gate": 12,
+      "baselineWork": 480107,
+      "fallbackWork": 2512973,
+      "totalWork": 2993080,
+      "cap": 3000000,
+      "status": "UNKNOWN",
+      "reason": "language-excluded",
+      "fallbackStatus": "UNKNOWN",
+      "fallbackReason": "work"
+    },
+    {
+      "source": "384/0",
+      "gate": 13,
+      "baselineWork": 860425,
+      "fallbackWork": 2125722,
+      "totalWork": 2986147,
+      "cap": 3000000,
+      "status": "UNKNOWN",
+      "reason": "language-excluded",
+      "fallbackStatus": "UNKNOWN",
+      "fallbackReason": "work"
+    },
+    {
+      "source": "384/1",
+      "gate": 13,
+      "baselineWork": 875372,
+      "fallbackWork": 2110780,
+      "totalWork": 2986152,
+      "cap": 3000000,
+      "status": "UNKNOWN",
+      "reason": "language-excluded",
+      "fallbackStatus": "UNKNOWN",
+      "fallbackReason": "work"
+    }
+  ]
+}
