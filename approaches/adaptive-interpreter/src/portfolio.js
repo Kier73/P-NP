@@ -79,6 +79,14 @@ function run(s,goal,options={}){if(!valid(s)||!(s.kind==="cnf"?["decision","coun
 let methods=s.kind==="matrix"?[["low-rank",lowRank],["permanent-frontier",(s,m)=>permFrontier(s,m,width)]]:[["xor",(s,m)=>solveXor(s,goal,m)],...(goal==="decision"?[["hall-resolution",hall]]:[]),["frontier-count",(s,m)=>frontier(s,goal,m,width)],...(goal==="decision"?[["dpll",dpll]]:[])];
 for(let [name,fn] of methods){if(!remaining)break;let M=meter(remaining),r=null,reason="not-applicable",audit={work:0};try{M.charge(s.kind==="cnf"?s.clauses.reduce((a,c)=>a+c.length+1,0):s.n*s.n);r=fn(s,M)}catch(e){if(!["budget","width"].includes(e.message))throw e;reason=e.message}remaining=Math.max(0,remaining-M.work);if(r){r={...r,source,goal,status:"exact"};if(verify(s,goal,r,verification,audit)){attempts.push({method:name,work:M.work,verificationWork:audit.work,status:"verified"});return {...r,attempts}}reason="verification-refused"}attempts.push({method:name,work:M.work,verificationWork:audit.work,status:reason});if(reason==="budget")break}
 return {source,goal,status:"UNKNOWN",value:null,decision:goal==="permanent"?undefined:"UNKNOWN",attempts}}
-return {run,verify}
+// A proposal is not an admitted decision. Expose the existing Hall
+// language without invoking unrelated portfolio fallbacks.
+function proposeHall(s,{work=1000000}={}){
+ if(!valid(s)||s.kind!=="cnf"||!Number.isSafeInteger(work)||work<0||work>20000000)throw Error("source or budget");
+ let M=meter(work);try{M.charge(s.clauses.reduce((a,c)=>a+c.length+1,0));let r=hall(s,M);
+ return r?{...r,source:binding(s),goal:"decision",status:"proposal",work:M.work}:{status:"UNKNOWN",reason:"not-applicable",work:M.work};
+ }catch(e){if(e.message==="budget")return {status:"UNKNOWN",reason:"work",work:M.work};throw e;}
+}
+return {run,verify,proposeHall}
 }
 module.exports = makePortfolio();
