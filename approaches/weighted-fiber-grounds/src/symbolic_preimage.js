@@ -1,5 +1,5 @@
 // DGN-023: retain a symbolic predicate instead of expanding preimage rows.
-function makeSymbolic(N,R){
+function makeSymbolic(N,R,P,D){
 "use strict";
 const copy=x=>JSON.parse(JSON.stringify(x)),same=(a,b)=>JSON.stringify(a)===JSON.stringify(b),ids=n=>Array.from({length:n},(_,i)=>i+1);
 function meter(limit){if(!Number.isSafeInteger(limit)||limit<0||limit>20000000)throw Error("budget");return {work:0,left(){return limit-this.work},tick(n=1){if(!Number.isSafeInteger(n)||n<0||n>this.left())throw Error("budget");this.work+=n}}}
@@ -75,6 +75,73 @@ function verify(g,Q,{verification=12000000,cells=65536,telemetry=null}={}){
  }return true;
  }catch{return false}finally{if(telemetry&&T)telemetry.work=T.work}
 }
-return {open,verify};
+
+ // Keep the observation support fixed and use editable unary indicators.
+ // Their polarity is data, not part of the contraction-plan shape.
+ function template(g,from,E,path,T,independent=false){
+  const base=E.map(e=>({v:e.v,mask:1})),p=form(g,from,base,path,T,independent);
+  const s=relation({...p.cnf,clauses:p.cnf.clauses.slice(E.length)},T,independent);
+  const observed=p.cnf.clauses.slice(0,E.length).map(c=>{T.tick();if(c.length!==1)throw Error("closure");return Math.abs(c[0])-1});
+  s.factors.unshift(...observed.map(v=>({scope:[v],cells:["1","1"]})));if(s.factors.length>4096)throw Error("factor-cap");
+  return {p,s,observed};
+ }
+ function instantiate(t,E,T){
+  T.tick(E.length);
+  const s={...t.s,factors:[...E.map((e,i)=>({scope:[t.observed[i]],cells:e.mask===1?["1",null]:[null,"1"]})),...t.s.factors.slice(E.length)]};
+  const cnf={...t.p.cnf,clauses:[...E.map((e,i)=>[(e.mask===2?1:-1)*(t.observed[i]+1)]),...t.p.cnf.clauses.slice(E.length)]};
+  return {s,cnf};
+ }
+ function openPrepared(g,{verification=4000000,cells=65536,maxTemplates=16}={}){
+  if(!Number.isInteger(maxTemplates)||maxTemplates<0||maxTemplates>64||!Number.isInteger(cells)||cells<1||cells>65536)throw Error("config");
+  g=copy(g);const q=N.qualifyGraph(g,{verification});if(q.status!=="exact")return {status:"UNKNOWN",reason:q.reason,verificationWork:q.work};
+  const paths=new Map(),cache=new Map();
+  function query(from,E,{work=600000,verification=1200000}={}){
+   if(!intention(g,from,E))throw Error("intention");E=copy(E).sort((a,b)=>a.v-b.v);
+   const T=meter(work),V=meter(verification),attempts=[];let t,formation=0,prepared=0,admission=0,hit=false,path;
+   function metrics(){return {producer:T.work,verification:V.work,formation,prepared,admission,hit,attempts:copy(attempts)}}
+   try{
+    path=paths.get(from);if(!path){path=route(g,q.adjacency,from,T);if(path===null)return {status:"UNKNOWN",reason:"no-path",metrics:metrics()};paths.set(from,path)}
+    T.tick(E.length+1);const key=JSON.stringify([from,E.map(e=>e.v),cells]);t=cache.get(key);hit=!!t;
+    if(!t){
+     const a=template(g,from,E,path,T);formation=T.work;t={...a,mode:"dense"};
+     // Bound planning before trying the alternate native route. Scope-only
+     // width refusal is persistent for this deterministic planning policy.
+     const p=P.prepare(t.s,[],{work:Math.floor(T.left()/8),cells});T.tick(p.work);prepared=p.work;
+     attempts.push({mode:"prepare",status:p.status,reason:p.reason??null,producer:p.work,verification:0});
+     if(p.status==="prepared"){
+      const allowance=Math.floor(V.left()/4);
+      try{const handle=P.open(t.s,p.plan,{verification:allowance});V.tick(handle.admissionWork);admission=handle.admissionWork;t.mode="prepared";t.plan=p.plan;t.handle=handle}
+      catch(e){if(e.message!=="invalid-plan")throw e;V.tick(allowance);admission=allowance;attempts.push({mode:"admission",status:"UNKNOWN",verification:allowance})}
+     }
+     // Cache successful plans or a structural width refusal, not a
+     // transient budget/admission failure.
+     if(cache.size<maxTemplates&&(t.mode==="prepared"||p.reason==="width"))cache.set(key,t)
+    }
+    const a=instantiate(t,E,T);
+    if(t.mode==="prepared"){
+     const z=t.handle.query(a.s,"count",{work:Math.floor(T.left()*0.75)});T.tick(z.work);
+     attempts.push({mode:"prepared",status:z.status,producer:z.work,verification:0});
+     if(z.status==="exact")return {status:"exact",version:"DGN-024-query-v1",from,assumptions:E,path:path.slice(),scale:t.p.scale,mode:"prepared",plan:copy(t.plan),receipt:z,count:String(BigInt(t.p.scale)*BigInt(z.values[0])),metrics:{...metrics(),computed:z.computed,reused:z.reused,peak:z.peak}};
+    }
+    const d=D.solve(a.cnf,{work:T.left(),verification:V.left()});T.tick(d.metrics?.work??0);V.tick(d.verificationWork??0);attempts.push({mode:"dense",status:d.status,producer:d.metrics?.work??0,verification:d.verificationWork??0});
+    if(d.status==="exact")return {status:"exact",version:"DGN-024-query-v1",from,assumptions:E,path:path.slice(),scale:t.p.scale,mode:"dense",receipt:d,count:String(BigInt(t.p.scale)*BigInt(d.count)),metrics:metrics()};
+    return {status:"UNKNOWN",reason:d.reason??"dense-refused",metrics:metrics()};
+   }catch(e){if(["budget","factor-cap","closure"].includes(e.message))return {status:"UNKNOWN",reason:e.message,metrics:metrics()};throw e}
+  }
+  return {status:"admitted",verificationWork:q.work,query,size:()=>cache.size};
+ }
+ function verifyPrepared(g,Q,{verification=12000000,cells=65536,telemetry=null}={}){
+  let T;try{T=meter(verification);if(!Array.isArray(Q)||Q.length>4096)return false;const a=N.qualifyGraph(g,{verification:T.left()});T.tick(a.work);if(a.status!=="exact")return false;
+   for(const q of Q){T.tick();if(q?.status!=="exact"||q.version!=="DGN-024-query-v1"||!intention(g,q.from,q.assumptions)||!Array.isArray(q.path)||q.path.length>=g.sources.length||!same(q.assumptions,q.assumptions.slice().sort((a,b)=>a.v-b.v)))return false;
+    const t=template(g,q.from,q.assumptions,q.path,T,true),b=instantiate(t,q.assumptions,T);if(t.p.scale!==q.scale)return false;
+    const v={work:0};let ok,value;
+    if(q.mode==="prepared"){if(q.plan?.cells!==cells||q.plan?.boundary?.length!==0||q.receipt?.goal!=="count")return false;ok=P.verifyObservation(b.s,q.plan,q.receipt,T.left(),v);value=q.receipt?.values?.[0]}
+    else if(q.mode==="dense"){ok=D.verify(b.cnf,q.receipt,T.left(),v);value=q.receipt?.count}else return false;
+    T.tick(v.work);if(!ok||q.count!==String(BigInt(t.p.scale)*BigInt(value)))return false;
+   }return true;
+  }catch{return false}finally{if(telemetry&&T)telemetry.work=T.work}
+ }
+
+return {open,verify,openPrepared,verifyPrepared};
 }
-module.exports=makeSymbolic(require('./heterogeneous_network.js'),require('../../adaptive-interpreter/src/relations.js'));
+module.exports=makeSymbolic(require('./heterogeneous_network.js'),require('../../adaptive-interpreter/src/relations.js'),require('../../adaptive-interpreter/src/prepared.js'),require('../../adaptive-interpreter/src/dense_count.js'));
