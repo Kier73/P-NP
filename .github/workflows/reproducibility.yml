@@ -24,6 +24,10 @@ jobs:
         run: |
           node approaches/tsp-grounds/experiments/cut_path_campaign.js > "$RUNNER_TEMP/TSP-002.json"
           diff -u approaches/tsp-grounds/evidence/TSP-002.json "$RUNNER_TEMP/TSP-002.json"
+      - name: TSP-003 exact one-exception path forests and independent proof replay
+        run: |
+          node approaches/tsp-grounds/experiments/exception_frontier_campaign.js > "$RUNNER_TEMP/TSP-003.json"
+          diff -u approaches/tsp-grounds/evidence/TSP-003.json "$RUNNER_TEMP/TSP-003.json"
 
   spectral-grounds:
     runs-on: ubuntu-latest
