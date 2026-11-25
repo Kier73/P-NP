@@ -120,8 +120,9 @@ function verifyTest(s,r,verification=20000000,audit={}){
 function compile(s,key,{projectionWork=5000000,coverWork=5000000,verification=20000000,width=8,unitContract=false,contractionWork=5000000}={}){
  if(!valid(s)||key?.status!=="determined"||!coords(s,key.inputs)||!same(key.outputs,all(s).filter(v=>!key.inputs.includes(v)))||!verifyTest(s,key,verification))return {status:"UNKNOWN",reason:"key-refused"};
  const a={work:0},S=effective(s,key.ledger,verification,a);if(!S)return {status:"UNKNOWN",reason:"ledger-refused"};
- const reduced=unitContract?contraction(S,key.inputs,contractionWork):null;
- if(unitContract&&!reduced)return {status:"UNKNOWN",reason:"contraction-refused"};
+ const full=key.ledger===null?s:{kind:"cnf",n:s.n,clauses:[...s.clauses,...key.ledger.clauses]};
+ const reduced=unitContract?contraction(full,key.inputs,contractionWork):null;
+ if(unitContract&&(!reduced||!valid(reduced.source)))return {status:"UNKNOWN",reason:"contraction-refused"};
  const projection=P.prepare(reduced?.source??S,reduced?.interface??key.inputs,{width,work:projectionWork,verification,policy:"growth"});
  if(projection.status!=="exact")return {status:"UNKNOWN",reason:projection.reason??"projection-refused",projectionMetrics:projection.metrics};
  const residual=key.inputs.length?projection.projection:{kind:"cnf",n:1,clauses:[...projection.projection.clauses,[-1]]};
@@ -139,8 +140,9 @@ function verifyChart(s,r,verification=20000000,audit={}){
   const S=r.key.ledger===null?s:{kind:"cnf",n:s.n,clauses:[...s.clauses,...r.key.ledger.clauses.filter(c=>c.length<=12)]};
   let reduced=null;
   if(r.contraction!==undefined){
-   reduced=contraction(S,r.key.inputs,verification-used,r.contraction.steps);
-   if(!reduced||!same(reduced.steps,r.contraction.steps)||!same(reduced.remaining,r.contraction.remaining)||!same(reduced.interface,r.contraction.interface)||!same(reduced.source,r.contraction.source))return false;
+   const full=r.key.ledger===null?s:{kind:"cnf",n:s.n,clauses:[...s.clauses,...r.key.ledger.clauses]};
+   reduced=contraction(full,r.key.inputs,verification-used,r.contraction.steps);
+   if(!reduced||!valid(reduced.source)||!same(reduced.steps,r.contraction.steps)||!same(reduced.remaining,r.contraction.remaining)||!same(reduced.interface,r.contraction.interface)||!same(reduced.source,r.contraction.source))return false;
    used+=reduced.work;
   }
   const b={work:0};if(!same(r.projection.interface,reduced?.interface??r.key.inputs)||!P.verify(reduced?.source??S,r.projection,verification-used,b))return false;used+=b.work;
