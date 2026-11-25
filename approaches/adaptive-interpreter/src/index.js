@@ -78,3 +78,8 @@ exports.demandRefutation = require("./demand_refutation.js");
 exports.watchedRefutation = require("./watched_refutation.js");
 
 exports.residualPotential = require("./residual_potential.js");
+
+exports.radiusGround = require("./radius_ground.js");
+
+exports.languageObstruction = require("./language_obstruction.js");
+exports.algorithmFormation = require("./algorithm_formation.js");
