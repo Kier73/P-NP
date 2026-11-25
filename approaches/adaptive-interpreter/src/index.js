@@ -62,3 +62,24 @@ exports.solutionGeometry = require("./solution_geometry.js");
 exports.generativeGeometry = require("./generative_geometry.js");
 
 exports.dependencyGeometry = require("./dependency_geometry.js");
+
+exports.persistentPaired = require("./persistent_paired.js");
+
+exports.utilityMemory = require("./utility_memory.js");
+
+exports.complexityIntention = require("./complexity_intention.js");
+exports.factoredIntention = require("./factored_intention.js");
+
+exports.canonicalFiber = require("./canonical_fiber.js");
+exports.quotientObstruction = require("./quotient_obstruction.js");
+
+exports.intentionPortfolio = require("./intention_portfolio.js");
+exports.demandRefutation = require("./demand_refutation.js");
+exports.watchedRefutation = require("./watched_refutation.js");
+
+exports.residualPotential = require("./residual_potential.js");
+
+exports.radiusGround = require("./radius_ground.js");
+
+exports.languageObstruction = require("./language_obstruction.js");
+exports.algorithmFormation = require("./algorithm_formation.js");
