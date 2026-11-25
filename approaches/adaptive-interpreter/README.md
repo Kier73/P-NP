@@ -261,6 +261,22 @@ console.log(r.count, I.denseCount.verify(s,r));
 
 Exact residual counting uses qualified RUP consequences, unit restriction, free factors, component products and disjoint branch sums. The Python transport campaign realizes a specialized path rank Ground over actual local TCP worker processes, with HMAC and a durable SQLite assignment ledger. Its rank order is distinct from the general hierarchical plan. It is a prototype for native E-CPU integration, not native runtime dispatch.
 
+## Active solution-space geometry (SG-026)
+
+[Paper](papers/SG-026.md) · [Exact and partial evidence](evidence/SG-026.json).
+
+```js
+const I = require("./approaches/adaptive-interpreter/src");
+const s = {kind:"cnf",n:103,clauses:[[1,2],[-1,2],[3]]};
+const g = I.solutionGeometry.discover(s);
+console.log(g.geometry.count, g.geometry.backbone, I.solutionGeometry.verify(s,g));
+const lanes = I.solutionGeometry.partition(s,[1,2]);
+const receipts = lanes.map(x=>({lane:x.lane,receipt:I.solutionGeometry.discover(x.source)}));
+console.log(I.solutionGeometry.coalesce(s,[1,2],receipts).count);
+```
+
+A cube is a partial assignment satisfying every original clause under all completions. Independent tree replay qualifies unit steps, disjoint splits, contradiction leaves and cube soundness. Unresolved frontiers carry lower/upper volume bounds; only exact nonempty covers expose a complete backbone. Targeted opposite-polarity probes reuse the SG-024 RUP ledger. The observer-region interface is a local mathematical coalescence prototype; native E-CPU dispatch is separate work.
+
 ## Reproduce
 
 ```sh
@@ -287,6 +303,7 @@ node approaches/adaptive-interpreter/experiments/separator_campaign.js
 node approaches/adaptive-interpreter/experiments/hierarchy_campaign.js
 node approaches/adaptive-interpreter/experiments/memory_campaign.js
 node approaches/adaptive-interpreter/experiments/dense_count_campaign.js
+node approaches/adaptive-interpreter/experiments/solution_geometry_campaign.js
 python approaches/adaptive-interpreter/experiments/rank_transport_campaign.py
 ```
 
