@@ -191,6 +191,28 @@ jobs:
           node approaches/adaptive-interpreter/experiments/canonical_fiber_campaign.js > "$RUNNER_TEMP/SG-032.json"
           diff -u approaches/adaptive-interpreter/evidence/SG-032.json "$RUNNER_TEMP/SG-032.json"
           node -e 'const I=require("./approaches/adaptive-interpreter/src");const s={kind:"cnf",n:3,clauses:[[1,2],[-1,3]]};const r=I.canonicalFiber.run(s);if(r.status!=="SAT"||!I.canonicalFiber.verify(s,r))throw Error("canonical fiber");'
+      - name: SG-033 shared-budget intention portfolio and frozen holdout
+        run: |
+          node approaches/adaptive-interpreter/experiments/intention_portfolio_campaign.js > "$RUNNER_TEMP/SG-033.json"
+          diff -u approaches/adaptive-interpreter/evidence/SG-033.json "$RUNNER_TEMP/SG-033.json"
+          node approaches/adaptive-interpreter/experiments/intention_portfolio_holdout.js > "$RUNNER_TEMP/SG-033-holdout.json"
+          diff -u approaches/adaptive-interpreter/evidence/SG-033-holdout.json "$RUNNER_TEMP/SG-033-holdout.json"
+          node -e 'const I=require("./approaches/adaptive-interpreter/src");const s={kind:"cnf",n:3,clauses:[[1,2],[-1,3]]};const r=I.intentionPortfolio.run(s);if(r.status!=="SAT"||!I.intentionPortfolio.verify(s,r))throw Error("intention composition");'
+      - name: SG-034 adaptive residual potential and watched conflict producer
+        run: |
+          node approaches/adaptive-interpreter/experiments/residual_potential_campaign.js > "$RUNNER_TEMP/SG-034.json"
+          diff -u approaches/adaptive-interpreter/evidence/SG-034.json "$RUNNER_TEMP/SG-034.json"
+          node -e 'const I=require("./approaches/adaptive-interpreter/src");const s={kind:"cnf",n:3,clauses:[[1,2],[-1,3]]};const r=I.residualPotential.run(s);if(r.status!=="SAT"||!I.residualPotential.verify(s,r))throw Error("residual potential");'
+      - name: SG-035 exact radius algebra, inequalities and obstruction controls
+        run: |
+          node approaches/adaptive-interpreter/experiments/radius_ground_campaign.js > "$RUNNER_TEMP/SG-035.json"
+          diff -u approaches/adaptive-interpreter/evidence/SG-035.json "$RUNNER_TEMP/SG-035.json"
+          node -e 'const I=require("./approaches/adaptive-interpreter/src");const s={kind:"cnf",n:3,clauses:[[1,2],[3]]};const r=I.radiusGround.run(s,[0,0,0],1);if(r.status!=="EXCLUDED"||!I.radiusGround.verify(s,r)||I.radiusGround.inequality(s,r).status!=="consequence")throw Error("radius");'
+      - name: SG-036 obstruction-directed language formation and algorithm-space gates
+        run: |
+          node approaches/adaptive-interpreter/experiments/algorithm_formation_campaign.js > "$RUNNER_TEMP/SG-036.json"
+          diff -u approaches/adaptive-interpreter/evidence/SG-036.json "$RUNNER_TEMP/SG-036.json"
+          node -e 'const I=require("./approaches/adaptive-interpreter/src");const s={kind:"cnf",n:3,clauses:[[1,2,3],[-1,2,3],[1,-2,3],[-1,-2,3],[-3]]};const r=I.algorithmFormation.run(s,{pilot:false});if(r.status!=="UNSAT"||!I.algorithmFormation.verify(s,r))throw Error("formation");'
       - name: Preserve title-only root README
         run: |
           printf '# P vs NP in the Virtual Layer\n' > "$RUNNER_TEMP/expected-readme"
