@@ -40,7 +40,8 @@ The root README is intentionally title-only. This file is the navigational entry
 | SG-021 | [Cost-aware projection and compositional complexity](approaches/adaptive-interpreter/papers/SG-021.md) | Subsumption, bounded candidate growth, exact child Grounds and partial-intention receipts |
 | SG-022 | [Discovered separators and exact multiplicity](approaches/adaptive-interpreter/papers/SG-022.md) | Automatic multi-variable cut discovery, independent child realization and exact conditional model counts |
 | SG-023 | [Hierarchical weighted Grounds and indexed model navigation](approaches/adaptive-interpreter/papers/SG-023.md) | Localized conditional counts, model rank/unrank, conflict proof receipts and complete saved SAT classifications |
-| SG-024 | [Development targets](approaches/adaptive-interpreter/papers/SG-023.md#6-verification-and-next-construction) | Revision-aware Ground bank, event-local updates, reusable learned clauses and external baseline experiments |
+| SG-024 | [Persistent navigable mathematical memory](approaches/adaptive-interpreter/papers/SG-024.md) | Revisioned table snapshots, event-local updates, paid alternative selection, rank partitions and lifted RUP memory |
+| SG-025 | [Development targets](approaches/adaptive-interpreter/papers/SG-024.md#evidence-and-next-work) | Typed rank fabric execution, durable state commitments, balanced contraction and dense counting |
 
 ## Organization convention
 
