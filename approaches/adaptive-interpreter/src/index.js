@@ -58,3 +58,5 @@ exports.groundMemory = require("./ground_memory.js");
 exports.denseCount = require("./dense_count.js");
 
 exports.solutionGeometry = require("./solution_geometry.js");
+
+exports.generativeGeometry = require("./generative_geometry.js");

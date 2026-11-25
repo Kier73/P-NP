@@ -277,6 +277,20 @@ console.log(I.solutionGeometry.coalesce(s,[1,2],receipts).count);
 
 A cube is a partial assignment satisfying every original clause under all completions. Independent tree replay qualifies unit steps, disjoint splits, contradiction leaves and cube soundness. Unresolved frontiers carry lower/upper volume bounds; only exact nonempty covers expose a complete backbone. Targeted opposite-polarity probes reuse the SG-024 RUP ledger. The observer-region interface is a local mathematical coalescence prototype; native E-CPU dispatch is separate work.
 
+## Generative solution-space geometry (SG-027)
+
+[Paper](papers/SG-027.md) · [Evidence](evidence/SG-027.json).
+
+```js
+const I = require("./approaches/adaptive-interpreter/src");
+const s = {kind:"cnf",n:3,clauses:[[-1,-2,3],[1,-3],[2,-3]]};
+const r = I.generativeGeometry.discover(s);
+const h = I.generativeGeometry.admit(s,r);
+console.log(r.free, r.gates, r.count, h.unrank("3"), h.rank([1,1,1]));
+```
+
+Discover complete total Boolean graphs from bounded local clause scopes, choose an acyclic reconstruction order, pull uncovered clauses back to independent coordinates, and invoke the SG-026 cube engine there. Each selected graph is independently verified in both directions. The free coordinates remain unchanged, making reconstruction injective; residual completeness is separately qualified. An admitted exact chart supports rank/unrank in residual cube order with little-endian free bits. Partial covers and width/budget refusal remain explicit. The chart need not be optimal, and nonlinear definitions are local truth tables rather than unrestricted executable code.
+
 ## Reproduce
 
 ```sh
@@ -304,6 +318,7 @@ node approaches/adaptive-interpreter/experiments/hierarchy_campaign.js
 node approaches/adaptive-interpreter/experiments/memory_campaign.js
 node approaches/adaptive-interpreter/experiments/dense_count_campaign.js
 node approaches/adaptive-interpreter/experiments/solution_geometry_campaign.js
+node approaches/adaptive-interpreter/experiments/generative_geometry_campaign.js
 python approaches/adaptive-interpreter/experiments/rank_transport_campaign.py
 ```
 

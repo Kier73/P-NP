@@ -159,6 +159,11 @@ jobs:
           node approaches/adaptive-interpreter/experiments/solution_geometry_campaign.js > "$RUNNER_TEMP/SG-026.json"
           diff -u approaches/adaptive-interpreter/evidence/SG-026.json "$RUNNER_TEMP/SG-026.json"
           node -e 'const I=require("./approaches/adaptive-interpreter/src");const s={kind:"cnf",n:103,clauses:[[1,2],[-1,2],[3]]};const r=I.solutionGeometry.discover(s);if(r.geometry.count!==String(1n<<101n)||!I.solutionGeometry.verify(s,r))throw Error("geometry");'
+      - name: SG-027 generative coordinate discovery and reconstruction
+        run: |
+          node approaches/adaptive-interpreter/experiments/generative_geometry_campaign.js > "$RUNNER_TEMP/SG-027.json"
+          diff -u approaches/adaptive-interpreter/evidence/SG-027.json "$RUNNER_TEMP/SG-027.json"
+          node -e 'const I=require("./approaches/adaptive-interpreter/src");const s={kind:"cnf",n:3,clauses:[[-1,-2,3],[1,-3],[2,-3]]};const r=I.generativeGeometry.discover(s);const h=I.generativeGeometry.admit(s,r);if(r.count!=="4"||h.rank(h.unrank("3"))!=="3")throw Error("generative geometry");'
       - name: Preserve title-only root README
         run: |
           printf '# P vs NP in the Virtual Layer\n' > "$RUNNER_TEMP/expected-readme"

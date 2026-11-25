@@ -11,7 +11,7 @@ The root README is intentionally title-only. This file is the navigational entry
 | Approach | Current studies | Current direction |
 |---|---|---|
 | [Spectral Grounds](approaches/spectral-grounds/) | SG-001–010 | Exact constraints on spectral points; rank geometry and observer composition; price-closure navigation |
-| [Adaptive interpreter](approaches/adaptive-interpreter/) | SG-011–026 | Source-qualified proof languages, exact counting, navigable memory and solution geometry |
+| [Adaptive interpreter](approaches/adaptive-interpreter/) | SG-011–027 | Source-qualified proof languages, exact counting, navigable memory and solution geometry |
 
 ## Papers and research results
 
@@ -43,6 +43,7 @@ The root README is intentionally title-only. This file is the navigational entry
 | SG-024 | [Persistent navigable mathematical memory](approaches/adaptive-interpreter/papers/SG-024.md) | Revisioned table snapshots, event-local updates, paid alternative selection, rank partitions and lifted RUP memory |
 | SG-025 | [Rank transport and learned exact counting](approaches/adaptive-interpreter/papers/SG-025.md) | Authenticated local TCP workloads, durable epoch fencing and exact dense counts with admitted consequences |
 | SG-026 | [Active solution-space geometry](approaches/adaptive-interpreter/papers/SG-026.md) | Certified disjoint cube covers, partial volume intervals, opposite-polarity backbone probes and independently replayed observer regions |
+| SG-027 | [Generative solution-space geometry](approaches/adaptive-interpreter/papers/SG-027.md) | Discovered total functional graphs, bijective reconstruction charts, residual cube geometry and rank navigation |
 
 ## Organization convention
 
