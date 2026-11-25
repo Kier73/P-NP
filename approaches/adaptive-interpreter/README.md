@@ -207,6 +207,24 @@ console.log(q.status, c.count, I.separatorCount.verify(s,c));
 
 The planner discovers bounded cuts and verifies source coverage. Child requests may be realized independently and joined in arbitrary order. The count Ground preserves the number of original models, including shared-coordinate multiplicity, and supports repeated conditional counts. Local scope and shared interface widths are bounded. The local omission/retry campaign does not exercise remote hosts.
 
+## Hierarchical weighted Grounds and indexed model navigation (SG-023)
+
+[Paper](papers/SG-023.md) · [Evidence](evidence/SG-023.json).
+
+```js
+const I = require("./approaches/adaptive-interpreter/src");
+const s = {kind:"cnf",n:3,clauses:[[1,2],[2,3]]};
+const p = I.hierarchicalCount.plan(s);
+const h = I.hierarchicalCount.admit(s,p);
+const q = h.query([-1]); // original variable assumptions
+const w = h.unrank("0"); // rank in the most recent successful query
+console.log(q.count, I.hierarchicalCount.verifyRank(s,p,q,w));
+const d = I.conflictGround.solve(s);
+console.log(d.decision, I.conflictGround.verify(s,d));
+```
+
+Hierarchical elimination preserves exact multiplicity and supports localized cached updates, rank/unrank and independent replay. The ordering is plan-specific. The conflict-directed observer returns original witnesses or RUP-checkable contradiction proofs for dense SAT. Both are separate opt-in interfaces; earlier strategy semantics are unchanged.
+
 ## Reproduce
 
 ```sh
@@ -230,6 +248,7 @@ node approaches/adaptive-interpreter/experiments/projected_proof_campaign.js
 node approaches/adaptive-interpreter/experiments/projection_residual_campaign.js
 node approaches/adaptive-interpreter/experiments/cost_fabric_campaign.js
 node approaches/adaptive-interpreter/experiments/separator_campaign.js
+node approaches/adaptive-interpreter/experiments/hierarchy_campaign.js
 ```
 
 The CI workflow compares the exact JSON to the committed evidence. See the [CP-001 checkpoint](../../checkpoints/CP-001.md) for original refusal cases and scope of the conjectures. See [research obligations](../../docs/RESEARCH_OBLIGATIONS.md) for acceptance criteria and concrete realization targets.
