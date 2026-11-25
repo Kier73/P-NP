@@ -186,6 +186,11 @@ jobs:
           node approaches/adaptive-interpreter/experiments/factored_intention_campaign.js > "$RUNNER_TEMP/SG-031-factored.json"
           diff -u approaches/adaptive-interpreter/evidence/SG-031-factored.json "$RUNNER_TEMP/SG-031-factored.json"
           node -e 'const I=require("./approaches/adaptive-interpreter/src");const s={kind:"cnf",n:5,clauses:[[1,2,3],[-1,4,5]]};const f=I.factoredIntention.run(s);if(f.status!=="SAT"||!I.factoredIntention.verify(s,f))throw Error("factor intention");'
+      - name: SG-032 canonical residual-function Ground and representation obstruction
+        run: |
+          node approaches/adaptive-interpreter/experiments/canonical_fiber_campaign.js > "$RUNNER_TEMP/SG-032.json"
+          diff -u approaches/adaptive-interpreter/evidence/SG-032.json "$RUNNER_TEMP/SG-032.json"
+          node -e 'const I=require("./approaches/adaptive-interpreter/src");const s={kind:"cnf",n:3,clauses:[[1,2],[-1,3]]};const r=I.canonicalFiber.run(s);if(r.status!=="SAT"||!I.canonicalFiber.verify(s,r))throw Error("canonical fiber");'
       - name: Preserve title-only root README
         run: |
           printf '# P vs NP in the Virtual Layer\n' > "$RUNNER_TEMP/expected-readme"

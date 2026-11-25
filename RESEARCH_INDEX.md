@@ -11,7 +11,7 @@ The root README is intentionally title-only. This file is the navigational entry
 | Approach | Current studies | Current direction |
 |---|---|---|
 | [Spectral Grounds](approaches/spectral-grounds/) | SG-001–010 | Exact constraints on spectral points; rank geometry and observer composition; price-closure navigation |
-| [Adaptive interpreter](approaches/adaptive-interpreter/) | SG-011–031 | Source-qualified proof languages, exact counting, navigable memory and solution geometry |
+| [Adaptive interpreter](approaches/adaptive-interpreter/) | SG-011–032 | Source-qualified proof languages, exact counting, navigable memory and solution geometry |
 
 ## Papers and research results
 
@@ -50,6 +50,8 @@ The root README is intentionally title-only. This file is the navigational entry
 | SG-030 | [Utility-directed semantic memory](approaches/adaptive-interpreter/papers/SG-030.md) | Bounded active atlas, online lookup utility, independent revision admission and held-out comparisons |
 
 | SG-031 | [Complexity-constrained mathematical intention](approaches/adaptive-interpreter/papers/SG-031.md) | Universal witness-circuit counterexamples, checked elimination obstructions and cost-constrained factored Grounds |
+
+| SG-032 | [Canonical residual-function Ground](approaches/adaptive-interpreter/papers/SG-032.md) | Local semantic quotient, decision-specific admission, representation obstructions and fixed-envelope tests |
 
 ## Organization convention
 

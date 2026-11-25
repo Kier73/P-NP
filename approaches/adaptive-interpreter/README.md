@@ -362,6 +362,24 @@ console.log(q.status,f.status,I.factoredIntention.verify(s,f));
 
 The universal witness-generation requirement is equivalent to P=NP when a single uniform polynomial-time algorithm meets it on all 3-CNF inputs. Finite clause-mask circuit miters test the candidate language, not merely selected sources. Exact elimination frontiers expose wide resolvents as checked obligations. Shared Boolean factor abstraction preserves the complete relationship under a fixed quadratic diagnostic meter, refusing excess growth or replay cost. Finite successes and restricted-language obstructions do not settle the universal obligation.
 
+## Canonical residual-function Ground (SG-032)
+
+[Paper](papers/SG-032.md) · [Evidence](evidence/SG-032.json).
+
+```js
+const I = require("./approaches/adaptive-interpreter/src");
+const s = {kind:"cnf",n:3,clauses:[[1,2],[-1,3]]};
+const r = I.canonicalFiber.run(s,{policy:"min-degree"});
+console.log(r.status,I.canonicalFiber.verify(s,r),r.metrics);
+const d = I.canonicalFiber.run(s,{policy:"min-fill",joinPolicy:"support",admission:"decision"});
+console.log(I.canonicalFiber.verifyDecision(s,d));
+const g = I.quotientObstruction.grid(8);
+const cut = I.quotientObstruction.cut(g,Array.from({length:32},(_,i)=>i+1));
+console.log(cut.lower,I.quotientObstruction.verify(g,cut));
+```
+
+Canonical ordered decision diagrams identify residual functions in a fixed variable order. Exact local bucket elimination and witness reconstruction operate within the SG-031 charged-work envelope. Decision-only SAT evidence proves existence, not the complete intermediate structural identity. Whole-function and induced-crossing-matching controls expose exponential residual cardinality independently of syntactic sharing. No general polynomial closure follows.
+
 ## Reproduce
 
 ```sh
@@ -395,6 +413,7 @@ node approaches/adaptive-interpreter/experiments/persistent_paired_campaign.js
 node approaches/adaptive-interpreter/experiments/utility_memory_campaign.js
 node approaches/adaptive-interpreter/experiments/complexity_intention_campaign.js
 node approaches/adaptive-interpreter/experiments/factored_intention_campaign.js
+node approaches/adaptive-interpreter/experiments/canonical_fiber_campaign.js
 python approaches/adaptive-interpreter/experiments/rank_transport_campaign.py
 ```
 
