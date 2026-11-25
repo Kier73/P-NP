@@ -36,8 +36,8 @@ function campaign(A,F,H,P,T){
  const s=conceal(family(64,true)),r=F.run(s);ok(r.status==="UNSAT"&&r.metrics.attempts[0].status==="UNKNOWN"&&r.method==="consensus-horn"&&F.verify(s,r),"automatic trigger");
  const trigger={status:r.status,work:r.metrics.work,attempts:r.metrics.attempts};
  const targets=[];
- for(const t of T.targets){const s=t.source,a=A.run(s,{mode:"packing"}),r=F.run(s);ok(a.status==="OBSTRUCTION"&&A.verify(s,a)&&r.status==="UNKNOWN","dense targets");const b=copy(a);b.cores[1]=b.cores[0];ok(!A.verify(s,b),"overlap forgery");diff.tamper++;
- targets.push({n:t.n,j:t.j,packing:{lower:a.lower,cores:a.cores,metrics:a.metrics},formation:{status:r.status,reason:r.reason,metrics:r.metrics,translation:r.translationMetrics,backdoor:r.backdoor}});}
+ for(const t of T.targets){const s=t.source,a=A.run(s,{mode:"packing"}),r=F.run(s);ok(a.status==="OBSTRUCTION"&&A.verify(s,a)&&r.status==="UNKNOWN"&&r.reason==="language-excluded"&&F.verifyFailure(s,r),"dense targets");const b=copy(a);b.cores[1]=b.cores[0];ok(!A.verify(s,b),"overlap forgery");diff.tamper++;const g=copy(r);g.gate.lower++;ok(!F.verifyFailure(s,g),"gate forgery");diff.tamper++;
+ targets.push({n:t.n,j:t.j,packing:{lower:a.lower,cores:a.cores,metrics:a.metrics},formation:{status:r.status,reason:r.reason,metrics:r.metrics,translation:r.translationMetrics,gate:{lower:r.gate.lower,cores:r.gate.cores,metrics:r.gate.metrics}}});}
  ok(F.run({kind:"cnf",n:1,clauses:[[1]]},{work:0}).status==="UNKNOWN","zero budget");
  return {seed:3603601,diff,controls,trigger,targets};
 }
