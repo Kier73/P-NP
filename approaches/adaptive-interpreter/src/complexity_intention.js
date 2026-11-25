@@ -110,6 +110,81 @@ function apply(s,policy){
  const K=new Set(s.clauses.filter(c=>!taut(c)).map(c=>key(canon(c)))),a=evaluate(g,g.universe.map(c=>Number(K.has(key(c)))));
  return {status:holds(s,a.witness)?"SAT":"NO-CANDIDATE",witness:a.witness,routes:a.routes,metrics:g.metrics};
 }
-return {compile,evaluate,inspect,verify,apply,universe};
+
+ // Concrete source-dependent Ground. At a fixed width, the state space of
+ // active clauses has polynomial cardinality. Only exact elimination is
+ // admitted; if a pivot has a wide active resolvent, try a different pivot.
+ function navigate(s,{width=3,policy="adaptive",work=2000000}={}){
+  if(!valid(s)||!Number.isInteger(width)||width<1||width>3||!["forward","reverse","odd-first","even-first","adaptive"].includes(policy)||!Number.isSafeInteger(work)||work<0||work>20000000)throw Error("options");
+  const id=JSON.stringify(s),variables=[...new Set(s.clauses.flat().map(Math.abs))].sort((a,b)=>a-b),C=new Map(),steps=[],remaining=new Set(variables);let charged=0,probes=0,pairs=0;
+  const tick=(k=1)=>{if(charged+k>work)throw Error("work");charged+=k;};
+  const metrics=()=>({work:charged,probes,pairs,steps:steps.length});
+  const order=()=>[...remaining].sort((a,b)=>policy==="reverse"?b-a:policy==="odd-first"||policy==="even-first"?Number(b%2===(policy==="odd-first"?1:0))-Number(a%2===(policy==="odd-first"?1:0))||a-b:a-b);
+  try{
+   for(const c0 of s.clauses){tick(c0.length+1);const c=canon(c0);if(!taut(c))C.set(key(c),c);}
+   while(remaining.size&&!C.has("")){
+    let chosen=null,blockers=[];
+    for(const v of order()){
+     probes++;const P=[],N=[],A=[];for(const c of C.values()){tick(c.length+1);if(c.includes(v))P.push(c);else if(c.includes(-v))N.push(c);else A.push(c);}
+     const R=new Map(A.map(c=>[key(c),c]));let bad=null;
+     outer:for(const a of P)for(const b of N){tick(a.length+b.length+1);pairs++;const c=canon([...a.filter(l=>l!==v),...b.filter(l=>l!==-v)]);if(taut(c))continue;
+      if(c.length>width){bad={v,positive:a,negative:b,resolvent:c};break outer;}R.set(key(c),c);}
+     if(bad){blockers.push(bad);if(policy!=="adaptive")break;continue;}
+     chosen={v,P,N,R};break;
+    }
+    if(!chosen)return {status:"UNKNOWN",reason:"wide-resolvent-frontier",source:id,width,policy,steps,remaining:[...remaining],residual:[...C.values()],blockers,metrics:metrics()};
+    const {v,P,N,R}=chosen;steps.push({v,positive:P,negative:N});C.clear();for(const [k,c] of R)C.set(k,c);remaining.delete(v);
+   }
+   let result;
+   if(C.has(""))result={status:"UNSAT"};
+   else{
+    const w=Array(s.n).fill(0);for(let i=steps.length-1;i>=0;i--){const {v,positive}=steps[i];for(const c of positive){tick(c.length+1);if(c.filter(l=>l!==v).every(l=>w[Math.abs(l)-1]!==Number(l>0))){w[v-1]=1;break;}}}
+    for(const c of s.clauses)tick(c.length+1);
+    if(!holds(s,w))throw Error("reconstruction");result={status:"SAT",witness:w};
+   }
+   const receipt={...result,source:id,width,policy,steps,residual:[...C.values()],metrics:metrics()},a={};
+   if(!verifyNavigation(s,receipt,work-charged,a))return {status:"UNKNOWN",reason:"verification-cap",metrics:{...metrics(),verificationWork:a.work}};
+   return {...receipt,metrics:{...metrics(),verificationWork:a.work,total:charged+a.work}};
+  }catch(e){if(e.message==="work")return {status:"UNKNOWN",reason:"work",metrics:metrics()};throw e;}
+ }
+ function verifyNavigation(s,r,work=20000000,audit={}){
+  let used=0;try{
+   const tick=k=>{if(used+k>work)throw Error("work");used+=k;};
+   if(!valid(s)||r?.source!==JSON.stringify(s)||!["SAT","UNSAT"].includes(r.status)||!Number.isInteger(r.width)||r.width<1||r.width>3||!Array.isArray(r.steps)||r.steps.length>s.n)return false;
+   if(r.status==="SAT"){for(const c of s.clauses)tick(c.length+1);if(!holds(s,r.witness))return false;}
+   let C=new Map(),seen=new Set();for(const c0 of s.clauses){tick(c0.length+1);const c=canon(c0);if(!taut(c))C.set(key(c),c);}
+   for(const q of r.steps){
+    const v=q.v;if(!Number.isInteger(v)||v<1||v>s.n||seen.has(v)||C.has(""))return false;seen.add(v);
+    const P=[],N=[],R=new Map();for(const c of C.values()){tick(c.length+1);if(c.includes(v))P.push(c);else if(c.includes(-v))N.push(c);else R.set(key(c),c);}
+    if(!same(q.positive,P)||!same(q.negative,N))return false;
+    // Independent resolvent construction uses signed sets and explicit
+    // complementary-pair detection, rather than producer concatenation.
+    for(const a of P)for(const b of N){tick(a.length+b.length+1);let t=new Set(a);t.delete(v);for(const l of b)if(l!==-v)t.add(l);if([...t].some(l=>t.has(-l)))continue;const c=[...t].sort((a,b)=>Math.abs(a)-Math.abs(b)||a-b);if(c.length>r.width)return false;R.set(key(c),c);}
+    C=R;
+   }
+   if(!same([...C.values()],r.residual))return false;
+   if(r.status==="UNSAT")return C.has("");
+   return C.size===0;
+  }catch{return false;}finally{audit.work=used;}
+ }
+ // A fixed collection of source-independent routes can be defeated by
+ // disjoint two-clause gadgets: each route has its own earliest pivot.
+ // This obstruction is for width <=3, not unrestricted polynomial SAT.
+ function obstruction(width,routes){
+  if(!Number.isInteger(width)||width<1||width>3||!Array.isArray(routes)||!routes.length||routes.length>4||!routes.every(r=>["forward","reverse","odd-first","even-first"].includes(r)))throw Error("obstruction");
+  const n=(width+2)*routes.length,clauses=[],pivots=[];
+  for(let i=0;i<routes.length;i++){
+   let V=Array.from({length:width+2},(_,j)=>i*(width+2)+j+1),r=routes[i];
+   V.sort((a,b)=>r==="reverse"?b-a:r==="odd-first"||r==="even-first"?Number(b%2===(r==="odd-first"?1:0))-Number(a%2===(r==="odd-first"?1:0))||a-b:a-b);
+   const v=V.shift(),a=[v,...V.slice(0,2)],b=[-v,...V.slice(Math.max(0,V.length-2))];
+   // width=1 uses a binary pair; width=2 shares one nonpivot;
+   // width=3 uses two disjoint nonpivot pairs.
+   if(width===1){a.splice(1,a.length-1,V[0]);b.splice(1,b.length-1,V[1]);}
+   clauses.push(a,b);pivots.push(v);
+  }
+  return {source:{kind:"cnf",n,clauses},witness:Array(n).fill(1),pivots};
+ }
+
+return {compile,evaluate,inspect,verify,apply,universe,navigate,verifyNavigation,obstruction};
 }
 module.exports=makeIntention(require('./conflict_ground.js'));
