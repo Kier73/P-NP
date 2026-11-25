@@ -147,6 +147,13 @@ jobs:
           node approaches/adaptive-interpreter/experiments/memory_campaign.js > "$RUNNER_TEMP/SG-024.json"
           diff -u approaches/adaptive-interpreter/evidence/SG-024.json "$RUNNER_TEMP/SG-024.json"
           node -e 'const I=require("./approaches/adaptive-interpreter/src");const s={kind:"cnf",n:3,clauses:[[1,2],[2,3]]};const p=I.hierarchicalCount.plan(s);const h=I.hierarchicalCount.admit(s,p);h.query([]);const q=h.change([{v:1,mask:1}],{expectedRevision:1});const c=h.checkpoint();const m=I.groundMemory.partition(s,p,c,2);if(q.count!=="2"||!I.groundMemory.verifyLane(s,p,c,m,0,h.unrank("0")))throw Error("memory");'
+      - name: SG-025 exact residual counting and admitted consequences
+        run: |
+          node approaches/adaptive-interpreter/experiments/dense_count_campaign.js > "$RUNNER_TEMP/SG-025.json"
+          diff -u approaches/adaptive-interpreter/evidence/SG-025.json "$RUNNER_TEMP/SG-025.json"
+          node -e 'const I=require("./approaches/adaptive-interpreter/src");const s={kind:"cnf",n:3,clauses:[[1,2],[2,3]]};const r=I.denseCount.solve(s);if(r.count!=="5"||!I.denseCount.verify(s,r))throw Error("dense count");'
+      - name: SG-025 local authenticated rank transport
+        run: python3 approaches/adaptive-interpreter/experiments/rank_transport_campaign.py
       - name: Preserve title-only root README
         run: |
           printf '# P vs NP in the Virtual Layer\n' > "$RUNNER_TEMP/expected-readme"

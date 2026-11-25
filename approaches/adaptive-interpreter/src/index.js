@@ -54,3 +54,5 @@ exports.hierarchicalCount = require("./hierarchical_count.js");
 exports.conflictGround = require("./conflict_ground.js");
 
 exports.groundMemory = require("./ground_memory.js");
+
+exports.denseCount = require("./dense_count.js");

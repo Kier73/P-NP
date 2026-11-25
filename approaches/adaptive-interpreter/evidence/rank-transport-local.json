@@ -1,0 +1,32 @@
+{
+  "exhaustive_n": 12,
+  "hmac_tamper_rejected": true,
+  "runs": [
+    {
+      "variables": 255,
+      "lanes": 64,
+      "count": "229265413057075367692743352179590077832064383222590237",
+      "committed": 64,
+      "killed_workers": 1,
+      "stale_rejected": true,
+      "duplicate_rejected": true,
+      "coordinator_reopened": true,
+      "successful_rpc_bytes": 104413,
+      "admission_ms": 6.01407600015591,
+      "dispatch_ms": 98.87342399997578
+    },
+    {
+      "variables": 255,
+      "lanes": 256,
+      "count": "229265413057075367692743352179590077832064383222590237",
+      "committed": 256,
+      "killed_workers": 1,
+      "stale_rejected": true,
+      "duplicate_rejected": true,
+      "coordinator_reopened": true,
+      "successful_rpc_bytes": 316256,
+      "admission_ms": 3.1587069997840445,
+      "dispatch_ms": 332.38424700039104
+    }
+  ]
+}
