@@ -1,0 +1,400 @@
+{
+  "schema": "TSP-001",
+  "domain": "symmetric complete nonnegative safe-integer edge costs; depot fixed at 0",
+  "headline": [
+    {
+      "n": 14,
+      "family": "circle",
+      "optimalCost": 623056,
+      "initialTourCost": 623056,
+      "dualBound": 623056,
+      "method": "degree-two-ground",
+      "excluded": 77,
+      "originalEdges": 91,
+      "groundWork": 56061,
+      "denseReferenceWork": 745498,
+      "independentVerified": true,
+      "verifierWork": 2441,
+      "dpStates": 0,
+      "dpTransitions": 0
+    },
+    {
+      "n": 14,
+      "family": "euclidean",
+      "optimalCost": 31314,
+      "initialTourCost": 31314,
+      "dualBound": 31292,
+      "method": "sparse-held-karp",
+      "excluded": 73,
+      "originalEdges": 91,
+      "groundWork": 236505,
+      "denseReferenceWork": 745498,
+      "independentVerified": true,
+      "verifierWork": 3979,
+      "dpStates": 153,
+      "dpTransitions": 158
+    },
+    {
+      "n": 14,
+      "family": "nonmetric",
+      "optimalCost": 48398,
+      "initialTourCost": 48398,
+      "dualBound": 48207,
+      "method": "sparse-held-karp",
+      "excluded": 69,
+      "originalEdges": 91,
+      "groundWork": 241884,
+      "denseReferenceWork": 745498,
+      "independentVerified": true,
+      "verifierWork": 6688,
+      "dpStates": 932,
+      "dpTransitions": 1034
+    },
+    {
+      "n": 14,
+      "family": "paired",
+      "optimalCost": 60343,
+      "initialTourCost": 60343,
+      "dualBound": 44291,
+      "method": "dense-held-karp",
+      "excluded": 0,
+      "originalEdges": 91,
+      "groundWork": 771336,
+      "denseReferenceWork": 745498,
+      "independentVerified": true,
+      "verifierWork": 639045,
+      "dpStates": 53248,
+      "dpTransitions": 319488
+    },
+    {
+      "n": 16,
+      "family": "circle",
+      "optimalCost": 624288,
+      "initialTourCost": 624288,
+      "dualBound": 624288,
+      "method": "degree-two-ground",
+      "excluded": 104,
+      "originalEdges": 120,
+      "groundWork": 101645,
+      "denseReferenceWork": 3932190,
+      "independentVerified": true,
+      "verifierWork": 3688,
+      "dpStates": 0,
+      "dpTransitions": 0
+    },
+    {
+      "n": 16,
+      "family": "euclidean",
+      "optimalCost": 39809,
+      "initialTourCost": 39809,
+      "dualBound": 39509,
+      "method": "sparse-held-karp",
+      "excluded": 94,
+      "originalEdges": 120,
+      "groundWork": 602088,
+      "denseReferenceWork": 3932190,
+      "independentVerified": true,
+      "verifierWork": 11675,
+      "dpStates": 2208,
+      "dpTransitions": 2307
+    },
+    {
+      "n": 16,
+      "family": "nonmetric",
+      "optimalCost": 59201,
+      "initialTourCost": 61140,
+      "dualBound": 56960,
+      "method": "sparse-held-karp",
+      "excluded": 77,
+      "originalEdges": 120,
+      "groundWork": 1793226,
+      "denseReferenceWork": 3932190,
+      "independentVerified": true,
+      "verifierWork": 341906,
+      "dpStates": 81576,
+      "dpTransitions": 167576
+    },
+    {
+      "n": 16,
+      "family": "paired",
+      "optimalCost": 70585,
+      "initialTourCost": 70585,
+      "dualBound": 50199,
+      "method": "dense-held-karp",
+      "excluded": 0,
+      "originalEdges": 120,
+      "groundWork": 3973919,
+      "denseReferenceWork": 3932190,
+      "independentVerified": true,
+      "verifierWork": 3440719,
+      "dpStates": 245760,
+      "dpTransitions": 1720320
+    },
+    {
+      "n": 18,
+      "family": "circle",
+      "optimalCost": 625132,
+      "initialTourCost": 625132,
+      "dualBound": 625132,
+      "method": "degree-two-ground",
+      "excluded": 135,
+      "originalEdges": 153,
+      "groundWork": 170533,
+      "denseReferenceWork": null,
+      "independentVerified": true,
+      "verifierWork": 5303,
+      "dpStates": 0,
+      "dpTransitions": 0
+    },
+    {
+      "n": 18,
+      "family": "euclidean",
+      "optimalCost": 34945,
+      "initialTourCost": 34945,
+      "dualBound": 34824,
+      "method": "sparse-held-karp",
+      "excluded": 126,
+      "originalEdges": 153,
+      "groundWork": 1680442,
+      "denseReferenceWork": null,
+      "independentVerified": true,
+      "verifierWork": 12826,
+      "dpStates": 1089,
+      "dpTransitions": 1142
+    },
+    {
+      "n": 18,
+      "family": "nonmetric",
+      "optimalCost": 66261,
+      "initialTourCost": 66261,
+      "dualBound": 65739,
+      "method": "sparse-held-karp",
+      "excluded": 123,
+      "originalEdges": 153,
+      "groundWork": 1798580,
+      "denseReferenceWork": null,
+      "independentVerified": true,
+      "verifierWork": 28338,
+      "dpStates": 7889,
+      "dpTransitions": 8897
+    },
+    {
+      "n": 18,
+      "family": "paired",
+      "optimalCost": 80102,
+      "initialTourCost": 80102,
+      "dualBound": 54008,
+      "method": "dense-held-karp",
+      "excluded": 0,
+      "originalEdges": 153,
+      "groundWork": 20105712,
+      "denseReferenceWork": null,
+      "independentVerified": true,
+      "verifierWork": 17825881,
+      "dpStates": 1114112,
+      "dpTransitions": 8912896
+    }
+  ],
+  "largeStructural": [
+    {
+      "n": 24,
+      "edges": 276,
+      "excluded": 252,
+      "remaining": 24,
+      "optimalCost": 626528,
+      "method": "degree-two-ground",
+      "groundWork": 589073,
+      "verifierWork": 12833,
+      "verified": true
+    },
+    {
+      "n": 32,
+      "edges": 496,
+      "excluded": 464,
+      "remaining": 32,
+      "optimalCost": 627312,
+      "method": "degree-two-ground",
+      "groundWork": 2087341,
+      "verifierWork": 30938,
+      "verified": true
+    },
+    {
+      "n": 48,
+      "edges": 1128,
+      "excluded": 1080,
+      "remaining": 48,
+      "optimalCost": 627872,
+      "method": "degree-two-ground",
+      "groundWork": 11449097,
+      "verifierWork": 106326,
+      "verified": true
+    },
+    {
+      "n": 64,
+      "edges": 2016,
+      "excluded": 1952,
+      "remaining": 64,
+      "optimalCost": 628064,
+      "method": "degree-two-ground",
+      "groundWork": 38162711,
+      "verifierWork": 254420,
+      "verified": true
+    }
+  ],
+  "randomChecks": {
+    "count": 72,
+    "suboptimalUpper": 2,
+    "degreeTwo": 34,
+    "sparseDP": 30,
+    "denseDP": 8,
+    "metric": 54,
+    "nonmetric": 18
+  },
+  "forcedBounds": {
+    "graphs": 12,
+    "edges": 184,
+    "potentialChecks": 552,
+    "tourChecks": 68640
+  },
+  "proven": [
+    6,
+    6,
+    6,
+    6
+  ],
+  "degenerate": [
+    {
+      "n": 3,
+      "weight": 0,
+      "result": 0,
+      "method": "degree-two-ground",
+      "work": 65
+    },
+    {
+      "n": 3,
+      "weight": 1000000,
+      "result": 3000000,
+      "method": "degree-two-ground",
+      "work": 65
+    },
+    {
+      "n": 7,
+      "weight": 0,
+      "result": 0,
+      "method": "sparse-held-karp",
+      "work": 10470
+    },
+    {
+      "n": 7,
+      "weight": 1000000,
+      "result": 7000000,
+      "method": "sparse-held-karp",
+      "work": 10470
+    },
+    {
+      "n": 10,
+      "weight": 0,
+      "result": 0,
+      "method": "sparse-held-karp",
+      "work": 63904
+    },
+    {
+      "n": 10,
+      "weight": 1000000,
+      "result": 10000000,
+      "method": "sparse-held-karp",
+      "work": 63904
+    }
+  ],
+  "tamper": {
+    "source": true,
+    "cost": true,
+    "upper": true,
+    "edgeLower": true,
+    "duplicate": true,
+    "potential": true,
+    "method": true,
+    "tour": true,
+    "budget": true
+  },
+  "counterexamples": [
+    {
+      "n": 8,
+      "family": "circle",
+      "groundWork": 4479,
+      "referenceWork": 3598
+    },
+    {
+      "n": 8,
+      "family": "euclidean",
+      "groundWork": 17784,
+      "referenceWork": 3598
+    },
+    {
+      "n": 8,
+      "family": "nonmetric",
+      "groundWork": 16452,
+      "referenceWork": 3598
+    },
+    {
+      "n": 8,
+      "family": "paired",
+      "groundWork": 19531,
+      "referenceWork": 3598
+    },
+    {
+      "n": 10,
+      "family": "euclidean",
+      "groundWork": 40622,
+      "referenceWork": 23058
+    },
+    {
+      "n": 10,
+      "family": "nonmetric",
+      "groundWork": 42962,
+      "referenceWork": 23058
+    },
+    {
+      "n": 10,
+      "family": "paired",
+      "groundWork": 68070,
+      "referenceWork": 23058
+    },
+    {
+      "n": 12,
+      "family": "nonmetric",
+      "groundWork": 148623,
+      "referenceWork": 135190
+    },
+    {
+      "n": 12,
+      "family": "paired",
+      "groundWork": 151100,
+      "referenceWork": 135190
+    },
+    {
+      "n": 14,
+      "family": "paired",
+      "groundWork": 771336,
+      "referenceWork": 745498
+    },
+    {
+      "n": 16,
+      "family": "paired",
+      "groundWork": 3973919,
+      "referenceWork": 3932190
+    }
+  ],
+  "takeaway": {
+    "allHeadlineOptimal": true,
+    "sourceTamperRejected": true,
+    "exhaustiveGroundIndependent": true,
+    "backendEnvelope": "scoped UNKNOWN on 20-city uniform cost source",
+    "proofModes": [
+      "degree-two-ground",
+      "sparse-held-karp",
+      "dense-held-karp"
+    ],
+    "researchScope": "finite exact benchmark; no universal polynomial-time TSP claim"
+  }
+}
