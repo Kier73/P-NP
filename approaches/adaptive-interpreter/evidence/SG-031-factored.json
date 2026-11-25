@@ -1,0 +1,305 @@
+{
+  "diff": {
+    "sources": 96,
+    "exactSAT": 86,
+    "exactUNSAT": 10,
+    "unknown": 0,
+    "tamper": 96
+  },
+  "controls": [
+    {
+      "policy": "forward",
+      "status": "SAT",
+      "reason": null,
+      "metrics": {
+        "work": 84,
+        "nodes": 16,
+        "stages": 2,
+        "cofactors": 1,
+        "distributed": 2,
+        "contract": 3136,
+        "verificationWork": 74,
+        "total": 158
+      }
+    },
+    {
+      "policy": "occurrence",
+      "status": "SAT",
+      "reason": null,
+      "metrics": {
+        "work": 63,
+        "nodes": 13,
+        "stages": 3,
+        "cofactors": 0,
+        "distributed": 5,
+        "contract": 3136,
+        "verificationWork": 47,
+        "total": 110
+      }
+    }
+  ],
+  "dense": [
+    {
+      "i": 0,
+      "n": 24,
+      "length": 433,
+      "labCap": 2999824,
+      "status": "SAT",
+      "reason": null,
+      "metrics": {
+        "work": 833744,
+        "nodes": 117333,
+        "stages": 24,
+        "cofactors": 20048,
+        "distributed": 20948,
+        "contract": 2999824,
+        "verificationWork": 726747,
+        "total": 1560491
+      },
+      "witness": [
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "i": 1,
+      "n": 24,
+      "length": 433,
+      "labCap": 2999824,
+      "status": "UNKNOWN",
+      "reason": "verification-cap",
+      "metrics": {
+        "work": 1635120,
+        "nodes": 325656,
+        "stages": 23,
+        "cofactors": 51135,
+        "distributed": 57382,
+        "contract": 2999824,
+        "verificationWork": 1364704
+      }
+    },
+    {
+      "i": 2,
+      "n": 24,
+      "length": 433,
+      "labCap": 2999824,
+      "status": "UNKNOWN",
+      "reason": "verification-cap",
+      "metrics": {
+        "work": 1619432,
+        "nodes": 233252,
+        "stages": 23,
+        "cofactors": 35901,
+        "distributed": 38274,
+        "contract": 2999824,
+        "verificationWork": 1380392
+      }
+    },
+    {
+      "i": 3,
+      "n": 24,
+      "length": 433,
+      "labCap": 2999824,
+      "status": "SAT",
+      "reason": null,
+      "metrics": {
+        "work": 874049,
+        "nodes": 125286,
+        "stages": 23,
+        "cofactors": 20367,
+        "distributed": 23066,
+        "contract": 2999824,
+        "verificationWork": 760498,
+        "total": 1634547
+      },
+      "witness": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "i": 4,
+      "n": 48,
+      "length": 865,
+      "labCap": 3000000,
+      "status": "UNKNOWN",
+      "reason": "work",
+      "metrics": {
+        "work": 3000000,
+        "nodes": 886094,
+        "stages": 16,
+        "cofactors": 86743,
+        "distributed": 86730,
+        "contract": 11971600
+      }
+    },
+    {
+      "i": 5,
+      "n": 48,
+      "length": 865,
+      "labCap": 3000000,
+      "status": "UNKNOWN",
+      "reason": "work",
+      "metrics": {
+        "work": 3000000,
+        "nodes": 977534,
+        "stages": 16,
+        "cofactors": 70480,
+        "distributed": 70474,
+        "contract": 11971600
+      }
+    },
+    {
+      "i": 6,
+      "n": 48,
+      "length": 865,
+      "labCap": 3000000,
+      "status": "UNKNOWN",
+      "reason": "work",
+      "metrics": {
+        "work": 3000000,
+        "nodes": 952034,
+        "stages": 17,
+        "cofactors": 45103,
+        "distributed": 45096,
+        "contract": 11971600
+      }
+    },
+    {
+      "i": 7,
+      "n": 48,
+      "length": 865,
+      "labCap": 3000000,
+      "status": "UNKNOWN",
+      "reason": "work",
+      "metrics": {
+        "work": 3000000,
+        "nodes": 961962,
+        "stages": 16,
+        "cofactors": 79198,
+        "distributed": 79185,
+        "contract": 11971600
+      }
+    },
+    {
+      "i": 8,
+      "n": 96,
+      "length": 1729,
+      "labCap": 3000000,
+      "status": "UNKNOWN",
+      "reason": "work",
+      "metrics": {
+        "work": 3000000,
+        "nodes": 994320,
+        "stages": 17,
+        "cofactors": 69620,
+        "distributed": 69611,
+        "contract": 20000000
+      }
+    },
+    {
+      "i": 9,
+      "n": 96,
+      "length": 1729,
+      "labCap": 3000000,
+      "status": "UNKNOWN",
+      "reason": "work",
+      "metrics": {
+        "work": 3000000,
+        "nodes": 998195,
+        "stages": 16,
+        "cofactors": 41427,
+        "distributed": 41431,
+        "contract": 20000000
+      }
+    },
+    {
+      "i": 10,
+      "n": 96,
+      "length": 1729,
+      "labCap": 3000000,
+      "status": "UNKNOWN",
+      "reason": "work",
+      "metrics": {
+        "work": 3000000,
+        "nodes": 995207,
+        "stages": 16,
+        "cofactors": 85434,
+        "distributed": 85424,
+        "contract": 20000000
+      }
+    },
+    {
+      "i": 11,
+      "n": 96,
+      "length": 1729,
+      "labCap": 3000000,
+      "status": "UNKNOWN",
+      "reason": "work",
+      "metrics": {
+        "work": 3000000,
+        "nodes": 977332,
+        "stages": 15,
+        "cofactors": 63311,
+        "distributed": 63299,
+        "contract": 20000000
+      }
+    }
+  ],
+  "refused": {
+    "status": "UNKNOWN",
+    "reason": "work",
+    "metrics": {
+      "work": 1,
+      "nodes": 2,
+      "stages": 0,
+      "cofactors": 0,
+      "distributed": 0,
+      "contract": 3136
+    }
+  }
+}
