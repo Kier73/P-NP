@@ -1,0 +1,351 @@
+{
+  "study": "DGN-011",
+  "small": 100,
+  "tamperRejected": 7,
+  "budgetControls": 3,
+  "workCap": 600000,
+  "verificationCap": 1200000,
+  "rows": [
+    {
+      "vertices": 12,
+      "variables": 18,
+      "clauses": 60,
+      "odd": false,
+      "expected": "8",
+      "ground": {
+        "status": "exact",
+        "count": "8",
+        "producer": 4946,
+        "verification": 5950,
+        "groups": 12,
+        "affine": 12,
+        "nonlinearHulls": 12,
+        "residualFactors": 12,
+        "free": 7,
+        "contradiction": false
+      },
+      "mixed": {
+        "status": "exact",
+        "count": "8",
+        "producer": 6963,
+        "verification": 7702
+      },
+      "dense": {
+        "status": "exact",
+        "count": "8",
+        "producer": 28816,
+        "verification": 21056
+      },
+      "affineProof": {
+        "status": "UNKNOWN",
+        "count": null,
+        "producer": 1475,
+        "verification": null
+      }
+    },
+    {
+      "vertices": 20,
+      "variables": 30,
+      "clauses": 100,
+      "odd": false,
+      "expected": "19",
+      "ground": {
+        "status": "exact",
+        "count": "19",
+        "producer": 41138,
+        "verification": 74022,
+        "groups": 20,
+        "affine": 20,
+        "nonlinearHulls": 20,
+        "residualFactors": 20,
+        "free": 11,
+        "contradiction": false
+      },
+      "mixed": {
+        "status": "exact",
+        "count": "19",
+        "producer": 12740,
+        "verification": 14462
+      },
+      "dense": {
+        "status": "exact",
+        "count": "19",
+        "producer": 77315,
+        "verification": 57859
+      },
+      "affineProof": {
+        "status": "UNKNOWN",
+        "count": null,
+        "producer": 2459,
+        "verification": null
+      }
+    },
+    {
+      "vertices": 28,
+      "variables": 42,
+      "clauses": 140,
+      "odd": false,
+      "expected": "25",
+      "ground": {
+        "status": "exact",
+        "count": "25",
+        "producer": 81627,
+        "verification": 149862,
+        "groups": 28,
+        "affine": 28,
+        "nonlinearHulls": 28,
+        "residualFactors": 28,
+        "free": 15,
+        "contradiction": false
+      },
+      "mixed": {
+        "status": "exact",
+        "count": "25",
+        "producer": 43892,
+        "verification": 69606
+      },
+      "dense": {
+        "status": "exact",
+        "count": "25",
+        "producer": 258264,
+        "verification": 198240
+      },
+      "affineProof": {
+        "status": "UNKNOWN",
+        "count": null,
+        "producer": 3443,
+        "verification": null
+      }
+    },
+    {
+      "vertices": 32,
+      "variables": 48,
+      "clauses": 160,
+      "odd": true,
+      "expected": "0",
+      "ground": {
+        "status": "exact",
+        "count": "0",
+        "producer": 5182,
+        "verification": 3136,
+        "groups": 32,
+        "affine": 32,
+        "nonlinearHulls": 32,
+        "residualFactors": 32,
+        "free": null,
+        "contradiction": true
+      },
+      "mixed": {
+        "status": "exact",
+        "count": "0",
+        "producer": 23521,
+        "verification": 27546
+      },
+      "dense": {
+        "status": "exact",
+        "count": "0",
+        "producer": 165095,
+        "verification": 127103
+      },
+      "affineProof": {
+        "status": "proved-unsat",
+        "count": "0",
+        "producer": 3915,
+        "verification": null
+      }
+    },
+    {
+      "vertices": 64,
+      "variables": 96,
+      "clauses": 320,
+      "odd": true,
+      "expected": "0",
+      "ground": {
+        "status": "exact",
+        "count": "0",
+        "producer": 10366,
+        "verification": 6272,
+        "groups": 64,
+        "affine": 64,
+        "nonlinearHulls": 64,
+        "residualFactors": 64,
+        "free": null,
+        "contradiction": true
+      },
+      "mixed": {
+        "status": "UNKNOWN",
+        "count": null,
+        "producer": 599998,
+        "verification": 0
+      },
+      "dense": {
+        "status": "UNKNOWN",
+        "count": null,
+        "producer": 599998,
+        "verification": 0
+      },
+      "affineProof": {
+        "status": "proved-unsat",
+        "count": "0",
+        "producer": 7851,
+        "verification": null
+      }
+    },
+    {
+      "vertices": 128,
+      "variables": 192,
+      "clauses": 640,
+      "odd": true,
+      "expected": "0",
+      "ground": {
+        "status": "exact",
+        "count": "0",
+        "producer": 20734,
+        "verification": 12544,
+        "groups": 128,
+        "affine": 128,
+        "nonlinearHulls": 128,
+        "residualFactors": 128,
+        "free": null,
+        "contradiction": true
+      },
+      "mixed": {
+        "status": "UNKNOWN",
+        "count": null,
+        "producer": 555745,
+        "verification": 0
+      },
+      "dense": {
+        "status": "UNKNOWN",
+        "count": null,
+        "producer": 599945,
+        "verification": 0
+      },
+      "affineProof": {
+        "status": "proved-unsat",
+        "count": "0",
+        "producer": 15723,
+        "verification": null
+      }
+    },
+    {
+      "vertices": 256,
+      "variables": 384,
+      "clauses": 1280,
+      "odd": true,
+      "expected": "0",
+      "ground": {
+        "status": "exact",
+        "count": "0",
+        "producer": 41470,
+        "verification": 25088,
+        "groups": 256,
+        "affine": 256,
+        "nonlinearHulls": 256,
+        "residualFactors": 256,
+        "free": null,
+        "contradiction": true
+      },
+      "mixed": {
+        "status": "UNKNOWN",
+        "count": null,
+        "producer": 600000,
+        "verification": 0
+      },
+      "dense": {
+        "status": "UNKNOWN",
+        "count": null,
+        "producer": 600000,
+        "verification": 0
+      },
+      "affineProof": {
+        "status": "proved-unsat",
+        "count": "0",
+        "producer": 31467,
+        "verification": null
+      }
+    }
+  ],
+  "random": [
+    {
+      "n": 28,
+      "clauses": 119,
+      "ground": {
+        "status": "UNKNOWN",
+        "count": null,
+        "producer": 600000,
+        "verification": 0,
+        "groups": 117,
+        "affine": 0,
+        "nonlinearHulls": 0,
+        "residualFactors": 117
+      },
+      "dense": {
+        "status": "exact",
+        "count": "15",
+        "producer": 63691,
+        "verification": 54583
+      }
+    },
+    {
+      "n": 36,
+      "clauses": 153,
+      "ground": {
+        "status": "UNKNOWN",
+        "count": null,
+        "producer": 599993,
+        "verification": 0,
+        "groups": 152,
+        "affine": 0,
+        "nonlinearHulls": 0,
+        "residualFactors": 152
+      },
+      "dense": {
+        "status": "exact",
+        "count": "8",
+        "producer": 125822,
+        "verification": 106598
+      }
+    },
+    {
+      "n": 44,
+      "clauses": 187,
+      "ground": {
+        "status": "UNKNOWN",
+        "count": null,
+        "producer": 313546,
+        "verification": 0,
+        "groups": 185,
+        "affine": 0,
+        "nonlinearHulls": 0,
+        "residualFactors": 185
+      },
+      "dense": {
+        "status": "exact",
+        "count": "3020",
+        "producer": 411358,
+        "verification": 358510
+      }
+    },
+    {
+      "n": 52,
+      "clauses": 221,
+      "ground": {
+        "status": "UNKNOWN",
+        "count": null,
+        "producer": 599996,
+        "verification": 0,
+        "groups": 220,
+        "affine": 0,
+        "nonlinearHulls": 0,
+        "residualFactors": 220
+      },
+      "dense": {
+        "status": "exact",
+        "count": "0",
+        "producer": 521648,
+        "verification": 466124
+      }
+    }
+  ]
+}
