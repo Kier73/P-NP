@@ -164,6 +164,55 @@ jobs:
           node approaches/adaptive-interpreter/experiments/generative_geometry_campaign.js > "$RUNNER_TEMP/SG-027.json"
           diff -u approaches/adaptive-interpreter/evidence/SG-027.json "$RUNNER_TEMP/SG-027.json"
           node -e 'const I=require("./approaches/adaptive-interpreter/src");const s={kind:"cnf",n:3,clauses:[[-1,-2,3],[1,-3],[2,-3]]};const r=I.generativeGeometry.discover(s);const h=I.generativeGeometry.admit(s,r);if(r.count!=="4"||h.rank(h.unrank("3"))!=="3")throw Error("generative geometry");'
+      - name: SG-028 counterexample-guided dependencies and bijective projected Grounds
+        run: |
+          node approaches/adaptive-interpreter/experiments/dependency_geometry_campaign.js > "$RUNNER_TEMP/SG-028.json"
+          diff -u approaches/adaptive-interpreter/evidence/SG-028.json "$RUNNER_TEMP/SG-028.json"
+          node -e 'const I=require("./approaches/adaptive-interpreter/src");const s={kind:"cnf",n:3,clauses:[[-1,-2,3],[1,-3],[2,-3]]};const k=I.dependencyGeometry.discoverKey(s);const r=I.dependencyGeometry.compile(s,k.key,{unitContract:true});const h=I.dependencyGeometry.admit(s,r);if(r.count!=="4"||h.rank(h.unrank("3"))!=="3")throw Error("dependency geometry");'
+      - name: SG-029 persistent paired-source memory and matched costs
+        run: |
+          node approaches/adaptive-interpreter/experiments/persistent_paired_campaign.js > "$RUNNER_TEMP/SG-029.json"
+          diff -u approaches/adaptive-interpreter/evidence/SG-029.json "$RUNNER_TEMP/SG-029.json"
+          node -e 'const I=require("./approaches/adaptive-interpreter/src");const s={kind:"cnf",n:3,clauses:[[-1,-2,3],[1,-3],[2,-3]]};const r=I.persistentPaired.run(s,[{inputs:[],target:3},{inputs:[1,2],target:null}],{mode:"atlas"});if(r.status!=="verified"||r.rows[0].status!=="SAT"||r.rows[1].status!=="UNSAT"||!I.persistentPaired.verify(s,r))throw Error("persistent paired");'
+      - name: SG-030 semantic memory utility and incremental revision admission
+        run: |
+          node approaches/adaptive-interpreter/experiments/utility_memory_campaign.js > "$RUNNER_TEMP/SG-030.json"
+          diff -u approaches/adaptive-interpreter/evidence/SG-030.json "$RUNNER_TEMP/SG-030.json"
+          node -e 'const I=require("./approaches/adaptive-interpreter/src");const s={kind:"cnf",n:3,clauses:[[-1,-2,3],[1,-3],[2,-3]]};const r=I.utilityMemory.run(s,[{inputs:[],target:3},{inputs:[1,2],target:null}],{mode:"utility"});const h=I.utilityMemory.restore(s,r.checkpoint);if(r.status!=="verified"||h.status!=="admitted"||h.revision()!==2)throw Error("utility memory");'
+      - name: SG-031 universal complexity intention and factored abstraction
+        run: |
+          node approaches/adaptive-interpreter/experiments/complexity_intention_campaign.js > "$RUNNER_TEMP/SG-031.json"
+          diff -u approaches/adaptive-interpreter/evidence/SG-031.json "$RUNNER_TEMP/SG-031.json"
+          node approaches/adaptive-interpreter/experiments/factored_intention_campaign.js > "$RUNNER_TEMP/SG-031-factored.json"
+          diff -u approaches/adaptive-interpreter/evidence/SG-031-factored.json "$RUNNER_TEMP/SG-031-factored.json"
+          node -e 'const I=require("./approaches/adaptive-interpreter/src");const s={kind:"cnf",n:5,clauses:[[1,2,3],[-1,4,5]]};const f=I.factoredIntention.run(s);if(f.status!=="SAT"||!I.factoredIntention.verify(s,f))throw Error("factor intention");'
+      - name: SG-032 canonical residual-function Ground and representation obstruction
+        run: |
+          node approaches/adaptive-interpreter/experiments/canonical_fiber_campaign.js > "$RUNNER_TEMP/SG-032.json"
+          diff -u approaches/adaptive-interpreter/evidence/SG-032.json "$RUNNER_TEMP/SG-032.json"
+          node -e 'const I=require("./approaches/adaptive-interpreter/src");const s={kind:"cnf",n:3,clauses:[[1,2],[-1,3]]};const r=I.canonicalFiber.run(s);if(r.status!=="SAT"||!I.canonicalFiber.verify(s,r))throw Error("canonical fiber");'
+      - name: SG-033 shared-budget intention portfolio and frozen holdout
+        run: |
+          node approaches/adaptive-interpreter/experiments/intention_portfolio_campaign.js > "$RUNNER_TEMP/SG-033.json"
+          diff -u approaches/adaptive-interpreter/evidence/SG-033.json "$RUNNER_TEMP/SG-033.json"
+          node approaches/adaptive-interpreter/experiments/intention_portfolio_holdout.js > "$RUNNER_TEMP/SG-033-holdout.json"
+          diff -u approaches/adaptive-interpreter/evidence/SG-033-holdout.json "$RUNNER_TEMP/SG-033-holdout.json"
+          node -e 'const I=require("./approaches/adaptive-interpreter/src");const s={kind:"cnf",n:3,clauses:[[1,2],[-1,3]]};const r=I.intentionPortfolio.run(s);if(r.status!=="SAT"||!I.intentionPortfolio.verify(s,r))throw Error("intention composition");'
+      - name: SG-034 adaptive residual potential and watched conflict producer
+        run: |
+          node approaches/adaptive-interpreter/experiments/residual_potential_campaign.js > "$RUNNER_TEMP/SG-034.json"
+          diff -u approaches/adaptive-interpreter/evidence/SG-034.json "$RUNNER_TEMP/SG-034.json"
+          node -e 'const I=require("./approaches/adaptive-interpreter/src");const s={kind:"cnf",n:3,clauses:[[1,2],[-1,3]]};const r=I.residualPotential.run(s);if(r.status!=="SAT"||!I.residualPotential.verify(s,r))throw Error("residual potential");'
+      - name: SG-035 exact radius algebra, inequalities and obstruction controls
+        run: |
+          node approaches/adaptive-interpreter/experiments/radius_ground_campaign.js > "$RUNNER_TEMP/SG-035.json"
+          diff -u approaches/adaptive-interpreter/evidence/SG-035.json "$RUNNER_TEMP/SG-035.json"
+          node -e 'const I=require("./approaches/adaptive-interpreter/src");const s={kind:"cnf",n:3,clauses:[[1,2],[3]]};const r=I.radiusGround.run(s,[0,0,0],1);if(r.status!=="EXCLUDED"||!I.radiusGround.verify(s,r)||I.radiusGround.inequality(s,r).status!=="consequence")throw Error("radius");'
+      - name: SG-036 obstruction-directed language formation and algorithm-space gates
+        run: |
+          node approaches/adaptive-interpreter/experiments/algorithm_formation_campaign.js > "$RUNNER_TEMP/SG-036.json"
+          diff -u approaches/adaptive-interpreter/evidence/SG-036.json "$RUNNER_TEMP/SG-036.json"
+          node -e 'const I=require("./approaches/adaptive-interpreter/src");const s={kind:"cnf",n:3,clauses:[[1,2,3],[-1,2,3],[1,-2,3],[-1,-2,3],[-3]]};const r=I.algorithmFormation.run(s,{pilot:false});if(r.status!=="UNSAT"||!I.algorithmFormation.verify(s,r))throw Error("formation");'
       - name: Preserve title-only root README
         run: |
           printf '# P vs NP in the Virtual Layer\n' > "$RUNNER_TEMP/expected-readme"

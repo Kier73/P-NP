@@ -1,0 +1,2524 @@
+{
+  "diff": {
+    "sources": 40,
+    "observations": 1600,
+    "tamper": 207,
+    "totals": {
+      "cold": 381996,
+      "ledger": 447065,
+      "cache": 239563,
+      "hybrid": 279318,
+      "atlas": 184287
+    },
+    "reused": {
+      "cold": 0,
+      "ledger": 0,
+      "cache": 132,
+      "hybrid": 132,
+      "atlas": 181
+    }
+  },
+  "workloads": [
+    {
+      "name": "saved-3",
+      "n": 24,
+      "work": 300000,
+      "learning": 1000000,
+      "intentions": [
+        {
+          "inputs": [],
+          "target": 1
+        },
+        {
+          "inputs": [
+            2
+          ],
+          "target": 1
+        },
+        {
+          "inputs": [
+            3
+          ],
+          "target": 1
+        },
+        {
+          "inputs": [
+            2,
+            3
+          ],
+          "target": 1
+        },
+        {
+          "inputs": [],
+          "target": 2
+        },
+        {
+          "inputs": [],
+          "target": 3
+        },
+        {
+          "inputs": [
+            1
+          ],
+          "target": 2
+        },
+        {
+          "inputs": [
+            1,
+            2
+          ],
+          "target": null
+        }
+      ],
+      "results": {
+        "cold": {
+          "status": "verified",
+          "exact": 8,
+          "reused": 0,
+          "atlas": 0,
+          "total": 165491,
+          "cost": {
+            "construction": 1959,
+            "originalAdmission": 0,
+            "openAdmission": 0,
+            "queryPreparation": 12266,
+            "cacheScan": 0,
+            "producer": 105558,
+            "decisionVerification": 11484,
+            "learning": 0,
+            "checkpoint": 1,
+            "replayConstruction": 1959,
+            "replayOriginalAdmission": 0,
+            "replayLedger": 1432,
+            "replayPreparation": 12244,
+            "replayDecisions": 11484,
+            "replayCache": 7104,
+            "resumeAdmission": 0
+          },
+          "ledgerClauses": 0,
+          "ledgerLiterals": 0,
+          "transcriptBytes": 48852,
+          "results": [
+            "SAT",
+            "SAT",
+            "SAT",
+            "SAT",
+            "SAT",
+            "SAT",
+            "SAT",
+            "SAT"
+          ],
+          "reuse": []
+        },
+        "ledger": {
+          "status": "verified",
+          "exact": 8,
+          "reused": 0,
+          "atlas": 0,
+          "total": 240671,
+          "cost": {
+            "construction": 1959,
+            "originalAdmission": 0,
+            "openAdmission": 1432,
+            "queryPreparation": 13522,
+            "cacheScan": 0,
+            "producer": 90137,
+            "decisionVerification": 12740,
+            "learning": 48440,
+            "checkpoint": 355,
+            "replayConstruction": 1959,
+            "replayOriginalAdmission": 0,
+            "replayLedger": 36783,
+            "replayPreparation": 13500,
+            "replayDecisions": 12740,
+            "replayCache": 7104,
+            "resumeAdmission": 0
+          },
+          "ledgerClauses": 53,
+          "ledgerLiterals": 301,
+          "transcriptBytes": 55812,
+          "results": [
+            "SAT",
+            "SAT",
+            "SAT",
+            "SAT",
+            "SAT",
+            "SAT",
+            "SAT",
+            "SAT"
+          ],
+          "reuse": []
+        },
+        "cache": {
+          "status": "verified",
+          "exact": 8,
+          "reused": 4,
+          "atlas": 0,
+          "total": 84099,
+          "cost": {
+            "construction": 1959,
+            "originalAdmission": 0,
+            "openAdmission": 0,
+            "queryPreparation": 6142,
+            "cacheScan": 71,
+            "producer": 51360,
+            "decisionVerification": 5740,
+            "learning": 0,
+            "checkpoint": 1,
+            "replayConstruction": 1959,
+            "replayOriginalAdmission": 0,
+            "replayLedger": 1432,
+            "replayPreparation": 6120,
+            "replayDecisions": 5740,
+            "replayCache": 3575,
+            "resumeAdmission": 0
+          },
+          "ledgerClauses": 0,
+          "ledgerLiterals": 0,
+          "transcriptBytes": 29781,
+          "results": [
+            "SAT",
+            "SAT",
+            "SAT",
+            "SAT",
+            "SAT",
+            "SAT",
+            "SAT",
+            "SAT"
+          ],
+          "reuse": [
+            {
+              "i": 1,
+              "from": 0
+            },
+            {
+              "i": 3,
+              "from": 2
+            },
+            {
+              "i": 5,
+              "from": 0
+            },
+            {
+              "i": 6,
+              "from": 4
+            }
+          ]
+        },
+        "hybrid": {
+          "status": "verified",
+          "exact": 8,
+          "reused": 3,
+          "atlas": 0,
+          "total": 157965,
+          "cost": {
+            "construction": 1959,
+            "originalAdmission": 0,
+            "openAdmission": 1432,
+            "queryPreparation": 8240,
+            "cacheScan": 78,
+            "producer": 56866,
+            "decisionVerification": 7743,
+            "learning": 32788,
+            "checkpoint": 245,
+            "replayConstruction": 1959,
+            "replayOriginalAdmission": 0,
+            "replayLedger": 26236,
+            "replayPreparation": 8218,
+            "replayDecisions": 7743,
+            "replayCache": 4458,
+            "resumeAdmission": 0
+          },
+          "ledgerClauses": 36,
+          "ledgerLiterals": 208,
+          "transcriptBytes": 38275,
+          "results": [
+            "SAT",
+            "SAT",
+            "SAT",
+            "SAT",
+            "SAT",
+            "SAT",
+            "SAT",
+            "SAT"
+          ],
+          "reuse": [
+            {
+              "i": 1,
+              "from": 0
+            },
+            {
+              "i": 3,
+              "from": 2
+            },
+            {
+              "i": 5,
+              "from": 0
+            }
+          ]
+        },
+        "atlas": {
+          "status": "verified",
+          "exact": 8,
+          "reused": 5,
+          "atlas": 1,
+          "total": 70401,
+          "cost": {
+            "construction": 1959,
+            "originalAdmission": 0,
+            "openAdmission": 0,
+            "queryPreparation": 4611,
+            "cacheScan": 139,
+            "producer": 44389,
+            "decisionVerification": 4304,
+            "learning": 0,
+            "checkpoint": 1,
+            "replayConstruction": 1959,
+            "replayOriginalAdmission": 0,
+            "replayLedger": 1432,
+            "replayPreparation": 4589,
+            "replayDecisions": 4304,
+            "replayCache": 2714,
+            "resumeAdmission": 0
+          },
+          "ledgerClauses": 0,
+          "ledgerLiterals": 0,
+          "transcriptBytes": 25063,
+          "results": [
+            "SAT",
+            "SAT",
+            "SAT",
+            "SAT",
+            "SAT",
+            "SAT",
+            "SAT",
+            "SAT"
+          ],
+          "reuse": [
+            {
+              "i": 1,
+              "from": 0
+            },
+            {
+              "i": 3,
+              "from": 2
+            },
+            {
+              "i": 5,
+              "from": 0
+            },
+            {
+              "i": 6,
+              "from": 4
+            },
+            {
+              "i": 7,
+              "pairRefs": [
+                {
+                  "row": 0,
+                  "side": "y"
+                },
+                {
+                  "row": 2,
+                  "side": "x"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "saved-6",
+      "n": 48,
+      "work": 300000,
+      "learning": 1000000,
+      "intentions": [
+        {
+          "inputs": [],
+          "target": 1
+        },
+        {
+          "inputs": [
+            2
+          ],
+          "target": 1
+        },
+        {
+          "inputs": [
+            3
+          ],
+          "target": 1
+        },
+        {
+          "inputs": [
+            2,
+            3
+          ],
+          "target": 1
+        },
+        {
+          "inputs": [],
+          "target": 2
+        },
+        {
+          "inputs": [],
+          "target": 3
+        },
+        {
+          "inputs": [
+            1
+          ],
+          "target": 2
+        },
+        {
+          "inputs": [
+            1,
+            2
+          ],
+          "target": null
+        }
+      ],
+      "results": {
+        "cold": {
+          "status": "verified",
+          "exact": 8,
+          "reused": 0,
+          "atlas": 0,
+          "total": 2383592,
+          "cost": {
+            "construction": 3927,
+            "originalAdmission": 0,
+            "openAdmission": 0,
+            "queryPreparation": 24554,
+            "cacheScan": 0,
+            "producer": 415459,
+            "decisionVerification": 947944,
+            "learning": 0,
+            "checkpoint": 1,
+            "replayConstruction": 3927,
+            "replayOriginalAdmission": 0,
+            "replayLedger": 2872,
+            "replayPreparation": 24532,
+            "replayDecisions": 947944,
+            "replayCache": 12432,
+            "resumeAdmission": 0
+          },
+          "ledgerClauses": 0,
+          "ledgerLiterals": 0,
+          "transcriptBytes": 101630,
+          "results": [
+            "SAT",
+            "SAT",
+            "SAT",
+            "SAT",
+            "SAT",
+            "UNSAT",
+            "SAT",
+            "SAT"
+          ],
+          "reuse": []
+        },
+        "ledger": {
+          "status": "verified",
+          "exact": 8,
+          "reused": 0,
+          "atlas": 0,
+          "total": 6136158,
+          "cost": {
+            "construction": 3927,
+            "originalAdmission": 0,
+            "openAdmission": 2872,
+            "queryPreparation": 28879,
+            "cacheScan": 0,
+            "producer": 582225,
+            "decisionVerification": 2046851,
+            "learning": 701982,
+            "checkpoint": 2155,
+            "replayConstruction": 3927,
+            "replayOriginalAdmission": 0,
+            "replayLedger": 675372,
+            "replayPreparation": 28685,
+            "replayDecisions": 2046851,
+            "replayCache": 12432,
+            "resumeAdmission": 0
+          },
+          "ledgerClauses": 264,
+          "ledgerLiterals": 1890,
+          "transcriptBytes": 126972,
+          "results": [
+            "SAT",
+            "SAT",
+            "SAT",
+            "SAT",
+            "SAT",
+            "UNSAT",
+            "SAT",
+            "SAT"
+          ],
+          "reuse": []
+        },
+        "cache": {
+          "status": "verified",
+          "exact": 8,
+          "reused": 4,
+          "atlas": 0,
+          "total": 2176592,
+          "cost": {
+            "construction": 3927,
+            "originalAdmission": 0,
+            "openAdmission": 0,
+            "queryPreparation": 12284,
+            "cacheScan": 51,
+            "producer": 263042,
+            "decisionVerification": 936438,
+            "learning": 0,
+            "checkpoint": 1,
+            "replayConstruction": 3927,
+            "replayOriginalAdmission": 0,
+            "replayLedger": 2872,
+            "replayPreparation": 12262,
+            "replayDecisions": 936438,
+            "replayCache": 5350,
+            "resumeAdmission": 0
+          },
+          "ledgerClauses": 0,
+          "ledgerLiterals": 0,
+          "transcriptBytes": 62095,
+          "results": [
+            "SAT",
+            "SAT",
+            "SAT",
+            "SAT",
+            "SAT",
+            "UNSAT",
+            "SAT",
+            "SAT"
+          ],
+          "reuse": [
+            {
+              "i": 1,
+              "from": 0
+            },
+            {
+              "i": 2,
+              "from": 0
+            },
+            {
+              "i": 3,
+              "from": 0
+            },
+            {
+              "i": 6,
+              "from": 4
+            }
+          ]
+        },
+        "hybrid": {
+          "status": "verified",
+          "exact": 8,
+          "reused": 3,
+          "atlas": 0,
+          "total": 4989198,
+          "cost": {
+            "construction": 3927,
+            "originalAdmission": 0,
+            "openAdmission": 2872,
+            "queryPreparation": 18904,
+            "cacheScan": 63,
+            "producer": 386303,
+            "decisionVerification": 1799574,
+            "learning": 481580,
+            "checkpoint": 1676,
+            "replayConstruction": 3927,
+            "replayOriginalAdmission": 0,
+            "replayLedger": 464851,
+            "replayPreparation": 18826,
+            "replayDecisions": 1799574,
+            "replayCache": 7121,
+            "resumeAdmission": 0
+          },
+          "ledgerClauses": 213,
+          "ledgerLiterals": 1462,
+          "transcriptBytes": 91788,
+          "results": [
+            "SAT",
+            "SAT",
+            "SAT",
+            "SAT",
+            "SAT",
+            "UNSAT",
+            "SAT",
+            "SAT"
+          ],
+          "reuse": [
+            {
+              "i": 1,
+              "from": 0
+            },
+            {
+              "i": 2,
+              "from": 0
+            },
+            {
+              "i": 3,
+              "from": 0
+            }
+          ]
+        },
+        "atlas": {
+          "status": "verified",
+          "exact": 8,
+          "reused": 5,
+          "atlas": 1,
+          "total": 2147093,
+          "cost": {
+            "construction": 3927,
+            "originalAdmission": 0,
+            "openAdmission": 0,
+            "queryPreparation": 9217,
+            "cacheScan": 166,
+            "producer": 247039,
+            "decisionVerification": 933562,
+            "learning": 0,
+            "checkpoint": 1,
+            "replayConstruction": 3927,
+            "replayOriginalAdmission": 0,
+            "replayLedger": 2872,
+            "replayPreparation": 9195,
+            "replayDecisions": 933562,
+            "replayCache": 3625,
+            "resumeAdmission": 0
+          },
+          "ledgerClauses": 0,
+          "ledgerLiterals": 0,
+          "transcriptBytes": 52262,
+          "results": [
+            "SAT",
+            "SAT",
+            "SAT",
+            "SAT",
+            "SAT",
+            "UNSAT",
+            "SAT",
+            "SAT"
+          ],
+          "reuse": [
+            {
+              "i": 1,
+              "from": 0
+            },
+            {
+              "i": 2,
+              "from": 0
+            },
+            {
+              "i": 3,
+              "from": 0
+            },
+            {
+              "i": 6,
+              "from": 4
+            },
+            {
+              "i": 7,
+              "pairRefs": [
+                {
+                  "row": 0,
+                  "side": "x"
+                },
+                {
+                  "row": 4,
+                  "side": "x"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "saved-10-low",
+      "n": 96,
+      "work": 300000,
+      "learning": 1000000,
+      "intentions": [
+        {
+          "inputs": [],
+          "target": 1
+        },
+        {
+          "inputs": [
+            35
+          ],
+          "target": 1
+        },
+        {
+          "inputs": [
+            53
+          ],
+          "target": 1
+        },
+        {
+          "inputs": [
+            53,
+            61
+          ],
+          "target": 1
+        },
+        {
+          "inputs": [],
+          "target": 2
+        },
+        {
+          "inputs": [],
+          "target": 3
+        },
+        {
+          "inputs": [
+            1
+          ],
+          "target": 2
+        },
+        {
+          "inputs": [
+            1,
+            2
+          ],
+          "target": null
+        }
+      ],
+      "results": {
+        "cold": {
+          "status": "verified",
+          "exact": 2,
+          "reused": 0,
+          "atlas": 0,
+          "total": 2181054,
+          "cost": {
+            "construction": 7863,
+            "originalAdmission": 0,
+            "openAdmission": 0,
+            "queryPreparation": 49130,
+            "cacheScan": 0,
+            "producer": 2031213,
+            "decisionVerification": 11510,
+            "learning": 0,
+            "checkpoint": 1,
+            "replayConstruction": 7863,
+            "replayOriginalAdmission": 0,
+            "replayLedger": 5752,
+            "replayPreparation": 49108,
+            "replayDecisions": 11510,
+            "replayCache": 7104,
+            "resumeAdmission": 0
+          },
+          "ledgerClauses": 0,
+          "ledgerLiterals": 0,
+          "transcriptBytes": 208257,
+          "results": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "SAT",
+            "UNKNOWN",
+            "UNKNOWN",
+            "SAT"
+          ],
+          "reuse": []
+        },
+        "ledger": {
+          "status": "verified",
+          "exact": 0,
+          "reused": 0,
+          "atlas": 0,
+          "total": 12007482,
+          "cost": {
+            "construction": 7863,
+            "originalAdmission": 0,
+            "openAdmission": 5752,
+            "queryPreparation": 71450,
+            "cacheScan": 0,
+            "producer": 2399988,
+            "decisionVerification": 0,
+            "learning": 7235056,
+            "checkpoint": 3931,
+            "replayConstruction": 7863,
+            "replayOriginalAdmission": 0,
+            "replayLedger": 2215092,
+            "replayPreparation": 60487,
+            "replayDecisions": 0,
+            "replayCache": 0,
+            "resumeAdmission": 0
+          },
+          "ledgerClauses": 321,
+          "ledgerLiterals": 3609,
+          "transcriptBytes": 301590,
+          "results": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "reuse": []
+        },
+        "cache": {
+          "status": "verified",
+          "exact": 3,
+          "reused": 1,
+          "atlas": 0,
+          "total": 1868801,
+          "cost": {
+            "construction": 7863,
+            "originalAdmission": 0,
+            "openAdmission": 0,
+            "queryPreparation": 42991,
+            "cacheScan": 13,
+            "producer": 1731220,
+            "decisionVerification": 11510,
+            "learning": 0,
+            "checkpoint": 1,
+            "replayConstruction": 7863,
+            "replayOriginalAdmission": 0,
+            "replayLedger": 5752,
+            "replayPreparation": 42969,
+            "replayDecisions": 11510,
+            "replayCache": 7109,
+            "resumeAdmission": 0
+          },
+          "ledgerClauses": 0,
+          "ledgerLiterals": 0,
+          "transcriptBytes": 188156,
+          "results": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "SAT",
+            "UNKNOWN",
+            "SAT",
+            "SAT"
+          ],
+          "reuse": [
+            {
+              "i": 6,
+              "from": 4
+            }
+          ]
+        },
+        "hybrid": {
+          "status": "verified",
+          "exact": 0,
+          "reused": 0,
+          "atlas": 0,
+          "total": 12007482,
+          "cost": {
+            "construction": 7863,
+            "originalAdmission": 0,
+            "openAdmission": 5752,
+            "queryPreparation": 71450,
+            "cacheScan": 0,
+            "producer": 2399988,
+            "decisionVerification": 0,
+            "learning": 7235056,
+            "checkpoint": 3931,
+            "replayConstruction": 7863,
+            "replayOriginalAdmission": 0,
+            "replayLedger": 2215092,
+            "replayPreparation": 60487,
+            "replayDecisions": 0,
+            "replayCache": 0,
+            "resumeAdmission": 0
+          },
+          "ledgerClauses": 321,
+          "ledgerLiterals": 3609,
+          "transcriptBytes": 301590,
+          "results": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "reuse": []
+        },
+        "atlas": {
+          "status": "verified",
+          "exact": 3,
+          "reused": 1,
+          "atlas": 0,
+          "total": 1868810,
+          "cost": {
+            "construction": 7863,
+            "originalAdmission": 0,
+            "openAdmission": 0,
+            "queryPreparation": 42991,
+            "cacheScan": 22,
+            "producer": 1731220,
+            "decisionVerification": 11510,
+            "learning": 0,
+            "checkpoint": 1,
+            "replayConstruction": 7863,
+            "replayOriginalAdmission": 0,
+            "replayLedger": 5752,
+            "replayPreparation": 42969,
+            "replayDecisions": 11510,
+            "replayCache": 7109,
+            "resumeAdmission": 0
+          },
+          "ledgerClauses": 0,
+          "ledgerLiterals": 0,
+          "transcriptBytes": 188156,
+          "results": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "SAT",
+            "UNKNOWN",
+            "SAT",
+            "SAT"
+          ],
+          "reuse": [
+            {
+              "i": 6,
+              "from": 4
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "saved-10-high",
+      "n": 96,
+      "work": 1000000,
+      "learning": 1000000,
+      "intentions": [
+        {
+          "inputs": [],
+          "target": 1
+        },
+        {
+          "inputs": [
+            35
+          ],
+          "target": 1
+        },
+        {
+          "inputs": [
+            53
+          ],
+          "target": 1
+        },
+        {
+          "inputs": [
+            53,
+            61
+          ],
+          "target": 1
+        },
+        {
+          "inputs": [],
+          "target": 2
+        },
+        {
+          "inputs": [],
+          "target": 3
+        },
+        {
+          "inputs": [
+            1
+          ],
+          "target": 2
+        },
+        {
+          "inputs": [
+            1,
+            2
+          ],
+          "target": null
+        }
+      ],
+      "results": {
+        "cold": {
+          "status": "verified",
+          "exact": 3,
+          "reused": 0,
+          "atlas": 0,
+          "total": 5787552,
+          "cost": {
+            "construction": 7863,
+            "originalAdmission": 0,
+            "openAdmission": 0,
+            "queryPreparation": 49130,
+            "cacheScan": 0,
+            "producer": 5622647,
+            "decisionVerification": 17266,
+            "learning": 0,
+            "checkpoint": 1,
+            "replayConstruction": 7863,
+            "replayOriginalAdmission": 0,
+            "replayLedger": 5752,
+            "replayPreparation": 49108,
+            "replayDecisions": 17266,
+            "replayCache": 10656,
+            "resumeAdmission": 0
+          },
+          "ledgerClauses": 0,
+          "ledgerLiterals": 0,
+          "transcriptBytes": 209493,
+          "results": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "SAT",
+            "UNKNOWN",
+            "SAT",
+            "SAT"
+          ],
+          "reuse": []
+        },
+        "ledger": {
+          "status": "verified",
+          "exact": 4,
+          "reused": 0,
+          "atlas": 0,
+          "total": 11079802,
+          "cost": {
+            "construction": 7863,
+            "originalAdmission": 0,
+            "openAdmission": 5752,
+            "queryPreparation": 50207,
+            "cacheScan": 0,
+            "producer": 5258858,
+            "decisionVerification": 23714,
+            "learning": 5325085,
+            "checkpoint": 1367,
+            "replayConstruction": 7863,
+            "replayOriginalAdmission": 0,
+            "replayLedger": 311369,
+            "replayPreparation": 49802,
+            "replayDecisions": 23714,
+            "replayCache": 14208,
+            "resumeAdmission": 0
+          },
+          "ledgerClauses": 114,
+          "ledgerLiterals": 1252,
+          "transcriptBytes": 294937,
+          "results": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "SAT",
+            "SAT",
+            "SAT",
+            "SAT"
+          ],
+          "reuse": []
+        },
+        "cache": {
+          "status": "verified",
+          "exact": 3,
+          "reused": 1,
+          "atlas": 0,
+          "total": 5368810,
+          "cost": {
+            "construction": 7863,
+            "originalAdmission": 0,
+            "openAdmission": 0,
+            "queryPreparation": 42991,
+            "cacheScan": 13,
+            "producer": 5231229,
+            "decisionVerification": 11510,
+            "learning": 0,
+            "checkpoint": 1,
+            "replayConstruction": 7863,
+            "replayOriginalAdmission": 0,
+            "replayLedger": 5752,
+            "replayPreparation": 42969,
+            "replayDecisions": 11510,
+            "replayCache": 7109,
+            "resumeAdmission": 0
+          },
+          "ledgerClauses": 0,
+          "ledgerLiterals": 0,
+          "transcriptBytes": 188162,
+          "results": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "SAT",
+            "UNKNOWN",
+            "SAT",
+            "SAT"
+          ],
+          "reuse": [
+            {
+              "i": 6,
+              "from": 4
+            }
+          ]
+        },
+        "hybrid": {
+          "status": "verified",
+          "exact": 4,
+          "reused": 2,
+          "atlas": 0,
+          "total": 10191586,
+          "cost": {
+            "construction": 7863,
+            "originalAdmission": 0,
+            "openAdmission": 5752,
+            "queryPreparation": 37059,
+            "cacheScan": 18,
+            "producer": 5009630,
+            "decisionVerification": 11666,
+            "learning": 5027967,
+            "checkpoint": 208,
+            "replayConstruction": 7863,
+            "replayOriginalAdmission": 0,
+            "replayLedger": 27792,
+            "replayPreparation": 36988,
+            "replayDecisions": 11666,
+            "replayCache": 7114,
+            "resumeAdmission": 0
+          },
+          "ledgerClauses": 20,
+          "ledgerLiterals": 187,
+          "transcriptBytes": 241668,
+          "results": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "SAT",
+            "SAT",
+            "SAT",
+            "SAT"
+          ],
+          "reuse": [
+            {
+              "i": 6,
+              "from": 4
+            },
+            {
+              "i": 7,
+              "from": 5
+            }
+          ]
+        },
+        "atlas": {
+          "status": "verified",
+          "exact": 3,
+          "reused": 1,
+          "atlas": 0,
+          "total": 5368819,
+          "cost": {
+            "construction": 7863,
+            "originalAdmission": 0,
+            "openAdmission": 0,
+            "queryPreparation": 42991,
+            "cacheScan": 22,
+            "producer": 5231229,
+            "decisionVerification": 11510,
+            "learning": 0,
+            "checkpoint": 1,
+            "replayConstruction": 7863,
+            "replayOriginalAdmission": 0,
+            "replayLedger": 5752,
+            "replayPreparation": 42969,
+            "replayDecisions": 11510,
+            "replayCache": 7109,
+            "resumeAdmission": 0
+          },
+          "ledgerClauses": 0,
+          "ledgerLiterals": 0,
+          "transcriptBytes": 188162,
+          "results": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "SAT",
+            "UNKNOWN",
+            "SAT",
+            "SAT"
+          ],
+          "reuse": [
+            {
+              "i": 6,
+              "from": 4
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "saved-11-low",
+      "n": 96,
+      "work": 300000,
+      "learning": 1000000,
+      "intentions": [
+        {
+          "inputs": [],
+          "target": 1
+        },
+        {
+          "inputs": [
+            35
+          ],
+          "target": 1
+        },
+        {
+          "inputs": [
+            53
+          ],
+          "target": 1
+        },
+        {
+          "inputs": [
+            53,
+            61
+          ],
+          "target": 1
+        },
+        {
+          "inputs": [],
+          "target": 2
+        },
+        {
+          "inputs": [],
+          "target": 3
+        },
+        {
+          "inputs": [
+            1
+          ],
+          "target": 2
+        },
+        {
+          "inputs": [
+            1,
+            2
+          ],
+          "target": null
+        }
+      ],
+      "results": {
+        "cold": {
+          "status": "verified",
+          "exact": 0,
+          "reused": 0,
+          "atlas": 0,
+          "total": 2519681,
+          "cost": {
+            "construction": 7863,
+            "originalAdmission": 0,
+            "openAdmission": 0,
+            "queryPreparation": 49130,
+            "cacheScan": 0,
+            "producer": 2399964,
+            "decisionVerification": 0,
+            "learning": 0,
+            "checkpoint": 1,
+            "replayConstruction": 7863,
+            "replayOriginalAdmission": 0,
+            "replayLedger": 5752,
+            "replayPreparation": 49108,
+            "replayDecisions": 0,
+            "replayCache": 0,
+            "resumeAdmission": 0
+          },
+          "ledgerClauses": 0,
+          "ledgerLiterals": 0,
+          "transcriptBytes": 206180,
+          "results": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "reuse": []
+        },
+        "ledger": {
+          "status": "verified",
+          "exact": 0,
+          "reused": 0,
+          "atlas": 0,
+          "total": 10696867,
+          "cost": {
+            "construction": 7863,
+            "originalAdmission": 0,
+            "openAdmission": 5752,
+            "queryPreparation": 59343,
+            "cacheScan": 0,
+            "producer": 2399960,
+            "decisionVerification": 0,
+            "learning": 7580401,
+            "checkpoint": 1460,
+            "replayConstruction": 7863,
+            "replayOriginalAdmission": 0,
+            "replayLedger": 578999,
+            "replayPreparation": 55226,
+            "replayDecisions": 0,
+            "replayCache": 0,
+            "resumeAdmission": 0
+          },
+          "ledgerClauses": 131,
+          "ledgerLiterals": 1328,
+          "transcriptBytes": 264034,
+          "results": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "reuse": []
+        },
+        "cache": {
+          "status": "verified",
+          "exact": 0,
+          "reused": 0,
+          "atlas": 0,
+          "total": 2519681,
+          "cost": {
+            "construction": 7863,
+            "originalAdmission": 0,
+            "openAdmission": 0,
+            "queryPreparation": 49130,
+            "cacheScan": 0,
+            "producer": 2399964,
+            "decisionVerification": 0,
+            "learning": 0,
+            "checkpoint": 1,
+            "replayConstruction": 7863,
+            "replayOriginalAdmission": 0,
+            "replayLedger": 5752,
+            "replayPreparation": 49108,
+            "replayDecisions": 0,
+            "replayCache": 0,
+            "resumeAdmission": 0
+          },
+          "ledgerClauses": 0,
+          "ledgerLiterals": 0,
+          "transcriptBytes": 206180,
+          "results": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "reuse": []
+        },
+        "hybrid": {
+          "status": "verified",
+          "exact": 0,
+          "reused": 0,
+          "atlas": 0,
+          "total": 10696867,
+          "cost": {
+            "construction": 7863,
+            "originalAdmission": 0,
+            "openAdmission": 5752,
+            "queryPreparation": 59343,
+            "cacheScan": 0,
+            "producer": 2399960,
+            "decisionVerification": 0,
+            "learning": 7580401,
+            "checkpoint": 1460,
+            "replayConstruction": 7863,
+            "replayOriginalAdmission": 0,
+            "replayLedger": 578999,
+            "replayPreparation": 55226,
+            "replayDecisions": 0,
+            "replayCache": 0,
+            "resumeAdmission": 0
+          },
+          "ledgerClauses": 131,
+          "ledgerLiterals": 1328,
+          "transcriptBytes": 264034,
+          "results": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "reuse": []
+        },
+        "atlas": {
+          "status": "verified",
+          "exact": 0,
+          "reused": 0,
+          "atlas": 0,
+          "total": 2519681,
+          "cost": {
+            "construction": 7863,
+            "originalAdmission": 0,
+            "openAdmission": 0,
+            "queryPreparation": 49130,
+            "cacheScan": 0,
+            "producer": 2399964,
+            "decisionVerification": 0,
+            "learning": 0,
+            "checkpoint": 1,
+            "replayConstruction": 7863,
+            "replayOriginalAdmission": 0,
+            "replayLedger": 5752,
+            "replayPreparation": 49108,
+            "replayDecisions": 0,
+            "replayCache": 0,
+            "resumeAdmission": 0
+          },
+          "ledgerClauses": 0,
+          "ledgerLiterals": 0,
+          "transcriptBytes": 206180,
+          "results": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "reuse": []
+        }
+      }
+    },
+    {
+      "name": "saved-11-high",
+      "n": 96,
+      "work": 1000000,
+      "learning": 1000000,
+      "intentions": [
+        {
+          "inputs": [],
+          "target": 1
+        },
+        {
+          "inputs": [
+            35
+          ],
+          "target": 1
+        },
+        {
+          "inputs": [
+            53
+          ],
+          "target": 1
+        },
+        {
+          "inputs": [
+            53,
+            61
+          ],
+          "target": 1
+        },
+        {
+          "inputs": [],
+          "target": 2
+        },
+        {
+          "inputs": [],
+          "target": 3
+        },
+        {
+          "inputs": [
+            1
+          ],
+          "target": 2
+        },
+        {
+          "inputs": [
+            1,
+            2
+          ],
+          "target": null
+        }
+      ],
+      "results": {
+        "cold": {
+          "status": "verified",
+          "exact": 6,
+          "reused": 0,
+          "atlas": 0,
+          "total": 7012095,
+          "cost": {
+            "construction": 7863,
+            "originalAdmission": 0,
+            "openAdmission": 0,
+            "queryPreparation": 49130,
+            "cacheScan": 0,
+            "producer": 6801998,
+            "decisionVerification": 34534,
+            "learning": 0,
+            "checkpoint": 1,
+            "replayConstruction": 7863,
+            "replayOriginalAdmission": 0,
+            "replayLedger": 5752,
+            "replayPreparation": 49108,
+            "replayDecisions": 34534,
+            "replayCache": 21312,
+            "resumeAdmission": 0
+          },
+          "ledgerClauses": 0,
+          "ledgerLiterals": 0,
+          "transcriptBytes": 213725,
+          "results": [
+            "SAT",
+            "SAT",
+            "SAT",
+            "SAT",
+            "UNKNOWN",
+            "SAT",
+            "UNKNOWN",
+            "SAT"
+          ],
+          "reuse": []
+        },
+        "ledger": {
+          "status": "verified",
+          "exact": 6,
+          "reused": 0,
+          "atlas": 0,
+          "total": 15017802,
+          "cost": {
+            "construction": 7863,
+            "originalAdmission": 0,
+            "openAdmission": 5752,
+            "queryPreparation": 49130,
+            "cacheScan": 0,
+            "producer": 6801998,
+            "decisionVerification": 34534,
+            "learning": 7999955,
+            "checkpoint": 1,
+            "replayConstruction": 7863,
+            "replayOriginalAdmission": 0,
+            "replayLedger": 5752,
+            "replayPreparation": 49108,
+            "replayDecisions": 34534,
+            "replayCache": 21312,
+            "resumeAdmission": 0
+          },
+          "ledgerClauses": 0,
+          "ledgerLiterals": 0,
+          "transcriptBytes": 310267,
+          "results": [
+            "SAT",
+            "SAT",
+            "SAT",
+            "SAT",
+            "UNKNOWN",
+            "SAT",
+            "UNKNOWN",
+            "SAT"
+          ],
+          "reuse": []
+        },
+        "cache": {
+          "status": "verified",
+          "exact": 6,
+          "reused": 1,
+          "atlas": 0,
+          "total": 6187856,
+          "cost": {
+            "construction": 7863,
+            "originalAdmission": 0,
+            "openAdmission": 0,
+            "queryPreparation": 42993,
+            "cacheScan": 132,
+            "producer": 6004956,
+            "decisionVerification": 28780,
+            "learning": 0,
+            "checkpoint": 1,
+            "replayConstruction": 7863,
+            "replayOriginalAdmission": 0,
+            "replayLedger": 5752,
+            "replayPreparation": 42971,
+            "replayDecisions": 28780,
+            "replayCache": 17765,
+            "resumeAdmission": 0
+          },
+          "ledgerClauses": 0,
+          "ledgerLiterals": 0,
+          "transcriptBytes": 192318,
+          "results": [
+            "SAT",
+            "SAT",
+            "SAT",
+            "SAT",
+            "UNKNOWN",
+            "SAT",
+            "UNKNOWN",
+            "SAT"
+          ],
+          "reuse": [
+            {
+              "i": 5,
+              "from": 3
+            }
+          ]
+        },
+        "hybrid": {
+          "status": "verified",
+          "exact": 6,
+          "reused": 1,
+          "atlas": 0,
+          "total": 13193567,
+          "cost": {
+            "construction": 7863,
+            "originalAdmission": 0,
+            "openAdmission": 5752,
+            "queryPreparation": 42993,
+            "cacheScan": 132,
+            "producer": 6004956,
+            "decisionVerification": 28780,
+            "learning": 6999959,
+            "checkpoint": 1,
+            "replayConstruction": 7863,
+            "replayOriginalAdmission": 0,
+            "replayLedger": 5752,
+            "replayPreparation": 42971,
+            "replayDecisions": 28780,
+            "replayCache": 17765,
+            "resumeAdmission": 0
+          },
+          "ledgerClauses": 0,
+          "ledgerLiterals": 0,
+          "transcriptBytes": 278181,
+          "results": [
+            "SAT",
+            "SAT",
+            "SAT",
+            "SAT",
+            "UNKNOWN",
+            "SAT",
+            "UNKNOWN",
+            "SAT"
+          ],
+          "reuse": [
+            {
+              "i": 5,
+              "from": 3
+            }
+          ]
+        },
+        "atlas": {
+          "status": "verified",
+          "exact": 6,
+          "reused": 2,
+          "atlas": 2,
+          "total": 5298507,
+          "cost": {
+            "construction": 7863,
+            "originalAdmission": 0,
+            "openAdmission": 0,
+            "queryPreparation": 36850,
+            "cacheScan": 585,
+            "producer": 5142319,
+            "decisionVerification": 23020,
+            "learning": 0,
+            "checkpoint": 1,
+            "replayConstruction": 7863,
+            "replayOriginalAdmission": 0,
+            "replayLedger": 5752,
+            "replayPreparation": 36828,
+            "replayDecisions": 23020,
+            "replayCache": 14406,
+            "resumeAdmission": 0
+          },
+          "ledgerClauses": 0,
+          "ledgerLiterals": 0,
+          "transcriptBytes": 171113,
+          "results": [
+            "SAT",
+            "SAT",
+            "SAT",
+            "SAT",
+            "UNKNOWN",
+            "SAT",
+            "UNKNOWN",
+            "SAT"
+          ],
+          "reuse": [
+            {
+              "i": 3,
+              "pairRefs": [
+                {
+                  "row": 0,
+                  "side": "y"
+                },
+                {
+                  "row": 2,
+                  "side": "x"
+                }
+              ]
+            },
+            {
+              "i": 7,
+              "pairRefs": [
+                {
+                  "row": 0,
+                  "side": "y"
+                },
+                {
+                  "row": 1,
+                  "side": "y"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "saved-8-prior-ledger",
+      "n": 96,
+      "work": 500000,
+      "learning": 1000000,
+      "intentions": [
+        {
+          "inputs": [],
+          "target": null
+        },
+        {
+          "inputs": [
+            50
+          ],
+          "target": null
+        },
+        {
+          "inputs": [
+            50,
+            82
+          ],
+          "target": null
+        },
+        {
+          "inputs": [
+            50,
+            82,
+            83
+          ],
+          "target": null
+        },
+        {
+          "inputs": [
+            1,
+            50,
+            82,
+            83
+          ],
+          "target": null
+        },
+        {
+          "inputs": [],
+          "target": 50
+        },
+        {
+          "inputs": [],
+          "target": 82
+        },
+        {
+          "inputs": [],
+          "target": 83
+        }
+      ],
+      "results": {
+        "cold": {
+          "status": "verified",
+          "exact": 8,
+          "reused": 0,
+          "atlas": 0,
+          "total": 20893958,
+          "cost": {
+            "construction": 24711,
+            "originalAdmission": 7684173,
+            "openAdmission": 0,
+            "queryPreparation": 138983,
+            "cacheScan": 0,
+            "producer": 1111988,
+            "decisionVerification": 2023980,
+            "learning": 0,
+            "checkpoint": 1,
+            "replayConstruction": 24711,
+            "replayOriginalAdmission": 7684173,
+            "replayLedger": 16984,
+            "replayPreparation": 138962,
+            "replayDecisions": 2023980,
+            "replayCache": 21312,
+            "resumeAdmission": 0
+          },
+          "ledgerClauses": 0,
+          "ledgerLiterals": 0,
+          "transcriptBytes": 634950,
+          "results": [
+            "SAT",
+            "SAT",
+            "SAT",
+            "UNSAT",
+            "UNSAT",
+            "SAT",
+            "SAT",
+            "SAT"
+          ],
+          "reuse": []
+        },
+        "ledger": {
+          "status": "verified",
+          "exact": 8,
+          "reused": 0,
+          "atlas": 0,
+          "total": 19799962,
+          "cost": {
+            "construction": 24711,
+            "originalAdmission": 7684173,
+            "openAdmission": 16984,
+            "queryPreparation": 140142,
+            "cacheScan": 0,
+            "producer": 899523,
+            "decisionVerification": 1036453,
+            "learning": 606193,
+            "checkpoint": 292,
+            "replayConstruction": 24711,
+            "replayOriginalAdmission": 7684173,
+            "replayLedger": 485849,
+            "replayPreparation": 138993,
+            "replayDecisions": 1036453,
+            "replayCache": 21312,
+            "resumeAdmission": 0
+          },
+          "ledgerClauses": 11,
+          "ledgerLiterals": 280,
+          "transcriptBytes": 635585,
+          "results": [
+            "SAT",
+            "SAT",
+            "SAT",
+            "UNSAT",
+            "UNSAT",
+            "SAT",
+            "SAT",
+            "SAT"
+          ],
+          "reuse": []
+        },
+        "cache": {
+          "status": "verified",
+          "exact": 8,
+          "reused": 4,
+          "atlas": 0,
+          "total": 18047948,
+          "cost": {
+            "construction": 24711,
+            "originalAdmission": 7684173,
+            "openAdmission": 0,
+            "queryPreparation": 69501,
+            "cacheScan": 91,
+            "producer": 560473,
+            "decisionVerification": 951484,
+            "learning": 0,
+            "checkpoint": 1,
+            "replayConstruction": 24711,
+            "replayOriginalAdmission": 7684173,
+            "replayLedger": 16984,
+            "replayPreparation": 69480,
+            "replayDecisions": 951484,
+            "replayCache": 10682,
+            "resumeAdmission": 0
+          },
+          "ledgerClauses": 0,
+          "ledgerLiterals": 0,
+          "transcriptBytes": 381418,
+          "results": [
+            "SAT",
+            "SAT",
+            "SAT",
+            "UNSAT",
+            "UNSAT",
+            "SAT",
+            "SAT",
+            "SAT"
+          ],
+          "reuse": [
+            {
+              "i": 4,
+              "from": 3
+            },
+            {
+              "i": 5,
+              "from": 0
+            },
+            {
+              "i": 6,
+              "from": 1
+            },
+            {
+              "i": 7,
+              "from": 2
+            }
+          ]
+        },
+        "hybrid": {
+          "status": "verified",
+          "exact": 8,
+          "reused": 4,
+          "atlas": 0,
+          "total": 19070532,
+          "cost": {
+            "construction": 24711,
+            "originalAdmission": 7684173,
+            "openAdmission": 16984,
+            "queryPreparation": 69501,
+            "cacheScan": 91,
+            "producer": 560473,
+            "decisionVerification": 951484,
+            "learning": 536771,
+            "checkpoint": 287,
+            "replayConstruction": 24711,
+            "replayOriginalAdmission": 7684173,
+            "replayLedger": 485527,
+            "replayPreparation": 69480,
+            "replayDecisions": 951484,
+            "replayCache": 10682,
+            "resumeAdmission": 0
+          },
+          "ledgerClauses": 10,
+          "ledgerLiterals": 276,
+          "transcriptBytes": 382760,
+          "results": [
+            "SAT",
+            "SAT",
+            "SAT",
+            "UNSAT",
+            "UNSAT",
+            "SAT",
+            "SAT",
+            "SAT"
+          ],
+          "reuse": [
+            {
+              "i": 4,
+              "from": 3
+            },
+            {
+              "i": 5,
+              "from": 0
+            },
+            {
+              "i": 6,
+              "from": 1
+            },
+            {
+              "i": 7,
+              "from": 2
+            }
+          ]
+        },
+        "atlas": {
+          "status": "verified",
+          "exact": 8,
+          "reused": 4,
+          "atlas": 0,
+          "total": 18048276,
+          "cost": {
+            "construction": 24711,
+            "originalAdmission": 7684173,
+            "openAdmission": 0,
+            "queryPreparation": 69501,
+            "cacheScan": 419,
+            "producer": 560473,
+            "decisionVerification": 951484,
+            "learning": 0,
+            "checkpoint": 1,
+            "replayConstruction": 24711,
+            "replayOriginalAdmission": 7684173,
+            "replayLedger": 16984,
+            "replayPreparation": 69480,
+            "replayDecisions": 951484,
+            "replayCache": 10682,
+            "resumeAdmission": 0
+          },
+          "ledgerClauses": 0,
+          "ledgerLiterals": 0,
+          "transcriptBytes": 381418,
+          "results": [
+            "SAT",
+            "SAT",
+            "SAT",
+            "UNSAT",
+            "UNSAT",
+            "SAT",
+            "SAT",
+            "SAT"
+          ],
+          "reuse": [
+            {
+              "i": 4,
+              "from": 3
+            },
+            {
+              "i": 5,
+              "from": 0
+            },
+            {
+              "i": 6,
+              "from": 1
+            },
+            {
+              "i": 7,
+              "from": 2
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "restart": {
+    "cold": {
+      "first": 3245,
+      "continuation": 5576,
+      "combined": 8821,
+      "oneSession": 6346,
+      "newReused": 0,
+      "resumeAdmission": 1180,
+      "independentSecond": 3420,
+      "independentCombined": 6665
+    },
+    "ledger": {
+      "first": 4038,
+      "continuation": 6156,
+      "combined": 10194,
+      "oneSession": 7002,
+      "newReused": 0,
+      "resumeAdmission": 1386,
+      "independentSecond": 4352,
+      "independentCombined": 8390
+    },
+    "cache": {
+      "first": 2523,
+      "continuation": 4436,
+      "combined": 6959,
+      "oneSession": 4930,
+      "newReused": 1,
+      "resumeAdmission": 957,
+      "independentSecond": 3441,
+      "independentCombined": 5964
+    },
+    "hybrid": {
+      "first": 3226,
+      "continuation": 4819,
+      "combined": 8045,
+      "oneSession": 5299,
+      "newReused": 1,
+      "resumeAdmission": 1163,
+      "independentSecond": 4373,
+      "independentCombined": 7599
+    },
+    "atlas": {
+      "first": 2529,
+      "continuation": 4446,
+      "combined": 6975,
+      "oneSession": 4946,
+      "newReused": 1,
+      "resumeAdmission": 957,
+      "independentSecond": 3445,
+      "independentCombined": 5974
+    }
+  },
+  "denseAtlasPairs": [
+    {
+      "i": 3,
+      "intention": {
+        "inputs": [
+          53,
+          61
+        ],
+        "target": 1
+      },
+      "refs": [
+        {
+          "row": 0,
+          "side": "y"
+        },
+        {
+          "row": 2,
+          "side": "x"
+        }
+      ],
+      "pair": {
+        "x": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "y": [
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "difference": [
+          1,
+          17,
+          33,
+          35,
+          40,
+          49,
+          60,
+          63,
+          78,
+          81,
+          85,
+          90,
+          95
+        ]
+      }
+    },
+    {
+      "i": 7,
+      "intention": {
+        "inputs": [
+          1,
+          2
+        ],
+        "target": null
+      },
+      "refs": [
+        {
+          "row": 0,
+          "side": "y"
+        },
+        {
+          "row": 1,
+          "side": "y"
+        }
+      ],
+      "pair": {
+        "x": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "y": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "difference": [
+          14,
+          17,
+          35,
+          40,
+          49,
+          60,
+          61,
+          78,
+          81,
+          85,
+          90,
+          95
+        ]
+      }
+    }
+  ]
+}
