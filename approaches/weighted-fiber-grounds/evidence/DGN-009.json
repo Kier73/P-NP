@@ -1,0 +1,449 @@
+{
+  "study": "DGN-009",
+  "small": 96,
+  "tamperRejected": 7,
+  "budgetControls": 3,
+  "workCap": 600000,
+  "verificationCap": 1200000,
+  "rows": [
+    {
+      "core": 12,
+      "n": 78,
+      "clauses": 209,
+      "cliqueLowerBound": 11,
+      "count": "377",
+      "cold": {
+        "producer": 8332,
+        "verification": 6421,
+        "eliminated": 66,
+        "residualN": 12,
+        "prepared": 1,
+        "reused": 0,
+        "shared": 0
+      },
+      "changedGateFamily": {
+        "producer": 7711,
+        "verification": 5889,
+        "eliminated": 66,
+        "residualN": 12,
+        "prepared": 0,
+        "reused": 1,
+        "shared": 0
+      },
+      "native": {
+        "portfolio": {
+          "status": "UNKNOWN",
+          "count": null,
+          "producer": 159605,
+          "verification": 1200000,
+          "reason": null
+        },
+        "mixed": {
+          "status": "exact",
+          "count": "377",
+          "producer": 130757,
+          "verification": 221426,
+          "reason": null
+        },
+        "dense": {
+          "status": "UNKNOWN",
+          "count": null,
+          "producer": 599999,
+          "verification": 0,
+          "reason": "work"
+        },
+        "prepared": {
+          "status": "exact",
+          "count": "377",
+          "producer": 120039,
+          "verification": 114163,
+          "reason": null
+        }
+      }
+    },
+    {
+      "core": 18,
+      "n": 171,
+      "clauses": 476,
+      "cliqueLowerBound": 17,
+      "count": "6765",
+      "cold": {
+        "producer": 18223,
+        "verification": 14401,
+        "eliminated": 153,
+        "residualN": 18,
+        "prepared": 1,
+        "reused": 0,
+        "shared": 0
+      },
+      "changedGateFamily": {
+        "producer": 17215,
+        "verification": 13581,
+        "eliminated": 153,
+        "residualN": 18,
+        "prepared": 0,
+        "reused": 1,
+        "shared": 0
+      },
+      "native": {
+        "portfolio": {
+          "status": "UNKNOWN",
+          "count": null,
+          "producer": 29819,
+          "verification": 0,
+          "reason": null
+        },
+        "mixed": {
+          "status": "UNKNOWN",
+          "count": null,
+          "producer": 76060,
+          "verification": 0,
+          "reason": null
+        },
+        "dense": {
+          "status": "UNKNOWN",
+          "count": null,
+          "producer": 599999,
+          "verification": 0,
+          "reason": "work"
+        },
+        "prepared": {
+          "status": "UNKNOWN",
+          "count": null,
+          "producer": 39815,
+          "verification": 0,
+          "reason": "local-width"
+        }
+      }
+    },
+    {
+      "core": 24,
+      "n": 300,
+      "clauses": 851,
+      "cliqueLowerBound": 23,
+      "count": "121393",
+      "cold": {
+        "producer": 31894,
+        "verification": 25549,
+        "eliminated": 276,
+        "residualN": 24,
+        "prepared": 1,
+        "reused": 0,
+        "shared": 0
+      },
+      "changedGateFamily": {
+        "producer": 30463,
+        "verification": 24441,
+        "eliminated": 276,
+        "residualN": 24,
+        "prepared": 0,
+        "reused": 1,
+        "shared": 0
+      },
+      "native": {
+        "portfolio": {
+          "status": "UNKNOWN",
+          "count": null,
+          "producer": 33563,
+          "verification": 0,
+          "reason": null
+        },
+        "mixed": {
+          "status": "UNKNOWN",
+          "count": null,
+          "producer": 172111,
+          "verification": 0,
+          "reason": null
+        },
+        "dense": {
+          "status": "UNKNOWN",
+          "count": null,
+          "producer": 599999,
+          "verification": 0,
+          "reason": "work"
+        },
+        "prepared": {
+          "status": "UNKNOWN",
+          "count": null,
+          "producer": 90161,
+          "verification": 0,
+          "reason": "local-width"
+        }
+      }
+    },
+    {
+      "core": 30,
+      "n": 465,
+      "clauses": 1334,
+      "cliqueLowerBound": 29,
+      "count": "2178309",
+      "cold": {
+        "producer": 49345,
+        "verification": 39865,
+        "eliminated": 435,
+        "residualN": 30,
+        "prepared": 1,
+        "reused": 0,
+        "shared": 0
+      },
+      "changedGateFamily": {
+        "producer": 47455,
+        "verification": 38469,
+        "eliminated": 435,
+        "residualN": 30,
+        "prepared": 0,
+        "reused": 1,
+        "shared": 0
+      },
+      "native": {
+        "portfolio": {
+          "status": "UNKNOWN",
+          "count": null,
+          "producer": 38387,
+          "verification": 0,
+          "reason": null
+        },
+        "mixed": {
+          "status": "UNKNOWN",
+          "count": null,
+          "producer": 334285,
+          "verification": 0,
+          "reason": null
+        },
+        "dense": {
+          "status": "UNKNOWN",
+          "count": null,
+          "producer": 600000,
+          "verification": 0,
+          "reason": "work"
+        },
+        "prepared": {
+          "status": "UNKNOWN",
+          "count": null,
+          "producer": 179018,
+          "verification": 0,
+          "reason": "local-width"
+        }
+      }
+    }
+  ],
+  "random": [
+    {
+      "n": 20,
+      "trial": 0,
+      "clauses": 85,
+      "ours": {
+        "status": "UNKNOWN",
+        "count": null,
+        "producer": 599996,
+        "verification": 2668,
+        "eliminated": 0,
+        "residualN": 20
+      },
+      "native": {
+        "portfolio": {
+          "status": "UNKNOWN",
+          "count": null,
+          "producer": 265488,
+          "verification": 0,
+          "reason": null
+        },
+        "mixed": {
+          "status": "UNKNOWN",
+          "count": null,
+          "producer": 599996,
+          "verification": 0,
+          "reason": null
+        },
+        "dense": {
+          "status": "exact",
+          "count": "20",
+          "producer": 29670,
+          "verification": 23442,
+          "reason": null
+        }
+      }
+    },
+    {
+      "n": 20,
+      "trial": 1,
+      "clauses": 85,
+      "ours": {
+        "status": "UNKNOWN",
+        "count": null,
+        "producer": 599991,
+        "verification": 2716,
+        "eliminated": 0,
+        "residualN": 20
+      },
+      "native": {
+        "portfolio": {
+          "status": "UNKNOWN",
+          "count": null,
+          "producer": 178388,
+          "verification": 0,
+          "reason": null
+        },
+        "mixed": {
+          "status": "UNKNOWN",
+          "count": null,
+          "producer": 599994,
+          "verification": 0,
+          "reason": null
+        },
+        "dense": {
+          "status": "exact",
+          "count": "10",
+          "producer": 33032,
+          "verification": 26676,
+          "reason": null
+        }
+      }
+    },
+    {
+      "n": 28,
+      "trial": 0,
+      "clauses": 119,
+      "ours": {
+        "status": "UNKNOWN",
+        "count": null,
+        "producer": 11815,
+        "verification": 952,
+        "eliminated": 0,
+        "residualN": 28
+      },
+      "native": {
+        "portfolio": {
+          "status": "UNKNOWN",
+          "count": null,
+          "producer": 139932,
+          "verification": 0,
+          "reason": null
+        },
+        "mixed": {
+          "status": "UNKNOWN",
+          "count": null,
+          "producer": 599995,
+          "verification": 0,
+          "reason": null
+        },
+        "dense": {
+          "status": "exact",
+          "count": "16",
+          "producer": 35844,
+          "verification": 30264,
+          "reason": null
+        }
+      }
+    },
+    {
+      "n": 28,
+      "trial": 1,
+      "clauses": 119,
+      "ours": {
+        "status": "UNKNOWN",
+        "count": null,
+        "producer": 11814,
+        "verification": 952,
+        "eliminated": 0,
+        "residualN": 28
+      },
+      "native": {
+        "portfolio": {
+          "status": "UNKNOWN",
+          "count": null,
+          "producer": 102644,
+          "verification": 0,
+          "reason": null
+        },
+        "mixed": {
+          "status": "UNKNOWN",
+          "count": null,
+          "producer": 599994,
+          "verification": 0,
+          "reason": null
+        },
+        "dense": {
+          "status": "exact",
+          "count": "0",
+          "producer": 83298,
+          "verification": 69362,
+          "reason": null
+        }
+      }
+    },
+    {
+      "n": 36,
+      "trial": 0,
+      "clauses": 153,
+      "ours": {
+        "status": "UNKNOWN",
+        "count": null,
+        "producer": 15168,
+        "verification": 1224,
+        "eliminated": 0,
+        "residualN": 36
+      },
+      "native": {
+        "portfolio": {
+          "status": "UNKNOWN",
+          "count": null,
+          "producer": 99720,
+          "verification": 0,
+          "reason": null
+        },
+        "mixed": {
+          "status": "UNKNOWN",
+          "count": null,
+          "producer": 428237,
+          "verification": 0,
+          "reason": null
+        },
+        "dense": {
+          "status": "exact",
+          "count": "1",
+          "producer": 131096,
+          "verification": 115968,
+          "reason": null
+        }
+      }
+    },
+    {
+      "n": 36,
+      "trial": 1,
+      "clauses": 153,
+      "ours": {
+        "status": "UNKNOWN",
+        "count": null,
+        "producer": 15330,
+        "verification": 1224,
+        "eliminated": 0,
+        "residualN": 36
+      },
+      "native": {
+        "portfolio": {
+          "status": "UNKNOWN",
+          "count": null,
+          "producer": 185572,
+          "verification": 0,
+          "reason": null
+        },
+        "mixed": {
+          "status": "UNKNOWN",
+          "count": null,
+          "producer": 599992,
+          "verification": 0,
+          "reason": null
+        },
+        "dense": {
+          "status": "exact",
+          "count": "0",
+          "producer": 132607,
+          "verification": 116211,
+          "reason": null
+        }
+      }
+    }
+  ],
+  "freeScale": "1329227995784915872903807060280344576"
+}
