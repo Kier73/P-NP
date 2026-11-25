@@ -51,24 +51,24 @@ function verify(s,r,work=cap(s),audit={}){
  }catch{return false;}
 }
 function run(s,{work=cap(s),policy="composed",seed=33033,proofPolicy=policy==="composed"?"watched":"indexed"}={}){
- if(!valid(s)||!Number.isSafeInteger(work)||work<0||work>cap(s)||!["conflict","repair","hybrid","phase","short","hall","composed"].includes(policy)||!["indexed","demand","watched"].includes(proofPolicy)||!Number.isInteger(seed)||seed<0||seed>4294967295)throw Error("options");
+ if(!valid(s)||!Number.isSafeInteger(work)||work<0||work>cap(s)||!["conflict","repair","hybrid","phase","short","hall","signed-hall","composed"].includes(policy)||!["indexed","demand","watched"].includes(proofPolicy)||!Number.isInteger(seed)||seed<0||seed>4294967295)throw Error("options");
  let used=0,attempts=[];const reserve=Math.min(work,length(s)-1);
  function finish(status,body,method){
   const r={source:bind(s),status,...body,method,proofPolicy},a={};let ok=verify(s,r,work-used,a);used+=a.work??0;
   return {status:ok?status:"UNKNOWN",...(ok?r:{reason:"verification-cap"}),metrics:{work:used,cap:work,attempts,verification:a.work??0,...(proofPolicy==="indexed"?{}:{proofAudit:a})}};
  }
  let phase=null;
- if(policy==="hall"||policy==="composed"){
-  const allowance=Math.min(Math.max(0,work-reserve),policy==="hall"?work:Math.max(Math.floor(work/32),32*length(s)));
-  const translation=policy==="composed"?2*(length(s)-1):0;
+ if(policy==="hall"||policy==="signed-hall"||policy==="composed"){
+  const allowance=Math.min(Math.max(0,work-reserve),policy==="hall"||policy==="signed-hall"?work:Math.max(Math.floor(work/32),32*length(s)));
+  const translation=policy!=="hall"?2*(length(s)-1):0;
   let signs=null,t=s,r={status:"UNKNOWN",reason:"translation-cap",work:0};
-  if(allowance>=translation){if(policy==="composed"){signs=orient(s);t=transport(s,signs);used+=translation;}r=P.proposeHall(t,{work:allowance-translation});used+=r.work;}
+  if(allowance>=translation){if(policy!=="hall"){signs=orient(s);t=transport(s,signs);used+=translation;}r=P.proposeHall(t,{work:allowance-translation});used+=r.work;}
   attempts.push({method:"hall",status:r.status,decision:r.decision??null,work:r.work,translation:signs?translation:0});
   if(r.status==="proposal"){
    if(r.decision==="SAT"){const w=BigInt(r.proof.witness);return finish("SAT",{witness:Array.from({length:s.n},(_,i)=>Number((w>>BigInt(i))&1n)^Number(signs?.[i]===-1))},"hall");}
    return finish("UNSAT",{hall:r,...(signs?{signs}:{})},"hall");
   }
-  if(policy==="hall")return {status:"UNKNOWN",reason:r.reason,metrics:{work:used,cap:work,attempts}};
+  if(policy==="hall"||policy==="signed-hall")return {status:"UNKNOWN",reason:r.reason,metrics:{work:used,cap:work,attempts}};
  }
  if(policy!=="conflict"){
   const allowance=policy==="repair"?Math.max(0,work-reserve):Math.min(Math.max(0,work-used-reserve),Math.floor(work/(policy==="short"||policy==="composed"?64:8)));
