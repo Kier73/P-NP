@@ -52,3 +52,5 @@ exports.separatorCount = require("./separator_count.js");
 
 exports.hierarchicalCount = require("./hierarchical_count.js");
 exports.conflictGround = require("./conflict_ground.js");
+
+exports.groundMemory = require("./ground_memory.js");
