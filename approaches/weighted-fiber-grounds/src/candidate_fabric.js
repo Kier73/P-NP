@@ -121,6 +121,11 @@ function verify(s,r,{verification=12000000,telemetry=null}={}){
  return same(missing,r.missing)&&r.lowerBound===String(lower)&&r.status===(missing.length?"UNKNOWN":"exact")&&r.count===(missing.length?null:String(lower));
  }catch{return false}finally{if(telemetry&&V)telemetry.work=V.work}
 }
-return {open,verify};
+function preview(s,K,lane,{work=600000,independent=false}={}){
+ const T=meter(work),f=describe(s,K);if(!Number.isInteger(lane)||lane<0||lane>=f.lanes)throw Error("lane");
+ try{const q=residual(s,{frontier:f,lane},T,independent);return {status:"exact",source:q,work:T.work}}
+ catch(e){if(e.message==="budget")return {status:"UNKNOWN",reason:"budget",work:T.work};throw e}
+}
+return {open,verify,preview};
 }
 module.exports=makeFabric(require('../../adaptive-interpreter/src/dense_count.js'),require('./affine_hull_ground.js'),require('./computation_observer.js'),require('../../adaptive-interpreter/src/ground_memory.js'),require('../../adaptive-interpreter/src/conflict_ground.js'));

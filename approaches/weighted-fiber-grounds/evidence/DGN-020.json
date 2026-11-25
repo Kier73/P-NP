@@ -1,0 +1,475 @@
+{
+  "study": "DGN-020",
+  "small": 64,
+  "tamperRejected": 5,
+  "budgetControls": 3,
+  "workCap": 1200000,
+  "verificationCap": 4000000,
+  "guarded": [
+    {
+      "n": 23,
+      "clauses": 88,
+      "expected": "0",
+      "fold": {
+        "status": "exact",
+        "count": "0",
+        "producer": 24638,
+        "verification": 20187,
+        "discovery": 2228,
+        "eliminated": 3,
+        "residualN": 20,
+        "bytes": 6047
+      },
+      "quotient": {
+        "status": "exact",
+        "count": "0",
+        "producer": 43357,
+        "verification": 40210,
+        "planning": 17509,
+        "distinct": 1,
+        "lanes": 8,
+        "executed": 1,
+        "bytes": 8547
+      },
+      "direct": {
+        "status": "exact",
+        "count": "0",
+        "producer": 26662,
+        "verification": 22238
+      },
+      "external": 20187
+    },
+    {
+      "n": 31,
+      "clauses": 122,
+      "expected": "0",
+      "fold": {
+        "status": "exact",
+        "count": "0",
+        "producer": 59098,
+        "verification": 50739,
+        "discovery": 3076,
+        "eliminated": 3,
+        "residualN": 28,
+        "bytes": 10655
+      },
+      "quotient": {
+        "status": "exact",
+        "count": "0",
+        "producer": 85199,
+        "verification": 101234,
+        "planning": 24443,
+        "distinct": 1,
+        "lanes": 8,
+        "executed": 1,
+        "bytes": 13591
+      },
+      "direct": {
+        "status": "exact",
+        "count": "0",
+        "producer": 81916,
+        "verification": 69200
+      },
+      "external": 50739
+    },
+    {
+      "n": 39,
+      "clauses": 156,
+      "expected": "720",
+      "fold": {
+        "status": "exact",
+        "count": "720",
+        "producer": 178382,
+        "verification": 154865,
+        "discovery": 3924,
+        "eliminated": 3,
+        "residualN": 36,
+        "bytes": 21642
+      },
+      "quotient": {
+        "status": "exact",
+        "count": "720",
+        "producer": 212141,
+        "verification": 309406,
+        "planning": 31653,
+        "distinct": 1,
+        "lanes": 8,
+        "executed": 1,
+        "bytes": 25001
+      },
+      "direct": {
+        "status": "exact",
+        "count": "720",
+        "producer": 183230,
+        "verification": 159372
+      },
+      "external": 154865
+    },
+    {
+      "n": 47,
+      "clauses": 190,
+      "expected": "1200",
+      "fold": {
+        "status": "exact",
+        "count": "1200",
+        "producer": 465376,
+        "verification": 409668,
+        "discovery": 4772,
+        "eliminated": 3,
+        "residualN": 44,
+        "bytes": 42885
+      },
+      "quotient": {
+        "status": "exact",
+        "count": "1200",
+        "producer": 506792,
+        "verification": 818932,
+        "planning": 38862,
+        "distinct": 1,
+        "lanes": 8,
+        "executed": 1,
+        "bytes": 46647
+      },
+      "direct": {
+        "status": "exact",
+        "count": "1200",
+        "producer": 521713,
+        "verification": 457944
+      },
+      "external": 409668
+    },
+    {
+      "n": 55,
+      "clauses": 224,
+      "expected": "0",
+      "fold": {
+        "status": "exact",
+        "count": "0",
+        "producer": 335388,
+        "verification": 296901,
+        "discovery": 5620,
+        "eliminated": 3,
+        "residualN": 52,
+        "bytes": 23198
+      },
+      "quotient": {
+        "status": "exact",
+        "count": "0",
+        "producer": 384422,
+        "verification": 593318,
+        "planning": 46032,
+        "distinct": 1,
+        "lanes": 8,
+        "executed": 1,
+        "bytes": 27393
+      },
+      "direct": {
+        "status": "exact",
+        "count": "0",
+        "producer": 344426,
+        "verification": 306314
+      },
+      "external": 296901
+    }
+  ],
+  "nested": [
+    {
+      "n": 28,
+      "clauses": 116,
+      "expected": "10240",
+      "fold": {
+        "status": "exact",
+        "count": "10240",
+        "producer": 27714,
+        "verification": 22776,
+        "discovery": 4755,
+        "eliminated": 8,
+        "residualN": 20,
+        "bytes": 8006
+      },
+      "quotient": {
+        "status": "exact",
+        "count": "10240",
+        "producer": 60211,
+        "verification": 45817,
+        "planning": 29027,
+        "distinct": 1,
+        "lanes": 8,
+        "executed": 1,
+        "bytes": 12786
+      },
+      "direct": {
+        "status": "exact",
+        "count": "10240",
+        "producer": 41601,
+        "verification": 38483
+      },
+      "external": 22776
+    },
+    {
+      "n": 44,
+      "clauses": 184,
+      "expected": "512",
+      "fold": {
+        "status": "exact",
+        "count": "512",
+        "producer": 113641,
+        "verification": 99175,
+        "discovery": 7275,
+        "eliminated": 8,
+        "residualN": 36,
+        "bytes": 13743
+      },
+      "quotient": {
+        "status": "exact",
+        "count": "512",
+        "producer": 195576,
+        "verification": 260279,
+        "planning": 43382,
+        "distinct": 1,
+        "lanes": 8,
+        "executed": 1,
+        "bytes": 21283
+      },
+      "direct": {
+        "status": "exact",
+        "count": "512",
+        "producer": 195551,
+        "verification": 194241
+      },
+      "external": 99175
+    },
+    {
+      "n": 52,
+      "clauses": 218,
+      "expected": "17664",
+      "fold": {
+        "status": "exact",
+        "count": "17664",
+        "producer": 381452,
+        "verification": 331905,
+        "discovery": 8524,
+        "eliminated": 8,
+        "residualN": 44,
+        "bytes": 33635
+      },
+      "quotient": {
+        "status": "exact",
+        "count": "17664",
+        "producer": 419896,
+        "verification": 638527,
+        "planning": 50406,
+        "distinct": 1,
+        "lanes": 8,
+        "executed": 1,
+        "bytes": 38642
+      },
+      "direct": {
+        "status": "exact",
+        "count": "17664",
+        "producer": 360027,
+        "verification": 347165
+      },
+      "external": 331905
+    }
+  ],
+  "ordinary": [
+    {
+      "n": 28,
+      "clauses": 119,
+      "expected": "2",
+      "fold": {
+        "status": "exact",
+        "count": "2",
+        "producer": 73052,
+        "verification": 62507,
+        "discovery": 1477,
+        "eliminated": 0,
+        "residualN": 28,
+        "bytes": 11741
+      },
+      "quotient": {
+        "status": "exact",
+        "count": "2",
+        "producer": 87644,
+        "verification": 124064,
+        "planning": 15059,
+        "distinct": 1,
+        "lanes": 1,
+        "executed": 1,
+        "bytes": 14334
+      },
+      "direct": {
+        "status": "exact",
+        "count": "2",
+        "producer": 71575,
+        "verification": 61527
+      },
+      "external": 62507
+    },
+    {
+      "n": 36,
+      "clauses": 153,
+      "expected": "3",
+      "fold": {
+        "status": "exact",
+        "count": "3",
+        "producer": 192506,
+        "verification": 165339,
+        "discovery": 1899,
+        "eliminated": 0,
+        "residualN": 36,
+        "bytes": 19535
+      },
+      "quotient": {
+        "status": "exact",
+        "count": "3",
+        "producer": 211613,
+        "verification": 329456,
+        "planning": 19708,
+        "distinct": 1,
+        "lanes": 1,
+        "executed": 1,
+        "bytes": 22535
+      },
+      "direct": {
+        "status": "exact",
+        "count": "3",
+        "producer": 190607,
+        "verification": 164079
+      },
+      "external": 165339
+    },
+    {
+      "n": 44,
+      "clauses": 187,
+      "expected": "42",
+      "fold": {
+        "status": "exact",
+        "count": "42",
+        "producer": 291782,
+        "verification": 256681,
+        "discovery": 2321,
+        "eliminated": 0,
+        "residualN": 44,
+        "bytes": 24702
+      },
+      "quotient": {
+        "status": "exact",
+        "count": "42",
+        "producer": 315560,
+        "verification": 511868,
+        "planning": 24513,
+        "distinct": 1,
+        "lanes": 1,
+        "executed": 1,
+        "bytes": 28162
+      },
+      "direct": {
+        "status": "exact",
+        "count": "42",
+        "producer": 289461,
+        "verification": 255141
+      },
+      "external": 256681
+    },
+    {
+      "n": 52,
+      "clauses": 221,
+      "expected": "880",
+      "fold": {
+        "status": "exact",
+        "count": "880",
+        "producer": 538343,
+        "verification": 475012,
+        "discovery": 2743,
+        "eliminated": 0,
+        "residualN": 52,
+        "bytes": 41383
+      },
+      "quotient": {
+        "status": "exact",
+        "count": "880",
+        "producer": 566601,
+        "verification": 948258,
+        "planning": 29127,
+        "distinct": 1,
+        "lanes": 1,
+        "executed": 1,
+        "bytes": 45247
+      },
+      "direct": {
+        "status": "exact",
+        "count": "880",
+        "producer": 535600,
+        "verification": 473192
+      },
+      "external": 475012
+    },
+    {
+      "n": 60,
+      "clauses": 255,
+      "expected": "0",
+      "fold": {
+        "status": "exact",
+        "count": "0",
+        "producer": 611315,
+        "verification": 547826,
+        "discovery": 3169,
+        "eliminated": 0,
+        "residualN": 60,
+        "bytes": 35149
+      },
+      "quotient": {
+        "status": "exact",
+        "count": "0",
+        "producer": 644143,
+        "verification": 1093614,
+        "planning": 33835,
+        "distinct": 1,
+        "lanes": 1,
+        "executed": 1,
+        "bytes": 39454
+      },
+      "direct": {
+        "status": "exact",
+        "count": "0",
+        "producer": 608146,
+        "verification": 545726
+      },
+      "external": 547826
+    },
+    {
+      "n": 68,
+      "clauses": 289,
+      "expected": null,
+      "fold": {
+        "status": "UNKNOWN",
+        "count": null,
+        "producer": 1199998,
+        "verification": 2380,
+        "discovery": 3587,
+        "eliminated": 0,
+        "bytes": 119
+      },
+      "quotient": {
+        "status": "UNKNOWN",
+        "count": null,
+        "producer": 1199998,
+        "verification": 1225,
+        "planning": 38674,
+        "distinct": 1,
+        "lanes": 1,
+        "executed": 1,
+        "bytes": 8125
+      },
+      "direct": {
+        "status": "UNKNOWN",
+        "count": null,
+        "producer": 1199999,
+        "verification": 0
+      },
+      "external": 0
+    }
+  ]
+}
