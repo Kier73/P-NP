@@ -8,7 +8,7 @@ function campaign(D,H,saved,prev){
  const stat=q=>({status:q.status,reason:q.reason??null,inputs:q.inputs??null,queries:q.queries?.length??null,work:q.metrics?.producerWork??q.decision?.metrics?.work??null,decisionVerification:q.metrics?.decisionVerification??q.decision?.verificationWork??null,admission:q.metrics?.admissionWork??q.admissionWork??null,replay:q.verificationWork??null,disagreements:q.queries?.filter(x=>x.status==="counterexample").map(x=>x.pair.difference)??null});
  const chart=r=>({status:r.status,reason:r.reason??null,count:r.count??null,lower:r.lower??null,upper:r.upper??null,dimension:r.key?.inputs.length??null,projectionClauses:r.projection?.projection.clauses.length??null,projectionWork:r.projection?.metrics.work??r.projectionMetrics?.work??null,coverWork:r.cover?.metrics.work??null,replay:r.verificationWork??null});
  let seed=28028,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n};
- const diff={sources:0,tests:0,discovery:0,determined:0,notDetermined:0,unknown:0,charts:0,roundTrips:0,tamper:0};
+ const diff={sources:0,tests:0,discovery:0,determined:0,notDetermined:0,unknown:0,charts:0,roundTrips:0,wholeKeyTests:0,wholeKeyExact:0,contractedCharts:0,tamper:0};
  for(let i=0;i<100;i++){
   let n=3+rnd(5),s={kind:"cnf",n,clauses:[]};
   if(i%3===0){and(s,1,2,3);for(let j=4;j<=n;j++)if(rnd(2))and(s,j-2,j-1,j);else xor(s,j-2,j-1,j);if(i%6===0)s.clauses.push([n]);}
@@ -29,6 +29,8 @@ function campaign(D,H,saved,prev){
     ok(seen.size===E.length&&E.every(w=>seen.has(w.join("")))&&h.unrank(String(E.length))===null,"exact image");diff.charts++;
     const bad=clone(r);bad.count=String(BigInt(r.count)+1n);ok(!D.verifyChart(s,bad),"forged count");diff.tamper++;
   }
+  const kd=D.discoverKey(s,{maxInputs:n});ok(D.verifyKeyDiscovery(s,kd),"whole key replay");diff.wholeKeyTests++;
+  if(kd.status==="determined"){ok(determines(E,kd.inputs,vars(s)),"whole key truth");diff.wholeKeyExact++;const z=D.compile(s,kd.key,{unitContract:true});ok(D.verifyChart(s,z)&&z.status==="exact"&&z.count===String(E.length),"contracted chart");const h=D.admit(s,z);for(let j=0;j<E.length;j++){const w=h.unrank(String(j));ok(w&&sat(s,w)&&h.rank(w)===String(j),"contracted navigation");}diff.contractedCharts++;}
   diff.sources++;
  }
  const tests=[];
@@ -77,6 +79,13 @@ function campaign(D,H,saved,prev){
  const s=saved.records[8].source,ledger=prev.records[8].certificate.ledger,T=[50,82,83],O=vars(s).filter(v=>!T.includes(v));
  const key=D.test(s,T,O,{ledger,work:1000000});ok(D.verifyTest(s,key)&&key.status==="determined","learned eight-model key "+JSON.stringify(stat(key)));
  const r=D.compile(s,key,{projectionWork:5000000,coverWork:1000000});if(r.status==="exact"){ok(D.verifyChart(s,r)&&r.count==="8","learned count");const h=D.admit(s,r);for(let k=0;k<8;k++){const w=h.unrank(String(k));ok(w&&sat(s,w)&&h.rank(w)===String(k),"learned rank");}}
- return {diff,tests,negative:stat(no),refused:stat(refused),dense,learned:{key:stat(key),chart:chart(r)}};
+ const discovered=D.discoverKey(s,{ledger,work:5000000,maxInputs:8});
+ ok(D.verifyKeyDiscovery(s,discovered)&&discovered.status==="determined"&&same(discovered.inputs,T),"automatic key");
+ const z=D.compile(s,discovered.key,{unitContract:true});ok(D.verifyChart(s,z)&&z.status==="exact"&&z.count==="8"&&z.contraction.steps.length===93&&same(z.contraction.remaining,T),"contracted dense chart");
+ const handle=D.admit(s,z),roundTrips=[];for(let k=0;k<8;k++){const w=handle.unrank(String(k));ok(w&&sat(s,w)&&handle.rank(w)===String(k),"contracted dense navigation");roundTrips.push({rank:String(k),witness:w});}
+ const forged=clone(z);forged.contraction.steps[0].l*=-1;ok(!D.verifyChart(s,forged),"forged unit");diff.tamper++;
+ const badKey=clone(discovered);badKey.inputs=[50,82];ok(!D.verifyKeyDiscovery(s,badKey),"forged discovered key");diff.tamper++;
+ const broad=saved.records[11].source,expanded=D.discover(broad,[1],vars(broad).filter(v=>v!==1),{maxInputs:6,maxQueries:8,work:3000000});ok(D.verify(broad,expanded),"expanded pool replay");
+ return {diff,tests,negative:stat(no),refused:stat(refused),dense,expandedPool:stat(expanded),learned:{key:stat(key),chart:chart(r),discovered:stat(discovered),contracted:{...chart(z),unitSteps:z.contraction.steps.length,contractionWork:z.contraction.work,remaining:z.contraction.remaining,roundTrips}}};
 }
 console.log(JSON.stringify(campaign(D,H,saved,prev),null,2));
