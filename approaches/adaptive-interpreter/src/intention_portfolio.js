@@ -1,10 +1,11 @@
 // SG-033: intention-specific witness potential and indexed contradiction admission under a shared envelope.
-function makePortfolio(C,M){
+function makePortfolio(C,M,D){
 "use strict";
 const valid=s=>s?.kind==="cnf"&&Number.isInteger(s.n)&&s.n>=1&&s.n<=4096&&Array.isArray(s.clauses)&&s.clauses.length<=50000&&s.clauses.every(c=>Array.isArray(c)&&c.length<=3&&c.every(l=>Number.isInteger(l)&&l!==0&&Math.abs(l)<=s.n));
 const bind=s=>JSON.stringify({kind:s.kind,n:s.n,clauses:s.clauses}),length=s=>1+s.n+s.clauses.reduce((a,c)=>a+c.length+1,0),cap=s=>Math.min(20000000,16*length(s)**2,3000000);
 const holds=(s,w)=>Array.isArray(w)&&w.length===s.n&&w.every(b=>b===0||b===1)&&s.clauses.every(c=>c.some(l=>w[Math.abs(l)-1]===Number(l>0)));
 function repair(s,work,seed=33033){
+ if(!valid(s)||!Number.isSafeInteger(work)||work<0||work>cap(s)||!Number.isInteger(seed)||seed<0||seed>4294967295)throw Error("repair options");
  let used=0,flips=0,restarts=0,best=null,bestEnergy=Infinity,energy=null;const tick=(k=1)=>{if(used+k>work)throw Error("work");used+=k;},rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n;};
  const stats=()=>({work:used,flips,restarts,bestEnergy:Number.isFinite(bestEnergy)?bestEnergy:null});
  try{
@@ -34,19 +35,19 @@ function verify(s,r,work=cap(s),audit={}){
   if(!valid(s)||!Number.isSafeInteger(work)||work<0||work>cap(s)||r?.source!==bind(s))return false;
   if(r.status==="SAT"){const cost=length(s)-1;if(cost>work)return false;audit.work=cost;return holds(s,r.witness);}
   if(r.status!=="UNSAT"||!Array.isArray(r.learned)||!r.learned.length||r.learned.at(-1).length!==0)return false;
-  return M.verifyLedger(s,{source:bind(s),revision:0,clauses:r.learned},work,audit);
+  return r.proofPolicy==="demand"?D.check(s,r.learned,work,audit):M.verifyLedger(s,{source:bind(s),revision:0,clauses:r.learned},work,audit);
  }catch{return false;}
 }
-function run(s,{work=cap(s),policy="hybrid",seed=33033}={}){
- if(!valid(s)||!Number.isSafeInteger(work)||work<0||work>cap(s)||!["conflict","repair","hybrid","phase"].includes(policy)||!Number.isInteger(seed)||seed<0||seed>4294967295)throw Error("options");
+function run(s,{work=cap(s),policy="short",seed=33033,proofPolicy="indexed"}={}){
+ if(!valid(s)||!Number.isSafeInteger(work)||work<0||work>cap(s)||!["conflict","repair","hybrid","phase","short"].includes(policy)||!["indexed","demand"].includes(proofPolicy)||!Number.isInteger(seed)||seed<0||seed>4294967295)throw Error("options");
  let used=0,attempts=[];const reserve=Math.min(work,length(s)-1);
  function finish(status,body,method){
-  const r={source:bind(s),status,...body,method},a={};let ok=verify(s,r,work-used,a);used+=a.work??0;
-  return {status:ok?status:"UNKNOWN",...(ok?r:{reason:"verification-cap"}),metrics:{work:used,cap:work,attempts,verification:a.work??0}};
+  const r={source:bind(s),status,...body,method,proofPolicy},a={};let ok=verify(s,r,work-used,a);used+=a.work??0;
+  return {status:ok?status:"UNKNOWN",...(ok?r:{reason:"verification-cap"}),metrics:{work:used,cap:work,attempts,verification:a.work??0,...(proofPolicy==="demand"?{proofAudit:a}:{})}};
  }
  let phase=null;
  if(policy!=="conflict"){
-  const allowance=policy==="repair"?Math.max(0,work-reserve):Math.floor(work/8);
+  const allowance=policy==="repair"?Math.max(0,work-reserve):Math.floor(work/(policy==="short"?64:8));
   const q=repair(s,allowance,seed);used+=q.metrics.work;attempts.push({method:"repair",status:q.status,...q.metrics});phase=q.phase;
   if(q.status==="SAT"&&policy!=="phase")return finish("SAT",{witness:q.witness},"repair");
   if(policy==="repair")return {status:"UNKNOWN",reason:q.reason,metrics:{work:used,cap:work,attempts}};
@@ -62,4 +63,4 @@ function run(s,{work=cap(s),policy="hybrid",seed=33033}={}){
 }
 return {run,verify,repair,length,cap};
 }
-module.exports=makePortfolio(require('./conflict_ground.js'),require('./ground_memory.js'));
+module.exports=makePortfolio(require('./conflict_ground.js'),require('./ground_memory.js'),require('./demand_refutation.js'));
