@@ -380,6 +380,19 @@ console.log(cut.lower,I.quotientObstruction.verify(g,cut));
 
 Canonical ordered decision diagrams identify residual functions in a fixed variable order. Exact local bucket elimination and witness reconstruction operate within the SG-031 charged-work envelope. Decision-only SAT evidence proves existence, not the complete intermediate structural identity. Whole-function and induced-crossing-matching controls expose exponential residual cardinality independently of syntactic sharing. No general polynomial closure follows.
 
+## Complexity-constrained composition (SG-033)
+
+[Paper](papers/SG-033.md) · [Evidence](evidence/SG-033.json) · [Final holdout](evidence/SG-033-holdout.json).
+
+```js
+const I = require("./approaches/adaptive-interpreter/src");
+const s = {kind:"cnf",n:3,clauses:[[1,2],[-1,3]]};
+const r = I.intentionPortfolio.run(s,{policy:"composed"});
+console.log(r.status,r.metrics,I.intentionPortfolio.verify(s,r));
+```
+
+The composed policy shares one diagnostic meter across signed Hall recognition, bounded incremental witness repair, conflict proposals and independent watched RUP qualification. Native conflict and Hall proposal APIs produce unqualified evidence, not admitted decisions. SAT requires the original-source model; UNSAT requires a qualified contradiction. Demand-directed proof checking is an alternative, not a complete consequence ledger admission. The fixed policy is partial, with saved 192-variable residuals.
+
 ## Reproduce
 
 ```sh
@@ -414,6 +427,8 @@ node approaches/adaptive-interpreter/experiments/utility_memory_campaign.js
 node approaches/adaptive-interpreter/experiments/complexity_intention_campaign.js
 node approaches/adaptive-interpreter/experiments/factored_intention_campaign.js
 node approaches/adaptive-interpreter/experiments/canonical_fiber_campaign.js
+node approaches/adaptive-interpreter/experiments/intention_portfolio_campaign.js
+node approaches/adaptive-interpreter/experiments/intention_portfolio_holdout.js
 python approaches/adaptive-interpreter/experiments/rank_transport_campaign.py
 ```
 

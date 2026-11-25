@@ -72,3 +72,7 @@ exports.factoredIntention = require("./factored_intention.js");
 
 exports.canonicalFiber = require("./canonical_fiber.js");
 exports.quotientObstruction = require("./quotient_obstruction.js");
+
+exports.intentionPortfolio = require("./intention_portfolio.js");
+exports.demandRefutation = require("./demand_refutation.js");
+exports.watchedRefutation = require("./watched_refutation.js");

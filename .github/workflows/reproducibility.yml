@@ -191,6 +191,13 @@ jobs:
           node approaches/adaptive-interpreter/experiments/canonical_fiber_campaign.js > "$RUNNER_TEMP/SG-032.json"
           diff -u approaches/adaptive-interpreter/evidence/SG-032.json "$RUNNER_TEMP/SG-032.json"
           node -e 'const I=require("./approaches/adaptive-interpreter/src");const s={kind:"cnf",n:3,clauses:[[1,2],[-1,3]]};const r=I.canonicalFiber.run(s);if(r.status!=="SAT"||!I.canonicalFiber.verify(s,r))throw Error("canonical fiber");'
+      - name: SG-033 shared-budget intention portfolio and frozen holdout
+        run: |
+          node approaches/adaptive-interpreter/experiments/intention_portfolio_campaign.js > "$RUNNER_TEMP/SG-033.json"
+          diff -u approaches/adaptive-interpreter/evidence/SG-033.json "$RUNNER_TEMP/SG-033.json"
+          node approaches/adaptive-interpreter/experiments/intention_portfolio_holdout.js > "$RUNNER_TEMP/SG-033-holdout.json"
+          diff -u approaches/adaptive-interpreter/evidence/SG-033-holdout.json "$RUNNER_TEMP/SG-033-holdout.json"
+          node -e 'const I=require("./approaches/adaptive-interpreter/src");const s={kind:"cnf",n:3,clauses:[[1,2],[-1,3]]};const r=I.intentionPortfolio.run(s);if(r.status!=="SAT"||!I.intentionPortfolio.verify(s,r))throw Error("intention composition");'
       - name: Preserve title-only root README
         run: |
           printf '# P vs NP in the Virtual Layer\n' > "$RUNNER_TEMP/expected-readme"
