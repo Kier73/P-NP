@@ -307,6 +307,25 @@ console.log(d.inputs,k.inputs,r.count,h.rank(h.unrank("3")));
 
 A two-copy SAT miter tests whether two models can agree on candidate inputs while differing on a target or anywhere outside the candidate key. Verified counterexamples induce hitting-set obligations; a checked UNSAT proof qualifies the dependency. For a whole-space key, an independently verified exact existential projection preserves original model multiplicity. Optional unit contraction uses every admitted RUP consequence, including wide clauses, before bounded projection. Exact residual cube covers support rank and unique original reconstruction. UNKNOWN means a pending obligation, not a positive dependency. See the paper for separate work and replay costs and the retained dense corpus results.
 
+## Persistent paired-source mathematical investigation (SG-029)
+
+[Paper](papers/SG-029.md) · [Evidence](evidence/SG-029.json).
+
+```js
+const I = require("./approaches/adaptive-interpreter/src");
+const s = {kind:"cnf",n:3,clauses:[[-1,-2,3],[1,-3],[2,-3]]};
+const r = I.persistentPaired.run(s,[
+  {inputs:[],target:3}, {inputs:[1],target:3},
+  {inputs:[1,2],target:3}, {inputs:[1,2],target:null}
+],{mode:"atlas"});
+console.log(r.rows.map(q=>q.status),r.cost,r.total);
+console.log(I.persistentPaired.verify(s,r));
+const continuation = I.persistentPaired.run(s,[{inputs:[],target:1}],
+  {mode:"atlas",prior:r});
+```
+
+The two-copy CNF retains explicit XOR differences and a permanent nonidentity constraint. Null target tests a whole-space key. SAT pairs, assumption-monotone UNSAT proofs and individual models can be reused. Cross-pair atlas observations refer to two qualified root witnesses. Five policies use identical intention schedules and decision caps; admission, maintenance and independent replay diagnostics are charged. These are local mathematical receipts, not network execution.
+
 ## Reproduce
 
 ```sh
@@ -336,6 +355,7 @@ node approaches/adaptive-interpreter/experiments/dense_count_campaign.js
 node approaches/adaptive-interpreter/experiments/solution_geometry_campaign.js
 node approaches/adaptive-interpreter/experiments/generative_geometry_campaign.js
 node approaches/adaptive-interpreter/experiments/dependency_geometry_campaign.js
+node approaches/adaptive-interpreter/experiments/persistent_paired_campaign.js
 python approaches/adaptive-interpreter/experiments/rank_transport_campaign.py
 ```
 
