@@ -10,9 +10,10 @@ function bank(){
  const r=F.prepare(s,K,{work:Math.min(work,Math.floor(work/4)),support});producer+=r.metrics.work;
  if(r.status!=="exact")return {status:"UNKNOWN",reason:"reduction",metrics:{producer,verification:checked,attempts}};
  const audit={work:0};if(!F.verifyReduction(s,r,{verification,telemetry:audit}))return {status:"UNKNOWN",reason:"reduction-verification",metrics:{producer,verification:audit.work,attempts}};checked+=audit.work;
- const q=r.residual.source;let scan=0;const adj=Array.from({length:q.n+1},()=>new Set());
- for(const c of q.clauses){scan+=c.length+1;for(const x of c)for(const y of c){scan++;if(Math.abs(x)!==Math.abs(y))adj[Math.abs(x)].add(Math.abs(y))}}
- if(scan>work-producer)return {status:"UNKNOWN",reason:"route-budget",metrics:{producer,verification:checked,attempts}};producer+=scan;
+ const q=r.residual.source;const adj=Array.from({length:q.n+1},()=>new Set());
+ const tick=n=>{if(n>work-producer)return false;producer+=n;return true};
+ const refused=()=>({status:"UNKNOWN",reason:"route-budget",metrics:{producer,verification:checked,attempts}});
+ for(const c of q.clauses){if(!tick(c.length+1))return refused();for(const x of c)for(const y of c){if(!tick(1))return refused();if(Math.abs(x)!==Math.abs(y))adj[Math.abs(x)].add(Math.abs(y))}}
  const degree=Math.max(...adj.map(a=>a.size)),dense=q.clauses.length>2*q.n&&degree>=7;
  const routes=dense?["dense","prepared"]:["prepared","dense"];
  // Dense is a scalar counting backend. The retained boundary contract is
