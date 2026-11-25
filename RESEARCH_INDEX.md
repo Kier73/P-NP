@@ -84,3 +84,4 @@ Each approach README lists commands. Evidence files are reproducible outputs, no
 | DGN-018 | [Exact residual Ground exchange](approaches/weighted-fiber-grounds/papers/DGN-018.md) · [evidence](approaches/weighted-fiber-grounds/evidence/DGN-018.json) |
 | DGN-019 | [Intention-formed quotient frontier](approaches/weighted-fiber-grounds/papers/DGN-019.md) · [evidence](approaches/weighted-fiber-grounds/evidence/DGN-019.json) |
 | DGN-020 | [Symbolic quotient formation](approaches/weighted-fiber-grounds/papers/DGN-020.md) · [evidence](approaches/weighted-fiber-grounds/evidence/DGN-020.json) |
+| DGN-021 | [Qualified Ground network](approaches/weighted-fiber-grounds/papers/DGN-021.md) · [evidence](approaches/weighted-fiber-grounds/evidence/DGN-021.json) |
