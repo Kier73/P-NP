@@ -23,8 +23,8 @@ function ordering(s,policy,M){
 }
 // Reduced ordered decision diagrams are canonical for one variable order.
 // Nodes have two distinct children, each strictly later in that order.
-function run(s,{policy="min-degree",work=contract(s),joinFirst=false,joinPolicy="id"}={}){
- if(!valid(s)||typeof joinFirst!=="boolean"||!["id","support"].includes(joinPolicy)||!["forward","occurrence","min-degree","min-fill"].includes(policy)||!Number.isSafeInteger(work)||work<0||work>contract(s))throw Error("contract");
+function run(s,{policy="min-degree",work=contract(s),joinFirst=false,joinPolicy="id",admission="structural"}={}){
+ if(!valid(s)||typeof joinFirst!=="boolean"||!["structural","decision"].includes(admission)||!["id","support"].includes(joinPolicy)||!["forward","occurrence","min-degree","min-fill"].includes(policy)||!Number.isSafeInteger(work)||work<0||work>contract(s))throw Error("contract");
  const M=meter(work),N=[null,null],S=[0n,0n],K=new Map(),cache=new Map(),stages=[];let order=[],initial=[],active=new Set(),peak=0,mergeCalls=0,hits=0,allocated=0,peakFactorCount=0,stageStats=[],wholeRoot=null;
  const metrics=()=>({work:M.work,nodes:N.length,stages:stages.length,peakFactorCount,peakJoinedNodes:peak,mergeCalls,hits,allocated,wholeRoot,contract:contract(s),lastCompleted:stageStats.at(-1)??null});
  try{
@@ -71,6 +71,11 @@ function run(s,{policy="min-degree",work=contract(s),joinFirst=false,joinPolicy=
    for(const c of s.clauses)M.tick(c.length+1);if(!holds(s,witness))throw Error("witness");
   }
   const r={source:bind(s),status,policy,joinPolicy,joinFirst,wholeRoot,order,nodes:N,initial,stages,stageStats,witness,metrics:metrics()},a={};
+  if(admission==="decision"&&status==="SAT"){
+   const q={source:bind(s),status:"SAT",admission:"decision",witness,metrics:metrics()};
+   if(!verifyDecision(s,q,work-M.work,a))return {status:"UNKNOWN",reason:"verification-cap",metrics:{...metrics(),verificationWork:a.work}};
+   return {...q,metrics:{...metrics(),verificationWork:a.work,total:M.work+a.work}};
+  }
   if(!verify(s,r,work-M.work,a))return {status:"UNKNOWN",reason:"verification-cap",metrics:{...metrics(),verificationWork:a.work}};
   return {...r,metrics:{...metrics(),verificationWork:a.work,total:M.work+a.work}};
  }catch(e){if(e.message==="work"||e instanceof RangeError)return {status:"UNKNOWN",reason:e instanceof RangeError?"stack-cap":"work",metrics:metrics()};throw e;}
@@ -113,6 +118,10 @@ function verify(s,r,work=contract(s),audit={}){
   return active.size===0&&holds(s,r.witness);
  }catch{return false;}finally{audit.work=M.work;}
 }
-return {run,verify,length,contract};
+function verifyDecision(s,r,work=contract(s),audit={}){
+ if(r?.status==="UNSAT")return verify(s,r,work,audit);
+ const M=meter(work);try{if(!valid(s)||!Number.isSafeInteger(work)||work<0||work>contract(s)||r?.source!==bind(s)||r.status!=="SAT")return false;M.tick(s.n);for(const c of s.clauses)M.tick(c.length+1);return holds(s,r.witness);}catch{return false;}finally{audit.work=M.work;}
+}
+return {run,verify,verifyDecision,length,contract};
 }
 module.exports=makeQuotient();
