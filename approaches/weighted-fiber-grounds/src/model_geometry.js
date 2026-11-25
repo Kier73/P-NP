@@ -25,10 +25,7 @@ function build(s,r,h,{work=600000,verification=1200000,modelCap=256}={}){
  return {status:"exact",ground:g,work:T.work,verificationWork:V.work};
  }catch(e){if(["budget","rank","models"].includes(e.message))return {status:"UNKNOWN",reason:e.message,work:T.work,verificationWork:V.work};throw e}
 }
-function open(s,r,g,{work=600000,verification=1200000}={}){
- if(!valid(s))throw Error("source");let T=meter(work),V=meter(verification),a={work:0};
- try{
- let ok=D.verify(s,r,V.left(),a);V.tick(a.work);if(!ok||!checkModels(s,r,g,V))throw Error("proof");
+function index(s,g,T,V){
  // One bit per verified original model; intersect per-coordinate signatures.
  const k=g.models.length,all=(1n<<BigInt(k))-1n,ones=Array(s.n+1).fill(0n);
  for(let i=0;i<k;i++)for(let v=1;v<=s.n;v++){T.tick();if(g.models[i][v-1]==="1")ones[v]|=1n<<BigInt(i)}
@@ -45,6 +42,12 @@ function open(s,r,g,{work=600000,verification=1200000}={}){
   }catch(e){if(e.message==="budget")return {status:"UNKNOWN",reason:"budget",revision,work:T.work};throw e}
  }
  return {status:"admitted",work:T.work,verificationWork:V.work,query,revision:()=>revision,count:()=>count};
+}
+function open(s,r,g,{work=600000,verification=1200000}={}){
+ if(!valid(s))throw Error("source");let T=meter(work),V=meter(verification),a={work:0};
+ try{
+ let ok=D.verify(s,r,V.left(),a);V.tick(a.work);if(!ok||!checkModels(s,r,g,V))throw Error("proof");
+ return index(s,g,T,V);
  }catch(e){if(["budget","proof"].includes(e.message))return {status:"UNKNOWN",reason:e.message,work:T.work,verificationWork:V.work};throw e}
 }
 function verifyBatch(s,r,g,Q,{verification=10000000,telemetry=null}={}){
@@ -58,6 +61,22 @@ function verifyBatch(s,r,g,Q,{verification=10000000,telemetry=null}={}){
  }return true;
  }catch{return false}finally{if(telemetry&&T)telemetry.work=T.work}
 }
-return {build,open,verifyBatch};
+
+function quote(s,h,options){const a=O.qualified(h,s);return a?a.quote(options):{status:"UNKNOWN",reason:"authority",work:0}}
+function promote(s,h,{work=600000,verification=1200000,modelCap=256}={}){
+ if(!valid(s)||!Number.isInteger(modelCap)||modelCap<0||modelCap>4096)throw Error("input");
+ const a=O.qualified(h,s),T=meter(work),V=meter(verification);
+ if(!a)return {status:"UNKNOWN",reason:"authority",work:0,verificationWork:0};
+ if(BigInt(a.count)>BigInt(modelCap))return {status:"UNKNOWN",reason:"model-cap",work:0,verificationWork:0};
+ try{
+  s=copy(s);const models=[];
+  for(let i=0;i<Number(a.count);i++){let q=a.unrank(String(i),{work:T.left()});T.tick(q.work);if(q.status!=="exact")throw Error("rank");T.tick(s.n);models.push(q.witness.join(""))}
+  const ground={version:"DGN-014-model-set-v1",source:bind(s),count:a.count,models};
+  if(!checkModels(s,{count:a.count},ground,V))throw Error("models");
+  return {...index(s,ground,T,V),ground:copy(ground)};
+ }catch(e){if(["budget","rank","models"].includes(e.message))return {status:"UNKNOWN",reason:e.message,work:T.work,verificationWork:V.work};throw e}
+}
+
+return {build,open,verifyBatch,quote,promote};
 }
 module.exports=makeGeometry(require('../../adaptive-interpreter/src/dense_count.js'),require('./computation_observer.js'));

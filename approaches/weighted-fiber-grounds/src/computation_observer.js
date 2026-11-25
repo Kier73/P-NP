@@ -1,6 +1,7 @@
 // DGN-013: compile a checked count computation into a conditional observer.
 function makeObserver(D){
 "use strict";
+const authority=new WeakMap();
 const bind=s=>JSON.stringify({kind:s.kind,n:s.n,clauses:s.clauses}),copy=x=>JSON.parse(JSON.stringify(x)),same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const valid=s=>s?.kind==="cnf"&&Number.isInteger(s.n)&&s.n>=1&&s.n<=512&&Array.isArray(s.clauses)&&s.clauses.length<=4096&&s.clauses.every(c=>Array.isArray(c)&&c.length<=12&&c.every(l=>Number.isInteger(l)&&l!==0&&Math.abs(l)<=s.n));
 function meter(limit){if(!Number.isSafeInteger(limit)||limit<0||limit>20000000)throw Error("budget-config");return {work:0,left(){return limit-this.work},tick(n=1){if(n>this.left())throw Error("budget");this.work+=n}}}
@@ -48,7 +49,7 @@ function evaluate(d,mask,get,T){
  throw Error("proof");
 }
 function open(s,r,{verification=1200000,work=600000}={}){
- if(!valid(s))throw Error("source");const T=meter(work),V=meter(verification),audit={work:0};
+ if(!valid(s))throw Error("source");s=copy(s);const T=meter(work),V=meter(verification),audit={work:0};
  if(!D.verify(s,r,V.left(),audit))return {status:"UNKNOWN",reason:"proof",work:0,verificationWork:audit.work};
  V.tick(audit.work);
  try{
@@ -87,7 +88,29 @@ function open(s,r,{verification=1200000,work=600000}={}){
   }catch(e){if(["rank","budget"].includes(e.message))return {status:"UNKNOWN",reason:e.message,work:T.work};throw e}
  }
 
- return {status:"admitted",...metrics,query,unrank,revision:()=>revision,count:()=>String(values[g.root])};
+ 
+ function quote({work=600000,modelCap=256}={}){
+  const T=meter(work);try{
+   const count=BigInt(N[g.root].count);
+   if(!Number.isInteger(modelCap)||modelCap<0||modelCap>4096)throw Error("cap");
+   if(count>BigInt(modelCap))return {status:"UNKNOWN",reason:"model-cap",work:0};
+   const totals=Array(N.length).fill(0n);
+   for(let i=0;i<N.length;i++){const d=N[i];if(!d)continue;T.tick(1+d.children.length);let k=BigInt(d.count),z=k*BigInt(1+d.vars.length+(d.op==="product"?d.children.length:0));
+    if(d.op==="branch")z+=totals[d.children[0]]+totals[d.children[1]];
+    else if(d.op==="unit")z+=totals[d.children[0]];
+    else if(d.op==="factor")z+=totals[d.children[0]]*(1n<<BigInt(d.vars.length));
+    else if(d.op==="product")for(const j of d.children)z+=totals[j]*(k/BigInt(N[j].count));
+    totals[i]=z;
+   }
+   let clauseCost=0;for(const c of s.clauses){T.tick(c.length+1);clauseCost+=c.length+1}
+   const producer=totals[g.root]+count*BigInt(3*s.n),verification=count*BigInt(s.n+1+clauseCost);
+   return {status:"exact",count:String(count),producer:String(producer),verification:String(verification),work:T.work};
+  }catch(e){if(["budget","cap"].includes(e.message))return {status:"UNKNOWN",reason:e.message,work:T.work};throw e}
+ }
+
+ const handle={status:"admitted",...metrics,query,unrank,revision:()=>revision,count:()=>String(values[g.root])};
+ authority.set(handle,Object.freeze({source:bind(s),count:N[g.root].count,unrank,quote}));
+ return handle;
  }catch(e){if(e.message==="budget")return {status:"UNKNOWN",reason:"compile",work:T.work,verificationWork:V.work};throw e}
 }
 // External receiver independently admits the original count proof once,
@@ -111,6 +134,7 @@ function verifyBatch(s,r,events,{verification=10000000,telemetry=null}={}){
  }return true;
  }catch{return false}finally{if(telemetry&&T)telemetry.work=T.work}
 }
-return {open,verifyBatch};
+function qualified(h,s){const a=authority.get(h);return a&&valid(s)&&a.source===bind(s)?a:null}
+return {open,verifyBatch,qualified};
 }
 module.exports=makeObserver(require('../../adaptive-interpreter/src/dense_count.js'));
