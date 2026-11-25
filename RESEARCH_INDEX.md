@@ -12,13 +12,14 @@ The root README is intentionally title-only. This file is the navigational entry
 |---|---|---|
 | [Spectral Grounds](approaches/spectral-grounds/) | SG-001–010 | Exact constraints on spectral points; rank geometry and observer composition; price-closure navigation |
 | [Adaptive interpreter](approaches/adaptive-interpreter/) | SG-011–036 | Source-qualified proof languages, exact counting, navigable memory and solution geometry |
-| [Exact TSP Grounds](approaches/tsp-grounds/) | TSP-001 | Exact tours, source-certified 1-tree edge exclusion, structural optimality certificates and independent verification |
+| [Exact TSP Grounds](approaches/tsp-grounds/) | TSP-001–002 | Exact tours; independent edge-exclusion and priced nested-cut certificates; source-qualified path-boundary state compression |
 
 ## Papers and research results
 
 | ID | Manuscript | Result and status |
 |---|---|---|
 | TSP-001 | [Exact tour-certified edge Grounds](approaches/tsp-grounds/TSP-001.md) | Forced 1-tree dual edge bounds, source-certified deletions, degree-two tour optimality and independent Prim path-max proof navigation |
+| TSP-002 | [Priced nested cuts and exact path-boundary Grounds](approaches/tsp-grounds/TSP-002.md) | Source-checked nonnegative cut-price dual enforces two boundary crossings; exact path DP certifies original TSP optima on the retained paired-city counterexample through 128-city controls |
 | SG-001 | [Spectral Grounds](docs/SG_001_SPECTRAL_GROUNDS.md) | Sharp Hilbert-observer contraction and rank-metric distortion; analytical proof and finite checks |
 | SG-002 | [Witness-checked spectral constraint Grounds](approaches/spectral-grounds/papers/SG-002.md) | Finite exact propagation, general cut-fusion obstruction; analytical proof and executable evidence |
 | SG-003 | [Rank geometry beyond Hilbert and cut observers](approaches/spectral-grounds/papers/SG-003.md) | Exact CAT(0) building realization and sharp dimension-three cut distortion; analytical proof and executable evidence |

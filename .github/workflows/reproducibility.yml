@@ -20,6 +20,10 @@ jobs:
         run: |
           node approaches/tsp-grounds/experiments/tsp_campaign.js > "$RUNNER_TEMP/TSP-001.json"
           diff -u approaches/tsp-grounds/evidence/TSP-001.json "$RUNNER_TEMP/TSP-001.json"
+      - name: TSP-002 priced cuts, two-frontier exactness and independent certificate replay
+        run: |
+          node approaches/tsp-grounds/experiments/cut_path_campaign.js > "$RUNNER_TEMP/TSP-002.json"
+          diff -u approaches/tsp-grounds/evidence/TSP-002.json "$RUNNER_TEMP/TSP-002.json"
 
   spectral-grounds:
     runs-on: ubuntu-latest
