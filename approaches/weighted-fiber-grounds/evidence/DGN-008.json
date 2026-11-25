@@ -1,0 +1,149 @@
+{
+  "study": "DGN-008",
+  "small": 64,
+  "tamperRejected": 7,
+  "budgetControls": 3,
+  "twoBitTransport": true,
+  "rows": [
+    {
+      "n": 25,
+      "regions": 12,
+      "positive": 8,
+      "negative": 4,
+      "count": "125712",
+      "templates": 1,
+      "baselineTemplates": 10,
+      "cold": {
+        "producer": 1312,
+        "verification": 203,
+        "prepared": 1,
+        "reused": 0,
+        "shared": 11,
+        "bankSize": 1
+      },
+      "warm": {
+        "producer": 1214,
+        "verification": 111,
+        "prepared": 0,
+        "reused": 1,
+        "shared": 11,
+        "bankSize": 1
+      },
+      "baseline": {
+        "producer": 2306,
+        "verification": 1605,
+        "prepared": 10,
+        "reused": 0,
+        "shared": 2,
+        "bankSize": 10
+      },
+      "receiptBytes": 3421,
+      "baselineBytes": 12832
+    },
+    {
+      "n": 97,
+      "regions": 48,
+      "positive": 32,
+      "negative": 16,
+      "count": "121624415355489288192",
+      "templates": 1,
+      "baselineTemplates": 16,
+      "cold": {
+        "producer": 4936,
+        "verification": 527,
+        "prepared": 1,
+        "reused": 0,
+        "shared": 47,
+        "bankSize": 1
+      },
+      "warm": {
+        "producer": 4838,
+        "verification": 435,
+        "prepared": 0,
+        "reused": 1,
+        "shared": 47,
+        "bankSize": 1
+      },
+      "baseline": {
+        "producer": 5193,
+        "verification": 2830,
+        "prepared": 16,
+        "reused": 0,
+        "shared": 32,
+        "bankSize": 16
+      },
+      "receiptBytes": 9122,
+      "baselineBytes": 24321
+    },
+    {
+      "n": 241,
+      "regions": 120,
+      "positive": 80,
+      "negative": 40,
+      "count": "162517541326748274602480828042239626601480272740352",
+      "templates": 1,
+      "baselineTemplates": 16,
+      "cold": {
+        "producer": 12184,
+        "verification": 1175,
+        "prepared": 1,
+        "reused": 0,
+        "shared": 119,
+        "bankSize": 1
+      },
+      "warm": {
+        "producer": 12086,
+        "verification": 1083,
+        "prepared": 0,
+        "reused": 1,
+        "shared": 119,
+        "bankSize": 1
+      },
+      "baseline": {
+        "producer": 8949,
+        "verification": 3478,
+        "prepared": 16,
+        "reused": 0,
+        "shared": 104,
+        "bankSize": 16
+      },
+      "receiptBytes": 21246,
+      "baselineBytes": 35349
+    },
+    {
+      "n": 481,
+      "regions": 240,
+      "positive": 160,
+      "negative": 80,
+      "count": "26411946461618534615320353187031390784563702444023401685593024568748285119492180627576662349370621952",
+      "templates": 1,
+      "baselineTemplates": 16,
+      "cold": {
+        "producer": 24264,
+        "verification": 2255,
+        "prepared": 1,
+        "reused": 0,
+        "shared": 239,
+        "bankSize": 1
+      },
+      "warm": {
+        "producer": 24166,
+        "verification": 2163,
+        "prepared": 0,
+        "reused": 1,
+        "shared": 239,
+        "bankSize": 1
+      },
+      "baseline": {
+        "producer": 15209,
+        "verification": 4558,
+        "prepared": 16,
+        "reused": 0,
+        "shared": 224,
+        "bankSize": 16
+      },
+      "receiptBytes": 41462,
+      "baselineBytes": 53738
+    }
+  ]
+}

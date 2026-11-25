@@ -71,3 +71,4 @@ Each approach README lists commands. Evidence files are reproducible outputs, no
 | DGN-005 | [Heterogeneous conditional Grounds](approaches/weighted-fiber-grounds/papers/DGN-005.md) · [evidence](approaches/weighted-fiber-grounds/evidence/DGN-005.json) |
 | DGN-006 | [Source-derived heterogeneous interfaces](approaches/weighted-fiber-grounds/papers/DGN-006.md) · [evidence](approaches/weighted-fiber-grounds/evidence/DGN-006.json) |
 | DGN-007 | [Persistent regional observation Grounds](approaches/weighted-fiber-grounds/papers/DGN-007.md) · [evidence](approaches/weighted-fiber-grounds/evidence/DGN-007.json) |
+| DGN-008 | [Certified coordinate transport](approaches/weighted-fiber-grounds/papers/DGN-008.md) · [evidence](approaches/weighted-fiber-grounds/evidence/DGN-008.json) |

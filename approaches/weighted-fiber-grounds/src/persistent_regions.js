@@ -1,9 +1,10 @@
 // DGN-007: qualified prepared boundary tables and source-keyed regional bank.
-function makePersistent(A,R){
+function makePersistent(A,R,transport){
 "use strict";
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b),bind=s=>JSON.stringify({kind:s.kind,n:s.n,clauses:s.clauses}),sort=a=>[...new Set(a)].sort((a,b)=>a-b);
 const valid=s=>s?.kind==="cnf"&&Number.isInteger(s.n)&&s.n>=1&&s.n<=512&&Array.isArray(s.clauses)&&s.clauses.length<=4096&&s.clauses.every(c=>Array.isArray(c)&&c.length<=12&&c.every(l=>Number.isInteger(l)&&l&&Math.abs(l)<=s.n));
 const iface=(s,K)=>Array.isArray(K)&&K.every((v,i)=>Number.isInteger(v)&&v>=1&&v<=s.n&&(!i||K[i-1]<v));
+const version=transport?"DGN-008-v1":"DGN-007-v1";
 const integer=x=>typeof x==="string"&&/^(0|[1-9][0-9]*)$/.test(x);
 function meter(limit){if(!Number.isSafeInteger(limit)||limit<0||limit>20000000)throw Error("budget");return {work:0,left(){return limit-this.work},tick(n=1){if(this.work+n>limit)throw Error("budget");this.work+=n}}}
 function partition(s,K,T){
@@ -56,7 +57,7 @@ function prepareTemplate(l,T,V,width){
 function gcd(a,b,T){while(b){T.tick();[a,b]=[b,a%b]}return a}
 function residual(s,r,T){
  const idx=new Map(r.interface.map((v,i)=>[v,i])),factors=[];let scale=1n;
- for(const g of r.groups){const weights=r.templates[g.template].receipt.weights;let d=0n;for(const w of weights){T.tick();d=gcd(d,BigInt(w),T)}if(!d)d=1n;scale*=d;
+ for(const g of r.groups){const stored=r.templates[g.template].receipt.weights,weights=transport?transport.pull(stored,g.map,g.boundary.length,T):stored;let d=0n;for(const w of weights){T.tick();d=gcd(d,BigInt(w),T)}if(!d)d=1n;scale*=d;
   const cells=weights.map(w=>{T.tick();let x=BigInt(w)/d;if(!x)return null;let z=String(x);if(z.length>40)throw Error("weight-width");return z});factors.push({scope:g.boundary.map(v=>idx.get(v)),cells})}
  for(const id of r.rest){let c=s.clauses[id],scope=sort(c.map(l=>idx.get(Math.abs(l)))),p=new Map(scope.map((v,i)=>[v,i])),cells=[];for(let x=0;x<2**scope.length;x++){T.tick(c.length+1);cells.push(c.some(l=>((x>>p.get(idx.get(Math.abs(l))))&1)===Number(l>0))?"1":null)}factors.push({scope,cells})}
  if(!r.interface.length){T.tick(3);factors.push({scope:[0],cells:["1",null]})}
@@ -65,14 +66,14 @@ function residual(s,r,T){
 }
 function verify(s,r,{verification=10000000,width=16}={}){
  const V=meter(verification);try{
- if(!valid(s)||!Number.isInteger(width)||width<1||width>16||r?.version!=="DGN-007-v1"||r.status!=="exact"||r.source!==bind(s)||!integer(r.count)||!iface(s,r.interface)||!Array.isArray(r.rest)||!Array.isArray(r.groups)||!Array.isArray(r.templates)||r.groups.length>s.n||r.templates.length>r.groups.length)return false;
+ if(!valid(s)||!Number.isInteger(width)||width<1||width>16||r?.version!==version||r.status!=="exact"||r.source!==bind(s)||!integer(r.count)||!iface(s,r.interface)||!Array.isArray(r.rest)||!Array.isArray(r.groups)||!Array.isArray(r.templates)||r.groups.length>s.n||r.templates.length>r.groups.length)return false;
  const K=new Set(r.interface),owned=new Set(),used=new Set(),checked=new Set(),keys=new Set();
  function claim(i){V.tick();if(!Number.isInteger(i)||i<0||i>=s.clauses.length||used.has(i))throw Error("coverage");used.add(i)}
  for(const i of r.rest){claim(i);V.tick(s.clauses[i].length);if(s.clauses[i].some(l=>!K.has(Math.abs(l))))return false}
  for(const g of r.groups){if(!iface(s,g.hidden)||!g.hidden.length||!Array.isArray(g.ids)||!iface(s,g.boundary)||g.boundary.length>10||g.boundary.some(v=>!K.has(v))||!Number.isInteger(g.template)||g.template<0||g.template>=r.templates.length)return false;
   const H=new Set(g.hidden);for(const v of H){V.tick();if(K.has(v)||owned.has(v))return false;owned.add(v)}
   for(const i of g.ids){claim(i);let c=s.clauses[i];V.tick(c.length);if(!c.some(l=>H.has(Math.abs(l)))||c.some(l=>!K.has(Math.abs(l))&&!H.has(Math.abs(l))))return false}
-  const l=local(s,g,V),t=r.templates[g.template],k=key(l,width);
+  const original=local(s,g,V),l=transport?transport.check(original,g.map,V):original,t=r.templates[g.template],k=key(l,width);
   if(!same(l.boundary,g.boundary)||t.key!==k)return false;
   if(!checked.has(g.template)){if(keys.has(k)||!verifyTemplate(l,t.receipt,V,width))return false;keys.add(k);checked.add(g.template)}
  }
@@ -91,13 +92,13 @@ function bank({maxTemplates=128}={}){
   try{
    const p=partition(s,K,T),templates=[],groups=[],seen=new Map();
    for(const g of p.groups){
-    const l=local(s,g,T);if(l.k>boundaryCap)throw Error("boundary");const k=key(l,width);T.tick();
+    const original=local(s,g,T);if(original.k>boundaryCap)throw Error("boundary");const l=transport?transport.choose(original,T):original,k=key(l,width);T.tick();
     let i=seen.get(k);if(i===undefined){let t=cache.get(k);if(t){reused++}else{t=prepareTemplate(l,T,V,width);prepared++;if(cache.size<maxTemplates)cache.set(k,t)}
      i=templates.length;templates.push({key:k,receipt:t});seen.set(k,i);
     }else shared++;
-    groups.push({...g,boundary:l.boundary,template:i});
+    groups.push({...g,boundary:l.boundary,template:i,...(transport?{map:l.map}: {})});
    }
-   const r={version:"DGN-007-v1",status:"exact",source:bind(s),interface:K.slice(),rest:p.rest,groups,templates};
+   const r={version,status:"exact",source:bind(s),interface:K.slice(),rest:p.rest,groups,templates};
    const a=residual(s,r,T);r.scale=a.scale;r.residual=R.run(a.source,"partition",{work:T.left(),verification:V.left(),cells:2**width});
    T.tick(r.residual.attempts[0].work);V.tick(r.residual.attempts[0].verificationWork);if(r.residual.status!=="exact")throw Error("residual");
    r.count=String(BigInt(a.scale)*BigInt(r.residual.value));
@@ -109,4 +110,6 @@ function bank({maxTemplates=128}={}){
 }
 return {bank,verify};
 }
-module.exports=makePersistent(require('../../adaptive-interpreter/src/prepared.js'),require('../../adaptive-interpreter/src/relations.js'));
+const A=require('../../adaptive-interpreter/src/prepared.js'),R=require('../../adaptive-interpreter/src/relations.js');
+module.exports=makePersistent(A,R);
+module.exports.withTransport=t=>makePersistent(A,R,t);
