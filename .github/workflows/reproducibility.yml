@@ -225,3 +225,7 @@ jobs:
         run: |
           node approaches/weighted-fiber-grounds/experiments/overlap_hull_campaign.js > "$RUNNER_TEMP/DGN-012.json"
           diff -u approaches/weighted-fiber-grounds/evidence/DGN-012.json "$RUNNER_TEMP/DGN-012.json"
+      - name: DGN-013 computation-derived Ground replay
+        run: |
+          node approaches/weighted-fiber-grounds/experiments/computation_observer_campaign.js > "$RUNNER_TEMP/DGN-013.json"
+          diff -u approaches/weighted-fiber-grounds/evidence/DGN-013.json "$RUNNER_TEMP/DGN-013.json"

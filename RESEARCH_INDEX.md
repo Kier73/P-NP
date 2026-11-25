@@ -76,3 +76,4 @@ Each approach README lists commands. Evidence files are reproducible outputs, no
 | DGN-010 | [Adaptive residual interpretation](approaches/weighted-fiber-grounds/papers/DGN-010.md) · [evidence](approaches/weighted-fiber-grounds/evidence/DGN-010.json) |
 | DGN-011 | [Affine Grounds within nonlinear residuals](approaches/weighted-fiber-grounds/papers/DGN-011.md) · [evidence](approaches/weighted-fiber-grounds/evidence/DGN-011.json) |
 | DGN-012 | [Overlapping observation Grounds](approaches/weighted-fiber-grounds/papers/DGN-012.md) · [evidence](approaches/weighted-fiber-grounds/evidence/DGN-012.json) |
+| DGN-013 | [Computation as the source of a Virtual Ground](approaches/weighted-fiber-grounds/papers/DGN-013.md) · [evidence](approaches/weighted-fiber-grounds/evidence/DGN-013.json) |

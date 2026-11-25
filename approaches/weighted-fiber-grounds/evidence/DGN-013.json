@@ -1,0 +1,1629 @@
+{
+  "study": "DGN-013",
+  "small": 48,
+  "smallEvents": 576,
+  "tamperRejected": 4,
+  "controls": 4,
+  "workCap": 600000,
+  "verificationCap": 1200000,
+  "rows": [
+    {
+      "n": 20,
+      "trial": 0,
+      "status": "exact",
+      "count": "6",
+      "proofNodes": 108,
+      "observerNodes": 29,
+      "acquisition": {
+        "producer": 31053,
+        "nativeVerification": 24929,
+        "compile": 7027,
+        "admission": 24929,
+        "total": 87938
+      },
+      "queryCount": 24,
+      "matched": 24,
+      "baselineUnknown": 0,
+      "eventTotal": 946,
+      "nativeTotal": 1078152,
+      "breakeven": 2,
+      "externalBatchVerification": 32947,
+      "firstEight": [
+        "0",
+        "6",
+        "0",
+        "6",
+        "0",
+        "6",
+        "6",
+        "6"
+      ],
+      "costs": [
+        {
+          "event": 1,
+          "observer": 55,
+          "native": 43856,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 2,
+          "observer": 55,
+          "native": 55982,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 3,
+          "observer": 11,
+          "native": 32928,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 4,
+          "observer": 11,
+          "native": 55982,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 5,
+          "observer": 29,
+          "native": 27116,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 6,
+          "observer": 29,
+          "native": 55982,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 7,
+          "observer": 33,
+          "native": 40504,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 8,
+          "observer": 33,
+          "native": 55982,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 9,
+          "observer": 47,
+          "native": 33090,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 10,
+          "observer": 47,
+          "native": 55982,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 11,
+          "observer": 6,
+          "native": 20652,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 12,
+          "observer": 6,
+          "native": 55982,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 13,
+          "observer": 29,
+          "native": 36690,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 14,
+          "observer": 29,
+          "native": 55982,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 15,
+          "observer": 93,
+          "native": 37120,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 16,
+          "observer": 93,
+          "native": 55982,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 17,
+          "observer": 24,
+          "native": 13714,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 18,
+          "observer": 24,
+          "native": 55982,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 19,
+          "observer": 97,
+          "native": 45760,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 20,
+          "observer": 97,
+          "native": 55982,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 21,
+          "observer": 20,
+          "native": 38248,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 22,
+          "observer": 20,
+          "native": 55982,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 23,
+          "observer": 29,
+          "native": 36690,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 24,
+          "observer": 29,
+          "native": 55982,
+          "nativeStatus": "exact"
+        }
+      ],
+      "retainedProofBytes": 5473
+    },
+    {
+      "n": 20,
+      "trial": 1,
+      "status": "exact",
+      "count": "6",
+      "proofNodes": 101,
+      "observerNodes": 60,
+      "acquisition": {
+        "producer": 29437,
+        "nativeVerification": 23629,
+        "compile": 10618,
+        "admission": 23629,
+        "total": 87313
+      },
+      "queryCount": 24,
+      "matched": 24,
+      "baselineUnknown": 0,
+      "eventTotal": 3364,
+      "nativeTotal": 1043834,
+      "breakeven": 2,
+      "externalBatchVerification": 36100,
+      "firstEight": [
+        "6",
+        "6",
+        "5",
+        "6",
+        "5",
+        "6",
+        "6",
+        "6"
+      ],
+      "costs": [
+        {
+          "event": 1,
+          "observer": 157,
+          "native": 35414,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 2,
+          "observer": 157,
+          "native": 53066,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 3,
+          "observer": 115,
+          "native": 38834,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 4,
+          "observer": 115,
+          "native": 53066,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 5,
+          "observer": 175,
+          "native": 42390,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 6,
+          "observer": 175,
+          "native": 53066,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 7,
+          "observer": 157,
+          "native": 35414,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 8,
+          "observer": 157,
+          "native": 53066,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 9,
+          "observer": 101,
+          "native": 30994,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 10,
+          "observer": 101,
+          "native": 53066,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 11,
+          "observer": 140,
+          "native": 30630,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 12,
+          "observer": 140,
+          "native": 53066,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 13,
+          "observer": 111,
+          "native": 30166,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 14,
+          "observer": 111,
+          "native": 53066,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 15,
+          "observer": 175,
+          "native": 42390,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 16,
+          "observer": 175,
+          "native": 53066,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 17,
+          "observer": 157,
+          "native": 35414,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 18,
+          "observer": 157,
+          "native": 53066,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 19,
+          "observer": 127,
+          "native": 31270,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 20,
+          "observer": 127,
+          "native": 53066,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 21,
+          "observer": 127,
+          "native": 31270,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 22,
+          "observer": 127,
+          "native": 53066,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 23,
+          "observer": 140,
+          "native": 22856,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 24,
+          "observer": 140,
+          "native": 53066,
+          "nativeStatus": "exact"
+        }
+      ],
+      "retainedProofBytes": 5204
+    },
+    {
+      "n": 28,
+      "trial": 0,
+      "status": "exact",
+      "count": "14",
+      "proofNodes": 200,
+      "observerNodes": 63,
+      "acquisition": {
+        "producer": 89081,
+        "nativeVerification": 74693,
+        "compile": 22377,
+        "admission": 74693,
+        "total": 260844
+      },
+      "queryCount": 24,
+      "matched": 24,
+      "baselineUnknown": 0,
+      "eventTotal": 2308,
+      "nativeTotal": 3148858,
+      "breakeven": 3,
+      "externalBatchVerification": 98844,
+      "firstEight": [
+        "2",
+        "14",
+        "2",
+        "14",
+        "0",
+        "14",
+        "2",
+        "14"
+      ],
+      "costs": [
+        {
+          "event": 1,
+          "observer": 6,
+          "native": 89226,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 2,
+          "observer": 6,
+          "native": 163774,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 3,
+          "observer": 67,
+          "native": 67478,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 4,
+          "observer": 67,
+          "native": 163774,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 5,
+          "observer": 173,
+          "native": 118336,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 6,
+          "observer": 173,
+          "native": 163774,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 7,
+          "observer": 109,
+          "native": 70994,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 8,
+          "observer": 109,
+          "native": 163774,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 9,
+          "observer": 125,
+          "native": 88162,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 10,
+          "observer": 125,
+          "native": 163774,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 11,
+          "observer": 59,
+          "native": 127016,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 12,
+          "observer": 59,
+          "native": 163774,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 13,
+          "observer": 145,
+          "native": 147344,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 14,
+          "observer": 145,
+          "native": 163774,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 15,
+          "observer": 149,
+          "native": 131834,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 16,
+          "observer": 149,
+          "native": 163774,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 17,
+          "observer": 59,
+          "native": 127016,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 18,
+          "observer": 59,
+          "native": 163774,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 19,
+          "observer": 95,
+          "native": 89816,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 20,
+          "observer": 95,
+          "native": 163774,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 21,
+          "observer": 112,
+          "native": 65350,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 22,
+          "observer": 112,
+          "native": 163774,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 23,
+          "observer": 55,
+          "native": 60998,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 24,
+          "observer": 55,
+          "native": 163774,
+          "nativeStatus": "exact"
+        }
+      ],
+      "retainedProofBytes": 9685
+    },
+    {
+      "n": 28,
+      "trial": 1,
+      "status": "exact",
+      "count": "0",
+      "proofNodes": 110,
+      "observerNodes": 1,
+      "acquisition": {
+        "producer": 62639,
+        "nativeVerification": 52087,
+        "compile": 505,
+        "admission": 52087,
+        "total": 167318
+      },
+      "queryCount": 24,
+      "matched": 24,
+      "baselineUnknown": 0,
+      "eventTotal": 24,
+      "nativeTotal": 2244368,
+      "breakeven": 2,
+      "externalBatchVerification": 52664,
+      "firstEight": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "costs": [
+        {
+          "event": 1,
+          "observer": 1,
+          "native": 103656,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 2,
+          "observer": 1,
+          "native": 114726,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 3,
+          "observer": 1,
+          "native": 63062,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 4,
+          "observer": 1,
+          "native": 114726,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 5,
+          "observer": 1,
+          "native": 48398,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 6,
+          "observer": 1,
+          "native": 114726,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 7,
+          "observer": 1,
+          "native": 51660,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 8,
+          "observer": 1,
+          "native": 114726,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 9,
+          "observer": 1,
+          "native": 84070,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 10,
+          "observer": 1,
+          "native": 114726,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 11,
+          "observer": 1,
+          "native": 93502,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 12,
+          "observer": 1,
+          "native": 114726,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 13,
+          "observer": 1,
+          "native": 84070,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 14,
+          "observer": 1,
+          "native": 114726,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 15,
+          "observer": 1,
+          "native": 73622,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 16,
+          "observer": 1,
+          "native": 114726,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 17,
+          "observer": 1,
+          "native": 59930,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 18,
+          "observer": 1,
+          "native": 114726,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 19,
+          "observer": 1,
+          "native": 60474,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 20,
+          "observer": 1,
+          "native": 114726,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 21,
+          "observer": 1,
+          "native": 86836,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 22,
+          "observer": 1,
+          "native": 114726,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 23,
+          "observer": 1,
+          "native": 58376,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 24,
+          "observer": 1,
+          "native": 114726,
+          "nativeStatus": "exact"
+        }
+      ],
+      "retainedProofBytes": 5943
+    },
+    {
+      "n": 36,
+      "trial": 0,
+      "status": "exact",
+      "count": "101",
+      "proofNodes": 373,
+      "observerNodes": 187,
+      "acquisition": {
+        "producer": 170718,
+        "nativeVerification": 148318,
+        "compile": 48913,
+        "admission": 148318,
+        "total": 516267
+      },
+      "queryCount": 24,
+      "matched": 24,
+      "baselineUnknown": 0,
+      "eventTotal": 6430,
+      "nativeTotal": 6117388,
+      "breakeven": 2,
+      "externalBatchVerification": 202609,
+      "firstEight": [
+        "56",
+        "101",
+        "95",
+        "101",
+        "24",
+        "101",
+        "56",
+        "101"
+      ],
+      "costs": [
+        {
+          "event": 1,
+          "observer": 270,
+          "native": 219088,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 2,
+          "observer": 270,
+          "native": 319036,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 3,
+          "observer": 25,
+          "native": 163914,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 4,
+          "observer": 25,
+          "native": 319036,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 5,
+          "observer": 408,
+          "native": 146698,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 6,
+          "observer": 408,
+          "native": 319036,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 7,
+          "observer": 270,
+          "native": 219088,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 8,
+          "observer": 270,
+          "native": 319036,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 9,
+          "observer": 566,
+          "native": 289752,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 10,
+          "observer": 566,
+          "native": 319036,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 11,
+          "observer": 193,
+          "native": 170256,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 12,
+          "observer": 193,
+          "native": 319036,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 13,
+          "observer": 322,
+          "native": 188367,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 14,
+          "observer": 322,
+          "native": 319036,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 15,
+          "observer": 270,
+          "native": 219088,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 16,
+          "observer": 270,
+          "native": 319036,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 17,
+          "observer": 6,
+          "native": 93124,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 18,
+          "observer": 6,
+          "native": 319036,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 19,
+          "observer": 15,
+          "native": 135702,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 20,
+          "observer": 15,
+          "native": 319036,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 21,
+          "observer": 462,
+          "native": 246864,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 22,
+          "observer": 462,
+          "native": 319036,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 23,
+          "observer": 408,
+          "native": 197015,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 24,
+          "observer": 408,
+          "native": 319036,
+          "nativeStatus": "exact"
+        }
+      ],
+      "retainedProofBytes": 17393
+    },
+    {
+      "n": 36,
+      "trial": 1,
+      "status": "exact",
+      "count": "0",
+      "proofNodes": 261,
+      "observerNodes": 1,
+      "acquisition": {
+        "producer": 145080,
+        "nativeVerification": 127964,
+        "compile": 649,
+        "admission": 127964,
+        "total": 401657
+      },
+      "queryCount": 24,
+      "matched": 24,
+      "baselineUnknown": 0,
+      "eventTotal": 24,
+      "nativeTotal": 5390324,
+      "breakeven": 2,
+      "externalBatchVerification": 128685,
+      "firstEight": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "costs": [
+        {
+          "event": 1,
+          "observer": 1,
+          "native": 151474,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 2,
+          "observer": 1,
+          "native": 273044,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 3,
+          "observer": 1,
+          "native": 168808,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 4,
+          "observer": 1,
+          "native": 273044,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 5,
+          "observer": 1,
+          "native": 179422,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 6,
+          "observer": 1,
+          "native": 273044,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 7,
+          "observer": 1,
+          "native": 154272,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 8,
+          "observer": 1,
+          "native": 273044,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 9,
+          "observer": 1,
+          "native": 175056,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 10,
+          "observer": 1,
+          "native": 273044,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 11,
+          "observer": 1,
+          "native": 111908,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 12,
+          "observer": 1,
+          "native": 273044,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 13,
+          "observer": 1,
+          "native": 180884,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 14,
+          "observer": 1,
+          "native": 273044,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 15,
+          "observer": 1,
+          "native": 204054,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 16,
+          "observer": 1,
+          "native": 273044,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 17,
+          "observer": 1,
+          "native": 204054,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 18,
+          "observer": 1,
+          "native": 273044,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 19,
+          "observer": 1,
+          "native": 143108,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 20,
+          "observer": 1,
+          "native": 273044,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 21,
+          "observer": 1,
+          "native": 259142,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 22,
+          "observer": 1,
+          "native": 273044,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 23,
+          "observer": 1,
+          "native": 181614,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 24,
+          "observer": 1,
+          "native": 273044,
+          "nativeStatus": "exact"
+        }
+      ],
+      "retainedProofBytes": 12651
+    },
+    {
+      "n": 44,
+      "trial": 0,
+      "status": "exact",
+      "count": "5",
+      "proofNodes": 399,
+      "observerNodes": 53,
+      "acquisition": {
+        "producer": 259343,
+        "nativeVerification": 228539,
+        "compile": 26307,
+        "admission": 228539,
+        "total": 742728
+      },
+      "queryCount": 24,
+      "matched": 24,
+      "baselineUnknown": 0,
+      "eventTotal": 3092,
+      "nativeTotal": 9094632,
+      "breakeven": 3,
+      "externalBatchVerification": 256372,
+      "firstEight": [
+        "5",
+        "5",
+        "0",
+        "5",
+        "4",
+        "5",
+        "5",
+        "5"
+      ],
+      "costs": [
+        {
+          "event": 1,
+          "observer": 52,
+          "native": 253684,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 2,
+          "observer": 52,
+          "native": 487882,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 3,
+          "observer": 113,
+          "native": 235112,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 4,
+          "observer": 113,
+          "native": 487882,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 5,
+          "observer": 187,
+          "native": 286372,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 6,
+          "observer": 187,
+          "native": 487882,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 7,
+          "observer": 153,
+          "native": 297130,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 8,
+          "observer": 153,
+          "native": 487882,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 9,
+          "observer": 141,
+          "native": 281122,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 10,
+          "observer": 141,
+          "native": 487882,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 11,
+          "observer": 125,
+          "native": 163722,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 12,
+          "observer": 125,
+          "native": 487882,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 13,
+          "observer": 195,
+          "native": 439824,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 14,
+          "observer": 195,
+          "native": 487882,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 15,
+          "observer": 113,
+          "native": 235112,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 16,
+          "observer": 113,
+          "native": 487882,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 17,
+          "observer": 6,
+          "native": 216704,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 18,
+          "observer": 6,
+          "native": 487882,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 19,
+          "observer": 121,
+          "native": 271690,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 20,
+          "observer": 121,
+          "native": 487882,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 21,
+          "observer": 153,
+          "native": 297130,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 22,
+          "observer": 153,
+          "native": 487882,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 23,
+          "observer": 187,
+          "native": 262446,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 24,
+          "observer": 187,
+          "native": 487882,
+          "nativeStatus": "exact"
+        }
+      ],
+      "retainedProofBytes": 18787
+    },
+    {
+      "n": 44,
+      "trial": 1,
+      "status": "exact",
+      "count": "99",
+      "proofNodes": 779,
+      "observerNodes": 233,
+      "acquisition": {
+        "producer": 457273,
+        "nativeVerification": 400447,
+        "compile": 99906,
+        "admission": 400447,
+        "total": 1358073
+      },
+      "queryCount": 24,
+      "matched": 24,
+      "baselineUnknown": 0,
+      "eventTotal": 9418,
+      "nativeTotal": 15285886,
+      "breakeven": 3,
+      "externalBatchVerification": 506990,
+      "firstEight": [
+        "95",
+        "99",
+        "70",
+        "99",
+        "64",
+        "99",
+        "0",
+        "99"
+      ],
+      "costs": [
+        {
+          "event": 1,
+          "observer": 414,
+          "native": 374970,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 2,
+          "observer": 414,
+          "native": 857720,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 3,
+          "observer": 345,
+          "native": 333576,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 4,
+          "observer": 345,
+          "native": 857720,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 5,
+          "observer": 424,
+          "native": 508683,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 6,
+          "observer": 424,
+          "native": 857720,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 7,
+          "observer": 317,
+          "native": 194426,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 8,
+          "observer": 317,
+          "native": 857720,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 9,
+          "observer": 242,
+          "native": 546732,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 10,
+          "observer": 242,
+          "native": 857720,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 11,
+          "observer": 317,
+          "native": 194426,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 12,
+          "observer": 317,
+          "native": 857720,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 13,
+          "observer": 428,
+          "native": 584724,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 14,
+          "observer": 428,
+          "native": 857720,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 15,
+          "observer": 552,
+          "native": 485128,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 16,
+          "observer": 552,
+          "native": 857720,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 17,
+          "observer": 412,
+          "native": 506125,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 18,
+          "observer": 412,
+          "native": 857720,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 19,
+          "observer": 365,
+          "native": 349630,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 20,
+          "observer": 365,
+          "native": 857720,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 21,
+          "observer": 226,
+          "native": 528752,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 22,
+          "observer": 226,
+          "native": 857720,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 23,
+          "observer": 667,
+          "native": 386074,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 24,
+          "observer": 667,
+          "native": 857720,
+          "nativeStatus": "exact"
+        }
+      ],
+      "retainedProofBytes": 34583
+    },
+    {
+      "n": 52,
+      "trial": 0,
+      "status": "UNKNOWN",
+      "reason": "work",
+      "acquisitionProducer": 599999
+    },
+    {
+      "n": 52,
+      "trial": 1,
+      "status": "exact",
+      "count": "0",
+      "proofNodes": 491,
+      "observerNodes": 1,
+      "acquisition": {
+        "producer": 431633,
+        "nativeVerification": 385585,
+        "compile": 937,
+        "admission": 385585,
+        "total": 1203740
+      },
+      "queryCount": 24,
+      "matched": 24,
+      "baselineUnknown": 0,
+      "eventTotal": 24,
+      "nativeTotal": 16170916,
+      "breakeven": 2,
+      "externalBatchVerification": 386594,
+      "firstEight": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "costs": [
+        {
+          "event": 1,
+          "observer": 1,
+          "native": 649346,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 2,
+          "observer": 1,
+          "native": 817218,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 3,
+          "observer": 1,
+          "native": 583358,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 4,
+          "observer": 1,
+          "native": 817218,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 5,
+          "observer": 1,
+          "native": 855822,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 6,
+          "observer": 1,
+          "native": 817218,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 7,
+          "observer": 1,
+          "native": 427050,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 8,
+          "observer": 1,
+          "native": 817218,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 9,
+          "observer": 1,
+          "native": 493186,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 10,
+          "observer": 1,
+          "native": 817218,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 11,
+          "observer": 1,
+          "native": 535014,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 12,
+          "observer": 1,
+          "native": 817218,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 13,
+          "observer": 1,
+          "native": 432234,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 14,
+          "observer": 1,
+          "native": 817218,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 15,
+          "observer": 1,
+          "native": 427050,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 16,
+          "observer": 1,
+          "native": 817218,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 17,
+          "observer": 1,
+          "native": 313930,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 18,
+          "observer": 1,
+          "native": 817218,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 19,
+          "observer": 1,
+          "native": 403094,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 20,
+          "observer": 1,
+          "native": 817218,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 21,
+          "observer": 1,
+          "native": 705398,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 22,
+          "observer": 1,
+          "native": 817218,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 23,
+          "observer": 1,
+          "native": 538818,
+          "nativeStatus": "exact"
+        },
+        {
+          "event": 24,
+          "observer": 1,
+          "native": 817218,
+          "nativeStatus": "exact"
+        }
+      ],
+      "retainedProofBytes": 22995
+    }
+  ]
+}
