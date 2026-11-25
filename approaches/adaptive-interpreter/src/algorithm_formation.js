@@ -1,5 +1,5 @@
 // SG-036: obstruction-selected exact consensus contraction and alternative algorithm compilation.
-function makeFormation(P,H,A,G,S,T){
+function makeFormation(P,H,A,G,S,T,D){
 "use strict";
 const valid=s=>s?.kind==="cnf"&&Number.isInteger(s.n)&&s.n>=1&&s.n<=4096&&Array.isArray(s.clauses)&&s.clauses.length<=50000&&s.clauses.every(c=>Array.isArray(c)&&c.length<=3&&c.every(l=>Number.isInteger(l)&&l&&Math.abs(l)<=s.n));
 const bind=s=>JSON.stringify({kind:s.kind,n:s.n,clauses:s.clauses}),canon=c=>[...new Set(c)].sort((a,b)=>a-b),taut=c=>c.some(l=>c.includes(-l)),key=c=>c.join(","),same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
@@ -26,6 +26,10 @@ function contract(s,{work=P.cap(s),focus=[]}={}){
 function verify(s,r,work=P.cap(s),audit={}){
  audit.work=0;try{
  if(!valid(s)||!Number.isSafeInteger(work)||work<0||work>P.cap(s)||r?.source!==bind(s))return false;
+ if(r.method==="affine-hot-start"){
+  if(!["SAT","UNSAT"].includes(r.status)||r.direct?.status!==r.status)return false;
+  const a={};const ok=D.verify(s,r.direct,work,a);audit.work=a.work??0;return ok;
+ }
  if(r.method==="obstruction-higher-affine"){
   if(!["SAT","UNSAT"].includes(r.status)||r.higher?.status!==r.status)return false;
   const a={};
@@ -69,11 +73,22 @@ function verify(s,r,work=P.cap(s),audit={}){
  }catch{return false;}
 }
 function run(s,{work=P.cap(s),pilot=true,seed=33033,routeExcluded=true,routePolicy="composed"}={}){
- if(!valid(s)||!Number.isSafeInteger(work)||work<0||work>P.cap(s)||(typeof pilot!=="boolean"||typeof routeExcluded!=="boolean"||!["composed","conditional-product","symbolic-quotient","higher-affine"].includes(routePolicy)))throw Error("options");
+ if(!valid(s)||!Number.isSafeInteger(work)||work<0||work>P.cap(s)||(typeof pilot!=="boolean"||typeof routeExcluded!=="boolean"||!["composed","conditional-product","symbolic-quotient","higher-affine","affine-hot-start"].includes(routePolicy)))throw Error("options");
  let used=0,attempts=[];const source=bind(s),reserve=Math.min(work,P.length(s)-1);
  const remaining=()=>Math.max(0,work-used);
  const unknown=(reason,extra={})=>({source,status:"UNKNOWN",reason,...extra,metrics:{work:used,cap:work,attempts}});
  function sat(witness,method,extra={}){const r={source,status:"SAT",method,witness,...extra},a={};let ok=verify(s,r,remaining(),a);used+=a.work??0;return ok?{...r,metrics:{work:used,cap:work,attempts,verification:a.work}}:unknown("verification-cap");}
+ // Source-certified affine observations admit themselves. Requiring an unrelated
+ // Horn-language failure first would make a valid Ground pay for an unnecessary
+ // language exclusion. Opt-in hot start bypasses that gate entirely.
+ if(routePolicy==="affine-hot-start"){
+  const q=D.run(s,{work:Math.max(0,remaining()-reserve),seed,maxCandidates:Math.min(24,s.n)});
+  used+=q.metrics.work;
+  attempts.push({method:"source-qualified-affine",status:q.status,reason:q.reason??null,work:q.metrics.work});
+  if(q.status==="SAT"||q.status==="UNSAT")
+   return {source,status:q.status,method:"affine-hot-start",direct:q,metrics:{work:used,cap:work,attempts}};
+  return unknown(q.reason??"no-admitted-affine-ground",{direct:q});
+ }
  if(pilot){
  const q=H.repair(s,Math.min(Math.floor(work/16),Math.max(0,remaining()-reserve)),seed);used+=q.metrics.work;attempts.push({method:"weighted-potential",status:q.status,...q.metrics});
  if(q.status==="SAT")return sat(q.witness,"weighted-potential");
@@ -139,4 +154,4 @@ function verifyFailure(s,r,work=P.cap(s),audit={}){
 }
 return {contract,verifyTranslation,run,verify,verifyFailure};
 }
-module.exports=makeFormation(require('./intention_portfolio.js'),require('./residual_potential.js'),require('./language_obstruction.js'),require('./conditional_product_ground.js'),require('./symbolic_separator_ground.js'),require('./higher_affine_ground.js'));
+module.exports=makeFormation(require('./intention_portfolio.js'),require('./residual_potential.js'),require('./language_obstruction.js'),require('./conditional_product_ground.js'),require('./symbolic_separator_ground.js'),require('./higher_affine_ground.js'),require('./affine_hot_start.js'));
