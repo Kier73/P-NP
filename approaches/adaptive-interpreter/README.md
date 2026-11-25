@@ -225,6 +225,27 @@ console.log(d.decision, I.conflictGround.verify(s,d));
 
 Hierarchical elimination preserves exact multiplicity and supports localized cached updates, rank/unrank and independent replay. The ordering is plan-specific. The conflict-directed observer returns original witnesses or RUP-checkable contradiction proofs for dense SAT. Both are separate opt-in interfaces; earlier strategy semantics are unchanged.
 
+## Persistent navigable mathematical memory (SG-024)
+
+[Paper](papers/SG-024.md) · [Evidence](evidence/SG-024.json).
+
+```js
+const I = require("./approaches/adaptive-interpreter/src");
+const s = {kind:"cnf",n:3,clauses:[[1,2],[2,3]]};
+const p = I.hierarchicalCount.plan(s);
+const h = I.hierarchicalCount.admit(s,p);
+h.query([]);
+const q = h.change([{v:1,mask:1}],{expectedRevision:1});
+const state = h.checkpoint();
+const bank = I.groundMemory.openBank(s);
+bank.put("count",p,state);
+const lanes = I.groundMemory.partition(s,p,state,2);
+const w = h.unrank(lanes.intervals[0].start);
+console.log(q.count, I.groundMemory.verifyLane(s,p,state,lanes,0,w));
+```
+
+Masks 0/1/2/3 admit neither/zero/one/both bits. Snapshots require independent full-cell replay. The bank compares alternative plans only at identical base assumptions and charges selection work. Lifted conflict consequences are independently admitted before reuse under other intentions. Rank manifests are plan-specific; local revision checks are not authenticated distributed storage.
+
 ## Reproduce
 
 ```sh
@@ -249,6 +270,7 @@ node approaches/adaptive-interpreter/experiments/projection_residual_campaign.js
 node approaches/adaptive-interpreter/experiments/cost_fabric_campaign.js
 node approaches/adaptive-interpreter/experiments/separator_campaign.js
 node approaches/adaptive-interpreter/experiments/hierarchy_campaign.js
+node approaches/adaptive-interpreter/experiments/memory_campaign.js
 ```
 
 The CI workflow compares the exact JSON to the committed evidence. See the [CP-001 checkpoint](../../checkpoints/CP-001.md) for original refusal cases and scope of the conjectures. See [research obligations](../../docs/RESEARCH_OBLIGATIONS.md) for acceptance criteria and concrete realization targets.
