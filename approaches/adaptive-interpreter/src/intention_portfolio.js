@@ -30,11 +30,22 @@ function repair(s,work,seed=33033){
   return {status:"SAT",witness:w.slice(),phase:w.slice(),metrics:stats()};
  }catch(e){if(e.message==="work")return {status:"UNKNOWN",reason:"repair-cap",phase:best,metrics:stats()};throw e;}
 }
+function orient(s){
+ const count=Array(s.n).fill(0);
+ for(const c of s.clauses)for(const l of c)count[Math.abs(l)-1]+=Math.sign(l);
+ return count.map(x=>x>0?-1:1);
+}
+function transport(s,signs){return {kind:"cnf",n:s.n,clauses:s.clauses.map(c=>c.map(l=>l*signs[Math.abs(l)-1]))};}
 function verify(s,r,work=cap(s),audit={}){
  audit.work=0;try{
   if(!valid(s)||!Number.isSafeInteger(work)||work<0||work>cap(s)||r?.source!==bind(s))return false;
   if(r.status==="SAT"){const cost=length(s)-1;if(cost>work)return false;audit.work=cost;return holds(s,r.witness);}
-  if(r.status==="UNSAT"&&r.method==="hall"){const q=r.hall;if(q?.method!=="hall-resolution"||q.decision!=="UNSAT"||q.status!=="proposal")return false;return P.verify(s,"decision",{...q,status:"exact"},work,audit);}
+  if(r.status==="UNSAT"&&r.method==="hall"){
+   const q=r.hall;if(q?.method!=="hall-resolution"||q.decision!=="UNSAT"||q.status!=="proposal")return false;
+   if(r.signs===undefined)return P.verify(s,"decision",{...q,status:"exact"},work,audit);
+   if(!Array.isArray(r.signs)||r.signs.length!==s.n||!r.signs.every(b=>b===1||b===-1)||length(s)-1>work)return false;
+   const t=transport(s,r.signs),a={work:0},ok=P.verify(t,"decision",{...q,status:"exact"},work-(length(s)-1),a);audit.work=length(s)-1+a.work;return ok;
+  }
   if(r.status!=="UNSAT"||!Array.isArray(r.learned)||!r.learned.length||r.learned.at(-1).length!==0)return false;
   return r.proofPolicy==="demand"?D.check(s,r.learned,work,audit):M.verifyLedger(s,{source:bind(s),revision:0,clauses:r.learned},work,audit);
  }catch{return false;}
@@ -48,11 +59,14 @@ function run(s,{work=cap(s),policy="composed",seed=33033,proofPolicy="indexed"}=
  }
  let phase=null;
  if(policy==="hall"||policy==="composed"){
-  const r=P.proposeHall(s,{work:policy==="hall"?Math.max(0,work-reserve):Math.floor(work/32)});used+=r.work;
-  attempts.push({method:"hall",status:r.status,decision:r.decision??null,work:r.work});
+  const allowance=Math.min(Math.max(0,work-reserve),policy==="hall"?work:Math.max(Math.floor(work/32),32*length(s)));
+  const translation=policy==="composed"?2*(length(s)-1):0;
+  let signs=null,t=s,r={status:"UNKNOWN",reason:"translation-cap",work:0};
+  if(allowance>=translation){if(policy==="composed"){signs=orient(s);t=transport(s,signs);used+=translation;}r=P.proposeHall(t,{work:allowance-translation});used+=r.work;}
+  attempts.push({method:"hall",status:r.status,decision:r.decision??null,work:r.work,translation:signs?translation:0});
   if(r.status==="proposal"){
-   if(r.decision==="SAT"){const w=BigInt(r.proof.witness);return finish("SAT",{witness:Array.from({length:s.n},(_,i)=>Number((w>>BigInt(i))&1n))},"hall");}
-   return finish("UNSAT",{hall:r},"hall");
+   if(r.decision==="SAT"){const w=BigInt(r.proof.witness);return finish("SAT",{witness:Array.from({length:s.n},(_,i)=>Number((w>>BigInt(i))&1n)^Number(signs?.[i]===-1))},"hall");}
+   return finish("UNSAT",{hall:r,...(signs?{signs}:{})},"hall");
   }
   if(policy==="hall")return {status:"UNKNOWN",reason:r.reason,metrics:{work:used,cap:work,attempts}};
  }
