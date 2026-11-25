@@ -1,0 +1,1073 @@
+{
+  "diff": {
+    "sources": 100,
+    "tests": 100,
+    "discovery": 100,
+    "determined": 56,
+    "notDetermined": 44,
+    "unknown": 0,
+    "charts": 56,
+    "roundTrips": 179,
+    "tamper": 158
+  },
+  "tests": [
+    {
+      "name": "guarded-hidden-equality",
+      "n": 8,
+      "clauses": 128,
+      "dependency": {
+        "status": "determined",
+        "reason": null,
+        "inputs": [
+          1
+        ],
+        "queries": 2,
+        "work": 232712,
+        "decisionVerification": 369937,
+        "admission": 0,
+        "replay": 369937,
+        "disagreements": [
+          [
+            1,
+            2,
+            3
+          ]
+        ]
+      },
+      "key": {
+        "status": "determined",
+        "reason": null,
+        "inputs": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "queries": null,
+        "work": 418934,
+        "decisionVerification": 472256,
+        "admission": 0,
+        "replay": 472256,
+        "disagreements": null
+      },
+      "chart": {
+        "status": "exact",
+        "reason": null,
+        "count": "128",
+        "lower": "128",
+        "upper": "128",
+        "dimension": 7,
+        "projectionClauses": 0,
+        "projectionWork": 75704,
+        "coverWork": 1,
+        "replay": 545089
+      },
+      "local": {
+        "status": "exact",
+        "definitions": 0,
+        "free": 8,
+        "count": "128"
+      },
+      "ranks": [
+        "0",
+        "64",
+        "127"
+      ]
+    },
+    {
+      "name": "nonlocal-mixed-chain",
+      "n": 6,
+      "clauses": 11,
+      "dependency": {
+        "status": "determined",
+        "reason": null,
+        "inputs": [
+          1,
+          2
+        ],
+        "queries": 3,
+        "work": 1325,
+        "decisionVerification": 578,
+        "admission": 0,
+        "replay": 578,
+        "disagreements": [
+          [
+            2,
+            4,
+            5,
+            6
+          ],
+          [
+            1,
+            3,
+            4,
+            5,
+            6
+          ]
+        ]
+      },
+      "key": {
+        "status": "determined",
+        "reason": null,
+        "inputs": [
+          1,
+          2
+        ],
+        "queries": null,
+        "work": 883,
+        "decisionVerification": 774,
+        "admission": 0,
+        "replay": 774,
+        "disagreements": null
+      },
+      "chart": {
+        "status": "exact",
+        "reason": null,
+        "count": "4",
+        "lower": "4",
+        "upper": "4",
+        "dimension": 2,
+        "projectionClauses": 0,
+        "projectionWork": 752,
+        "coverWork": 1,
+        "replay": 917
+      },
+      "local": {
+        "status": "exact",
+        "definitions": 3,
+        "free": 3,
+        "count": "4"
+      },
+      "ranks": [
+        "0",
+        "2",
+        "3"
+      ]
+    },
+    {
+      "name": "partial-domain",
+      "n": 4,
+      "clauses": 6,
+      "dependency": {
+        "status": "determined",
+        "reason": null,
+        "inputs": [
+          1,
+          2
+        ],
+        "queries": 3,
+        "work": 573,
+        "decisionVerification": 312,
+        "admission": 0,
+        "replay": 312,
+        "disagreements": [
+          [
+            2,
+            3,
+            4
+          ],
+          [
+            1,
+            3,
+            4
+          ]
+        ]
+      },
+      "key": {
+        "status": "determined",
+        "reason": null,
+        "inputs": [
+          1,
+          2
+        ],
+        "queries": null,
+        "work": 316,
+        "decisionVerification": 239,
+        "admission": 0,
+        "replay": 239,
+        "disagreements": null
+      },
+      "chart": {
+        "status": "exact",
+        "reason": null,
+        "count": "3",
+        "lower": "3",
+        "upper": "3",
+        "dimension": 2,
+        "projectionClauses": 1,
+        "projectionWork": 164,
+        "coverWork": 23,
+        "replay": 316
+      },
+      "local": {
+        "status": "exact",
+        "definitions": 2,
+        "free": 2,
+        "count": "3"
+      },
+      "ranks": [
+        "0",
+        "1",
+        "2"
+      ]
+    },
+    {
+      "name": "128-dimensional-key",
+      "n": 130,
+      "clauses": 4,
+      "dependency": {
+        "status": "determined",
+        "reason": null,
+        "inputs": [
+          1
+        ],
+        "queries": 2,
+        "work": 67291,
+        "decisionVerification": 119,
+        "admission": 0,
+        "replay": 119,
+        "disagreements": [
+          [
+            1,
+            129,
+            130
+          ]
+        ]
+      },
+      "key": {
+        "status": "determined",
+        "reason": null,
+        "inputs": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128
+        ],
+        "queries": null,
+        "work": 348,
+        "decisionVerification": 131,
+        "admission": 0,
+        "replay": 131,
+        "disagreements": null
+      },
+      "chart": {
+        "status": "exact",
+        "reason": null,
+        "count": "340282366920938463463374607431768211456",
+        "lower": "340282366920938463463374607431768211456",
+        "upper": "340282366920938463463374607431768211456",
+        "dimension": 128,
+        "projectionClauses": 0,
+        "projectionWork": 102,
+        "coverWork": 1,
+        "replay": 170
+      },
+      "local": {
+        "status": "exact",
+        "definitions": 2,
+        "free": 128,
+        "count": "340282366920938463463374607431768211456"
+      },
+      "ranks": [
+        "0",
+        "170141183460469231731687303715884105728",
+        "340282366920938463463374607431768211455"
+      ]
+    },
+    {
+      "name": "multi-output-key",
+      "n": 33,
+      "clauses": 64,
+      "dependency": {
+        "status": "determined",
+        "reason": null,
+        "inputs": [
+          1
+        ],
+        "queries": 2,
+        "work": 2772,
+        "decisionVerification": 1559,
+        "admission": 0,
+        "replay": 1559,
+        "disagreements": [
+          [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33
+          ]
+        ]
+      },
+      "key": {
+        "status": "determined",
+        "reason": null,
+        "inputs": [
+          1
+        ],
+        "queries": null,
+        "work": 7727,
+        "decisionVerification": 2201,
+        "admission": 0,
+        "replay": 2201,
+        "disagreements": null
+      },
+      "chart": {
+        "status": "exact",
+        "reason": null,
+        "count": "2",
+        "lower": "2",
+        "upper": "2",
+        "dimension": 1,
+        "projectionClauses": 0,
+        "projectionWork": 1825,
+        "coverWork": 1,
+        "replay": 2810
+      },
+      "local": {
+        "status": "exact",
+        "definitions": 32,
+        "free": 1,
+        "count": "2"
+      },
+      "ranks": [
+        "0",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "name": "empty-key",
+      "n": 2,
+      "clauses": 2,
+      "dependency": {
+        "status": "determined",
+        "reason": null,
+        "inputs": [],
+        "queries": 1,
+        "work": 70,
+        "decisionVerification": 27,
+        "admission": 0,
+        "replay": 27,
+        "disagreements": []
+      },
+      "key": {
+        "status": "determined",
+        "reason": null,
+        "inputs": [],
+        "queries": null,
+        "work": 70,
+        "decisionVerification": 27,
+        "admission": 0,
+        "replay": 27,
+        "disagreements": null
+      },
+      "chart": {
+        "status": "exact",
+        "reason": null,
+        "count": "1",
+        "lower": "1",
+        "upper": "1",
+        "dimension": 0,
+        "projectionClauses": 0,
+        "projectionWork": 17,
+        "coverWork": 8,
+        "replay": 42
+      },
+      "local": {
+        "status": "exact",
+        "definitions": 2,
+        "free": 0,
+        "count": "1"
+      },
+      "ranks": [
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "name": "empty-source-solution-space",
+      "n": 2,
+      "clauses": 1,
+      "dependency": {
+        "status": "determined",
+        "reason": null,
+        "inputs": [],
+        "queries": 1,
+        "work": 1,
+        "decisionVerification": 1,
+        "admission": 0,
+        "replay": 1,
+        "disagreements": []
+      },
+      "key": {
+        "status": "determined",
+        "reason": null,
+        "inputs": [],
+        "queries": null,
+        "work": 1,
+        "decisionVerification": 1,
+        "admission": 0,
+        "replay": 1,
+        "disagreements": null
+      },
+      "chart": {
+        "status": "exact",
+        "reason": null,
+        "count": "0",
+        "lower": "0",
+        "upper": "0",
+        "dimension": 0,
+        "projectionClauses": 1,
+        "projectionWork": 4,
+        "coverWork": 2,
+        "replay": 4
+      },
+      "local": {
+        "status": "exact",
+        "definitions": 0,
+        "free": 2,
+        "count": "0"
+      },
+      "ranks": []
+    }
+  ],
+  "negative": {
+    "status": "not-determined",
+    "reason": "pool-counterexample",
+    "inputs": [],
+    "queries": 1,
+    "work": 58,
+    "decisionVerification": 6,
+    "admission": 0,
+    "replay": 6,
+    "disagreements": [
+      [
+        3
+      ]
+    ]
+  },
+  "refused": {
+    "status": "UNKNOWN",
+    "reason": "work",
+    "inputs": [],
+    "queries": 1,
+    "work": 0,
+    "decisionVerification": 0,
+    "admission": 0,
+    "replay": 0,
+    "disagreements": []
+  },
+  "dense": [
+    {
+      "index": 0,
+      "n": 24,
+      "planted": false,
+      "pool": [
+        4,
+        9,
+        10,
+        14,
+        21,
+        2,
+        5,
+        11,
+        15,
+        16,
+        23,
+        3
+      ],
+      "status": "determined",
+      "reason": null,
+      "inputs": [],
+      "queries": 1,
+      "work": 11071,
+      "decisionVerification": 51021,
+      "admission": 0,
+      "replay": 51021,
+      "disagreements": [],
+      "distinctWitnesses": 0
+    },
+    {
+      "index": 1,
+      "n": 24,
+      "planted": false,
+      "pool": [
+        15,
+        3,
+        7,
+        8,
+        10,
+        12,
+        14,
+        16,
+        17,
+        21,
+        22,
+        5
+      ],
+      "status": "determined",
+      "reason": null,
+      "inputs": [],
+      "queries": 1,
+      "work": 7756,
+      "decisionVerification": 33579,
+      "admission": 0,
+      "replay": 33579,
+      "disagreements": [],
+      "distinctWitnesses": 0
+    },
+    {
+      "index": 2,
+      "n": 24,
+      "planted": true,
+      "pool": [
+        16,
+        11,
+        15,
+        17,
+        24,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "status": "not-determined",
+      "reason": "pool-counterexample",
+      "inputs": [
+        24
+      ],
+      "queries": 2,
+      "work": 12461,
+      "decisionVerification": 1644,
+      "admission": 0,
+      "replay": 1644,
+      "disagreements": [
+        [
+          1,
+          5,
+          7,
+          9,
+          10,
+          12,
+          14,
+          18,
+          19,
+          20,
+          21,
+          24
+        ],
+        [
+          1
+        ]
+      ],
+      "distinctWitnesses": 3
+    },
+    {
+      "index": 3,
+      "n": 24,
+      "planted": true,
+      "pool": [
+        3,
+        15,
+        2,
+        18,
+        20,
+        22,
+        4,
+        5,
+        8,
+        9,
+        10,
+        11
+      ],
+      "status": "determined",
+      "reason": null,
+      "inputs": [
+        15
+      ],
+      "queries": 3,
+      "work": 21816,
+      "decisionVerification": 39592,
+      "admission": 0,
+      "replay": 39592,
+      "disagreements": [
+        [
+          1,
+          3,
+          7,
+          8,
+          15
+        ],
+        [
+          1,
+          5,
+          8,
+          10,
+          11,
+          15,
+          16,
+          17,
+          18,
+          19,
+          22,
+          24
+        ]
+      ],
+      "distinctWitnesses": 3
+    },
+    {
+      "index": 4,
+      "n": 48,
+      "planted": false,
+      "pool": [
+        6,
+        13,
+        40,
+        44,
+        2,
+        3,
+        9,
+        20,
+        27,
+        29,
+        32,
+        34
+      ],
+      "status": "determined",
+      "reason": null,
+      "inputs": [],
+      "queries": 1,
+      "work": 89844,
+      "decisionVerification": 497505,
+      "admission": 0,
+      "replay": 497505,
+      "disagreements": [],
+      "distinctWitnesses": 0
+    },
+    {
+      "index": 5,
+      "n": 48,
+      "planted": false,
+      "pool": [
+        15,
+        17,
+        21,
+        26,
+        3,
+        7,
+        9,
+        23,
+        28,
+        5,
+        12,
+        13
+      ],
+      "status": "determined",
+      "reason": null,
+      "inputs": [],
+      "queries": 1,
+      "work": 50080,
+      "decisionVerification": 323694,
+      "admission": 0,
+      "replay": 323694,
+      "disagreements": [],
+      "distinctWitnesses": 0
+    },
+    {
+      "index": 6,
+      "n": 48,
+      "planted": true,
+      "pool": [
+        38,
+        19,
+        34,
+        8,
+        25,
+        4,
+        9,
+        11,
+        13,
+        15,
+        17,
+        21
+      ],
+      "status": "not-determined",
+      "reason": "pool-counterexample",
+      "inputs": [],
+      "queries": 1,
+      "work": 8012,
+      "decisionVerification": 1638,
+      "admission": 0,
+      "replay": 1638,
+      "disagreements": [
+        [
+          1,
+          40
+        ]
+      ],
+      "distinctWitnesses": 2
+    },
+    {
+      "index": 7,
+      "n": 48,
+      "planted": true,
+      "pool": [
+        40,
+        3,
+        25,
+        29,
+        42,
+        6,
+        7,
+        10,
+        11,
+        12,
+        13,
+        17
+      ],
+      "status": "not-determined",
+      "reason": "pool-counterexample",
+      "inputs": [],
+      "queries": 1,
+      "work": 34907,
+      "decisionVerification": 1638,
+      "admission": 0,
+      "replay": 1638,
+      "disagreements": [
+        [
+          1
+        ]
+      ],
+      "distinctWitnesses": 2
+    },
+    {
+      "index": 8,
+      "n": 96,
+      "planted": false,
+      "pool": [
+        36,
+        70,
+        93,
+        2,
+        5,
+        6,
+        9,
+        10,
+        13,
+        15,
+        17,
+        18
+      ],
+      "status": "UNKNOWN",
+      "reason": "work",
+      "inputs": [],
+      "queries": 1,
+      "work": 999999,
+      "decisionVerification": 0,
+      "admission": 0,
+      "replay": 0,
+      "disagreements": [],
+      "distinctWitnesses": 0
+    },
+    {
+      "index": 9,
+      "n": 96,
+      "planted": false,
+      "pool": [
+        8,
+        13,
+        17,
+        24,
+        25,
+        35,
+        40,
+        41,
+        42,
+        46,
+        48,
+        51
+      ],
+      "status": "UNKNOWN",
+      "reason": "work",
+      "inputs": [],
+      "queries": 1,
+      "work": 999995,
+      "decisionVerification": 0,
+      "admission": 0,
+      "replay": 0,
+      "disagreements": [],
+      "distinctWitnesses": 0
+    },
+    {
+      "index": 10,
+      "n": 96,
+      "planted": true,
+      "pool": [
+        25,
+        96,
+        40,
+        2,
+        6,
+        8,
+        10,
+        16,
+        22,
+        27,
+        33,
+        34
+      ],
+      "status": "UNKNOWN",
+      "reason": "work",
+      "inputs": [],
+      "queries": 1,
+      "work": 999999,
+      "decisionVerification": 0,
+      "admission": 0,
+      "replay": 0,
+      "disagreements": [],
+      "distinctWitnesses": 0
+    },
+    {
+      "index": 11,
+      "n": 96,
+      "planted": true,
+      "pool": [
+        2,
+        6,
+        7,
+        11,
+        16,
+        20,
+        25,
+        35,
+        44,
+        49,
+        58,
+        64
+      ],
+      "status": "not-determined",
+      "reason": "pool-counterexample",
+      "inputs": [
+        35
+      ],
+      "queries": 2,
+      "work": 970702,
+      "decisionVerification": 6540,
+      "admission": 0,
+      "replay": 6540,
+      "disagreements": [
+        [
+          1,
+          35,
+          40,
+          49,
+          53,
+          78,
+          81,
+          85,
+          90,
+          95
+        ],
+        [
+          1,
+          5,
+          33,
+          53,
+          61,
+          78,
+          94
+        ]
+      ],
+      "distinctWitnesses": 4
+    }
+  ],
+  "learned": {
+    "key": {
+      "status": "determined",
+      "reason": null,
+      "inputs": [
+        50,
+        82,
+        83
+      ],
+      "queries": null,
+      "work": 245801,
+      "decisionVerification": 829629,
+      "admission": 7684173,
+      "replay": 8513802,
+      "disagreements": null
+    },
+    "chart": {
+      "status": "UNKNOWN",
+      "reason": "projection-frontier",
+      "count": null,
+      "lower": null,
+      "upper": null,
+      "dimension": null,
+      "projectionClauses": null,
+      "projectionWork": 294319,
+      "coverWork": null,
+      "replay": null
+    }
+  }
+}
