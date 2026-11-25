@@ -5,7 +5,7 @@ const valid=s=>s?.kind==="cnf"&&Number.isInteger(s.n)&&s.n>=1&&s.n<=4096&&Array.
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b),bind=s=>JSON.stringify(s);
 const holds=(s,w)=>Array.isArray(w)&&w.length===s.n&&w.every(b=>b===0||b===1)&&s.clauses.every(c=>c.some(l=>w[Math.abs(l)-1]===Number(l>0)));
 const bit=v=>1n<<BigInt(v-1),vars=s=>[...new Set(s.clauses.flat().map(Math.abs))].sort((a,b)=>a-b);
-const length=s=>1+vars(s).length+s.clauses.reduce((a,c)=>a+c.length+1,0);
+const length=s=>1+s.n+s.clauses.reduce((a,c)=>a+c.length+1,0);
 const contract=s=>Math.min(20000000,16*length(s)**2);
 function meter(cap){return {work:0,tick(n=1){if(this.work+n>cap)throw Error("work");this.work+=n;}}}
 function fold(A,op,identity){if(!A.length)return identity;while(A.length>1){let B=[];for(let i=0;i<A.length;i+=2)B.push(i+1===A.length?A[i]:op(A[i],A[i+1]));A=B;}return A[0];}
@@ -33,7 +33,7 @@ function run(s,{policy="occurrence",work=contract(s)}={}){
   for(const v of order){if(root<2)break;const before=root;root=eliminate(root,v,new Map(),new Map(),new Map());stages.push({v,before,after:root});}
   if(root>1)throw Error("incomplete");
   let witness=null,status=root===0?"UNSAT":"SAT";
-  if(status==="SAT"){witness=Array(s.n).fill(0);for(let j=stages.length-1;j>=0;j--){let {v,before}=stages[j];if(!evaluate(before,witness,new Map()))witness[v-1]=1;}if(!holds(s,witness))throw Error("witness");}
+  if(status==="SAT"){witness=Array(s.n).fill(0);for(let j=stages.length-1;j>=0;j--){let {v,before}=stages[j];if(!evaluate(before,witness,new Map()))witness[v-1]=1;}for(const c of s.clauses)M.tick(c.length+1);if(!holds(s,witness))throw Error("witness");}
   const r={source:bind(s),status,policy,nodes:N,initial,stages,root,witness,metrics:{work:M.work,nodes:N.length,stages:stages.length,cofactors,distributed,contract:contract(s)}},a={};
   if(!verify(s,r,work-M.work,a))return {status:"UNKNOWN",reason:"verification-cap",metrics:{...r.metrics,verificationWork:a.work}};
   return {...r,metrics:{...r.metrics,verificationWork:a.work,total:M.work+a.work}};
@@ -41,7 +41,7 @@ function run(s,{policy="occurrence",work=contract(s)}={}){
 }
 function verify(s,r,work=contract(s),audit={}){
  let M=meter(work);try{
-  if(!valid(s)||r?.source!==bind(s)||!["SAT","UNSAT"].includes(r.status)||!Array.isArray(r.nodes)||r.nodes.length<2||r.nodes.length>contract(s)+2||!Array.isArray(r.stages)||r.stages.length>s.n)return false;
+  if(!valid(s)||!Number.isSafeInteger(work)||work<0||work>contract(s)||r?.source!==bind(s)||!["SAT","UNSAT"].includes(r.status)||!Array.isArray(r.nodes)||r.nodes.length<2||r.nodes.length>contract(s)+2||!Array.isArray(r.stages)||r.stages.length>s.n)return false;
   const N=r.nodes,S=[0n,0n],K=new Map();if(!same(N.slice(0,2),[{op:"false"},{op:"true"}]))return false;
   for(let i=2;i<N.length;i++){M.tick();const q=N[i];let k;if(q.op==="lit"){if(!Number.isInteger(q.l)||q.l===0||Math.abs(q.l)>s.n)return false;k="l:"+q.l;S.push(bit(Math.abs(q.l)));}
    else{if(!["and","or"].includes(q.op)||!Number.isInteger(q.a)||!Number.isInteger(q.b)||q.a<0||q.a>=q.b||q.b>=i||q.a<2||N[q.a].op==="lit"&&N[q.b].op==="lit"&&N[q.a].l===-N[q.b].l)return false;k=q.op+":"+q.a+":"+q.b;S.push(S[q.a]|S[q.b]);}
