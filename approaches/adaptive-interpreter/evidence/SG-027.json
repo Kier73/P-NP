@@ -1,0 +1,742 @@
+{
+  "diff": {
+    "sources": 120,
+    "witnesses": 853,
+    "definitions": 271,
+    "tamper": 219
+  },
+  "tests": [
+    {
+      "name": "equality-8",
+      "n": 16,
+      "clauses": 16,
+      "chart": {
+        "status": "exact",
+        "reason": null,
+        "count": "256",
+        "lower": "256",
+        "upper": "256",
+        "free": 8,
+        "definitions": 8,
+        "residual": 0,
+        "cubes": 1,
+        "work": 680,
+        "coverWork": 1,
+        "verification": 161
+      },
+      "coordinate": {
+        "status": "exact",
+        "count": "256",
+        "lower": "256",
+        "cubes": 256,
+        "work": 68357,
+        "verification": 28673
+      },
+      "navigation": [
+        "0",
+        "128",
+        "255"
+      ]
+    },
+    {
+      "name": "equality-16",
+      "n": 32,
+      "clauses": 32,
+      "chart": {
+        "status": "exact",
+        "reason": null,
+        "count": "65536",
+        "lower": "65536",
+        "upper": "65536",
+        "free": 16,
+        "definitions": 16,
+        "residual": 0,
+        "cubes": 1,
+        "work": 1744,
+        "coverWork": 1,
+        "verification": 321
+      },
+      "coordinate": {
+        "status": "partial",
+        "count": null,
+        "lower": "1904",
+        "cubes": 1904,
+        "work": 1000000,
+        "verification": 426851
+      },
+      "navigation": [
+        "0",
+        "32768",
+        "65535"
+      ]
+    },
+    {
+      "name": "equality-64",
+      "n": 128,
+      "clauses": 128,
+      "chart": {
+        "status": "exact",
+        "reason": null,
+        "count": "18446744073709551616",
+        "lower": "18446744073709551616",
+        "upper": "18446744073709551616",
+        "free": 64,
+        "definitions": 64,
+        "residual": 0,
+        "cubes": 1,
+        "work": 16192,
+        "coverWork": 1,
+        "verification": 1281
+      },
+      "coordinate": {
+        "status": "partial",
+        "count": null,
+        "lower": "452",
+        "cubes": 452,
+        "work": 1000000,
+        "verification": 415959
+      },
+      "navigation": [
+        "0",
+        "9223372036854775808",
+        "18446744073709551615"
+      ]
+    },
+    {
+      "name": "equality-128",
+      "n": 256,
+      "clauses": 256,
+      "chart": {
+        "status": "exact",
+        "reason": null,
+        "count": "340282366920938463463374607431768211456",
+        "lower": "340282366920938463463374607431768211456",
+        "upper": "340282366920938463463374607431768211456",
+        "free": 128,
+        "definitions": 128,
+        "residual": 0,
+        "cubes": 1,
+        "work": 56960,
+        "coverWork": 1,
+        "verification": 2561
+      },
+      "coordinate": {
+        "status": "partial",
+        "count": null,
+        "lower": "174",
+        "cubes": 174,
+        "work": 999999,
+        "verification": 358145
+      },
+      "navigation": [
+        "0",
+        "170141183460469231731687303715884105728",
+        "340282366920938463463374607431768211455"
+      ]
+    },
+    {
+      "name": "and-product-8",
+      "n": 24,
+      "clauses": 24,
+      "chart": {
+        "status": "exact",
+        "reason": null,
+        "count": "65536",
+        "lower": "65536",
+        "upper": "65536",
+        "free": 16,
+        "definitions": 8,
+        "residual": 0,
+        "cubes": 1,
+        "work": 1496,
+        "coverWork": 1,
+        "verification": 361
+      },
+      "coordinate": {
+        "status": "partial",
+        "count": null,
+        "lower": "39872",
+        "cubes": 2745,
+        "work": 1000000,
+        "verification": 422602
+      },
+      "navigation": [
+        "0",
+        "32768",
+        "65535"
+      ]
+    },
+    {
+      "name": "and-product-16",
+      "n": 48,
+      "clauses": 48,
+      "chart": {
+        "status": "exact",
+        "reason": null,
+        "count": "4294967296",
+        "lower": "4294967296",
+        "upper": "4294967296",
+        "free": 32,
+        "definitions": 16,
+        "residual": 0,
+        "cubes": 1,
+        "work": 3248,
+        "coverWork": 1,
+        "verification": 721
+      },
+      "coordinate": {
+        "status": "partial",
+        "count": null,
+        "lower": "6250496",
+        "cubes": 1422,
+        "work": 1000000,
+        "verification": 411827
+      },
+      "navigation": [
+        "0",
+        "2147483648",
+        "4294967295"
+      ]
+    },
+    {
+      "name": "and-product-64",
+      "n": 192,
+      "clauses": 192,
+      "chart": {
+        "status": "exact",
+        "reason": null,
+        "count": "340282366920938463463374607431768211456",
+        "lower": "340282366920938463463374607431768211456",
+        "upper": "340282366920938463463374607431768211456",
+        "free": 128,
+        "definitions": 64,
+        "residual": 0,
+        "cubes": 1,
+        "work": 19136,
+        "coverWork": 1,
+        "verification": 2881
+      },
+      "coordinate": {
+        "status": "partial",
+        "count": null,
+        "lower": "747093134985236840448",
+        "cubes": 327,
+        "work": 1000000,
+        "verification": 375414
+      },
+      "navigation": [
+        "0",
+        "170141183460469231731687303715884105728",
+        "340282366920938463463374607431768211455"
+      ]
+    },
+    {
+      "name": "and-product-128",
+      "n": 384,
+      "clauses": 384,
+      "chart": {
+        "status": "exact",
+        "reason": null,
+        "count": "115792089237316195423570985008687907853269984665640564039457584007913129639936",
+        "lower": "115792089237316195423570985008687907853269984665640564039457584007913129639936",
+        "upper": "115792089237316195423570985008687907853269984665640564039457584007913129639936",
+        "free": 256,
+        "definitions": 128,
+        "residual": 0,
+        "cubes": 1,
+        "work": 54656,
+        "coverWork": 1,
+        "verification": 5761
+      },
+      "coordinate": {
+        "status": "partial",
+        "count": null,
+        "lower": "6465364971497830805804117541203596017664",
+        "cubes": 99,
+        "work": 1000000,
+        "verification": 279669
+      },
+      "navigation": [
+        "0",
+        "57896044618658097711785492504343953926634992332820282019728792003956564819968",
+        "115792089237316195423570985008687907853269984665640564039457584007913129639935"
+      ]
+    },
+    {
+      "name": "shuffled-and-chain-8",
+      "n": 15,
+      "clauses": 21,
+      "chart": {
+        "status": "exact",
+        "reason": null,
+        "count": "256",
+        "lower": "256",
+        "upper": "256",
+        "free": 8,
+        "definitions": 7,
+        "residual": 0,
+        "cubes": 1,
+        "work": 1367,
+        "coverWork": 1,
+        "verification": 316
+      },
+      "coordinate": {
+        "status": "exact",
+        "count": "256",
+        "lower": "256",
+        "cubes": 9,
+        "work": 4969,
+        "verification": 1235
+      },
+      "navigation": [
+        "0",
+        "128",
+        "255"
+      ]
+    },
+    {
+      "name": "shuffled-and-chain-32",
+      "n": 63,
+      "clauses": 93,
+      "chart": {
+        "status": "exact",
+        "reason": null,
+        "count": "4294967296",
+        "lower": "4294967296",
+        "upper": "4294967296",
+        "free": 32,
+        "definitions": 31,
+        "residual": 0,
+        "cubes": 1,
+        "work": 7583,
+        "coverWork": 1,
+        "verification": 1396
+      },
+      "coordinate": {
+        "status": "exact",
+        "count": "4294967296",
+        "lower": "4294967296",
+        "cubes": 33,
+        "work": 246501,
+        "verification": 31847
+      },
+      "navigation": [
+        "0",
+        "2147483648",
+        "4294967295"
+      ]
+    },
+    {
+      "name": "shuffled-and-chain-128",
+      "n": 255,
+      "clauses": 381,
+      "chart": {
+        "status": "exact",
+        "reason": null,
+        "count": "340282366920938463463374607431768211456",
+        "lower": "340282366920938463463374607431768211456",
+        "upper": "340282366920938463463374607431768211456",
+        "free": 128,
+        "definitions": 127,
+        "residual": 0,
+        "cubes": 1,
+        "work": 55487,
+        "coverWork": 1,
+        "verification": 5716
+      },
+      "coordinate": {
+        "status": "partial",
+        "count": null,
+        "lower": "255211775190703847597530955573826420736",
+        "cubes": 21,
+        "work": 1000000,
+        "verification": 127654
+      },
+      "navigation": [
+        "0",
+        "170141183460469231731687303715884105728",
+        "340282366920938463463374607431768211455"
+      ]
+    },
+    {
+      "name": "xor-chain-8",
+      "n": 15,
+      "clauses": 28,
+      "chart": {
+        "status": "exact",
+        "reason": null,
+        "count": "256",
+        "lower": "256",
+        "upper": "256",
+        "free": 8,
+        "definitions": 7,
+        "residual": 0,
+        "cubes": 1,
+        "work": 2876,
+        "coverWork": 1,
+        "verification": 449
+      },
+      "coordinate": {
+        "status": "exact",
+        "count": "256",
+        "lower": "256",
+        "cubes": 256,
+        "work": 136177,
+        "verification": 44537
+      },
+      "navigation": [
+        "0",
+        "128",
+        "255"
+      ]
+    },
+    {
+      "name": "xor-chain-32",
+      "n": 63,
+      "clauses": 124,
+      "chart": {
+        "status": "exact",
+        "reason": null,
+        "count": "4294967296",
+        "lower": "4294967296",
+        "upper": "4294967296",
+        "free": 32,
+        "definitions": 31,
+        "residual": 0,
+        "cubes": 1,
+        "work": 17228,
+        "coverWork": 1,
+        "verification": 1985
+      },
+      "coordinate": {
+        "status": "partial",
+        "count": null,
+        "lower": "424",
+        "cubes": 424,
+        "work": 999999,
+        "verification": 320623
+      },
+      "navigation": [
+        "0",
+        "2147483648",
+        "4294967295"
+      ]
+    },
+    {
+      "name": "nonlinear-residual",
+      "n": 5,
+      "clauses": 9,
+      "chart": {
+        "status": "exact",
+        "reason": null,
+        "count": "3",
+        "lower": "3",
+        "upper": "3",
+        "free": 3,
+        "definitions": 2,
+        "residual": 5,
+        "cubes": 2,
+        "work": 682,
+        "coverWork": 193,
+        "verification": 258
+      },
+      "coordinate": {
+        "status": "exact",
+        "count": "3",
+        "lower": "3",
+        "cubes": 2,
+        "work": 438,
+        "verification": 129
+      },
+      "navigation": [
+        "0",
+        "1",
+        "2"
+      ]
+    },
+    {
+      "name": "zero-dimensional",
+      "n": 3,
+      "clauses": 3,
+      "chart": {
+        "status": "exact",
+        "reason": null,
+        "count": "1",
+        "lower": "1",
+        "upper": "1",
+        "free": 0,
+        "definitions": 3,
+        "residual": 1,
+        "cubes": 1,
+        "work": 39,
+        "coverWork": 8,
+        "verification": 25
+      },
+      "coordinate": {
+        "status": "exact",
+        "count": "1",
+        "lower": "1",
+        "cubes": 1,
+        "work": 40,
+        "verification": 22
+      },
+      "navigation": [
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "name": "contradiction",
+      "n": 2,
+      "clauses": 2,
+      "chart": {
+        "status": "exact",
+        "reason": null,
+        "count": "0",
+        "lower": "0",
+        "upper": "0",
+        "free": 2,
+        "definitions": 0,
+        "residual": 2,
+        "cubes": 0,
+        "work": 22,
+        "coverWork": 13,
+        "verification": 21
+      },
+      "coordinate": {
+        "status": "exact",
+        "count": "0",
+        "lower": "0",
+        "cubes": 0,
+        "work": 13,
+        "verification": 7
+      },
+      "navigation": []
+    }
+  ],
+  "refusals": {
+    "width": {
+      "status": "UNKNOWN",
+      "reason": "residual-width",
+      "count": null,
+      "lower": null,
+      "upper": null,
+      "free": null,
+      "definitions": null,
+      "residual": null,
+      "cubes": null,
+      "work": 1859,
+      "coverWork": null,
+      "verification": null
+    },
+    "partial": {
+      "status": "partial",
+      "reason": null,
+      "count": null,
+      "lower": "0",
+      "upper": "16",
+      "free": 4,
+      "definitions": 0,
+      "residual": 1,
+      "cubes": 0,
+      "work": 114,
+      "coverWork": 0,
+      "verification": 56
+    }
+  },
+  "dense": [
+    {
+      "index": 0,
+      "n": 24,
+      "status": "exact",
+      "reason": null,
+      "count": "4",
+      "lower": "4",
+      "upper": "4",
+      "free": 24,
+      "definitions": 0,
+      "residual": 102,
+      "cubes": 3,
+      "work": 9116,
+      "coverWork": 101466,
+      "verification": 7553
+    },
+    {
+      "index": 1,
+      "n": 24,
+      "status": "exact",
+      "reason": null,
+      "count": "0",
+      "lower": "0",
+      "upper": "0",
+      "free": 24,
+      "definitions": 0,
+      "residual": 102,
+      "cubes": 0,
+      "work": 9120,
+      "coverWork": 64354,
+      "verification": 4667
+    },
+    {
+      "index": 2,
+      "n": 24,
+      "status": "exact",
+      "reason": null,
+      "count": "20",
+      "lower": "20",
+      "upper": "20",
+      "free": 24,
+      "definitions": 0,
+      "residual": 102,
+      "cubes": 7,
+      "work": 9030,
+      "coverWork": 137687,
+      "verification": 10543
+    },
+    {
+      "index": 3,
+      "n": 24,
+      "status": "exact",
+      "reason": null,
+      "count": "44",
+      "lower": "44",
+      "upper": "44",
+      "free": 24,
+      "definitions": 0,
+      "residual": 102,
+      "cubes": 17,
+      "work": 9003,
+      "coverWork": 210525,
+      "verification": 17722
+    },
+    {
+      "index": 4,
+      "n": 48,
+      "status": "partial",
+      "reason": null,
+      "count": null,
+      "lower": "25",
+      "upper": "125894114934809",
+      "free": 48,
+      "definitions": 0,
+      "residual": 204,
+      "cubes": 5,
+      "work": 18301,
+      "coverWork": 1000000,
+      "verification": 34514
+    },
+    {
+      "index": 5,
+      "n": 48,
+      "status": "partial",
+      "reason": null,
+      "count": null,
+      "lower": "64",
+      "upper": "123351461265472",
+      "free": 48,
+      "definitions": 0,
+      "residual": 204,
+      "cubes": 11,
+      "work": 18498,
+      "coverWork": 999998,
+      "verification": 40016
+    },
+    {
+      "index": 6,
+      "n": 48,
+      "status": "partial",
+      "reason": null,
+      "count": null,
+      "lower": "95",
+      "upper": "224885292925023",
+      "free": 48,
+      "definitions": 0,
+      "residual": 204,
+      "cubes": 18,
+      "work": 18424,
+      "coverWork": 1000000,
+      "verification": 50286
+    },
+    {
+      "index": 7,
+      "n": 48,
+      "status": "partial",
+      "reason": null,
+      "count": null,
+      "lower": "168",
+      "upper": "70390219014312",
+      "free": 48,
+      "definitions": 0,
+      "residual": 204,
+      "cubes": 12,
+      "work": 17995,
+      "coverWork": 999998,
+      "verification": 40131
+    },
+    {
+      "index": 8,
+      "n": 96,
+      "status": "partial",
+      "reason": null,
+      "count": null,
+      "lower": "0",
+      "upper": "78860044897339589288710373376",
+      "free": 96,
+      "definitions": 0,
+      "residual": 408,
+      "cubes": 0,
+      "work": 36501,
+      "coverWork": 1000000,
+      "verification": 32245
+    },
+    {
+      "index": 9,
+      "n": 96,
+      "status": "partial",
+      "reason": null,
+      "count": null,
+      "lower": "0",
+      "upper": "76188923889268932980429029376",
+      "free": 96,
+      "definitions": 0,
+      "residual": 408,
+      "cubes": 0,
+      "work": 36988,
+      "coverWork": 1000000,
+      "verification": 33949
+    },
+    {
+      "index": 10,
+      "n": 96,
+      "status": "partial",
+      "reason": null,
+      "count": null,
+      "lower": "0",
+      "upper": "78686582636542915201856438272",
+      "free": 96,
+      "definitions": 0,
+      "residual": 408,
+      "cubes": 0,
+      "work": 36842,
+      "coverWork": 999999,
+      "verification": 26382
+    },
+    {
+      "index": 11,
+      "n": 96,
+      "status": "partial",
+      "reason": null,
+      "count": null,
+      "lower": "704",
+      "upper": "79065005049879055277808943808",
+      "free": 96,
+      "definitions": 0,
+      "residual": 408,
+      "cubes": 16,
+      "work": 36672,
+      "coverWork": 1000000,
+      "verification": 70148
+    }
+  ]
+}
