@@ -29,18 +29,31 @@ function compute(s,p,i,A,T,M){let q=p.nodes[i];if(q.kind==="clause"){let c=s.cla
 if(q.kind==="evidence"){M.tick(2);return [BigInt(A[q.v]&1),BigInt(A[q.v]>>1&1)]}
 if(q.kind==="product"){let z=1n;for(let j of q.inputs){M.tick();z*=T[j][0]}return [z]}
 let pos=q.inputs.map(j=>p.nodes[j].scope.map(v=>q.joint.indexOf(v))),v=q.joint.indexOf(q.v),R=Array(2**q.scope.length).fill(0n);for(let x=0;x<2**q.joint.length;x++){let z=1n;M.tick();for(let k=0;k<q.inputs.length;k++){M.tick(pos[k].length+1);z*=T[q.inputs[k]][lookup(x,pos[k])]}let y=(x&((1<<v)-1))|((x>>(v+1))<<v);R[y]+=z}return R}
+// Each factor occurrence has exactly one consumer. For a fixed boundary,
+// a sum node is a disjoint union over its eliminated bit, and a product
+// node is a Cartesian product of independently eliminated assignments.
+function navigate(s,p,T,rank,M){let a=Array(s.n+1).fill(-1),todo=[[p.nodes.length-1,rank]];
+ function cell(j){let n=p.nodes[j],x=0;for(let i=0;i<n.scope.length;i++){M.tick();ok(a[n.scope[i]]>=0,"unbound separator");x|=a[n.scope[i]]<<i}return T[j][x]}
+ while(todo.length){let [i,k]=todo.pop(),q=p.nodes[i];M.tick();if(q.kind==="clause"||q.kind==="evidence"){ok(k===0n&&cell(i)===1n,"leaf rank");continue}
+ if(q.kind==="sum"){a[q.v]=0;let z=1n;for(let j of q.inputs){M.tick();z*=cell(j)}if(k>=z){k-=z;a[q.v]=1}}
+ for(let j of q.inputs){M.tick();let w=cell(j);ok(w>0n,"rank branch");todo.push([j,k%w]);k/=w}ok(k===0n,"rank overflow")}
+ let w=a.slice(1);for(let c of s.clauses){M.tick(c.length+1);ok(c.some(l=>w[Math.abs(l)-1]===Number(l>0)),"witness")}return w}
+function inverse(s,p,T,w,M){let a=[-1,...w],R=[];function cell(j,override=0){let q=p.nodes[j],x=0;for(let i=q.scope.length-1;i>=0;i--){M.tick();let v=q.scope[i];x=2*x+(v===override?0:a[v])}return T[j][x]}
+ for(let q of p.nodes){M.tick();if(q.kind==="clause"||q.kind==="evidence"){R.push(0n);continue}let rank=0n,m=1n;for(let j of q.inputs){M.tick();let c=cell(j);ok(c>0n&&R[j]<c,"witness branch");rank+=R[j]*m;m*=c}if(q.kind==="sum"&&a[q.v]===1){let offset=1n;for(let j of q.inputs){M.tick();offset*=cell(j,q.v)}rank+=offset}R.push(rank)}return R.at(-1)}
 function admit(s,p,limit=10000000){let S=JSON.parse(JSON.stringify(s)),P=JSON.parse(JSON.stringify(p)),M=meter(limit);try{if(!checkPlan(S,P,M))return {status:"UNKNOWN",reason:"plan-refused",verificationWork:M.work}}catch{return {status:"UNKNOWN",reason:"plan-refused",verificationWork:M.work}}
 let parents=Array(P.nodes.length).fill(-1);P.nodes.forEach((q,i)=>{for(let j of q.inputs||[])parents[j]=i});let T=null,last=null;
 function query(L=[],{work=5000000}={}){let A=evidence(S,L),W=meter(work),dirty=new Set(),next=T?T.slice():Array(P.nodes.length);if(!T)P.nodes.forEach((_,i)=>dirty.add(i));else for(let v=1;v<=S.n;v++){if(A[v]!==last[v]){let j=S.clauses.length+v-1;while(j>=0&&!dirty.has(j)){dirty.add(j);j=parents[j]}}}
 try{let ids=[...dirty].sort((a,b)=>a-b);W.tick(S.n+ids.length);for(let i of ids)next[i]=compute(S,P,i,A,next,W);let count=String(next.at(-1)[0]);T=next;last=A;return {status:"exact",assumptions:L.slice(),count,metrics:{work:W.work,recomputed:ids.length,reused:P.nodes.length-ids.length}}}catch(e){if(e.message==="work")return {status:"UNKNOWN",reason:"work",metrics:{work:W.work}};throw e}}
-return {status:"admitted",verificationWork:M.work,query}}
-function verify(s,p,r,limit=10000000,audit=null){let M;try{M=meter(limit);if(!checkPlan(s,p,M)||r?.status!=="exact"||typeof r.count!=="string"||!/^(0|[1-9][0-9]*)$/.test(r.count))return false;let A=evidence(s,r.assumptions),T=[],a=Array(s.n+1).fill(0);
+function unrank(rank,{work=5000000}={}){ok(T&&typeof rank==="string"&&/^(0|[1-9][0-9]*)$/.test(rank)&&rank.length<=1234,"rank");let k=BigInt(rank),W=meter(work);if(k>=T.at(-1)[0])return {status:"UNKNOWN",reason:"rank-outside",work:0};try{let w=navigate(S,P,T,k,W);ok(w.every((x,i)=>last[i+1]&(1<<x)),"intention witness");return {status:"exact",rank,witness:w,work:W.work}}catch(e){if(e.message==="work")return {status:"UNKNOWN",reason:"work",work:W.work};throw e}}
+function rank(w,{work=5000000}={}){ok(T&&Array.isArray(w)&&w.length===S.n&&w.every((x,i)=>(x===0||x===1)&&(last[i+1]&(1<<x))),"witness");let W=meter(work);try{for(let c of S.clauses){W.tick(c.length+1);if(!c.some(l=>w[Math.abs(l)-1]===Number(l>0)))return {status:"UNKNOWN",reason:"not-model",work:W.work}}return {status:"exact",rank:String(inverse(S,P,T,w,W)),work:W.work}}catch(e){if(e.message==="work")return {status:"UNKNOWN",reason:"work",work:W.work};throw e}}
+return {status:"admitted",verificationWork:M.work,query,unrank,rank}}
+function verify(s,p,r,limit=10000000,audit=null,witness=null){let M;try{M=meter(limit);if(!checkPlan(s,p,M)||r?.status!=="exact"||typeof r.count!=="string"||!/^(0|[1-9][0-9]*)$/.test(r.count))return false;let A=evidence(s,r.assumptions),T=[],a=Array(s.n+1).fill(0);
 function index(scope){let x=0;for(let j=scope.length-1;j>=0;j--){M.tick();x=2*x+a[scope[j]]}return x}
 for(let q of p.nodes){if(q.kind==="clause"){let b=[];for(let x=0;x<2**q.scope.length;x++){q.scope.forEach((v,j)=>a[v]=x>>j&1);M.tick(s.clauses[q.index].length+1);b.push(s.clauses[q.index].some(l=>a[Math.abs(l)]===Number(l>0))?1n:0n)}T.push(b)}
 else if(q.kind==="evidence"){M.tick(2);T.push([A[q.v]&1?1n:0n,A[q.v]&2?1n:0n])}
 else if(q.kind==="sum"){let b=[];for(let x=0;x<2**q.scope.length;x++){q.scope.forEach((v,j)=>a[v]=x>>j&1);let z=0n;for(let v=0;v<2;v++){a[q.v]=v;let w=1n;M.tick();for(let j of q.inputs){M.tick();w*=T[j][index(p.nodes[j].scope)]}z+=w}b.push(z)}T.push(b)}
 else{let z=1n;for(let j of q.inputs){M.tick();z*=T[j][0]}T.push([z])}}
-return r.count===String(T.at(-1)[0])}catch{return false}finally{if(audit&&M)audit.work=M.work}}
-return {plan,verifyPlan,admit,verify}
+if(r.count!==String(T.at(-1)[0]))return false;if(witness!==null){let w=witness.witness;if(witness.status!=="exact"||typeof witness.rank!=="string"||!/^(0|[1-9][0-9]*)$/.test(witness.rank)||witness.rank.length>1234||!Array.isArray(w)||w.length!==s.n||!w.every((x,i)=>(x===0||x===1)&&(A[i+1]&(1<<x))))return false;for(let c of s.clauses){M.tick(c.length+1);if(!c.some(l=>w[Math.abs(l)-1]===Number(l>0)))return false}let k=BigInt(witness.rank);if(k>=T.at(-1)[0]||inverse(s,p,T,w,M)!==k)return false}return true}catch{return false}finally{if(audit&&M)audit.work=M.work}}
+return {plan,verifyPlan,admit,verify,verifyRank:(s,p,r,w,limit=10000000)=>verify(s,p,r,limit,null,w)}
 }
 module.exports=makeHierarchy();
