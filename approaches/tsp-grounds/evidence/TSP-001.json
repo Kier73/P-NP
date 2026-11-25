@@ -11,7 +11,7 @@
       "method": "degree-two-ground",
       "excluded": 77,
       "originalEdges": 91,
-      "groundWork": 56061,
+      "groundWork": 57073,
       "denseReferenceWork": 745498,
       "independentVerified": true,
       "verifierWork": 2441,
@@ -27,7 +27,7 @@
       "method": "sparse-held-karp",
       "excluded": 73,
       "originalEdges": 91,
-      "groundWork": 236505,
+      "groundWork": 247075,
       "denseReferenceWork": 745498,
       "independentVerified": true,
       "verifierWork": 3979,
@@ -43,10 +43,10 @@
       "method": "sparse-held-karp",
       "excluded": 69,
       "originalEdges": 91,
-      "groundWork": 241884,
+      "groundWork": 249527,
       "denseReferenceWork": 745498,
       "independentVerified": true,
-      "verifierWork": 6688,
+      "verifierWork": 6693,
       "dpStates": 932,
       "dpTransitions": 1034
     },
@@ -59,7 +59,7 @@
       "method": "dense-held-karp",
       "excluded": 0,
       "originalEdges": 91,
-      "groundWork": 771336,
+      "groundWork": 770690,
       "denseReferenceWork": 745498,
       "independentVerified": true,
       "verifierWork": 639045,
@@ -75,10 +75,10 @@
       "method": "degree-two-ground",
       "excluded": 104,
       "originalEdges": 120,
-      "groundWork": 101645,
+      "groundWork": 101766,
       "denseReferenceWork": 3932190,
       "independentVerified": true,
-      "verifierWork": 3688,
+      "verifierWork": 3689,
       "dpStates": 0,
       "dpTransitions": 0
     },
@@ -91,7 +91,7 @@
       "method": "sparse-held-karp",
       "excluded": 94,
       "originalEdges": 120,
-      "groundWork": 602088,
+      "groundWork": 605895,
       "denseReferenceWork": 3932190,
       "independentVerified": true,
       "verifierWork": 11675,
@@ -107,10 +107,10 @@
       "method": "sparse-held-karp",
       "excluded": 77,
       "originalEdges": 120,
-      "groundWork": 1793226,
+      "groundWork": 1802753,
       "denseReferenceWork": 3932190,
       "independentVerified": true,
-      "verifierWork": 341906,
+      "verifierWork": 341909,
       "dpStates": 81576,
       "dpTransitions": 167576
     },
@@ -123,7 +123,7 @@
       "method": "dense-held-karp",
       "excluded": 0,
       "originalEdges": 120,
-      "groundWork": 3973919,
+      "groundWork": 3972437,
       "denseReferenceWork": 3932190,
       "independentVerified": true,
       "verifierWork": 3440719,
@@ -139,10 +139,10 @@
       "method": "degree-two-ground",
       "excluded": 135,
       "originalEdges": 153,
-      "groundWork": 170533,
+      "groundWork": 171611,
       "denseReferenceWork": null,
       "independentVerified": true,
-      "verifierWork": 5303,
+      "verifierWork": 5302,
       "dpStates": 0,
       "dpTransitions": 0
     },
@@ -155,10 +155,10 @@
       "method": "sparse-held-karp",
       "excluded": 126,
       "originalEdges": 153,
-      "groundWork": 1680442,
+      "groundWork": 1714439,
       "denseReferenceWork": null,
       "independentVerified": true,
-      "verifierWork": 12826,
+      "verifierWork": 12838,
       "dpStates": 1089,
       "dpTransitions": 1142
     },
@@ -171,10 +171,10 @@
       "method": "sparse-held-karp",
       "excluded": 123,
       "originalEdges": 153,
-      "groundWork": 1798580,
+      "groundWork": 1846420,
       "denseReferenceWork": null,
       "independentVerified": true,
-      "verifierWork": 28338,
+      "verifierWork": 28350,
       "dpStates": 7889,
       "dpTransitions": 8897
     },
@@ -187,7 +187,7 @@
       "method": "dense-held-karp",
       "excluded": 0,
       "originalEdges": 153,
-      "groundWork": 20105712,
+      "groundWork": 20104960,
       "denseReferenceWork": null,
       "independentVerified": true,
       "verifierWork": 17825881,
@@ -203,8 +203,8 @@
       "remaining": 24,
       "optimalCost": 626528,
       "method": "degree-two-ground",
-      "groundWork": 589073,
-      "verifierWork": 12833,
+      "groundWork": 587688,
+      "verifierWork": 12832,
       "verified": true
     },
     {
@@ -214,8 +214,8 @@
       "remaining": 32,
       "optimalCost": 627312,
       "method": "degree-two-ground",
-      "groundWork": 2087341,
-      "verifierWork": 30938,
+      "groundWork": 2048078,
+      "verifierWork": 30944,
       "verified": true
     },
     {
@@ -225,8 +225,8 @@
       "remaining": 48,
       "optimalCost": 627872,
       "method": "degree-two-ground",
-      "groundWork": 11449097,
-      "verifierWork": 106326,
+      "groundWork": 11841989,
+      "verifierWork": 106327,
       "verified": true
     },
     {
@@ -236,8 +236,8 @@
       "remaining": 64,
       "optimalCost": 628064,
       "method": "degree-two-ground",
-      "groundWork": 38162711,
-      "verifierWork": 254420,
+      "groundWork": 39552424,
+      "verifierWork": 254431,
       "verified": true
     }
   ],
@@ -282,28 +282,28 @@
       "weight": 0,
       "result": 0,
       "method": "sparse-held-karp",
-      "work": 10470
+      "work": 10950
     },
     {
       "n": 7,
       "weight": 1000000,
       "result": 7000000,
       "method": "sparse-held-karp",
-      "work": 10470
+      "work": 10950
     },
     {
       "n": 10,
       "weight": 0,
       "result": 0,
       "method": "sparse-held-karp",
-      "work": 63904
+      "work": 67630
     },
     {
       "n": 10,
       "weight": 1000000,
       "result": 10000000,
       "method": "sparse-held-karp",
-      "work": 63904
+      "work": 67630
     }
   ],
   "tamper": {
@@ -321,67 +321,67 @@
     {
       "n": 8,
       "family": "circle",
-      "groundWork": 4479,
+      "groundWork": 4827,
       "referenceWork": 3598
     },
     {
       "n": 8,
       "family": "euclidean",
-      "groundWork": 17784,
+      "groundWork": 17912,
       "referenceWork": 3598
     },
     {
       "n": 8,
       "family": "nonmetric",
-      "groundWork": 16452,
+      "groundWork": 16890,
       "referenceWork": 3598
     },
     {
       "n": 8,
       "family": "paired",
-      "groundWork": 19531,
+      "groundWork": 18433,
       "referenceWork": 3598
     },
     {
       "n": 10,
       "family": "euclidean",
-      "groundWork": 40622,
+      "groundWork": 45868,
       "referenceWork": 23058
     },
     {
       "n": 10,
       "family": "nonmetric",
-      "groundWork": 42962,
+      "groundWork": 45646,
       "referenceWork": 23058
     },
     {
       "n": 10,
       "family": "paired",
-      "groundWork": 68070,
+      "groundWork": 65547,
       "referenceWork": 23058
     },
     {
       "n": 12,
       "family": "nonmetric",
-      "groundWork": 148623,
+      "groundWork": 151340,
       "referenceWork": 135190
     },
     {
       "n": 12,
       "family": "paired",
-      "groundWork": 151100,
+      "groundWork": 150647,
       "referenceWork": 135190
     },
     {
       "n": 14,
       "family": "paired",
-      "groundWork": 771336,
+      "groundWork": 770690,
       "referenceWork": 745498
     },
     {
       "n": 16,
       "family": "paired",
-      "groundWork": 3973919,
+      "groundWork": 3972437,
       "referenceWork": 3932190
     }
   ],

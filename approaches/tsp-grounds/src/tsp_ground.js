@@ -20,6 +20,25 @@ function meter(limit=50000000) {
   }};
   return m;
 }
+// Deterministic mergesort: charged comparisons have the same count and
+// order under Node and other JavaScript runtimes (Array.sort does not).
+function stableSort(values,compare,m){
+  const n=values.length;if(n<2)return values.slice();
+  let a=values.slice(),out=new Array(n);
+  for(let width=1;width<n;width*=2){
+    for(let begin=0;begin<n;begin+=2*width){
+      const mid=Math.min(n,begin+width),end=Math.min(n,begin+2*width);
+      let i=begin,j=mid,k=begin;
+      while(i<mid&&j<end){
+        m?.tick();out[k++]=compare(a[i],a[j])<=0?a[i++]:a[j++];
+      }
+      while(i<mid)out[k++]=a[i++];
+      while(j<end)out[k++]=a[j++];
+    }
+    [a,out]=[out,a];
+  }
+  return a;
+}
 function tourCost(s, tour, m) {
   const n=s.costs.length;
   if (!Array.isArray(tour)||tour.length!==n||tour[0]!==0||new Set(tour).size!==n||
@@ -56,8 +75,8 @@ function initialTour(s,m) {
 function oneTree(s,p,force,m){
   const n=s.costs.length;if(!Array.isArray(p)||p.length!==n||p.some(x=>!Number.isSafeInteger(x)||Math.abs(x)>1000000))throw Error('potential');
   const w=(a,b)=>s.costs[a][b]+p[a]+p[b];
-  const edges=[];for(let a=1;a<n;a++)for(let b=a+1;b<n;b++){m.tick();edges.push({a,b,w:w(a,b)});}
-  edges.sort((u,v)=>{m.tick();return u.w-v.w||u.a-v.a||u.b-v.b;});
+  let edges=[];for(let a=1;a<n;a++)for(let b=a+1;b<n;b++){m.tick();edges.push({a,b,w:w(a,b)});}
+  edges=stableSort(edges,(u,v)=>u.w-v.w||u.a-v.a||u.b-v.b,m);
   const par=Array.from({length:n},(_,i)=>i),degree=Array(n).fill(0),tree=[];
   const find=x=>{while(par[x]!==x){m.tick();par[x]=par[par[x]];x=par[x];}return x;};
   const add=e=>{let ra=find(e.a),rb=find(e.b);m.tick();if(ra===rb)return false;
@@ -65,8 +84,8 @@ function oneTree(s,p,force,m){
   if(force && force.a!==0 && force.b!==0) add({a:force.a,b:force.b,w:w(force.a,force.b)});
   for(let e of edges){if(tree.length===n-2)break;add(e);}
   if(tree.length!==n-2)throw Error('mst');
-  const root=[];for(let b=1;b<n;b++){m.tick();root.push({a:0,b,w:w(0,b)});}
-  root.sort((a,b)=>{m.tick();return a.w-b.w||a.b-b.b;});
+  let root=[];for(let b=1;b<n;b++){m.tick();root.push({a:0,b,w:w(0,b)});}
+  root=stableSort(root,(a,b)=>a.w-b.w||a.b-b.b,m);
   const roots=force&&force.a===0?[root.find(e=>e.b===force.b),root.find(e=>e.b!==force.b)]:root.slice(0,2);
   for(let e of roots){if(!e)throw Error('root edge');tree.push(e);degree[e.a]++;degree[e.b]++;}
   const shifted=tree.reduce((a,e)=>{m.tick();return a+e.w;},0);
@@ -127,8 +146,8 @@ function primBasis(s,p,m){
   }
   let correction=0;
   for(const v of p){m.tick();correction+=2*v;}
-  const root=[];for(let b=1;b<n;b++){m.tick();root.push({b,w:w(0,b)});}
-  root.sort((a,b)=>{m.tick();return a.w-b.w||a.b-b.b;});
+  let root=[];for(let b=1;b<n;b++){m.tick();root.push({b,w:w(0,b)});}
+  root=stableSort(root,(a,b)=>a.w-b.w||a.b-b.b,m);
   return {mst,tree,root,correction};
 }
 function forcedFromBasis(s,p,e,basis,m){
@@ -168,8 +187,11 @@ function potentials(s,U,m,{rounds=30}={}){
     const ref=next[0];next=next.map(x=>Math.max(-1000000,Math.min(1000000,x-ref)));p=next;
   }
   // The best dual point, plus up to 2 structurally distinct close competitors.
-  trajectory.sort((a,b)=>b.lower-a.lower||a.p.join(',').localeCompare(b.p.join(',')));
-  const selected=[];for(let x of trajectory){if(selected.some(y=>y.join(',')===x.p.join(',')))continue;
+  const ordered=stableSort(trajectory,(a,b)=>{
+    if(a.lower!==b.lower)return b.lower-a.lower;
+    const as=a.p.join(','),bs=b.p.join(',');return as<bs?-1:as>bs?1:0;
+  });
+  const selected=[];for(let x of ordered){if(selected.some(y=>y.join(',')===x.p.join(',')))continue;
     selected.push(x.p);if(selected.length===3)break;}
   return {selected,bestLower:best.lower,iterations:trajectory.length};
 }
