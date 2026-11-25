@@ -22,12 +22,18 @@ function repair(s,cap,seed=33033){
  }catch(e){if(e.message!=="cap")throw e}
  return {status:"UNKNOWN",reason:"repair-cap",phase:bestPhase,metrics:metrics()};
 }
-function run(s,{work=H.cap(s),policy="weighted-watched",seed=33033}={}){
- if(!valid(s)||!Number.isSafeInteger(work)||work<0||work>H.cap(s)||!["weighted","watched","weighted-watched"].includes(policy))throw Error("options");
+function run(s,{work=H.cap(s),policy="composed",seed=33033}={}){
+ if(!valid(s)||!Number.isSafeInteger(work)||work<0||work>H.cap(s)||!["weighted","watched","weighted-watched","composed"].includes(policy))throw Error("options");
  const reserve=Math.min(work,H.length(s)-1);let used=0,attempts=[],phase=null;
  function finish(status,body,method){const r={source:bind(s),status,...body,method,proofPolicy:"watched"},a={};const yes=H.verify(s,r,work-used,a);used+=a.work??0;return {status:yes?status:"UNKNOWN",...(yes?r:{reason:"verification-cap"}),metrics:{work:used,cap:work,attempts,verification:a.work??0,proofAudit:a}};}
+ if(policy==="composed"){
+ const allowance=Math.min(work,Math.max(Math.floor(work/32),32*H.length(s)));
+ const r=H.run(s,{work:allowance,policy:"signed-hall",proofPolicy:"watched"});used+=r.metrics.work;
+ attempts.push({method:"signed-hall",status:r.status,work:r.metrics.work,details:r.metrics.attempts});
+ if(r.status!=="UNKNOWN")return {...r,metrics:{work:used,cap:work,attempts,verification:r.metrics.verification,proofAudit:r.metrics.proofAudit}};
+ }
  if(policy!=="watched"){
- const allowance=policy==="weighted"?work-reserve:Math.min(work-reserve,Math.floor(work/4));
+ const allowance=policy==="weighted"?work-reserve:Math.min(Math.max(0,work-used-reserve),Math.floor(work/4));
  const r=repair(s,allowance,seed);used+=r.metrics.work;phase=r.phase;attempts.push({method:"weighted-potential",status:r.status,...r.metrics});
  if(r.status==="SAT")return finish("SAT",{witness:r.witness},"weighted-potential");
  if(policy==="weighted")return {status:"UNKNOWN",reason:r.reason,metrics:{work:used,cap:work,attempts}};
