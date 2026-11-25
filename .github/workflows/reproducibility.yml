@@ -245,3 +245,7 @@ jobs:
         run: |
           node approaches/weighted-fiber-grounds/experiments/candidate_fabric_extension.js > "$RUNNER_TEMP/DGN-016-extension.json"
           diff -u approaches/weighted-fiber-grounds/evidence/DGN-016-extension.json "$RUNNER_TEMP/DGN-016-extension.json"
+      - name: DGN-017 shared consequence Ground replay
+        run: |
+          node approaches/weighted-fiber-grounds/experiments/shared_ground_campaign.js > "$RUNNER_TEMP/DGN-017.json"
+          diff -u approaches/weighted-fiber-grounds/evidence/DGN-017.json "$RUNNER_TEMP/DGN-017.json"

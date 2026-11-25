@@ -1,0 +1,1436 @@
+{
+  "study": "DGN-017",
+  "small": 32,
+  "tamperRejected": 4,
+  "controls": 4,
+  "workCap": 1200000,
+  "verificationCap": 4000000,
+  "rows": [
+    {
+      "trial": 0,
+      "n": 28,
+      "clauses": 119,
+      "coordinates": [
+        5,
+        8,
+        20
+      ],
+      "learn": {
+        "lane": 0,
+        "host": "alpha",
+        "mode": "learn",
+        "status": "exact",
+        "producer": 2923,
+        "verification": 2075,
+        "decision": "SAT",
+        "candidates": 4,
+        "added": 4,
+        "tests": 4,
+        "revision": 1,
+        "ledgerSize": 4,
+        "transferBytes": 72
+      },
+      "ledgerBytes": 1535,
+      "shared": {
+        "status": "exact",
+        "count": "4",
+        "lowerBound": "4",
+        "covered": 8,
+        "producer": 91661,
+        "verification": 181855
+      },
+      "plain": {
+        "status": "exact",
+        "count": "4",
+        "lowerBound": "4",
+        "covered": 8,
+        "producer": 92640,
+        "verification": 173488
+      },
+      "plainReplay": 86752,
+      "sharedReplay": 96006,
+      "direct": {
+        "status": "exact",
+        "count": "4",
+        "producer": 73606,
+        "verification": 62858
+      },
+      "lanes": [
+        {
+          "lane": 0,
+          "status": "exact",
+          "producer": 24565,
+          "verification": 44913,
+          "baseline": 25950
+        },
+        {
+          "lane": 1,
+          "status": "exact",
+          "producer": 19546,
+          "verification": 36451,
+          "baseline": 19200
+        },
+        {
+          "lane": 2,
+          "status": "exact",
+          "producer": 9342,
+          "verification": 20211,
+          "baseline": 13170
+        },
+        {
+          "lane": 3,
+          "status": "exact",
+          "producer": 9367,
+          "verification": 20261,
+          "baseline": 9200
+        },
+        {
+          "lane": 4,
+          "status": "exact",
+          "producer": 9329,
+          "verification": 20185,
+          "baseline": 8976
+        },
+        {
+          "lane": 5,
+          "status": "exact",
+          "producer": 6760,
+          "verification": 15047,
+          "baseline": 6550
+        },
+        {
+          "lane": 6,
+          "status": "exact",
+          "producer": 5157,
+          "verification": 11841,
+          "baseline": 5019
+        },
+        {
+          "lane": 7,
+          "status": "exact",
+          "producer": 4672,
+          "verification": 10871,
+          "baseline": 4575
+        }
+      ]
+    },
+    {
+      "trial": 1,
+      "n": 28,
+      "clauses": 119,
+      "coordinates": [
+        6,
+        18,
+        27
+      ],
+      "learn": {
+        "lane": 0,
+        "host": "alpha",
+        "mode": "learn",
+        "status": "exact",
+        "producer": 1352,
+        "verification": 3014,
+        "decision": "UNSAT",
+        "candidates": 2,
+        "added": 1,
+        "tests": 5,
+        "revision": 1,
+        "ledgerSize": 1,
+        "transferBytes": 17
+      },
+      "ledgerBytes": 1482,
+      "shared": {
+        "status": "exact",
+        "count": "0",
+        "lowerBound": "0",
+        "covered": 8,
+        "producer": 79075,
+        "verification": 157772
+      },
+      "plain": {
+        "status": "exact",
+        "count": "0",
+        "lowerBound": "0",
+        "covered": 8,
+        "producer": 79871,
+        "verification": 153438
+      },
+      "plainReplay": 76727,
+      "sharedReplay": 79527,
+      "direct": {
+        "status": "exact",
+        "count": "0",
+        "producer": 65114,
+        "verification": 55554
+      },
+      "lanes": [
+        {
+          "lane": 0,
+          "status": "exact",
+          "producer": 7709,
+          "verification": 15953,
+          "baseline": 10083
+        },
+        {
+          "lane": 1,
+          "status": "exact",
+          "producer": 11709,
+          "verification": 22665,
+          "baseline": 11684
+        },
+        {
+          "lane": 2,
+          "status": "exact",
+          "producer": 7411,
+          "verification": 15357,
+          "baseline": 7313
+        },
+        {
+          "lane": 3,
+          "status": "exact",
+          "producer": 7148,
+          "verification": 14831,
+          "baseline": 7125
+        },
+        {
+          "lane": 4,
+          "status": "exact",
+          "producer": 12883,
+          "verification": 24493,
+          "baseline": 12859
+        },
+        {
+          "lane": 5,
+          "status": "exact",
+          "producer": 8627,
+          "verification": 17789,
+          "baseline": 8611
+        },
+        {
+          "lane": 6,
+          "status": "exact",
+          "producer": 15612,
+          "verification": 29887,
+          "baseline": 15588
+        },
+        {
+          "lane": 7,
+          "status": "exact",
+          "producer": 6624,
+          "verification": 13783,
+          "baseline": 6608
+        }
+      ]
+    },
+    {
+      "trial": 0,
+      "n": 36,
+      "clauses": 153,
+      "coordinates": [
+        22,
+        26,
+        35
+      ],
+      "learn": {
+        "lane": 0,
+        "host": "alpha",
+        "mode": "learn",
+        "status": "exact",
+        "producer": 2860,
+        "verification": 1592,
+        "decision": "SAT",
+        "candidates": 2,
+        "added": 2,
+        "tests": 2,
+        "revision": 1,
+        "ledgerSize": 2,
+        "transferBytes": 30
+      },
+      "ledgerBytes": 1902,
+      "shared": {
+        "status": "exact",
+        "count": "267",
+        "lowerBound": "267",
+        "covered": 8,
+        "producer": 208973,
+        "verification": 378960
+      },
+      "plain": {
+        "status": "exact",
+        "count": "267",
+        "lowerBound": "267",
+        "covered": 8,
+        "producer": 219477,
+        "verification": 391048
+      },
+      "plainReplay": 195532,
+      "sharedReplay": 192476,
+      "direct": {
+        "status": "exact",
+        "count": "267",
+        "producer": 123723,
+        "verification": 104002
+      },
+      "lanes": [
+        {
+          "lane": 0,
+          "status": "exact",
+          "producer": 14816,
+          "verification": 30162,
+          "baseline": 23388
+        },
+        {
+          "lane": 1,
+          "status": "exact",
+          "producer": 22187,
+          "verification": 43120,
+          "baseline": 22107
+        },
+        {
+          "lane": 2,
+          "status": "exact",
+          "producer": 58996,
+          "verification": 103342,
+          "baseline": 58339
+        },
+        {
+          "lane": 3,
+          "status": "exact",
+          "producer": 21845,
+          "verification": 39804,
+          "baseline": 21468
+        },
+        {
+          "lane": 4,
+          "status": "exact",
+          "producer": 7682,
+          "verification": 16310,
+          "baseline": 14160
+        },
+        {
+          "lane": 5,
+          "status": "exact",
+          "producer": 17452,
+          "verification": 34594,
+          "baseline": 17390
+        },
+        {
+          "lane": 6,
+          "status": "exact",
+          "producer": 32646,
+          "verification": 57176,
+          "baseline": 32516
+        },
+        {
+          "lane": 7,
+          "status": "exact",
+          "producer": 30489,
+          "verification": 52860,
+          "baseline": 30109
+        }
+      ]
+    },
+    {
+      "trial": 1,
+      "n": 36,
+      "clauses": 153,
+      "coordinates": [
+        6,
+        11,
+        31
+      ],
+      "learn": {
+        "lane": 0,
+        "host": "alpha",
+        "mode": "learn",
+        "status": "exact",
+        "producer": 2550,
+        "verification": 8733,
+        "decision": "UNSAT",
+        "candidates": 3,
+        "added": 2,
+        "tests": 6,
+        "revision": 1,
+        "ledgerSize": 2,
+        "transferBytes": 48
+      },
+      "ledgerBytes": 1917,
+      "shared": {
+        "status": "exact",
+        "count": "302",
+        "lowerBound": "302",
+        "covered": 8,
+        "producer": 241859,
+        "verification": 462927
+      },
+      "plain": {
+        "status": "exact",
+        "count": "302",
+        "lowerBound": "302",
+        "covered": 8,
+        "producer": 252931,
+        "verification": 462430
+      },
+      "plainReplay": 231223,
+      "sharedReplay": 234141,
+      "direct": {
+        "status": "exact",
+        "count": "302",
+        "producer": 210548,
+        "verification": 181976
+      },
+      "lanes": [
+        {
+          "lane": 0,
+          "status": "exact",
+          "producer": 13531,
+          "verification": 28821,
+          "baseline": 20160
+        },
+        {
+          "lane": 1,
+          "status": "exact",
+          "producer": 19333,
+          "verification": 38633,
+          "baseline": 19009
+        },
+        {
+          "lane": 2,
+          "status": "exact",
+          "producer": 13864,
+          "verification": 29487,
+          "baseline": 13752
+        },
+        {
+          "lane": 3,
+          "status": "exact",
+          "producer": 21563,
+          "verification": 42501,
+          "baseline": 21503
+        },
+        {
+          "lane": 4,
+          "status": "exact",
+          "producer": 41000,
+          "verification": 75959,
+          "baseline": 44464
+        },
+        {
+          "lane": 5,
+          "status": "exact",
+          "producer": 37439,
+          "verification": 69533,
+          "baseline": 41552
+        },
+        {
+          "lane": 6,
+          "status": "exact",
+          "producer": 49711,
+          "verification": 90349,
+          "baseline": 49653
+        },
+        {
+          "lane": 7,
+          "status": "exact",
+          "producer": 42868,
+          "verification": 78911,
+          "baseline": 42838
+        }
+      ]
+    },
+    {
+      "trial": 0,
+      "n": 44,
+      "clauses": 187,
+      "coordinates": [
+        2,
+        28,
+        34
+      ],
+      "learn": {
+        "lane": 0,
+        "host": "alpha",
+        "mode": "learn",
+        "status": "exact",
+        "producer": 4069,
+        "verification": 13905,
+        "decision": "UNSAT",
+        "candidates": 5,
+        "added": 4,
+        "tests": 8,
+        "revision": 1,
+        "ledgerSize": 4,
+        "transferBytes": 74
+      },
+      "ledgerBytes": 2355,
+      "shared": {
+        "status": "exact",
+        "count": "14",
+        "lowerBound": "14",
+        "covered": 8,
+        "producer": 309626,
+        "verification": 594019
+      },
+      "plain": {
+        "status": "exact",
+        "count": "14",
+        "lowerBound": "14",
+        "covered": 8,
+        "producer": 332440,
+        "verification": 607600
+      },
+      "plainReplay": 303808,
+      "sharedReplay": 300913,
+      "direct": {
+        "status": "exact",
+        "count": "14",
+        "producer": 260706,
+        "verification": 225974
+      },
+      "lanes": [
+        {
+          "lane": 0,
+          "status": "exact",
+          "producer": 15159,
+          "verification": 33030,
+          "baseline": 52562
+        },
+        {
+          "lane": 1,
+          "status": "exact",
+          "producer": 16377,
+          "verification": 35466,
+          "baseline": 16096
+        },
+        {
+          "lane": 2,
+          "status": "exact",
+          "producer": 35216,
+          "verification": 66712,
+          "baseline": 35489
+        },
+        {
+          "lane": 3,
+          "status": "exact",
+          "producer": 42100,
+          "verification": 80952,
+          "baseline": 41801
+        },
+        {
+          "lane": 4,
+          "status": "exact",
+          "producer": 53968,
+          "verification": 99688,
+          "baseline": 49537
+        },
+        {
+          "lane": 5,
+          "status": "exact",
+          "producer": 57480,
+          "verification": 105816,
+          "baseline": 57241
+        },
+        {
+          "lane": 6,
+          "status": "exact",
+          "producer": 35030,
+          "verification": 66804,
+          "baseline": 26761
+        },
+        {
+          "lane": 7,
+          "status": "exact",
+          "producer": 50227,
+          "verification": 91646,
+          "baseline": 52953
+        }
+      ]
+    },
+    {
+      "trial": 1,
+      "n": 44,
+      "clauses": 187,
+      "coordinates": [
+        3,
+        30,
+        43
+      ],
+      "learn": {
+        "lane": 0,
+        "host": "alpha",
+        "mode": "learn",
+        "status": "exact",
+        "producer": 4497,
+        "verification": 18452,
+        "decision": "UNSAT",
+        "candidates": 6,
+        "added": 5,
+        "tests": 9,
+        "revision": 1,
+        "ledgerSize": 5,
+        "transferBytes": 96
+      },
+      "ledgerBytes": 2388,
+      "shared": {
+        "status": "exact",
+        "count": "7",
+        "lowerBound": "7",
+        "covered": 8,
+        "producer": 334393,
+        "verification": 663300
+      },
+      "plain": {
+        "status": "exact",
+        "count": "7",
+        "lowerBound": "7",
+        "covered": 8,
+        "producer": 353791,
+        "verification": 657766
+      },
+      "plainReplay": 328891,
+      "sharedReplay": 336436,
+      "direct": {
+        "status": "exact",
+        "count": "7",
+        "producer": 316471,
+        "verification": 280835
+      },
+      "lanes": [
+        {
+          "lane": 0,
+          "status": "exact",
+          "producer": 21721,
+          "verification": 46943,
+          "baseline": 50644
+        },
+        {
+          "lane": 1,
+          "status": "exact",
+          "producer": 28587,
+          "verification": 58051,
+          "baseline": 26585
+        },
+        {
+          "lane": 2,
+          "status": "exact",
+          "producer": 38795,
+          "verification": 75283,
+          "baseline": 38089
+        },
+        {
+          "lane": 3,
+          "status": "exact",
+          "producer": 22183,
+          "verification": 47867,
+          "baseline": 21813
+        },
+        {
+          "lane": 4,
+          "status": "exact",
+          "producer": 70701,
+          "verification": 131911,
+          "baseline": 70304
+        },
+        {
+          "lane": 5,
+          "status": "exact",
+          "producer": 43578,
+          "verification": 84729,
+          "baseline": 43093
+        },
+        {
+          "lane": 6,
+          "status": "exact",
+          "producer": 57753,
+          "verification": 110359,
+          "baseline": 57293
+        },
+        {
+          "lane": 7,
+          "status": "exact",
+          "producer": 46578,
+          "verification": 89705,
+          "baseline": 45970
+        }
+      ]
+    },
+    {
+      "trial": 0,
+      "n": 52,
+      "clauses": 221,
+      "coordinates": [
+        46,
+        48,
+        49
+      ],
+      "learn": {
+        "lane": 0,
+        "host": "alpha",
+        "mode": "learn",
+        "status": "exact",
+        "producer": 5437,
+        "verification": 4432,
+        "decision": "SAT",
+        "candidates": 4,
+        "added": 4,
+        "tests": 4,
+        "revision": 1,
+        "ledgerSize": 4,
+        "transferBytes": 98
+      },
+      "ledgerBytes": 2830,
+      "shared": {
+        "status": "UNKNOWN",
+        "count": null,
+        "lowerBound": "44",
+        "covered": 6,
+        "producer": 635905,
+        "verification": 664276
+      },
+      "plain": {
+        "status": "UNKNOWN",
+        "count": null,
+        "lowerBound": "44",
+        "covered": 6,
+        "producer": 637844,
+        "verification": 631618
+      },
+      "plainReplay": 315815,
+      "sharedReplay": 340332,
+      "direct": {
+        "status": "exact",
+        "count": "472",
+        "producer": 714553,
+        "verification": 639934
+      },
+      "lanes": [
+        {
+          "lane": 0,
+          "status": "exact",
+          "producer": 121618,
+          "verification": 225400,
+          "baseline": 125638
+        },
+        {
+          "lane": 1,
+          "status": "exact",
+          "producer": 26634,
+          "verification": 56736,
+          "baseline": 25874
+        },
+        {
+          "lane": 2,
+          "status": "UNKNOWN",
+          "producer": 144998,
+          "verification": 0,
+          "baseline": 149999
+        },
+        {
+          "lane": 3,
+          "status": "UNKNOWN",
+          "producer": 145000,
+          "verification": 0,
+          "baseline": 150000
+        },
+        {
+          "lane": 4,
+          "status": "exact",
+          "producer": 27696,
+          "verification": 58860,
+          "baseline": 27262
+        },
+        {
+          "lane": 5,
+          "status": "exact",
+          "producer": 56738,
+          "verification": 110712,
+          "baseline": 51927
+        },
+        {
+          "lane": 6,
+          "status": "exact",
+          "producer": 50770,
+          "verification": 98144,
+          "baseline": 50554
+        },
+        {
+          "lane": 7,
+          "status": "exact",
+          "producer": 57014,
+          "verification": 109992,
+          "baseline": 56590
+        }
+      ]
+    },
+    {
+      "trial": 1,
+      "n": 52,
+      "clauses": 221,
+      "coordinates": [
+        4,
+        15,
+        46
+      ],
+      "learn": {
+        "lane": 0,
+        "host": "alpha",
+        "mode": "learn",
+        "status": "exact",
+        "producer": 4495,
+        "verification": 18539,
+        "decision": "UNSAT",
+        "candidates": 4,
+        "added": 3,
+        "tests": 7,
+        "revision": 1,
+        "ledgerSize": 3,
+        "transferBytes": 61
+      },
+      "ledgerBytes": 2764,
+      "shared": {
+        "status": "UNKNOWN",
+        "count": null,
+        "lowerBound": "6",
+        "covered": 7,
+        "producer": 641472,
+        "verification": 945288
+      },
+      "plain": {
+        "status": "UNKNOWN",
+        "count": null,
+        "lowerBound": "6",
+        "covered": 7,
+        "producer": 673262,
+        "verification": 958964
+      },
+      "plainReplay": 479489,
+      "sharedReplay": 474410,
+      "direct": {
+        "status": "exact",
+        "count": "592",
+        "producer": 676386,
+        "verification": 597779
+      },
+      "lanes": [
+        {
+          "lane": 0,
+          "status": "exact",
+          "producer": 28483,
+          "verification": 60117,
+          "baseline": 61361
+        },
+        {
+          "lane": 1,
+          "status": "exact",
+          "producer": 122206,
+          "verification": 224123,
+          "baseline": 122098
+        },
+        {
+          "lane": 2,
+          "status": "exact",
+          "producer": 40577,
+          "verification": 81105,
+          "baseline": 40239
+        },
+        {
+          "lane": 3,
+          "status": "exact",
+          "producer": 44744,
+          "verification": 89159,
+          "baseline": 44640
+        },
+        {
+          "lane": 4,
+          "status": "exact",
+          "producer": 55241,
+          "verification": 102233,
+          "baseline": 54930
+        },
+        {
+          "lane": 5,
+          "status": "exact",
+          "producer": 128414,
+          "verification": 237483,
+          "baseline": 128338
+        },
+        {
+          "lane": 6,
+          "status": "exact",
+          "producer": 72313,
+          "verification": 132529,
+          "baseline": 71656
+        },
+        {
+          "lane": 7,
+          "status": "UNKNOWN",
+          "producer": 144999,
+          "verification": 0,
+          "baseline": 150000
+        }
+      ]
+    },
+    {
+      "trial": 0,
+      "n": 60,
+      "clauses": 255,
+      "coordinates": [
+        37,
+        39,
+        59
+      ],
+      "learn": {
+        "lane": 0,
+        "host": "alpha",
+        "mode": "learn",
+        "status": "exact",
+        "producer": 4174,
+        "verification": 16352,
+        "decision": "UNSAT",
+        "candidates": 5,
+        "added": 4,
+        "tests": 8,
+        "revision": 1,
+        "ledgerSize": 4,
+        "transferBytes": 83
+      },
+      "ledgerBytes": 3228,
+      "shared": {
+        "status": "UNKNOWN",
+        "count": null,
+        "lowerBound": "0",
+        "covered": 5,
+        "producer": 855375,
+        "verification": 801556
+      },
+      "plain": {
+        "status": "UNKNOWN",
+        "count": null,
+        "lowerBound": "0",
+        "covered": 5,
+        "producer": 904713,
+        "verification": 839306
+      },
+      "plainReplay": 419658,
+      "sharedReplay": 399282,
+      "direct": {
+        "status": "exact",
+        "count": "0",
+        "producer": 809717,
+        "verification": 721841
+      },
+      "lanes": [
+        {
+          "lane": 0,
+          "status": "exact",
+          "producer": 28196,
+          "verification": 59062,
+          "baseline": 55302
+        },
+        {
+          "lane": 1,
+          "status": "exact",
+          "producer": 111992,
+          "verification": 210286,
+          "baseline": 111850
+        },
+        {
+          "lane": 2,
+          "status": "exact",
+          "producer": 40947,
+          "verification": 80316,
+          "baseline": 52671
+        },
+        {
+          "lane": 3,
+          "status": "exact",
+          "producer": 99259,
+          "verification": 185556,
+          "baseline": 99161
+        },
+        {
+          "lane": 4,
+          "status": "UNKNOWN",
+          "producer": 144998,
+          "verification": 0,
+          "baseline": 149997
+        },
+        {
+          "lane": 5,
+          "status": "exact",
+          "producer": 135837,
+          "verification": 249984,
+          "baseline": 135737
+        },
+        {
+          "lane": 6,
+          "status": "UNKNOWN",
+          "producer": 144973,
+          "verification": 0,
+          "baseline": 149997
+        },
+        {
+          "lane": 7,
+          "status": "UNKNOWN",
+          "producer": 144999,
+          "verification": 0,
+          "baseline": 149998
+        }
+      ]
+    },
+    {
+      "trial": 1,
+      "n": 60,
+      "clauses": 255,
+      "coordinates": [
+        11,
+        32,
+        56
+      ],
+      "learn": {
+        "lane": 0,
+        "host": "alpha",
+        "mode": "learn",
+        "status": "exact",
+        "producer": 4274,
+        "verification": 14637,
+        "decision": "UNSAT",
+        "candidates": 4,
+        "added": 3,
+        "tests": 7,
+        "revision": 1,
+        "ledgerSize": 3,
+        "transferBytes": 53
+      },
+      "ledgerBytes": 3204,
+      "shared": {
+        "status": "UNKNOWN",
+        "count": null,
+        "lowerBound": "0",
+        "covered": 5,
+        "producer": 854861,
+        "verification": 814128
+      },
+      "plain": {
+        "status": "UNKNOWN",
+        "count": null,
+        "lowerBound": "0",
+        "covered": 5,
+        "producer": 918799,
+        "verification": 882568
+      },
+      "plainReplay": 441289,
+      "sharedReplay": 405683,
+      "direct": {
+        "status": "exact",
+        "count": "18",
+        "producer": 1037998,
+        "verification": 931600
+      },
+      "lanes": [
+        {
+          "lane": 0,
+          "status": "exact",
+          "producer": 36018,
+          "verification": 74409,
+          "baseline": 66042
+        },
+        {
+          "lane": 1,
+          "status": "exact",
+          "producer": 122713,
+          "verification": 231423,
+          "baseline": 146146
+        },
+        {
+          "lane": 2,
+          "status": "exact",
+          "producer": 67085,
+          "verification": 132455,
+          "baseline": 66999
+        },
+        {
+          "lane": 3,
+          "status": "UNKNOWN",
+          "producer": 145000,
+          "verification": 0,
+          "baseline": 149998
+        },
+        {
+          "lane": 4,
+          "status": "UNKNOWN",
+          "producer": 144999,
+          "verification": 0,
+          "baseline": 149998
+        },
+        {
+          "lane": 5,
+          "status": "exact",
+          "producer": 130602,
+          "verification": 244457,
+          "baseline": 130508
+        },
+        {
+          "lane": 6,
+          "status": "exact",
+          "producer": 59171,
+          "verification": 116747,
+          "baseline": 59109
+        },
+        {
+          "lane": 7,
+          "status": "UNKNOWN",
+          "producer": 144999,
+          "verification": 0,
+          "baseline": 149999
+        }
+      ]
+    }
+  ],
+  "duplicate": [
+    {
+      "n": 27,
+      "clauses": 102,
+      "coordinates": [
+        25,
+        26,
+        27
+      ],
+      "learn": {
+        "lane": 0,
+        "host": "alpha",
+        "mode": "learn",
+        "status": "exact",
+        "producer": 3956,
+        "verification": 14426,
+        "decision": "UNSAT",
+        "candidates": 10,
+        "added": 10,
+        "tests": 10,
+        "revision": 1,
+        "ledgerSize": 10,
+        "transferBytes": 110
+      },
+      "ledgerBytes": 1354,
+      "shared": {
+        "status": "exact",
+        "count": "0",
+        "lowerBound": "0",
+        "covered": 8,
+        "producer": 7796,
+        "verification": 47074
+      },
+      "plain": {
+        "status": "exact",
+        "count": "0",
+        "lowerBound": "0",
+        "covered": 8,
+        "producer": 305520,
+        "verification": 515232
+      },
+      "plainReplay": 257624,
+      "sharedReplay": 28816,
+      "direct": {
+        "status": "exact",
+        "count": "0",
+        "producer": 35689,
+        "verification": 29701
+      },
+      "lanes": [
+        {
+          "lane": 0,
+          "status": "exact",
+          "producer": 480,
+          "verification": 4081,
+          "baseline": 38190
+        },
+        {
+          "lane": 1,
+          "status": "exact",
+          "producer": 480,
+          "verification": 4081,
+          "baseline": 38190
+        },
+        {
+          "lane": 2,
+          "status": "exact",
+          "producer": 480,
+          "verification": 4081,
+          "baseline": 38190
+        },
+        {
+          "lane": 3,
+          "status": "exact",
+          "producer": 480,
+          "verification": 4081,
+          "baseline": 38190
+        },
+        {
+          "lane": 4,
+          "status": "exact",
+          "producer": 480,
+          "verification": 4081,
+          "baseline": 38190
+        },
+        {
+          "lane": 5,
+          "status": "exact",
+          "producer": 480,
+          "verification": 4081,
+          "baseline": 38190
+        },
+        {
+          "lane": 6,
+          "status": "exact",
+          "producer": 480,
+          "verification": 4081,
+          "baseline": 38190
+        },
+        {
+          "lane": 7,
+          "status": "exact",
+          "producer": 480,
+          "verification": 4081,
+          "baseline": 38190
+        }
+      ]
+    },
+    {
+      "n": 35,
+      "clauses": 136,
+      "coordinates": [
+        33,
+        34,
+        35
+      ],
+      "learn": {
+        "lane": 0,
+        "host": "alpha",
+        "mode": "learn",
+        "status": "exact",
+        "producer": 9359,
+        "verification": 9520,
+        "decision": "SAT",
+        "candidates": 19,
+        "added": 19,
+        "tests": 19,
+        "revision": 1,
+        "ledgerSize": 19,
+        "transferBytes": 284
+      },
+      "ledgerBytes": 1945,
+      "shared": {
+        "status": "exact",
+        "count": "64",
+        "lowerBound": "64",
+        "covered": 8,
+        "producer": 196671,
+        "verification": 430448
+      },
+      "plain": {
+        "status": "exact",
+        "count": "64",
+        "lowerBound": "64",
+        "covered": 8,
+        "producer": 1021224,
+        "verification": 1750224
+      },
+      "plainReplay": 875120,
+      "sharedReplay": 245304,
+      "direct": {
+        "status": "exact",
+        "count": "64",
+        "producer": 124296,
+        "verification": 106032
+      },
+      "lanes": [
+        {
+          "lane": 0,
+          "status": "exact",
+          "producer": 24002,
+          "verification": 53792,
+          "baseline": 127653
+        },
+        {
+          "lane": 1,
+          "status": "exact",
+          "producer": 23610,
+          "verification": 53008,
+          "baseline": 127653
+        },
+        {
+          "lane": 2,
+          "status": "exact",
+          "producer": 23610,
+          "verification": 53008,
+          "baseline": 127653
+        },
+        {
+          "lane": 3,
+          "status": "exact",
+          "producer": 23218,
+          "verification": 52224,
+          "baseline": 127653
+        },
+        {
+          "lane": 4,
+          "status": "exact",
+          "producer": 23610,
+          "verification": 53008,
+          "baseline": 127653
+        },
+        {
+          "lane": 5,
+          "status": "exact",
+          "producer": 23218,
+          "verification": 52224,
+          "baseline": 127653
+        },
+        {
+          "lane": 6,
+          "status": "exact",
+          "producer": 23218,
+          "verification": 52224,
+          "baseline": 127653
+        },
+        {
+          "lane": 7,
+          "status": "exact",
+          "producer": 22826,
+          "verification": 51440,
+          "baseline": 127653
+        }
+      ]
+    },
+    {
+      "n": 43,
+      "clauses": 170,
+      "coordinates": [
+        41,
+        42,
+        43
+      ],
+      "learn": {
+        "lane": 0,
+        "host": "alpha",
+        "mode": "learn",
+        "status": "exact",
+        "producer": 4131,
+        "verification": 2978,
+        "decision": "SAT",
+        "candidates": 4,
+        "added": 4,
+        "tests": 4,
+        "revision": 1,
+        "ledgerSize": 4,
+        "transferBytes": 62
+      },
+      "ledgerBytes": 2149,
+      "shared": {
+        "status": "exact",
+        "count": "112",
+        "lowerBound": "112",
+        "covered": 8,
+        "producer": 1053699,
+        "verification": 1851090
+      },
+      "plain": {
+        "status": "exact",
+        "count": "112",
+        "lowerBound": "112",
+        "covered": 8,
+        "producer": 1098504,
+        "verification": 1924752
+      },
+      "plainReplay": 962384,
+      "sharedReplay": 933016,
+      "direct": {
+        "status": "exact",
+        "count": "112",
+        "producer": 133124,
+        "verification": 116108
+      },
+      "lanes": [
+        {
+          "lane": 0,
+          "status": "exact",
+          "producer": 131196,
+          "verification": 231014,
+          "baseline": 137313
+        },
+        {
+          "lane": 1,
+          "status": "exact",
+          "producer": 131196,
+          "verification": 231014,
+          "baseline": 137313
+        },
+        {
+          "lane": 2,
+          "status": "exact",
+          "producer": 131196,
+          "verification": 231014,
+          "baseline": 137313
+        },
+        {
+          "lane": 3,
+          "status": "exact",
+          "producer": 131196,
+          "verification": 231014,
+          "baseline": 137313
+        },
+        {
+          "lane": 4,
+          "status": "exact",
+          "producer": 131196,
+          "verification": 231014,
+          "baseline": 137313
+        },
+        {
+          "lane": 5,
+          "status": "exact",
+          "producer": 131196,
+          "verification": 231014,
+          "baseline": 137313
+        },
+        {
+          "lane": 6,
+          "status": "exact",
+          "producer": 131196,
+          "verification": 231014,
+          "baseline": 137313
+        },
+        {
+          "lane": 7,
+          "status": "exact",
+          "producer": 131196,
+          "verification": 231014,
+          "baseline": 137313
+        }
+      ]
+    }
+  ],
+  "fixture": {
+    "learn": {
+      "lane": 3,
+      "host": "alpha",
+      "mode": "learn",
+      "status": "exact",
+      "producer": 79,
+      "verification": 51,
+      "decision": "SAT",
+      "candidates": 1,
+      "added": 1,
+      "tests": 1,
+      "revision": 1,
+      "ledgerSize": 1,
+      "transferBytes": 6
+    },
+    "ledger": [
+      [
+        -1
+      ]
+    ],
+    "count": "12"
+  }
+}
