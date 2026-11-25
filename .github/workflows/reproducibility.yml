@@ -237,3 +237,11 @@ jobs:
         run: |
           node approaches/weighted-fiber-grounds/experiments/ground_promotion_campaign.js > "$RUNNER_TEMP/DGN-015.json"
           diff -u approaches/weighted-fiber-grounds/evidence/DGN-015.json "$RUNNER_TEMP/DGN-015.json"
+      - name: DGN-016 candidate Ground fabric replay
+        run: |
+          node approaches/weighted-fiber-grounds/experiments/candidate_fabric_campaign.js > "$RUNNER_TEMP/DGN-016.json"
+          diff -u approaches/weighted-fiber-grounds/evidence/DGN-016.json "$RUNNER_TEMP/DGN-016.json"
+      - name: DGN-016 heterogeneous rescue and partial observation replay
+        run: |
+          node approaches/weighted-fiber-grounds/experiments/candidate_fabric_extension.js > "$RUNNER_TEMP/DGN-016-extension.json"
+          diff -u approaches/weighted-fiber-grounds/evidence/DGN-016-extension.json "$RUNNER_TEMP/DGN-016-extension.json"

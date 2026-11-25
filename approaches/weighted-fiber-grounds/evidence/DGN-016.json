@@ -1,0 +1,1652 @@
+{
+  "study": "DGN-016",
+  "small": 48,
+  "partialCertificates": 124,
+  "tamperRejected": 6,
+  "controls": 7,
+  "workCap": 1200000,
+  "verificationCap": 3200000,
+  "rows": [
+    {
+      "n": 36,
+      "trial": 0,
+      "coordinates": [
+        5,
+        10,
+        26
+      ],
+      "firstCommitted": 8,
+      "middleCommitted": 8,
+      "finalCommitted": 8,
+      "status": "exact",
+      "count": "251",
+      "lowerBound": "251",
+      "producer": 157980,
+      "verification": 297584,
+      "attempts": [
+        {
+          "lane": 0,
+          "epoch": 1,
+          "host": "cpu-a",
+          "mode": "dense",
+          "status": "exact",
+          "producer": 18768,
+          "verification": 35168
+        },
+        {
+          "lane": 1,
+          "epoch": 1,
+          "host": "cpu-b",
+          "mode": "dense",
+          "status": "exact",
+          "producer": 47092,
+          "verification": 84136
+        },
+        {
+          "lane": 2,
+          "epoch": 1,
+          "host": "cpu-a",
+          "mode": "dense",
+          "status": "exact",
+          "producer": 20329,
+          "verification": 38410
+        },
+        {
+          "lane": 3,
+          "epoch": 1,
+          "host": "cpu-b",
+          "mode": "dense",
+          "status": "exact",
+          "producer": 24999,
+          "verification": 46286
+        },
+        {
+          "lane": 4,
+          "epoch": 1,
+          "host": "cpu-a",
+          "mode": "dense",
+          "status": "exact",
+          "producer": 8588,
+          "verification": 17176
+        },
+        {
+          "lane": 5,
+          "epoch": 1,
+          "host": "cpu-b",
+          "mode": "dense",
+          "status": "exact",
+          "producer": 6850,
+          "verification": 13700
+        },
+        {
+          "lane": 6,
+          "epoch": 1,
+          "host": "cpu-a",
+          "mode": "dense",
+          "status": "exact",
+          "producer": 15244,
+          "verification": 30488
+        },
+        {
+          "lane": 7,
+          "epoch": 1,
+          "host": "cpu-b",
+          "mode": "dense",
+          "status": "exact",
+          "producer": 16110,
+          "verification": 32220
+        }
+      ],
+      "externalReplay": 148800,
+      "baseline": {
+        "status": "exact",
+        "count": "251",
+        "producer": 135432,
+        "verification": 118012
+      },
+      "observation": {
+        "lane": 1,
+        "initialCount": "248",
+        "zero": "248",
+        "one": "0",
+        "formation": 60449,
+        "queryWork": 164
+      }
+    },
+    {
+      "n": 36,
+      "trial": 1,
+      "coordinates": [
+        4,
+        24,
+        31
+      ],
+      "firstCommitted": 8,
+      "middleCommitted": 8,
+      "finalCommitted": 8,
+      "status": "exact",
+      "count": "14",
+      "lowerBound": "14",
+      "producer": 189505,
+      "verification": 347442,
+      "attempts": [
+        {
+          "lane": 0,
+          "epoch": 1,
+          "host": "cpu-a",
+          "mode": "dense",
+          "status": "exact",
+          "producer": 32812,
+          "verification": 60736
+        },
+        {
+          "lane": 1,
+          "epoch": 1,
+          "host": "cpu-b",
+          "mode": "dense",
+          "status": "exact",
+          "producer": 36435,
+          "verification": 64894
+        },
+        {
+          "lane": 2,
+          "epoch": 1,
+          "host": "cpu-a",
+          "mode": "dense",
+          "status": "exact",
+          "producer": 4014,
+          "verification": 8028
+        },
+        {
+          "lane": 3,
+          "epoch": 1,
+          "host": "cpu-b",
+          "mode": "dense",
+          "status": "exact",
+          "producer": 18020,
+          "verification": 33664
+        },
+        {
+          "lane": 4,
+          "epoch": 1,
+          "host": "cpu-a",
+          "mode": "dense",
+          "status": "exact",
+          "producer": 32745,
+          "verification": 59234
+        },
+        {
+          "lane": 5,
+          "epoch": 1,
+          "host": "cpu-b",
+          "mode": "dense",
+          "status": "exact",
+          "producer": 34775,
+          "verification": 62022
+        },
+        {
+          "lane": 6,
+          "epoch": 1,
+          "host": "cpu-a",
+          "mode": "dense",
+          "status": "exact",
+          "producer": 13088,
+          "verification": 26176
+        },
+        {
+          "lane": 7,
+          "epoch": 1,
+          "host": "cpu-b",
+          "mode": "dense",
+          "status": "exact",
+          "producer": 17616,
+          "verification": 32688
+        }
+      ],
+      "externalReplay": 173729,
+      "baseline": {
+        "status": "exact",
+        "count": "14",
+        "producer": 131895,
+        "verification": 115875
+      },
+      "observation": {
+        "lane": 1,
+        "initialCount": "14",
+        "zero": "6",
+        "one": "8",
+        "formation": 49975,
+        "queryWork": 302
+      }
+    },
+    {
+      "n": 44,
+      "trial": 0,
+      "coordinates": [
+        14,
+        24,
+        31
+      ],
+      "firstCommitted": 8,
+      "middleCommitted": 8,
+      "finalCommitted": 8,
+      "status": "exact",
+      "count": "0",
+      "lowerBound": "0",
+      "producer": 324786,
+      "verification": 599884,
+      "attempts": [
+        {
+          "lane": 0,
+          "epoch": 1,
+          "host": "cpu-a",
+          "mode": "dense",
+          "status": "exact",
+          "producer": 18049,
+          "verification": 36098
+        },
+        {
+          "lane": 1,
+          "epoch": 1,
+          "host": "cpu-b",
+          "mode": "dense",
+          "status": "exact",
+          "producer": 44023,
+          "verification": 82278
+        },
+        {
+          "lane": 2,
+          "epoch": 1,
+          "host": "cpu-a",
+          "mode": "dense",
+          "status": "exact",
+          "producer": 18860,
+          "verification": 34720
+        },
+        {
+          "lane": 3,
+          "epoch": 1,
+          "host": "cpu-b",
+          "mode": "dense",
+          "status": "exact",
+          "producer": 58426,
+          "verification": 107828
+        },
+        {
+          "lane": 4,
+          "epoch": 1,
+          "host": "cpu-a",
+          "mode": "dense",
+          "status": "exact",
+          "producer": 59935,
+          "verification": 108734
+        },
+        {
+          "lane": 5,
+          "epoch": 1,
+          "host": "cpu-b",
+          "mode": "dense",
+          "status": "exact",
+          "producer": 41926,
+          "verification": 76212
+        },
+        {
+          "lane": 6,
+          "epoch": 1,
+          "host": "cpu-a",
+          "mode": "dense",
+          "status": "exact",
+          "producer": 30065,
+          "verification": 56898
+        },
+        {
+          "lane": 7,
+          "epoch": 1,
+          "host": "cpu-b",
+          "mode": "dense",
+          "status": "exact",
+          "producer": 53502,
+          "verification": 97116
+        }
+      ],
+      "externalReplay": 299950,
+      "baseline": {
+        "status": "exact",
+        "count": "0",
+        "producer": 310335,
+        "verification": 272179
+      },
+      "observation": null
+    },
+    {
+      "n": 44,
+      "trial": 1,
+      "coordinates": [
+        13,
+        31,
+        43
+      ],
+      "firstCommitted": 5,
+      "middleCommitted": 5,
+      "finalCommitted": 8,
+      "status": "exact",
+      "count": "50",
+      "lowerBound": "50",
+      "producer": 646675,
+      "verification": 693644,
+      "attempts": [
+        {
+          "lane": 0,
+          "epoch": 1,
+          "host": "cpu-a",
+          "mode": "dense",
+          "status": "exact",
+          "producer": 49871,
+          "verification": 91974
+        },
+        {
+          "lane": 1,
+          "epoch": 1,
+          "host": "cpu-b",
+          "mode": "dense",
+          "status": "UNKNOWN",
+          "producer": 69998,
+          "verification": 0
+        },
+        {
+          "lane": 2,
+          "epoch": 1,
+          "host": "cpu-a",
+          "mode": "dense",
+          "status": "exact",
+          "producer": 42921,
+          "verification": 80538
+        },
+        {
+          "lane": 3,
+          "epoch": 1,
+          "host": "cpu-b",
+          "mode": "dense",
+          "status": "exact",
+          "producer": 38198,
+          "verification": 72788
+        },
+        {
+          "lane": 4,
+          "epoch": 1,
+          "host": "cpu-a",
+          "mode": "dense",
+          "status": "UNKNOWN",
+          "producer": 69998,
+          "verification": 0
+        },
+        {
+          "lane": 5,
+          "epoch": 1,
+          "host": "cpu-b",
+          "mode": "dense",
+          "status": "UNKNOWN",
+          "producer": 69999,
+          "verification": 0
+        },
+        {
+          "lane": 6,
+          "epoch": 1,
+          "host": "cpu-a",
+          "mode": "dense",
+          "status": "exact",
+          "producer": 6367,
+          "verification": 12734
+        },
+        {
+          "lane": 7,
+          "epoch": 1,
+          "host": "cpu-b",
+          "mode": "dense",
+          "status": "exact",
+          "producer": 12903,
+          "verification": 25806
+        },
+        {
+          "lane": 1,
+          "epoch": 2,
+          "host": "cpu-a",
+          "mode": "affine",
+          "status": "UNKNOWN",
+          "producer": 19999,
+          "verification": 0
+        },
+        {
+          "lane": 4,
+          "epoch": 2,
+          "host": "cpu-b",
+          "mode": "overlap",
+          "status": "UNKNOWN",
+          "producer": 20000,
+          "verification": 0
+        },
+        {
+          "lane": 5,
+          "epoch": 2,
+          "host": "cpu-a",
+          "mode": "affine",
+          "status": "UNKNOWN",
+          "producer": 19999,
+          "verification": 0
+        },
+        {
+          "lane": 1,
+          "epoch": 3,
+          "host": "cpu-a",
+          "mode": "dense",
+          "status": "exact",
+          "producer": 72765,
+          "verification": 130986
+        },
+        {
+          "lane": 4,
+          "epoch": 3,
+          "host": "cpu-b",
+          "mode": "dense",
+          "status": "exact",
+          "producer": 76356,
+          "verification": 139120
+        },
+        {
+          "lane": 5,
+          "epoch": 3,
+          "host": "cpu-a",
+          "mode": "dense",
+          "status": "exact",
+          "producer": 77301,
+          "verification": 139698
+        }
+      ],
+      "externalReplay": 346830,
+      "baseline": {
+        "status": "exact",
+        "count": "50",
+        "producer": 392986,
+        "verification": 343194
+      },
+      "observation": {
+        "lane": 1,
+        "initialCount": "14",
+        "zero": "0",
+        "one": "14",
+        "formation": 91136,
+        "queryWork": 52
+      }
+    },
+    {
+      "n": 52,
+      "trial": 0,
+      "coordinates": [
+        14,
+        50,
+        52
+      ],
+      "firstCommitted": 2,
+      "middleCommitted": 2,
+      "finalCommitted": 7,
+      "status": "UNKNOWN",
+      "count": null,
+      "lowerBound": "0",
+      "producer": 1074436,
+      "verification": 985938,
+      "attempts": [
+        {
+          "lane": 0,
+          "epoch": 1,
+          "host": "cpu-a",
+          "mode": "dense",
+          "status": "UNKNOWN",
+          "producer": 69998,
+          "verification": 0
+        },
+        {
+          "lane": 1,
+          "epoch": 1,
+          "host": "cpu-b",
+          "mode": "dense",
+          "status": "UNKNOWN",
+          "producer": 70000,
+          "verification": 0
+        },
+        {
+          "lane": 2,
+          "epoch": 1,
+          "host": "cpu-a",
+          "mode": "dense",
+          "status": "UNKNOWN",
+          "producer": 70000,
+          "verification": 0
+        },
+        {
+          "lane": 3,
+          "epoch": 1,
+          "host": "cpu-b",
+          "mode": "dense",
+          "status": "UNKNOWN",
+          "producer": 69999,
+          "verification": 0
+        },
+        {
+          "lane": 4,
+          "epoch": 1,
+          "host": "cpu-a",
+          "mode": "dense",
+          "status": "exact",
+          "producer": 61894,
+          "verification": 114244
+        },
+        {
+          "lane": 5,
+          "epoch": 1,
+          "host": "cpu-b",
+          "mode": "dense",
+          "status": "UNKNOWN",
+          "producer": 69974,
+          "verification": 0
+        },
+        {
+          "lane": 6,
+          "epoch": 1,
+          "host": "cpu-a",
+          "mode": "dense",
+          "status": "exact",
+          "producer": 48119,
+          "verification": 92830
+        },
+        {
+          "lane": 7,
+          "epoch": 1,
+          "host": "cpu-b",
+          "mode": "dense",
+          "status": "UNKNOWN",
+          "producer": 70000,
+          "verification": 0
+        },
+        {
+          "lane": 0,
+          "epoch": 2,
+          "host": "cpu-b",
+          "mode": "overlap",
+          "status": "UNKNOWN",
+          "producer": 19998,
+          "verification": 0
+        },
+        {
+          "lane": 1,
+          "epoch": 2,
+          "host": "cpu-a",
+          "mode": "affine",
+          "status": "UNKNOWN",
+          "producer": 20000,
+          "verification": 0
+        },
+        {
+          "lane": 2,
+          "epoch": 2,
+          "host": "cpu-b",
+          "mode": "overlap",
+          "status": "UNKNOWN",
+          "producer": 19998,
+          "verification": 0
+        },
+        {
+          "lane": 3,
+          "epoch": 2,
+          "host": "cpu-a",
+          "mode": "affine",
+          "status": "UNKNOWN",
+          "producer": 20000,
+          "verification": 0
+        },
+        {
+          "lane": 5,
+          "epoch": 2,
+          "host": "cpu-a",
+          "mode": "affine",
+          "status": "UNKNOWN",
+          "producer": 20000,
+          "verification": 0
+        },
+        {
+          "lane": 7,
+          "epoch": 2,
+          "host": "cpu-a",
+          "mode": "affine",
+          "status": "UNKNOWN",
+          "producer": 20000,
+          "verification": 0
+        },
+        {
+          "lane": 0,
+          "epoch": 3,
+          "host": "cpu-b",
+          "mode": "dense",
+          "status": "exact",
+          "producer": 104749,
+          "verification": 193162
+        },
+        {
+          "lane": 1,
+          "epoch": 3,
+          "host": "cpu-a",
+          "mode": "dense",
+          "status": "exact",
+          "producer": 79377,
+          "verification": 145130
+        },
+        {
+          "lane": 2,
+          "epoch": 3,
+          "host": "cpu-b",
+          "mode": "dense",
+          "status": "exact",
+          "producer": 73175,
+          "verification": 133302
+        },
+        {
+          "lane": 3,
+          "epoch": 3,
+          "host": "cpu-a",
+          "mode": "dense",
+          "status": "exact",
+          "producer": 78081,
+          "verification": 142570
+        },
+        {
+          "lane": 5,
+          "epoch": 3,
+          "host": "cpu-a",
+          "mode": "dense",
+          "status": "exact",
+          "producer": 89074,
+          "verification": 164700
+        }
+      ],
+      "externalReplay": 492976,
+      "baseline": {
+        "status": "exact",
+        "count": "0",
+        "producer": 552359,
+        "verification": 492791
+      },
+      "observation": null
+    },
+    {
+      "n": 52,
+      "trial": 1,
+      "coordinates": [
+        5,
+        7,
+        10
+      ],
+      "firstCommitted": 2,
+      "middleCommitted": 2,
+      "finalCommitted": 8,
+      "status": "exact",
+      "count": "0",
+      "lowerBound": "0",
+      "producer": 1150973,
+      "verification": 1115706,
+      "attempts": [
+        {
+          "lane": 0,
+          "epoch": 1,
+          "host": "cpu-a",
+          "mode": "dense",
+          "status": "exact",
+          "producer": 37622,
+          "verification": 67508
+        },
+        {
+          "lane": 1,
+          "epoch": 1,
+          "host": "cpu-b",
+          "mode": "dense",
+          "status": "UNKNOWN",
+          "producer": 70000,
+          "verification": 0
+        },
+        {
+          "lane": 2,
+          "epoch": 1,
+          "host": "cpu-a",
+          "mode": "dense",
+          "status": "UNKNOWN",
+          "producer": 69999,
+          "verification": 0
+        },
+        {
+          "lane": 3,
+          "epoch": 1,
+          "host": "cpu-b",
+          "mode": "dense",
+          "status": "UNKNOWN",
+          "producer": 69997,
+          "verification": 0
+        },
+        {
+          "lane": 4,
+          "epoch": 1,
+          "host": "cpu-a",
+          "mode": "dense",
+          "status": "UNKNOWN",
+          "producer": 69999,
+          "verification": 0
+        },
+        {
+          "lane": 5,
+          "epoch": 1,
+          "host": "cpu-b",
+          "mode": "dense",
+          "status": "exact",
+          "producer": 7695,
+          "verification": 15390
+        },
+        {
+          "lane": 6,
+          "epoch": 1,
+          "host": "cpu-a",
+          "mode": "dense",
+          "status": "UNKNOWN",
+          "producer": 70000,
+          "verification": 0
+        },
+        {
+          "lane": 7,
+          "epoch": 1,
+          "host": "cpu-b",
+          "mode": "dense",
+          "status": "UNKNOWN",
+          "producer": 70000,
+          "verification": 0
+        },
+        {
+          "lane": 1,
+          "epoch": 2,
+          "host": "cpu-a",
+          "mode": "affine",
+          "status": "UNKNOWN",
+          "producer": 20000,
+          "verification": 0
+        },
+        {
+          "lane": 2,
+          "epoch": 2,
+          "host": "cpu-b",
+          "mode": "overlap",
+          "status": "UNKNOWN",
+          "producer": 19999,
+          "verification": 0
+        },
+        {
+          "lane": 3,
+          "epoch": 2,
+          "host": "cpu-a",
+          "mode": "affine",
+          "status": "UNKNOWN",
+          "producer": 20000,
+          "verification": 0
+        },
+        {
+          "lane": 4,
+          "epoch": 2,
+          "host": "cpu-b",
+          "mode": "overlap",
+          "status": "UNKNOWN",
+          "producer": 19999,
+          "verification": 0
+        },
+        {
+          "lane": 6,
+          "epoch": 2,
+          "host": "cpu-b",
+          "mode": "overlap",
+          "status": "UNKNOWN",
+          "producer": 19999,
+          "verification": 0
+        },
+        {
+          "lane": 7,
+          "epoch": 2,
+          "host": "cpu-a",
+          "mode": "affine",
+          "status": "UNKNOWN",
+          "producer": 20000,
+          "verification": 0
+        },
+        {
+          "lane": 1,
+          "epoch": 3,
+          "host": "cpu-a",
+          "mode": "dense",
+          "status": "exact",
+          "producer": 71848,
+          "verification": 131712
+        },
+        {
+          "lane": 2,
+          "epoch": 3,
+          "host": "cpu-b",
+          "mode": "dense",
+          "status": "exact",
+          "producer": 81339,
+          "verification": 147294
+        },
+        {
+          "lane": 3,
+          "epoch": 3,
+          "host": "cpu-a",
+          "mode": "dense",
+          "status": "exact",
+          "producer": 116711,
+          "verification": 213214
+        },
+        {
+          "lane": 4,
+          "epoch": 3,
+          "host": "cpu-b",
+          "mode": "dense",
+          "status": "exact",
+          "producer": 82110,
+          "verification": 151324
+        },
+        {
+          "lane": 6,
+          "epoch": 3,
+          "host": "cpu-b",
+          "mode": "dense",
+          "status": "exact",
+          "producer": 82447,
+          "verification": 152998
+        },
+        {
+          "lane": 7,
+          "epoch": 3,
+          "host": "cpu-a",
+          "mode": "dense",
+          "status": "exact",
+          "producer": 131209,
+          "verification": 236266
+        }
+      ],
+      "externalReplay": 557861,
+      "baseline": {
+        "status": "exact",
+        "count": "0",
+        "producer": 543119,
+        "verification": 490643
+      },
+      "observation": null
+    },
+    {
+      "n": 60,
+      "trial": 0,
+      "coordinates": [
+        6,
+        29,
+        36
+      ],
+      "firstCommitted": 2,
+      "middleCommitted": 2,
+      "finalCommitted": 4,
+      "status": "UNKNOWN",
+      "count": null,
+      "lowerBound": "0",
+      "producer": 1054442,
+      "verification": 682458,
+      "attempts": [
+        {
+          "lane": 0,
+          "epoch": 1,
+          "host": "cpu-a",
+          "mode": "dense",
+          "status": "exact",
+          "producer": 66212,
+          "verification": 124344
+        },
+        {
+          "lane": 1,
+          "epoch": 1,
+          "host": "cpu-b",
+          "mode": "dense",
+          "status": "UNKNOWN",
+          "producer": 69998,
+          "verification": 0
+        },
+        {
+          "lane": 2,
+          "epoch": 1,
+          "host": "cpu-a",
+          "mode": "dense",
+          "status": "UNKNOWN",
+          "producer": 69997,
+          "verification": 0
+        },
+        {
+          "lane": 3,
+          "epoch": 1,
+          "host": "cpu-b",
+          "mode": "dense",
+          "status": "UNKNOWN",
+          "producer": 69999,
+          "verification": 0
+        },
+        {
+          "lane": 4,
+          "epoch": 1,
+          "host": "cpu-a",
+          "mode": "dense",
+          "status": "UNKNOWN",
+          "producer": 70000,
+          "verification": 0
+        },
+        {
+          "lane": 5,
+          "epoch": 1,
+          "host": "cpu-b",
+          "mode": "dense",
+          "status": "exact",
+          "producer": 48572,
+          "verification": 92144
+        },
+        {
+          "lane": 6,
+          "epoch": 1,
+          "host": "cpu-a",
+          "mode": "dense",
+          "status": "UNKNOWN",
+          "producer": 69997,
+          "verification": 0
+        },
+        {
+          "lane": 7,
+          "epoch": 1,
+          "host": "cpu-b",
+          "mode": "dense",
+          "status": "UNKNOWN",
+          "producer": 69998,
+          "verification": 0
+        },
+        {
+          "lane": 1,
+          "epoch": 2,
+          "host": "cpu-a",
+          "mode": "affine",
+          "status": "UNKNOWN",
+          "producer": 19999,
+          "verification": 0
+        },
+        {
+          "lane": 2,
+          "epoch": 2,
+          "host": "cpu-b",
+          "mode": "overlap",
+          "status": "UNKNOWN",
+          "producer": 20000,
+          "verification": 0
+        },
+        {
+          "lane": 3,
+          "epoch": 2,
+          "host": "cpu-a",
+          "mode": "affine",
+          "status": "UNKNOWN",
+          "producer": 19999,
+          "verification": 0
+        },
+        {
+          "lane": 4,
+          "epoch": 2,
+          "host": "cpu-b",
+          "mode": "overlap",
+          "status": "UNKNOWN",
+          "producer": 20000,
+          "verification": 0
+        },
+        {
+          "lane": 6,
+          "epoch": 2,
+          "host": "cpu-b",
+          "mode": "overlap",
+          "status": "UNKNOWN",
+          "producer": 20000,
+          "verification": 0
+        },
+        {
+          "lane": 7,
+          "epoch": 2,
+          "host": "cpu-a",
+          "mode": "affine",
+          "status": "UNKNOWN",
+          "producer": 19999,
+          "verification": 0
+        },
+        {
+          "lane": 1,
+          "epoch": 3,
+          "host": "cpu-a",
+          "mode": "dense",
+          "status": "exact",
+          "producer": 138772,
+          "verification": 257672
+        },
+        {
+          "lane": 2,
+          "epoch": 3,
+          "host": "cpu-b",
+          "mode": "dense",
+          "status": "exact",
+          "producer": 110901,
+          "verification": 208298
+        },
+        {
+          "lane": 3,
+          "epoch": 3,
+          "host": "cpu-a",
+          "mode": "dense",
+          "status": "UNKNOWN",
+          "producer": 149999,
+          "verification": 0
+        }
+      ],
+      "externalReplay": 341233,
+      "baseline": {
+        "status": "exact",
+        "count": "0",
+        "producer": 758643,
+        "verification": 687367
+      },
+      "observation": null
+    },
+    {
+      "n": 60,
+      "trial": 1,
+      "coordinates": [
+        8,
+        32,
+        47
+      ],
+      "firstCommitted": 2,
+      "middleCommitted": 2,
+      "finalCommitted": 3,
+      "status": "UNKNOWN",
+      "count": null,
+      "lowerBound": "0",
+      "producer": 1184052,
+      "verification": 362078,
+      "attempts": [
+        {
+          "lane": 0,
+          "epoch": 1,
+          "host": "cpu-a",
+          "mode": "dense",
+          "status": "exact",
+          "producer": 28431,
+          "verification": 56862
+        },
+        {
+          "lane": 1,
+          "epoch": 1,
+          "host": "cpu-b",
+          "mode": "dense",
+          "status": "UNKNOWN",
+          "producer": 69998,
+          "verification": 0
+        },
+        {
+          "lane": 2,
+          "epoch": 1,
+          "host": "cpu-a",
+          "mode": "dense",
+          "status": "exact",
+          "producer": 16626,
+          "verification": 33252
+        },
+        {
+          "lane": 3,
+          "epoch": 1,
+          "host": "cpu-b",
+          "mode": "dense",
+          "status": "UNKNOWN",
+          "producer": 69999,
+          "verification": 0
+        },
+        {
+          "lane": 4,
+          "epoch": 1,
+          "host": "cpu-a",
+          "mode": "dense",
+          "status": "UNKNOWN",
+          "producer": 69999,
+          "verification": 0
+        },
+        {
+          "lane": 5,
+          "epoch": 1,
+          "host": "cpu-b",
+          "mode": "dense",
+          "status": "UNKNOWN",
+          "producer": 69998,
+          "verification": 0
+        },
+        {
+          "lane": 6,
+          "epoch": 1,
+          "host": "cpu-a",
+          "mode": "dense",
+          "status": "UNKNOWN",
+          "producer": 69989,
+          "verification": 0
+        },
+        {
+          "lane": 7,
+          "epoch": 1,
+          "host": "cpu-b",
+          "mode": "dense",
+          "status": "UNKNOWN",
+          "producer": 70000,
+          "verification": 0
+        },
+        {
+          "lane": 1,
+          "epoch": 2,
+          "host": "cpu-a",
+          "mode": "affine",
+          "status": "UNKNOWN",
+          "producer": 19998,
+          "verification": 0
+        },
+        {
+          "lane": 3,
+          "epoch": 2,
+          "host": "cpu-a",
+          "mode": "affine",
+          "status": "UNKNOWN",
+          "producer": 19998,
+          "verification": 0
+        },
+        {
+          "lane": 4,
+          "epoch": 2,
+          "host": "cpu-b",
+          "mode": "overlap",
+          "status": "UNKNOWN",
+          "producer": 20000,
+          "verification": 0
+        },
+        {
+          "lane": 5,
+          "epoch": 2,
+          "host": "cpu-a",
+          "mode": "affine",
+          "status": "UNKNOWN",
+          "producer": 19998,
+          "verification": 0
+        },
+        {
+          "lane": 6,
+          "epoch": 2,
+          "host": "cpu-b",
+          "mode": "overlap",
+          "status": "UNKNOWN",
+          "producer": 20000,
+          "verification": 0
+        },
+        {
+          "lane": 7,
+          "epoch": 2,
+          "host": "cpu-a",
+          "mode": "affine",
+          "status": "UNKNOWN",
+          "producer": 19998,
+          "verification": 0
+        },
+        {
+          "lane": 1,
+          "epoch": 3,
+          "host": "cpu-a",
+          "mode": "dense",
+          "status": "UNKNOWN",
+          "producer": 149997,
+          "verification": 0
+        },
+        {
+          "lane": 3,
+          "epoch": 3,
+          "host": "cpu-a",
+          "mode": "dense",
+          "status": "UNKNOWN",
+          "producer": 149999,
+          "verification": 0
+        },
+        {
+          "lane": 4,
+          "epoch": 3,
+          "host": "cpu-b",
+          "mode": "dense",
+          "status": "exact",
+          "producer": 149026,
+          "verification": 271964
+        },
+        {
+          "lane": 5,
+          "epoch": 3,
+          "host": "cpu-a",
+          "mode": "dense",
+          "status": "UNKNOWN",
+          "producer": 149998,
+          "verification": 0
+        }
+      ],
+      "externalReplay": 181042,
+      "baseline": {
+        "status": "exact",
+        "count": "0",
+        "producer": 913864,
+        "verification": 821672
+      },
+      "observation": null
+    },
+    {
+      "n": 72,
+      "trial": 0,
+      "coordinates": [
+        18,
+        33,
+        46
+      ],
+      "firstCommitted": 0,
+      "middleCommitted": 0,
+      "finalCommitted": 0,
+      "status": "UNKNOWN",
+      "count": null,
+      "lowerBound": "0",
+      "producer": 1169975,
+      "verification": 0,
+      "attempts": [
+        {
+          "lane": 0,
+          "epoch": 1,
+          "host": "cpu-a",
+          "mode": "dense",
+          "status": "UNKNOWN",
+          "producer": 69997,
+          "verification": 0
+        },
+        {
+          "lane": 1,
+          "epoch": 1,
+          "host": "cpu-b",
+          "mode": "dense",
+          "status": "UNKNOWN",
+          "producer": 69998,
+          "verification": 0
+        },
+        {
+          "lane": 2,
+          "epoch": 1,
+          "host": "cpu-a",
+          "mode": "dense",
+          "status": "UNKNOWN",
+          "producer": 69997,
+          "verification": 0
+        },
+        {
+          "lane": 3,
+          "epoch": 1,
+          "host": "cpu-b",
+          "mode": "dense",
+          "status": "UNKNOWN",
+          "producer": 70000,
+          "verification": 0
+        },
+        {
+          "lane": 4,
+          "epoch": 1,
+          "host": "cpu-a",
+          "mode": "dense",
+          "status": "UNKNOWN",
+          "producer": 69999,
+          "verification": 0
+        },
+        {
+          "lane": 5,
+          "epoch": 1,
+          "host": "cpu-b",
+          "mode": "dense",
+          "status": "UNKNOWN",
+          "producer": 70000,
+          "verification": 0
+        },
+        {
+          "lane": 6,
+          "epoch": 1,
+          "host": "cpu-a",
+          "mode": "dense",
+          "status": "UNKNOWN",
+          "producer": 69999,
+          "verification": 0
+        },
+        {
+          "lane": 7,
+          "epoch": 1,
+          "host": "cpu-b",
+          "mode": "dense",
+          "status": "UNKNOWN",
+          "producer": 69998,
+          "verification": 0
+        },
+        {
+          "lane": 0,
+          "epoch": 2,
+          "host": "cpu-b",
+          "mode": "overlap",
+          "status": "UNKNOWN",
+          "producer": 20000,
+          "verification": 0
+        },
+        {
+          "lane": 1,
+          "epoch": 2,
+          "host": "cpu-a",
+          "mode": "affine",
+          "status": "UNKNOWN",
+          "producer": 19998,
+          "verification": 0
+        },
+        {
+          "lane": 2,
+          "epoch": 2,
+          "host": "cpu-b",
+          "mode": "overlap",
+          "status": "UNKNOWN",
+          "producer": 20000,
+          "verification": 0
+        },
+        {
+          "lane": 3,
+          "epoch": 2,
+          "host": "cpu-a",
+          "mode": "affine",
+          "status": "UNKNOWN",
+          "producer": 19998,
+          "verification": 0
+        },
+        {
+          "lane": 4,
+          "epoch": 2,
+          "host": "cpu-b",
+          "mode": "overlap",
+          "status": "UNKNOWN",
+          "producer": 20000,
+          "verification": 0
+        },
+        {
+          "lane": 5,
+          "epoch": 2,
+          "host": "cpu-a",
+          "mode": "affine",
+          "status": "UNKNOWN",
+          "producer": 19998,
+          "verification": 0
+        },
+        {
+          "lane": 6,
+          "epoch": 2,
+          "host": "cpu-b",
+          "mode": "overlap",
+          "status": "UNKNOWN",
+          "producer": 20000,
+          "verification": 0
+        },
+        {
+          "lane": 7,
+          "epoch": 2,
+          "host": "cpu-a",
+          "mode": "affine",
+          "status": "UNKNOWN",
+          "producer": 19998,
+          "verification": 0
+        },
+        {
+          "lane": 0,
+          "epoch": 3,
+          "host": "cpu-b",
+          "mode": "dense",
+          "status": "UNKNOWN",
+          "producer": 149997,
+          "verification": 0
+        },
+        {
+          "lane": 1,
+          "epoch": 3,
+          "host": "cpu-a",
+          "mode": "dense",
+          "status": "UNKNOWN",
+          "producer": 149999,
+          "verification": 0
+        },
+        {
+          "lane": 2,
+          "epoch": 3,
+          "host": "cpu-b",
+          "mode": "dense",
+          "status": "UNKNOWN",
+          "producer": 149999,
+          "verification": 0
+        }
+      ],
+      "externalReplay": 0,
+      "baseline": {
+        "status": "UNKNOWN",
+        "count": null,
+        "producer": 1199999,
+        "verification": 0
+      },
+      "observation": null
+    },
+    {
+      "n": 72,
+      "trial": 1,
+      "coordinates": [
+        52,
+        62,
+        65
+      ],
+      "firstCommitted": 0,
+      "middleCommitted": 0,
+      "finalCommitted": 0,
+      "status": "UNKNOWN",
+      "count": null,
+      "lowerBound": "0",
+      "producer": 1169909,
+      "verification": 0,
+      "attempts": [
+        {
+          "lane": 0,
+          "epoch": 1,
+          "host": "cpu-a",
+          "mode": "dense",
+          "status": "UNKNOWN",
+          "producer": 70000,
+          "verification": 0
+        },
+        {
+          "lane": 1,
+          "epoch": 1,
+          "host": "cpu-b",
+          "mode": "dense",
+          "status": "UNKNOWN",
+          "producer": 69997,
+          "verification": 0
+        },
+        {
+          "lane": 2,
+          "epoch": 1,
+          "host": "cpu-a",
+          "mode": "dense",
+          "status": "UNKNOWN",
+          "producer": 69998,
+          "verification": 0
+        },
+        {
+          "lane": 3,
+          "epoch": 1,
+          "host": "cpu-b",
+          "mode": "dense",
+          "status": "UNKNOWN",
+          "producer": 69961,
+          "verification": 0
+        },
+        {
+          "lane": 4,
+          "epoch": 1,
+          "host": "cpu-a",
+          "mode": "dense",
+          "status": "UNKNOWN",
+          "producer": 70000,
+          "verification": 0
+        },
+        {
+          "lane": 5,
+          "epoch": 1,
+          "host": "cpu-b",
+          "mode": "dense",
+          "status": "UNKNOWN",
+          "producer": 69998,
+          "verification": 0
+        },
+        {
+          "lane": 6,
+          "epoch": 1,
+          "host": "cpu-a",
+          "mode": "dense",
+          "status": "UNKNOWN",
+          "producer": 69999,
+          "verification": 0
+        },
+        {
+          "lane": 7,
+          "epoch": 1,
+          "host": "cpu-b",
+          "mode": "dense",
+          "status": "UNKNOWN",
+          "producer": 69971,
+          "verification": 0
+        },
+        {
+          "lane": 0,
+          "epoch": 2,
+          "host": "cpu-b",
+          "mode": "overlap",
+          "status": "UNKNOWN",
+          "producer": 20000,
+          "verification": 0
+        },
+        {
+          "lane": 1,
+          "epoch": 2,
+          "host": "cpu-a",
+          "mode": "affine",
+          "status": "UNKNOWN",
+          "producer": 19998,
+          "verification": 0
+        },
+        {
+          "lane": 2,
+          "epoch": 2,
+          "host": "cpu-b",
+          "mode": "overlap",
+          "status": "UNKNOWN",
+          "producer": 20000,
+          "verification": 0
+        },
+        {
+          "lane": 3,
+          "epoch": 2,
+          "host": "cpu-a",
+          "mode": "affine",
+          "status": "UNKNOWN",
+          "producer": 19998,
+          "verification": 0
+        },
+        {
+          "lane": 4,
+          "epoch": 2,
+          "host": "cpu-b",
+          "mode": "overlap",
+          "status": "UNKNOWN",
+          "producer": 20000,
+          "verification": 0
+        },
+        {
+          "lane": 5,
+          "epoch": 2,
+          "host": "cpu-a",
+          "mode": "affine",
+          "status": "UNKNOWN",
+          "producer": 19998,
+          "verification": 0
+        },
+        {
+          "lane": 6,
+          "epoch": 2,
+          "host": "cpu-b",
+          "mode": "overlap",
+          "status": "UNKNOWN",
+          "producer": 20000,
+          "verification": 0
+        },
+        {
+          "lane": 7,
+          "epoch": 2,
+          "host": "cpu-a",
+          "mode": "affine",
+          "status": "UNKNOWN",
+          "producer": 19998,
+          "verification": 0
+        },
+        {
+          "lane": 0,
+          "epoch": 3,
+          "host": "cpu-b",
+          "mode": "dense",
+          "status": "UNKNOWN",
+          "producer": 149997,
+          "verification": 0
+        },
+        {
+          "lane": 1,
+          "epoch": 3,
+          "host": "cpu-a",
+          "mode": "dense",
+          "status": "UNKNOWN",
+          "producer": 149997,
+          "verification": 0
+        },
+        {
+          "lane": 2,
+          "epoch": 3,
+          "host": "cpu-b",
+          "mode": "dense",
+          "status": "UNKNOWN",
+          "producer": 149999,
+          "verification": 0
+        }
+      ],
+      "externalReplay": 0,
+      "baseline": {
+        "status": "UNKNOWN",
+        "count": null,
+        "producer": 1199997,
+        "verification": 0
+      },
+      "observation": null
+    }
+  ]
+}
