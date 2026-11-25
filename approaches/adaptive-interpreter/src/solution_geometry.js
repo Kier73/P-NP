@@ -44,7 +44,7 @@ function makeGeometry(G) {
     }catch{return null;}finally{audit.work=M.work;}
   }
   function verify(s,r,options={},audit={}) {
-    const a=inspect(s,r,options,audit);return a!==null&&same(a,r.geometry);
+    const a=inspect(s,r,options,audit);return a!==null&&r.status===a.status&&same(a,r.geometry);
   }
   function discover(s,{ledger=null,work=5000000,verification=20000000,nodeCap=20000,policy="geometry"}={}) {
     if(!valid(s)||!budget(work,20000000)||!budget(verification,20000000)||!budget(nodeCap,50000)||nodeCap<1||!["geometry","ordered"].includes(policy))throw Error("options");
@@ -97,7 +97,7 @@ function makeGeometry(G) {
     const probes=[];
     for(const v of coordinates){
       const l=witness[v-1]?v:-v,q=h.query([-l],{work,verification,learning});
-      probes.push({l,status:q.status==="exact"?(q.decision==="UNSAT"?"fixed":"variable"):"UNKNOWN",decision:q});
+      probes.push({l,status:q.status==="exact"?(q.decision==="UNSAT"?"fixed":"variable"):"UNKNOWN",decision:{...q,assumptions:[-l]}});
     }
     return {status:"observed",source:bind(s),witness:witness.slice(),probes,ledger:h.checkpoint(),admissionWork:h.verificationWork};
   }
@@ -111,6 +111,32 @@ function makeGeometry(G) {
       }return true;
     }catch{return false;}
   }
-  return {discover,verify,probeBackbone,verifyProbes};
+
+  // Independent observers receive a source restricted by an exhaustive
+  // coordinate partition. No receipt is authoritative until replayed.
+  function partition(s,coordinates){
+    if(!valid(s)||!Array.isArray(coordinates)||coordinates.length>8||new Set(coordinates).size!==coordinates.length||!coordinates.every(v=>Number.isInteger(v)&&v>=1&&v<=s.n)||s.clauses.length+coordinates.length>50000)throw Error("partition");
+    return Array.from({length:2**coordinates.length},(_,lane)=>{
+      const assumptions=coordinates.map((v,i)=>lane>>i&1?v:-v);
+      return {lane,assumptions,source:{kind:"cnf",n:s.n,clauses:[...s.clauses.map(c=>c.slice()),...assumptions.map(l=>[l])]}};
+    });
+  }
+  function coalesce(s,coordinates,receipts,{verification=20000000}={}){
+    try{
+      if(!budget(verification,20000000))return null;
+      const lanes=partition(s,coordinates);
+      if(!Array.isArray(receipts)||receipts.length!==lanes.length)return null;
+      const by=new Map();let work=0,upper=0n,frontierCount=0,cubes=[];
+      for(const e of receipts){
+        if(!Number.isInteger(e?.lane)||e.lane<0||e.lane>=lanes.length||by.has(e.lane))return null;
+        const audit={};if(!verify(lanes[e.lane].source,e.receipt,{verification:verification-work},audit))return null;
+        work+=audit.work;by.set(e.lane,e.receipt.geometry);
+      }
+      for(const {lane} of lanes){const g=by.get(lane);cubes.push(...g.cubes);upper+=BigInt(g.upper);frontierCount+=g.frontierCount;}
+      const out=summary(s.n,cubes,[]);
+      return {...out,status:frontierCount?"partial":"exact",count:frontierCount?null:out.count,upper:String(upper),backbone:frontierCount?null:out.backbone,frontierCount,verificationWork:work};
+    }catch{return null;}
+  }
+  return {discover,verify,probeBackbone,verifyProbes,partition,coalesce};
 }
 module.exports=makeGeometry(require('./ground_memory.js'));
