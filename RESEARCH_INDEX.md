@@ -88,3 +88,4 @@ Each approach README lists commands. Evidence files are reproducible outputs, no
 | DGN-022 | [Heterogeneous weighted observation network](approaches/weighted-fiber-grounds/papers/DGN-022.md) · [evidence](approaches/weighted-fiber-grounds/evidence/DGN-022.json) |
 | DGN-023 | [Symbolic preimage Grounds](approaches/weighted-fiber-grounds/papers/DGN-023.md) · [evidence](approaches/weighted-fiber-grounds/evidence/DGN-023.json) |
 | DGN-024 | [Retained symbolic transformation plans](approaches/weighted-fiber-grounds/papers/DGN-024.md) · [evidence](approaches/weighted-fiber-grounds/evidence/DGN-024.json) |
+| DGN-025 | [Parity-basis factor geometry](approaches/weighted-fiber-grounds/papers/DGN-025.md) · [evidence](approaches/weighted-fiber-grounds/evidence/DGN-025.json) |

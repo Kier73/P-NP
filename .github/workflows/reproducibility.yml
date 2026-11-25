@@ -277,3 +277,7 @@ jobs:
         run: |
           node approaches/weighted-fiber-grounds/experiments/prepared_preimage_campaign.js > "$RUNNER_TEMP/DGN-024.json"
           diff -u approaches/weighted-fiber-grounds/evidence/DGN-024.json "$RUNNER_TEMP/DGN-024.json"
+      - name: DGN-025 parity basis Ground replay
+        run: |
+          node approaches/weighted-fiber-grounds/experiments/parity_basis_campaign.js > "$RUNNER_TEMP/DGN-025.json"
+          diff -u approaches/weighted-fiber-grounds/evidence/DGN-025.json "$RUNNER_TEMP/DGN-025.json"
