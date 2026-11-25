@@ -51,8 +51,19 @@ function run(s,{work=P.cap(s),pilot=true,seed=33033}={}){
  const focus=[...new Set(core.paths.flatMap(path=>path.map(e=>e.id)))];
  const t=contract(s,{work:Math.min(remaining(),Math.max(Math.floor(work/4),32*P.length(s))),focus});used+=t.metrics.total;attempts.push({method:"consensus-contraction",status:t.status,reason:t.reason??null,work:t.metrics.total,contractions:t.metrics.contractions});
  if(t.status!=="translated")return unknown(t.reason,{obstruction});
- // Even if no pair contraction occurs, run the known exact backdoor
- // compiler; all earlier work remains paid. A failure remains UNKNOWN.
+ // An obstruction packing is a mathematical constraint on the algorithm
+ // language, not a SAT refutation. If enough disjoint cores are found,
+ // a bounded deletion-backdoor compiler cannot meet this intention.
+ if(t.metrics.contractions===0){
+ const bound=Math.min(12,Math.floor(Math.log2(P.length(t.reduced))));
+ if(bound<t.reduced.n){
+ const gate=A.run(t.reduced,{mode:"packing",stopAfter:bound+1,work:Math.min(P.cap(t.reduced),Math.max(0,remaining()-reserve),Math.floor(work/4))});used+=gate.metrics.total;
+ attempts.push({method:"algorithm-space-gate",status:gate.status,reason:gate.reason??null,work:gate.metrics.total,lower:gate.lower??null,bound});
+ if(gate.status==="OBSTRUCTION"&&gate.lower>bound)return unknown("language-excluded",{obstruction,translation:t,translationMetrics:t.metrics,gate});
+ }
+ }
+ // A failed gate is only an observation; a bounded compiler may still
+ // construct a valid alternative. All attempts share the remaining meter.
  const q=A.run(t.reduced,{work:Math.min(P.cap(t.reduced),Math.max(0,remaining()-reserve))});used+=q.metrics.total;attempts.push({method:"horn-fiber-compiler",status:q.status,reason:q.reason??null,work:q.metrics.total,backdoor:q.backdoor?.length??null,analyses:q.metrics.analyses});
  if(q.status==="SAT")return sat(q.witness,"consensus-horn",{translation:t,obstruction,backdoor:q.backdoor,signs:q.signs});
  if(q.status==="UNSAT")return {source,status:"UNSAT",method:"consensus-horn",translation:t,obstruction,decision:q,metrics:{work:used,cap:work,attempts}};
