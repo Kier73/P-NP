@@ -190,3 +190,7 @@ jobs:
         run: |
           node approaches/weighted-fiber-grounds/experiments/heterogeneous_campaign.js > "$RUNNER_TEMP/DGN-005.json"
           diff -u approaches/weighted-fiber-grounds/evidence/DGN-005.json "$RUNNER_TEMP/DGN-005.json"
+      - name: DGN-006 articulation interface replay
+        run: |
+          node approaches/weighted-fiber-grounds/experiments/articulation_campaign.js > "$RUNNER_TEMP/DGN-006.json"
+          diff -u approaches/weighted-fiber-grounds/evidence/DGN-006.json "$RUNNER_TEMP/DGN-006.json"

@@ -1,0 +1,143 @@
+{
+  "study": "DGN-006",
+  "small": 48,
+  "controls": 3,
+  "rows": [
+    {
+      "n": 58,
+      "count": "50126848",
+      "selected": [
+        55
+      ],
+      "hub": 55,
+      "candidates": 36,
+      "largestBefore": 56,
+      "largestAfter": 19,
+      "selection": 1210,
+      "auto": {
+        "producer": 8641,
+        "verification": 2694
+      },
+      "fixed": {
+        "producer": 7431,
+        "verification": 2694
+      },
+      "wholePortfolio": {
+        "status": "exact",
+        "count": "50126848",
+        "method": "frontier-count",
+        "producer": 5940,
+        "verification": 7245
+      },
+      "wholeMixed": {
+        "status": "exact",
+        "count": "50126848",
+        "method": "mixed-cnf",
+        "producer": 3880,
+        "verification": 2422
+      }
+    },
+    {
+      "n": 100,
+      "count": "5408879804416",
+      "selected": [
+        73
+      ],
+      "hub": 73,
+      "candidates": 64,
+      "largestBefore": 98,
+      "largestAfter": 33,
+      "selection": 2127,
+      "auto": {
+        "producer": 15483,
+        "verification": 4813
+      },
+      "fixed": {
+        "producer": 13356,
+        "verification": 4813
+      },
+      "wholePortfolio": {
+        "status": "exact",
+        "count": "5408879804416",
+        "method": "frontier-count",
+        "producer": 10756,
+        "verification": 13195
+      },
+      "wholeMixed": {
+        "status": "exact",
+        "count": "5408879804416",
+        "method": "mixed-cnf",
+        "producer": 7365,
+        "verification": 4274
+      }
+    },
+    {
+      "n": 172,
+      "count": "2297051036996784357376",
+      "selected": [
+        160
+      ],
+      "hub": 160,
+      "candidates": 112,
+      "largestBefore": 170,
+      "largestAfter": 57,
+      "selection": 3699,
+      "auto": {
+        "producer": 27275,
+        "verification": 8248
+      },
+      "fixed": {
+        "producer": 23576,
+        "verification": 8248
+      },
+      "wholePortfolio": {
+        "status": "exact",
+        "count": "2297051036996784357376",
+        "method": "frontier-count",
+        "producer": 19012,
+        "verification": 23395
+      },
+      "wholeMixed": {
+        "status": "exact",
+        "count": "2297051036996784357376",
+        "method": "mixed-cnf",
+        "producer": 14163,
+        "verification": 7218
+      }
+    },
+    {
+      "n": 304,
+      "count": "15110774349711802583331236117410217984",
+      "selected": [
+        190
+      ],
+      "hub": 190,
+      "candidates": 200,
+      "largestBefore": 302,
+      "largestAfter": 101,
+      "selection": 6581,
+      "auto": {
+        "producer": 49859,
+        "verification": 14718
+      },
+      "fixed": {
+        "producer": 43278,
+        "verification": 14718
+      },
+      "wholePortfolio": {
+        "status": "exact",
+        "count": "15110774349711802583331236117410217984",
+        "method": "frontier-count",
+        "producer": 34148,
+        "verification": 42095
+      },
+      "wholeMixed": {
+        "status": "exact",
+        "count": "15110774349711802583331236117410217984",
+        "method": "mixed-cnf",
+        "producer": 30153,
+        "verification": 12762
+      }
+    }
+  ]
+}
