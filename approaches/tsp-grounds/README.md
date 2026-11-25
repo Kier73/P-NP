@@ -93,6 +93,27 @@ node approaches/tsp-grounds/experiments/layered_path_campaign.js
 
 The original eight-city separating source retains exact optimum **236**. The unchanged 128-city paired-source control retains optimum **630,491**, with **2,027 raw cumulative selector states reduced to 126 future-distinct classes across 64 layers**; the compiled weighted processor has 1,216 peak frontier states. Producer work is **8,555,671** and separately replayed verifier work is **5,907,641** diagnostic operations. The generic layered implementation is not yet faster than TSP-003's specialized implementation; its key capability is certified future-selector normalization and reusable ordered min-plus layers. No general-TSP uniform complexity claim is made.
 
+## TSP-005 — Direct symbolic future-selector formation
+
+[Proof and evidence](TSP-005.md) · [Source](src/symbolic_selector_ground.js) · [Campaign](experiments/symbolic_selector_campaign.js) · [Recorded results](evidence/TSP-005.json).
+
+TSP-004 constructs the exact priced-cut selector by listing all reachable historical budget spends and minimizing their future action languages. TSP-005 **constructs the same future language classes directly from original-source cut prices**, with no historical budget enumeration.
+
+Under `0<=U-L<4*min(price)`, any competitive tour can spend an exceptional two-path cut budget at most once. A state has two possible meanings—exception **FREE** or **SPENT**—and they require different future classes only when an earlier affordable cut exists and some later affordable cut remains. This gives an **O(number of cuts) symbolic selector compiler** with independently verified future congruence and minimality.
+
+```js
+const S=require('./approaches/tsp-grounds/src/symbolic_selector_ground.js');
+const result=S.solve(source);
+if(result.status==='OPTIMAL') console.log(result.cost,result.tour,S.verify(source,result));
+else console.log(result.reason);
+```
+
+```sh
+node approaches/tsp-grounds/experiments/symbolic_selector_campaign.js
+```
+
+On the unchanged **128-city** difficult TSP source, the symbolic compiler forms the 126 source-qualified future selector classes using 63 price guards, versus **2,027 raw historical spend states** in TSP-004. The original-source verified minimum remains **630,491**. Full producer work changes from 8,555,671 to 8,553,707 diagnostic operations; the exact weighted path processor remains the dominant cost. This is a genuine reduction in selector *construction*, not a large full-TSP runtime speedup.
+
 ## Contract
 
 The source is a complete undirected symmetric, nonnegative *safe integer* cost matrix, with depot 0. The solver does **not** assume metricity or Euclidean geometry. `solve(source,{maxWork,rounds,skipThreshold,forceDP})` returns `OPTIMAL` with a proof or `UNKNOWN` with a scoped reason. `verify(source,receipt,{maxWork})` replays the source, tour, all edge exclusions, and the final optimality proof. `denseReference(source)` supplies a complete-graph Held–Karp benchmark.
@@ -101,4 +122,4 @@ Three realization methods: `degree-two-ground`, `sparse-held-karp`, and `dense-h
 
 The input parser currently permits 3–128 cities and the demonstration DP implementation supports 3–19; source-certified degree-two structural proofs work on larger instances. These are engineering envelopes, not mathematical limits. Charged work counts selected operations, not elapsed seconds, full bit complexity, or a universal runtime bound.
 
-**Next task:** lift finite future-selector formation to symbolic guards, and discover certified reusable min-plus operator classes. Then generalize the original-cost width budget to multiple exceptions, keeping independent source-level optimality proofs and failed cases.
+**Next task:** move beyond one exceptional cut to **multiple source-priced exceptions**, forming minimal future action languages by proof-qualified price thresholds without enumerating historical spend totals. Independently verify all completions and preserve the existing exact controls.

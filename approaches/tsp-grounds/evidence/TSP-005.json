@@ -1,0 +1,141 @@
+{
+  "schema": "TSP-005",
+  "theorem": "Under U-L<4 min(lambda), spent future action language is {all-ones}; free language differs iff an affordable suffix cut exists. Reachable spent iff an earlier affordable cut exists.",
+  "selectors": {
+    "admitted": 2432,
+    "allPositions": 13886,
+    "rawStatesOracle": 22199,
+    "classEquivalenceChecks": 18664,
+    "independentlyEnumeratedFuturePairs": 11376,
+    "exhaustiveMismatches": 0,
+    "differentialTransitionMismatches": 0,
+    "largestCutCount": 63,
+    "largestRawCount": 148
+  },
+  "separating": {
+    "n": 8,
+    "minimum": 236,
+    "referenceMinimum": 236,
+    "cutPrices": [
+      27,
+      22,
+      27
+    ],
+    "pricesVerified": true,
+    "tour": [
+      0,
+      6,
+      7,
+      2,
+      3,
+      5,
+      4,
+      1
+    ],
+    "symbolicClasses": 6,
+    "rawSpendsEnumerated": 0,
+    "referenceRawSpends": 9,
+    "producerWork": 8827,
+    "referenceProducerWork": 8833,
+    "verificationWork": 5947,
+    "referenceVerificationWork": 5938,
+    "compiledOperator": {
+      "layers": 4,
+      "states": 64,
+      "peakStates": 27,
+      "attemptedLocalTransitions": 474,
+      "uniqueArcs": 151,
+      "finiteArcs": 136,
+      "zeroReducedArcs": 54,
+      "minimumReducedCost": 0,
+      "gaugeRootCost": 236,
+      "forwardMinimum": 236,
+      "selectorClassesUsed": 2
+    }
+  },
+  "held128": {
+    "n": 128,
+    "spacing": 5000,
+    "status": "OPTIMAL",
+    "minimum": 630491,
+    "sourceLower": 617182,
+    "sourceSlack": 13309,
+    "guardCuts": 63,
+    "rawSpendsEnumerated": 0,
+    "oldEnumeratedRawStates": 2027,
+    "symbolicClassNodes": 126,
+    "sourceGuardProofChecks": 378,
+    "producerWork": 8553707,
+    "oldProducerWork": 8555671,
+    "verifierWork": 5905992,
+    "oldVerifierWork": 5907641,
+    "workPhases": {
+      "source-priced-ground": 220371,
+      "symbolic-guard-formation": 189,
+      "min-plus-formation": 7724725,
+      "min-plus-close": 502,
+      "backpointer-lift": 702,
+      "backward-min-plus": 607218
+    },
+    "operator": {
+      "layers": 64,
+      "states": 39066,
+      "peakStates": 1216,
+      "attemptedLocalTransitions": 453654,
+      "uniqueArcs": 303730,
+      "finiteArcs": 303486,
+      "zeroReducedArcs": 47866,
+      "minimumReducedCost": 0,
+      "gaugeRootCost": 630491,
+      "forwardMinimum": 630491,
+      "selectorClassesUsed": 2
+    },
+    "verified": true
+  },
+  "easy128": {
+    "status": "OPTIMAL",
+    "method": "prior-two-frontier",
+    "minimum": 1259927,
+    "verified": true
+  },
+  "scale64": {
+    "minimum": 310398,
+    "work": 187362,
+    "verified": true,
+    "symbolicClasses": 32,
+    "rawSpendsEnumerated": 0
+  },
+  "small": {
+    "samples": 96,
+    "optimal": 85,
+    "symbolic": 17,
+    "prior": 68,
+    "unknown": 11,
+    "verifiedWidthRefusals": 11,
+    "forcedSymbolic": 16,
+    "differentialMismatches": 0
+  },
+  "forgery": {
+    "source": true,
+    "price": true,
+    "upper": true,
+    "lower": true,
+    "tour": true,
+    "cost": true,
+    "budget": true,
+    "guard": true,
+    "reachability": true,
+    "suffix": true,
+    "classes": true,
+    "transition": true,
+    "metrics": true,
+    "gauge": true,
+    "method": true,
+    "sourceMatrix": true,
+    "prior": true,
+    "status": true,
+    "refusal": true
+  },
+  "zeroBudget": "no-price-ground",
+  "scope": "Source-qualified exact bounded-width TSP; symbolic selector formation O(cuts) excluding path-operator construction; no claim of universal TSP efficiency"
+}
