@@ -28,9 +28,9 @@ function campaign(G,saved,prev){
  const merged=G.coalesce(controlled,[1,2,8],receipts),whole=G.discover(controlled);
  ok(merged&&merged.status==="exact"&&merged.count===whole.geometry.count&&same(merged.backbone,whole.geometry.backbone),"coalescence");
  ok(!G.coalesce(controlled,[1,2,8],receipts.slice(1)),"omission");ok(!G.coalesce(controlled,[1,2,8],[receipts[1],...receipts.slice(1)]),"duplicate");ok(!G.coalesce(controlled,[2,1,8],receipts),"wrong manifest");
- const partialReceipts=receipts.map(e=>e.lane===0?{lane:0,receipt:G.discover(lanes[0].source,{work:0})}:e);
+ const partialReceipts=receipts.map(e=>e.lane===1?{lane:1,receipt:G.discover(lanes[1].source,{work:0})}:e);
  const joinedPartial=G.coalesce(controlled,[1,2,8],partialReceipts);
- ok(joinedPartial?.status==="partial"&&BigInt(joinedPartial.lower)<=BigInt(merged.count)&&BigInt(joinedPartial.upper)>=BigInt(merged.count),"partial coalescence");
+ ok(joinedPartial?.status==="partial"&&BigInt(joinedPartial.lower)<=BigInt(merged.count)&&BigInt(joinedPartial.upper)>=BigInt(merged.count)&&BigInt(joinedPartial.upper)<=1n<<BigInt(controlled.n),"partial coalescence");
  const probeSource={kind:"cnf",n:3,clauses:[[1,2],[-1,2],[3]]};
  const probes=G.probeBackbone(probeSource,[1,1,1],[1,2,3]);
  ok(G.verifyProbes(probeSource,probes)&&same(probes.probes.map(x=>x.status),["variable","fixed","fixed"]),"probe truth");
