@@ -26,21 +26,27 @@ const satisfies=(w,L)=>L.every(l=>w[Math.abs(l)-1]===Number(l>0));
 const subset=(A,B)=>A.every(l=>B.includes(l));
 function sourceFor(base,rows,L){return {kind:"cnf",n:base.n,clauses:[...base.clauses,...rows.filter(c=>c.length<=12),...L.map(l=>[l])]};}
 function empty(base){return {source:bind(base),revision:0,clauses:[]};}
-function zero(){return {construction:0,originalAdmission:0,openAdmission:0,queryPreparation:0,cacheScan:0,producer:0,decisionVerification:0,learning:0,checkpoint:0,replayConstruction:0,replayOriginalAdmission:0,replayLedger:0,replayPreparation:0,replayDecisions:0,replayCache:0};}
+function zero(){return {construction:0,originalAdmission:0,openAdmission:0,queryPreparation:0,cacheScan:0,producer:0,decisionVerification:0,learning:0,checkpoint:0,replayConstruction:0,replayOriginalAdmission:0,replayLedger:0,replayPreparation:0,replayDecisions:0,replayCache:0,resumeAdmission:0};}
 function total(t){return Object.values(t).reduce((a,b)=>a+b,0);}
 function result(s,w,L){
  const x=w.slice(0,s.n),y=w.slice(s.n,2*s.n),difference=x.flatMap((b,i)=>b!==y[i]?[i+1]:[]);
  return {x,y,difference};
 }
-function run(s,intentions,{ledger=null,mode="cold",work=1000000,verification=20000000,learning=2000000,initial=null}={}){
+function run(s,intentions,{ledger=null,mode="cold",work=1000000,verification=20000000,learning=2000000,initial=null,prior=null}={}){
  if(!valid(s)||!Array.isArray(intentions)||!intentions.length||intentions.length>128||!["cold","ledger","cache","hybrid"].includes(mode)||!limit(work)||!limit(verification)||!limit(learning))throw Error("options");
  const t=zero(),a={work:0},F=form(s,ledger,verification,a);t.originalAdmission=a.work;if(!F)return {status:"UNKNOWN",reason:"base-refused",cost:t};
  const {base}=F;t.construction=F.construction;
  const warm=mode==="ledger"||mode==="hybrid",cache=mode==="cache"||mode==="hybrid";
  if(initial!==null&&!warm)throw Error("checkpoint requires ledger mode");
- const start=initial??empty(base),h=warm?M.openConflict(base,start,verification):null;
+ if(prior!==null){
+  const audit={};
+  if(initial!==null||prior.status!=="verified"||prior.mode!==mode||!same(prior.ledger,ledger)||prior.rows?.length+intentions.length>128||!verify(s,prior,verification,audit))return {status:"UNKNOWN",reason:"prior-refused",cost:t};
+  t.resumeAdmission=total(audit.cost);
+ }
+ const start=prior?.initial??initial??empty(base),active=prior?.final??start,h=warm?M.openConflict(base,active,verification):null;
  if(warm){t.openAdmission=h.verificationWork;if(h.status!=="admitted")return {status:"UNKNOWN",reason:"checkpoint-refused",cost:t};}
- const rows=[],roots=[];let prefix=start.clauses.length;
+ const rows=prior?copy(prior.rows):[],roots=rows.flatMap((q,i)=>q.status!=="UNKNOWN"&&q.reused===undefined?[i]:[]);let prefix=active.clauses.length;
+ const first=rows.length;
  for(const intention of intentions){
   const L=assumptions(s,intention);let hit=null;t.queryPreparation+=L.length+1;
   if(cache)for(const j of roots){
@@ -52,8 +58,7 @@ function run(s,intentions,{ledger=null,mode="cold",work=1000000,verification=200
   // The source preparation charge includes all rows scanned for width.
   let q,decision,added=0,prefixBefore=prefix;
   if(warm){
-   const snap=h.checkpoint();t.checkpoint+=1+snap.clauses.reduce((a,c)=>a+c.length+1,0);
-   t.queryPreparation+=weight(base)+snap.clauses.reduce((a,c)=>a+c.length+1,0)+2*L.length;
+   t.queryPreparation+=weight(base)+2*L.length;
    q=h.query(L,{work,verification,learning});decision=q.result;added=q.learning?.added??0;prefix+=added;t.learning+=q.learning?.work??0;
   }else{
    const source=sourceFor(base,[],L);t.queryPreparation+=weight(source);decision=C.solve(source,{work,verification});
@@ -64,10 +69,12 @@ function run(s,intentions,{ledger=null,mode="cold",work=1000000,verification=200
   rows.push(r);if(status!=="UNKNOWN")roots.push(rows.length-1);
  }
  const final=warm?h.checkpoint():empty(base);t.checkpoint+=1+final.clauses.reduce((a,c)=>a+c.length+1,0);
+ // Charge prefix scans retrospectively without taking artificial per-query snapshots.
+ if(warm){const sizes=[0];for(const c of final.clauses)sizes.push(sizes.at(-1)+c.length+1);for(const q of rows.slice(first))if(q.reused===undefined)t.queryPreparation+=sizes[q.prefix];}
  const r={source:bind(s),ledger,mode,initial:start,final,rows,cost:t};
  const audit={};if(!verify(s,r,verification,audit))return {status:"UNKNOWN",reason:"replay-refused",cost:{...t,...audit.cost},rows};
  Object.assign(t,audit.cost);
- return {...r,status:"verified",total:total(t),exact:rows.filter(q=>q.status!=="UNKNOWN").length,reused:rows.filter(q=>q.reused!==undefined).length,ledgerClauses:final.clauses.length,ledgerLiterals:final.clauses.reduce((a,c)=>a+c.length,0)};
+ return {...r,status:"verified",total:total(t),exact:rows.filter(q=>q.status!=="UNKNOWN").length,reused:rows.filter(q=>q.reused!==undefined).length,ledgerClauses:final.clauses.length,ledgerLiterals:final.clauses.reduce((a,c)=>a+c.length,0),newExact:rows.slice(first).filter(q=>q.status!=="UNKNOWN").length,newReused:rows.slice(first).filter(q=>q.reused!==undefined).length,transcriptBytes:JSON.stringify({initial:start,final,rows}).length};
 }
 function verify(s,r,verification=20000000,audit={}){
  const t={replayConstruction:0,replayOriginalAdmission:0,replayLedger:0,replayPreparation:0,replayDecisions:0,replayCache:0};
