@@ -186,3 +186,7 @@ jobs:
         run: |
           node approaches/weighted-fiber-grounds/experiments/policy_campaign.js > "$RUNNER_TEMP/DGN-004.json"
           diff -u approaches/weighted-fiber-grounds/evidence/DGN-004.json "$RUNNER_TEMP/DGN-004.json"
+      - name: DGN-005 heterogeneous conditional Ground replay
+        run: |
+          node approaches/weighted-fiber-grounds/experiments/heterogeneous_campaign.js > "$RUNNER_TEMP/DGN-005.json"
+          diff -u approaches/weighted-fiber-grounds/evidence/DGN-005.json "$RUNNER_TEMP/DGN-005.json"
