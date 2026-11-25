@@ -12,6 +12,26 @@ function ledger(s,rows,M,alreadyAdmitted=false){let cs=[],occ=new Map(),units=[]
  function rup(c){if(empty)return true;let a=new Map(),Q=[];function put(l){M.tick();let v=Math.abs(l),b=l>0;if(a.has(v))return a.get(v)===b;a.set(v,b);Q.push(l);return true}for(let l of c)if(!put(-l))return true;for(let l of units)if(!put(l))return true;for(let i=0;i<Q.length;i++)for(let j of occ.get(-Q[i])||[]){let d=cs[j],n=0,u=0,sat=false;M.tick(d.length+1);for(let l of d){let v=Math.abs(l);if(!a.has(v)){n++;u=l}else if(a.get(v)===(l>0)){sat=true;break}}if(sat)continue;if(!n||n===1&&!put(u))return true}return false}
  for(let c of s.clauses)add(canon(c));for(let c of rows){if(!literals(s,c)||c.length>s.n||!same(c,canon(c))||c.some(l=>c.includes(-l))||!alreadyAdmitted&&!rup(c))throw Error("invalid-consequence");add(c)}return {rup,add}}
 function verifyLedger(s,r,limit=10000000,audit=null){let M;try{M=meter(limit);if(!valid(s)||r?.source!==bind(s)||!Number.isSafeInteger(r.revision)||r.revision<0||!Array.isArray(r.clauses)||r.clauses.length>100000)return false;ledger(s,r.clauses,M);return true}catch{return false}finally{if(audit&&M)audit.work=M.work}}
+
+// DGN-017: try narrower assumption guards before publishing consequences.
+// Each candidate is independently checked against the original source and
+// the already qualified prefix; failed proposals have no proof authority.
+function qualifyCandidates(s,snapshot,candidates,L,{work=1000000,cap=64}={}){
+ let M=meter(work),added=[],tests=0,base;
+ if(!valid(s)||!literals(s,L)||!Array.isArray(candidates)||candidates.length>100000||!Number.isInteger(cap)||cap<0||cap>512||snapshot?.source!==bind(s)||!Number.isSafeInteger(snapshot.revision)||snapshot.revision<0||!Array.isArray(snapshot.clauses)||snapshot.clauses.length>100000)return {status:"UNKNOWN",reason:"input",work:0};
+ try{
+ base=ledger(s,snapshot.clauses,M);const seen=new Set(snapshot.clauses.map(c=>c.join(",")));
+ for(const c of candidates){M.tick();if(added.length>=cap)break;if(!literals(s,c))continue;M.tick(c.length+L.length+1);
+  // Try no guard, then each single guard, then full guard. A full guard
+  // only blocks the originating lane, so do not publish it here.
+  const options=[[],...L.length>1?L.map(l=>[-l]):[]];
+  for(const guard of options){const q=canon([...c,...guard]);M.tick(q.length+1);if(q.length>12||q.some(l=>q.includes(-l))||seen.has(q.join(",")))continue;
+   tests++;if(!base.rup(q))continue;base.add(q);seen.add(q.join(","));added.push(q);break}
+ }
+ return {status:"exact",snapshot:{source:bind(s),revision:snapshot.revision+1,clauses:[...snapshot.clauses,...added]},added:added.length,tests,work:M.work};
+ }catch(e){if(["work","invalid-consequence"].includes(e.message))return {status:"UNKNOWN",reason:e.message,work:M.work,tests};throw e}
+}
+
 function augmented(s,rows,L){return {kind:"cnf",n:s.n,clauses:[...s.clauses,...rows.filter(c=>c.length<=12),...L.map(l=>[l])]}}
 function openConflict(s,snapshot={source:bind(s),revision:0,clauses:[]},limit=10000000){let S=copy(s),R=copy(snapshot),audit={work:0};if(!verifyLedger(S,R,limit,audit))return {status:"UNKNOWN",reason:"ledger-refused",verificationWork:audit.work};
 function query(L=[],{expectedRevision=R.revision,work=5000000,verification=10000000,learning=10000000}={}){ok(literals(S,L),"intention");if(expectedRevision!==R.revision)return {status:"UNKNOWN",reason:"stale-revision",revision:R.revision};let before=R.clauses.length,source=augmented(S,R.clauses,L);if(source.clauses.length>50000)return {status:"UNKNOWN",reason:"source-cap"};let r=C.solve(source,{work,verification,retainLearned:true}),M=meter(learning),added=[],learnStatus="admitted";try{let check=ledger(S,R.clauses,M,true),seen=new Set(R.clauses.map(c=>c.join(",")));for(let c of r.learned||r.consequences||[]){M.tick(c.length+L.length+1);let q=canon([...c,...L.map(l=>-l)]);if(q.some(l=>q.includes(-l))||seen.has(q.join(",")))continue;if(R.clauses.length+added.length>=100000)throw Error("ledger-cap");if(!check.rup(q))throw Error("invalid-consequence");check.add(q);seen.add(q.join(","));added.push(q)}R.clauses.push(...added);R.revision++}catch(e){if(!["work","invalid-consequence","ledger-cap"].includes(e.message))throw e;added=[];learnStatus=e.message}
@@ -31,6 +51,6 @@ function partition(s,p,state,lanes,limit=10000000){if(!Number.isInteger(lanes)||
 function verifyPartition(s,p,state,m,limit=10000000){try{return m?.status==="exact"&&Array.isArray(m.intervals)&&same(m,partition(s,p,state,m.intervals.length,limit))}catch{return false}}
 function verifyLane(s,p,state,m,lane,w,limit=10000000){try{return m?.status==="exact"&&Array.isArray(m.intervals)&&m.intervals.length>=1&&m.intervals.length<=4096&&same(m,manifest(p,state,m.intervals.length))&&Number.isSafeInteger(state.revision)&&state.revision>=1&&Array.isArray(state.tables)&&Number.isInteger(lane)&&lane>=0&&lane<m.intervals.length&&BigInt(w.rank)>=BigInt(m.intervals[lane].start)&&BigInt(w.rank)<BigInt(m.intervals[lane].end)&&H.verify(s,p,state,limit,null,w,state.tables)}catch{return false}}
 function verifyEvent(s,p,before,event,after,limit=10000000){try{if(!before||!after||!Number.isSafeInteger(before.revision)||before.revision<1||event?.status!=="exact"||event.baseRevision!==before.revision||event.revision!==before.revision+1||after.revision!==event.revision||event.count!==after.count||!Array.isArray(event.events)||event.events.length>s.n||new Set(event.events.map(e=>e.v)).size!==event.events.length||!event.events.every(e=>Number.isInteger(e.v)&&e.v>=1&&e.v<=s.n&&[0,1,2,3].includes(e.mask))||!Array.isArray(before.tables)||!Array.isArray(after.tables))return false;let a={work:0};if(!H.verify(s,p,before,limit,a,null,before.tables)||!H.verify(s,p,after,limit-a.work,null,null,after.tables))return false;let F=new Map();for(let l of before.assumptions){let v=Math.abs(l);F.set(v,(F.get(v)??3)&(l>0?2:1))}for(let {v,mask} of event.events)F.set(v,mask);let L=[];for(let [v,m] of F){if(!(m&2))L.push(-v);if(!(m&1))L.push(v)}return same(canon(L),canon(after.assumptions))}catch{return false}}
-return {verifyLedger,openConflict,verifyDecision,openBank,partition,verifyPartition,verifyLane,verifyEvent}
+return {verifyLedger,qualifyCandidates,openConflict,verifyDecision,openBank,partition,verifyPartition,verifyLane,verifyEvent}
 }
 module.exports=makeMemory(require('./hierarchical_count.js'),require('./conflict_ground.js'));
