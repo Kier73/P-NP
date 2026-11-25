@@ -1,0 +1,154 @@
+{
+  "study": "DGN-021",
+  "small": 32,
+  "observations": 384,
+  "tamperRejected": 5,
+  "controls": 5,
+  "rows": [
+    {
+      "n": 20,
+      "status": "exact",
+      "sources": 6,
+      "edges": 5,
+      "maxPath": 5,
+      "count": "16",
+      "queries": 36,
+      "matched": 36,
+      "baselineUnknown": 0,
+      "localMatches": 36,
+      "network": {
+        "acquisition": 240455,
+        "edgeVerification": 157857,
+        "queryWork": 6680,
+        "total": 247135,
+        "externalReplay": 196039
+      },
+      "separate": {
+        "acquisition": 503136,
+        "queryWork": 5467,
+        "total": 508603
+      },
+      "fresh": {
+        "total": 989268
+      },
+      "networkBytes": 6638,
+      "proofBytes": 5451
+    },
+    {
+      "n": 28,
+      "status": "exact",
+      "sources": 6,
+      "edges": 5,
+      "maxPath": 5,
+      "count": "12",
+      "queries": 36,
+      "matched": 36,
+      "baselineUnknown": 0,
+      "localMatches": 36,
+      "network": {
+        "acquisition": 520552,
+        "edgeVerification": 320129,
+        "queryWork": 6492,
+        "total": 527044,
+        "externalReplay": 404200
+      },
+      "separate": {
+        "acquisition": 1200263,
+        "queryWork": 5624,
+        "total": 1205887
+      },
+      "fresh": {
+        "total": 2405270
+      },
+      "networkBytes": 9387,
+      "proofBytes": 8645
+    },
+    {
+      "n": 36,
+      "status": "exact",
+      "sources": 6,
+      "edges": 5,
+      "maxPath": 5,
+      "count": "153",
+      "queries": 36,
+      "matched": 36,
+      "baselineUnknown": 0,
+      "localMatches": 36,
+      "network": {
+        "acquisition": 1169405,
+        "edgeVerification": 525917,
+        "queryWork": 19178,
+        "total": 1188583,
+        "externalReplay": 773626
+      },
+      "separate": {
+        "acquisition": 3779136,
+        "queryWork": 17866,
+        "total": 3797002
+      },
+      "fresh": {
+        "total": 6632000
+      },
+      "networkBytes": 12056,
+      "proofBytes": 20366
+    },
+    {
+      "n": 44,
+      "status": "exact",
+      "sources": 6,
+      "edges": 5,
+      "maxPath": 5,
+      "count": "0",
+      "queries": 36,
+      "matched": 36,
+      "baselineUnknown": 0,
+      "localMatches": 36,
+      "network": {
+        "acquisition": 1538476,
+        "edgeVerification": 782569,
+        "queryWork": 958,
+        "total": 1539434,
+        "externalReplay": 1027803
+      },
+      "separate": {
+        "acquisition": 4253069,
+        "queryWork": 93,
+        "total": 4253162
+      },
+      "fresh": {
+        "total": 9989510
+      },
+      "networkBytes": 14763,
+      "proofBytes": 17583
+    },
+    {
+      "n": 52,
+      "status": "exact",
+      "sources": 6,
+      "edges": 5,
+      "maxPath": 5,
+      "count": "0",
+      "queries": 36,
+      "matched": 36,
+      "baselineUnknown": 0,
+      "localMatches": 36,
+      "network": {
+        "acquisition": 2029057,
+        "edgeVerification": 1090085,
+        "queryWork": 1109,
+        "total": 2030166,
+        "externalReplay": 1396019
+      },
+      "separate": {
+        "acquisition": 6530158,
+        "queryWork": 105,
+        "total": 6530263
+      },
+      "fresh": {
+        "total": 12059900
+      },
+      "networkBytes": 17484,
+      "proofBytes": 16857
+    }
+  ]
+}

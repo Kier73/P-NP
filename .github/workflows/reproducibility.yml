@@ -261,3 +261,7 @@ jobs:
         run: |
           node approaches/weighted-fiber-grounds/experiments/selector_fold_campaign.js > "$RUNNER_TEMP/DGN-020.json"
           diff -u approaches/weighted-fiber-grounds/evidence/DGN-020.json "$RUNNER_TEMP/DGN-020.json"
+      - name: DGN-021 qualified Ground network replay
+        run: |
+          node approaches/weighted-fiber-grounds/experiments/ground_network_campaign.js > "$RUNNER_TEMP/DGN-021.json"
+          diff -u approaches/weighted-fiber-grounds/evidence/DGN-021.json "$RUNNER_TEMP/DGN-021.json"
