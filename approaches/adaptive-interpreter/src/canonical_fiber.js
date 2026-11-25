@@ -7,19 +7,24 @@ const length=s=>1+s.n+s.clauses.reduce((a,c)=>a+c.length+1,0),contract=s=>Math.m
 const holds=(s,w)=>Array.isArray(w)&&w.length===s.n&&w.every(b=>b===0||b===1)&&s.clauses.every(c=>c.some(l=>w[Math.abs(l)-1]===Number(l>0)));
 function meter(cap){return {work:0,tick(n=1){if(this.work+n>cap)throw Error("work");this.work+=n}}}
 const vars=s=>[...new Set(s.clauses.flat().map(Math.abs))].sort((a,b)=>a-b);
+function arrange(B,S,M,policy){
+ if(policy==="id")return B.sort((a,b)=>{M.tick();return a-b});
+ const W=new Map();for(const i of B){let x=S[i],n=0;while(x){M.tick();x&=x-1n;n++;}W.set(i,n);}
+ return B.sort((a,b)=>{M.tick();return W.get(a)-W.get(b)||a-b});
+}
 function ordering(s,policy,M){
  const V=vars(s),count=new Map(V.map(v=>[v,0]));M.tick(s.n+1);
  for(const c of s.clauses){M.tick(c.length+1);for(const l of c)count.set(Math.abs(l),count.get(Math.abs(l))+1);}
  if(policy==="forward")return V;
  if(policy==="occurrence")return V.sort((a,b)=>{M.tick();return count.get(a)-count.get(b)||a-b});
  const A=new Map(V.map(v=>[v,new Set()]));for(const c of s.clauses){const W=[...new Set(c.map(Math.abs))];for(let i=0;i<W.length;i++)for(let j=i+1;j<W.length;j++){M.tick();A.get(W[i]).add(W[j]);A.get(W[j]).add(W[i]);}}
- const order=[];while(A.size){let v=null,k=Infinity;for(const [u,N] of A){M.tick();if(N.size<k){v=u;k=N.size;}}const N=[...A.get(v)];A.delete(v);for(let i=0;i<N.length;i++){A.get(N[i]).delete(v);M.tick();for(let j=i+1;j<N.length;j++){M.tick();A.get(N[i]).add(N[j]);A.get(N[j]).add(N[i]);}}order.push(v);}
+ const order=[];while(A.size){let v=null,k=Infinity;for(const [u,N] of A){M.tick();let price=N.size;if(policy==="min-fill"){const V=[...N];let fill=0;for(let i=0;i<V.length;i++)for(let j=i+1;j<V.length;j++){M.tick();if(!A.get(V[i]).has(V[j]))fill++;}price=fill*(s.n+1)+N.size;}if(price<k){v=u;k=price;}}const N=[...A.get(v)];A.delete(v);for(let i=0;i<N.length;i++){A.get(N[i]).delete(v);M.tick();for(let j=i+1;j<N.length;j++){M.tick();A.get(N[i]).add(N[j]);A.get(N[j]).add(N[i]);}}order.push(v);}
  return order;
 }
 // Reduced ordered decision diagrams are canonical for one variable order.
 // Nodes have two distinct children, each strictly later in that order.
-function run(s,{policy="min-degree",work=contract(s),joinFirst=false}={}){
- if(!valid(s)||typeof joinFirst!=="boolean"||!["forward","occurrence","min-degree"].includes(policy)||!Number.isSafeInteger(work)||work<0||work>contract(s))throw Error("contract");
+function run(s,{policy="min-degree",work=contract(s),joinFirst=false,joinPolicy="id"}={}){
+ if(!valid(s)||typeof joinFirst!=="boolean"||!["id","support"].includes(joinPolicy)||!["forward","occurrence","min-degree","min-fill"].includes(policy)||!Number.isSafeInteger(work)||work<0||work>contract(s))throw Error("contract");
  const M=meter(work),N=[null,null],S=[0n,0n],K=new Map(),cache=new Map(),stages=[];let order=[],initial=[],active=new Set(),peak=0,mergeCalls=0,hits=0,allocated=0,peakFactorCount=0,stageStats=[],wholeRoot=null;
  const metrics=()=>({work:M.work,nodes:N.length,stages:stages.length,peakFactorCount,peakJoinedNodes:peak,mergeCalls,hits,allocated,wholeRoot,contract:contract(s),lastCompleted:stageStats.at(-1)??null});
  try{
@@ -49,7 +54,7 @@ function run(s,{policy="min-degree",work=contract(s),joinFirst=false}={}){
    if(!bucket.length)continue;
    // Deterministic balanced join of the bucket. Canonical factors can be
    // reused regardless of their syntactic provenance.
-   bucket.sort((a,b)=>{M.tick();return a-b});
+   arrange(bucket,S,M,joinPolicy);
    for(const i of bucket)active.delete(i);
    let A=bucket.slice();while(A.length>1){let B=[];for(let i=0;i<A.length;i+=2)B.push(i+1===A.length?A[i]:apply("and",A[i],A[i+1]));A=B;}
    const joined=A[0],joinedNodes=size(joined);peak=Math.max(peak,joinedNodes);
@@ -65,14 +70,14 @@ function run(s,{policy="min-degree",work=contract(s),joinFirst=false}={}){
    for(let i=stages.length-1;i>=0;i--){const q=stages[i];if(!ev(q.joined))witness[q.v-1]=1;}
    for(const c of s.clauses)M.tick(c.length+1);if(!holds(s,witness))throw Error("witness");
   }
-  const r={source:bind(s),status,policy,joinFirst,wholeRoot,order,nodes:N,initial,stages,stageStats,witness,metrics:metrics()},a={};
+  const r={source:bind(s),status,policy,joinPolicy,joinFirst,wholeRoot,order,nodes:N,initial,stages,stageStats,witness,metrics:metrics()},a={};
   if(!verify(s,r,work-M.work,a))return {status:"UNKNOWN",reason:"verification-cap",metrics:{...metrics(),verificationWork:a.work}};
   return {...r,metrics:{...metrics(),verificationWork:a.work,total:M.work+a.work}};
  }catch(e){if(e.message==="work"||e instanceof RangeError)return {status:"UNKNOWN",reason:e instanceof RangeError?"stack-cap":"work",metrics:metrics()};throw e;}
 }
 function verify(s,r,work=contract(s),audit={}){
  const M=meter(work);try{
-  if(!valid(s)||!Number.isSafeInteger(work)||work<0||work>contract(s)||r?.source!==bind(s)||!["SAT","UNSAT"].includes(r.status)||typeof r.joinFirst!=="boolean"||!Array.isArray(r.order)||!same(r.order.slice().sort((a,b)=>a-b),vars(s))||!Array.isArray(r.nodes)||r.nodes.length<2||r.nodes.length>contract(s)+2||r.nodes[0]!==null||r.nodes[1]!==null||!Array.isArray(r.stages)||r.stages.length>r.order.length)return false;
+  if(!valid(s)||!Number.isSafeInteger(work)||work<0||work>contract(s)||r?.source!==bind(s)||!["SAT","UNSAT"].includes(r.status)||typeof r.joinFirst!=="boolean"||!["id","support"].includes(r.joinPolicy)||!Array.isArray(r.order)||!same(r.order.slice().sort((a,b)=>a-b),vars(s))||!Array.isArray(r.nodes)||r.nodes.length<2||r.nodes.length>contract(s)+2||r.nodes[0]!==null||r.nodes[1]!==null||!Array.isArray(r.stages)||r.stages.length>r.order.length)return false;
   const rank=new Map(r.order.map((v,i)=>[v,i])),N=r.nodes,K=new Map(),S=[0n,0n];
   for(let i=2;i<N.length;i++){M.tick();const q=N[i];if(!q||!rank.has(q.v)||![q.lo,q.hi].every(j=>Number.isInteger(j)&&j>=0&&j<i)||q.lo===q.hi||[q.lo,q.hi].some(j=>j>=2&&rank.get(N[j].v)<=rank.get(q.v)))return false;const k=q.v+":"+q.lo+":"+q.hi;if(K.has(k))return false;K.set(k,i);S.push(bit(q.v)|S[q.lo]|S[q.hi]);}
   function find(v,lo,hi){M.tick();if(lo===hi)return lo;const j=K.get(v+":"+lo+":"+hi);if(j===undefined)throw Error("missing node");return j;}
@@ -97,7 +102,7 @@ function verify(s,r,work=contract(s),audit={}){
   for(const v of r.order){
    if(active.has(0)||!active.size)break;
    const B=[];for(const a of active){M.tick();if(S[a]&bit(v))B.push(a);}if(!B.length)continue;
-   B.sort((a,b)=>{M.tick();return a-b});const st=r.stages[j++];if(!st||st.v!==v||!same(B,st.bucket))return false;for(const a of B)active.delete(a);
+   arrange(B,S,M,r.joinPolicy);const st=r.stages[j++];if(!st||st.v!==v||!same(B,st.bucket))return false;for(const a of B)active.delete(a);
    let layer=B;while(layer.length>1){let next=[];for(let k=0;k<layer.length;k+=2)next.push(k+1===layer.length?layer[k]:op("and",layer[k],layer[k+1]));layer=next;}
    const z=layer[0];if(z!==st.joined||S[z]&bit(v)&&N[z]?.v!==v)return false;
    const after=N[z]?.v===v?op("or",N[z].lo,N[z].hi):z;if(after!==st.after||S[after]&bit(v))return false;add(after);
