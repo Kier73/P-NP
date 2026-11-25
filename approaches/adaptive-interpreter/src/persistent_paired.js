@@ -28,15 +28,28 @@ function sourceFor(base,rows,L){return {kind:"cnf",n:base.n,clauses:[...base.cla
 function empty(base){return {source:bind(base),revision:0,clauses:[]};}
 function zero(){return {construction:0,originalAdmission:0,openAdmission:0,queryPreparation:0,cacheScan:0,producer:0,decisionVerification:0,learning:0,checkpoint:0,replayConstruction:0,replayOriginalAdmission:0,replayLedger:0,replayPreparation:0,replayDecisions:0,replayCache:0,resumeAdmission:0};}
 function total(t){return Object.values(t).reduce((a,b)=>a+b,0);}
-function result(s,w,L){
- const x=w.slice(0,s.n),y=w.slice(s.n,2*s.n),difference=x.flatMap((b,i)=>b!==y[i]?[i+1]:[]);
- return {x,y,difference};
+function makePair(x,y){return {x:x.slice(),y:y.slice(),difference:x.flatMap((b,i)=>b!==y[i]?[i+1]:[])};}
+function result(s,w,L){return makePair(w.slice(0,s.n),w.slice(s.n,2*s.n));}
+const reused=q=>q.reused!==undefined||q.pairRefs!==undefined;
+function atlasLookup(s,intention,rows,roots,t){
+ // A signature bucket contains a previously verified source model. For a
+ // single target, distinct target bits suffice; for a key, distinct models.
+ const buckets=new Map();
+ for(const i of roots){const r=rows[i];if(r.status!=="SAT")continue;
+  for(const side of ["x","y"]){const w=r.pair[side],sig=intention.inputs.map(v=>w[v-1]).join(""),old=buckets.get(sig);t.cacheScan+=intention.inputs.length+1;
+   if(!old){buckets.set(sig,{i,side,w});continue;}
+   t.cacheScan+=intention.target===null?s.n:1;
+   if(intention.target===null?!same(old.w,w):old.w[intention.target-1]!==w[intention.target-1]){
+    t.cacheScan+=s.n;return {refs:[{row:old.i,side:old.side},{row:i,side}],pair:makePair(old.w,w)};
+   }
+  }
+ }return null;
 }
 function run(s,intentions,{ledger=null,mode="cold",work=1000000,verification=20000000,learning=2000000,initial=null,prior=null}={}){
- if(!valid(s)||!Array.isArray(intentions)||!intentions.length||intentions.length>128||!["cold","ledger","cache","hybrid"].includes(mode)||!limit(work)||!limit(verification)||!limit(learning))throw Error("options");
+ if(!valid(s)||!Array.isArray(intentions)||!intentions.length||intentions.length>128||!["cold","ledger","cache","hybrid","atlas"].includes(mode)||!limit(work)||!limit(verification)||!limit(learning))throw Error("options");
  const t=zero(),a={work:0},F=form(s,ledger,verification,a);t.originalAdmission=a.work;if(!F)return {status:"UNKNOWN",reason:"base-refused",cost:t};
  const {base}=F;t.construction=F.construction;
- const warm=mode==="ledger"||mode==="hybrid",cache=mode==="cache"||mode==="hybrid";
+ const warm=mode==="ledger"||mode==="hybrid",cache=mode==="cache"||mode==="hybrid"||mode==="atlas";
  if(initial!==null&&!warm)throw Error("checkpoint requires ledger mode");
  if(prior!==null){
   const audit={};
@@ -45,7 +58,7 @@ function run(s,intentions,{ledger=null,mode="cold",work=1000000,verification=200
  }
  const start=prior?.initial??initial??empty(base),active=prior?.final??start,h=warm?M.openConflict(base,active,verification):null;
  if(warm){t.openAdmission=h.verificationWork;if(h.status!=="admitted")return {status:"UNKNOWN",reason:"checkpoint-refused",cost:t};}
- const rows=prior?copy(prior.rows):[],roots=rows.flatMap((q,i)=>q.status!=="UNKNOWN"&&q.reused===undefined?[i]:[]);let prefix=active.clauses.length;
+ const rows=prior?copy(prior.rows):[],roots=rows.flatMap((q,i)=>q.status!=="UNKNOWN"&&!reused(q)?[i]:[]);let prefix=active.clauses.length;
  const first=rows.length;
  for(const intention of intentions){
   const L=assumptions(s,intention);let hit=null;t.queryPreparation+=L.length+1;
@@ -54,6 +67,10 @@ function run(s,intentions,{ledger=null,mode="cold",work=1000000,verification=200
    if(old.status==="SAT"&&satisfies(old.decision.witness,L)||old.status==="UNSAT"&&subset(old.assumptions,L)){hit=j;break;}
   }
   if(hit!==null){const old=rows[hit];rows.push({intention:copy(intention),assumptions:L,status:old.status,reused:hit,...(old.status==="SAT"?{pair:result(s,old.decision.witness,L)}:{})});continue;}
+  if(mode==="atlas"){
+   const hit=atlasLookup(s,intention,rows,roots,t);
+   if(hit){rows.push({intention:copy(intention),assumptions:L,status:"SAT",pairRefs:hit.refs,pair:hit.pair});continue;}
+  }
   // Warm path uses the exact existing SG-024 admission mechanism.
   // The source preparation charge includes all rows scanned for width.
   let q,decision,added=0,prefixBefore=prefix;
@@ -70,27 +87,34 @@ function run(s,intentions,{ledger=null,mode="cold",work=1000000,verification=200
  }
  const final=warm?h.checkpoint():empty(base);t.checkpoint+=1+final.clauses.reduce((a,c)=>a+c.length+1,0);
  // Charge prefix scans retrospectively without taking artificial per-query snapshots.
- if(warm){const sizes=[0];for(const c of final.clauses)sizes.push(sizes.at(-1)+c.length+1);for(const q of rows.slice(first))if(q.reused===undefined)t.queryPreparation+=sizes[q.prefix];}
+ if(warm){const sizes=[0];for(const c of final.clauses)sizes.push(sizes.at(-1)+c.length+1);for(const q of rows.slice(first))if(!reused(q))t.queryPreparation+=sizes[q.prefix];}
  const r={source:bind(s),ledger,mode,initial:start,final,rows,cost:t};
  const audit={};if(!verify(s,r,verification,audit))return {status:"UNKNOWN",reason:"replay-refused",cost:{...t,...audit.cost},rows};
  Object.assign(t,audit.cost);
- return {...r,status:"verified",total:total(t),exact:rows.filter(q=>q.status!=="UNKNOWN").length,reused:rows.filter(q=>q.reused!==undefined).length,ledgerClauses:final.clauses.length,ledgerLiterals:final.clauses.reduce((a,c)=>a+c.length,0),newExact:rows.slice(first).filter(q=>q.status!=="UNKNOWN").length,newReused:rows.slice(first).filter(q=>q.reused!==undefined).length,transcriptBytes:JSON.stringify({initial:start,final,rows}).length};
+ return {...r,status:"verified",total:total(t),exact:rows.filter(q=>q.status!=="UNKNOWN").length,reused:rows.filter(reused).length,ledgerClauses:final.clauses.length,ledgerLiterals:final.clauses.reduce((a,c)=>a+c.length,0),newExact:rows.slice(first).filter(q=>q.status!=="UNKNOWN").length,newReused:rows.slice(first).filter(reused).length,transcriptBytes:JSON.stringify({initial:start,final,rows}).length};
 }
 function verify(s,r,verification=20000000,audit={}){
  const t={replayConstruction:0,replayOriginalAdmission:0,replayLedger:0,replayPreparation:0,replayDecisions:0,replayCache:0};
  try{
-  if(!limit(verification)||!valid(s)||r?.source!==bind(s)||!["cold","ledger","cache","hybrid"].includes(r.mode)||!Array.isArray(r.rows)||!r.rows.length||r.rows.length>128)return false;
+  if(!limit(verification)||!valid(s)||r?.source!==bind(s)||!["cold","ledger","cache","hybrid","atlas"].includes(r.mode)||!Array.isArray(r.rows)||!r.rows.length||r.rows.length>128)return false;
   const a={work:0},F=form(s,r.ledger,verification,a);t.replayOriginalAdmission=a.work;if(!F)return false;t.replayConstruction=F.construction;
-  const base=F.base,warm=r.mode==="ledger"||r.mode==="hybrid",cache=r.mode==="cache"||r.mode==="hybrid";
+  const base=F.base,warm=r.mode==="ledger"||r.mode==="hybrid",cache=r.mode==="cache"||r.mode==="hybrid"||r.mode==="atlas";
   const b={work:0};if(!M.verifyLedger(base,r.final,verification,b))return false;t.replayLedger=b.work;
   if(r.initial?.source!==bind(base)||!Array.isArray(r.initial.clauses)||!Number.isSafeInteger(r.initial.revision)||r.initial.revision<0||!same(r.initial.clauses,r.final.clauses.slice(0,r.initial.clauses.length)))return false;
   if(!warm&&(!same(r.initial,empty(base))||!same(r.final,empty(base))))return false;
   let prefix=r.initial.clauses.length,revision=r.initial.revision;
   for(let i=0;i<r.rows.length;i++){
    const q=r.rows[i],L=assumptions(s,q.intention);if(!same(L,q.assumptions)||!["SAT","UNSAT","UNKNOWN"].includes(q.status))return false;
+   if(q.pairRefs!==undefined){
+    if(r.mode!=="atlas"||q.reused!==undefined||q.status!=="SAT"||!Array.isArray(q.pairRefs)||q.pairRefs.length!==2)return false;
+    const w=[];for(const x of q.pairRefs){if(!Number.isInteger(x.row)||x.row<0||x.row>=i||!["x","y"].includes(x.side))return false;const old=r.rows[x.row];if(old.status!=="SAT"||reused(old))return false;w.push(old.pair[x.side]);}
+    const pair=makePair(w[0],w[1]);t.replayCache+=s.n+q.intention.inputs.length+1;
+    if(!pair.difference.length||q.intention.inputs.some(v=>pair.difference.includes(v))||q.intention.target!==null&&!pair.difference.includes(q.intention.target)||!same(q.pair,pair))return false;
+    continue;
+   }
    if(q.reused!==undefined){
     if(!cache||!Number.isInteger(q.reused)||q.reused<0||q.reused>=i)return false;const old=r.rows[q.reused];
-    if(old.reused!==undefined||old.status!==q.status||q.status==="UNKNOWN")return false;
+    if(reused(old)||old.status!==q.status||q.status==="UNKNOWN")return false;
     t.replayCache+=1+old.assumptions.length*L.length+L.length;
     if(q.status==="SAT"){if(!satisfies(old.decision.witness,L)||!same(q.pair,result(s,old.decision.witness,L)))return false;}
     else if(!subset(old.assumptions,L)||q.pair!==undefined)return false;
