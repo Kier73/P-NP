@@ -139,6 +139,45 @@ function admit(s,r,verification=20000000){
  function rank(w){if(!holds(S,w))return null;const b=R.key.inputs.length?R.key.inputs.map(v=>w[v-1]):[0],q=segments.find(q=>[...q.fixed].every(([v,x])=>b[v-1]===x));if(!q)return null;let k=q.start;for(let j=0;j<q.V.length;j++)if(b[q.V[j]-1])k+=1n<<BigInt(j);return String(k);}
  return {status:"admitted",count:String(count),rank,unrank,verificationWork:a.work+h.verificationWork};
 }
-return {discover,verify,test,verifyTest,compile,verifyChart,admit};
+
+ // Whole-space key discovery: the target is every coordinate not currently
+ // shared. A pair of distinct models creates a new hitting-set obligation.
+ function discoverKey(s,{ledger=null,pool=all(s),maxInputs=12,maxQueries=16,work=5000000,verification=20000000}={}){
+  if(!valid(s)||!Array.isArray(pool)||new Set(pool).size!==pool.length||!pool.every(v=>Number.isInteger(v)&&v>=1&&v<=s.n)||!Number.isInteger(maxInputs)||maxInputs<0||maxInputs>32||!Number.isInteger(maxQueries)||maxQueries<1||maxQueries>128||!limit(work)||!limit(verification))throw Error("options");
+  const a={work:0},S=effective(s,ledger,verification,a);if(!S)return {status:"UNKNOWN",reason:"ledger-refused"};
+  let T=[],queries=[],rows=[],status="UNKNOWN",reason="query-cap",producerWork=0,decisionVerification=0;
+  for(let i=0;i<maxQueries;i++){
+   const O=all(s).filter(v=>!T.includes(v));if(!O.length){reason="identity-key";break;}
+   const q=query(S,T,O,{work:work-producerWork,verification});queries.push(q);
+   producerWork+=q.decision?.metrics?.work??0;decisionVerification+=q.decision?.verificationWork??0;
+   if(q.status==="determined"){status="determined";reason=null;break;}
+   if(q.status==="UNKNOWN"){reason=q.reason??"decision-refused";break;}
+   const d=pool.filter(v=>q.pair.difference.includes(v));rows.push(d);
+   if(!d.length){status="not-determined";reason="pool-counterexample";break;}
+   const next=choose(pool,rows,maxInputs);if(next===null){reason="input-cap";break;}T=next;
+   if(producerWork===work){reason="work";break;}
+  }
+  const last=queries.at(-1),key=status==="determined"?{source:bind(s),ledger,outputs:all(s).filter(v=>!last.inputs.includes(v)),...last}:null;
+  const r={source:bind(s),ledger,pool:pool.slice(),maxInputs,maxQueries,status,reason,inputs:last.inputs,queries,key,metrics:{producerWork,decisionVerification,admissionWork:a.work}};
+  const audit={};if(!verifyKeyDiscovery(s,r,verification,audit))return {status:"UNKNOWN",reason:"verification-refused",metrics:r.metrics,verificationWork:audit.work};
+  return {...r,verificationWork:audit.work};
+ }
+ function verifyKeyDiscovery(s,r,verification=20000000,audit={}){
+  let used=0;try{
+   if(!valid(s)||!limit(verification)||r?.source!==bind(s)||!Array.isArray(r.pool)||new Set(r.pool).size!==r.pool.length||!r.pool.every(v=>Number.isInteger(v)&&v>=1&&v<=s.n)||!Number.isInteger(r.maxInputs)||r.maxInputs<0||r.maxInputs>32||!Number.isInteger(r.maxQueries)||r.maxQueries<1||r.maxQueries>128||!Array.isArray(r.queries)||!r.queries.length||r.queries.length>r.maxQueries)return false;
+   const a={work:0},S=effective(s,r.ledger,verification,a);used=a.work;if(!S)return false;
+   let T=[],rows=[],status="UNKNOWN",key=null;
+   for(let i=0;i<r.queries.length;i++){
+    const q=r.queries[i],O=all(s).filter(v=>!T.includes(v)),last=i===r.queries.length-1,b={work:0};
+    if(!O.length||!same(q.inputs,T)||!checkQuery(S,O,q,verification-used,b))return false;used+=b.work;
+    if(q.status==="determined"){if(!last)return false;status="determined";key={source:bind(s),ledger:r.ledger,outputs:O,...q};}
+    else if(q.status==="UNKNOWN"){if(!last)return false;}
+    else {const d=r.pool.filter(v=>q.pair.difference.includes(v));rows.push(d);if(!d.length){if(!last)return false;status="not-determined";}else{const next=choose(r.pool,rows,r.maxInputs);if(next===null&&!last)return false;T=next??T;}}
+   }
+   return status===r.status&&same(key,r.key)&&same(r.inputs,r.queries.at(-1).inputs);
+  }catch{return false;}finally{audit.work=used;}
+ }
+
+return {discover,verify,test,verifyTest,compile,verifyChart,admit,discoverKey,verifyKeyDiscovery};
 }
 module.exports=makeDependency(require('./conflict_ground.js'),require('./implication_ground.js'),require('./solution_geometry.js'),require('./ground_memory.js'));
