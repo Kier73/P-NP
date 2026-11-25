@@ -83,3 +83,4 @@ exports.radiusGround = require("./radius_ground.js");
 
 exports.languageObstruction = require("./language_obstruction.js");
 exports.algorithmFormation = require("./algorithm_formation.js");
+exports.conditionalProductGround = require("./conditional_product_ground.js");

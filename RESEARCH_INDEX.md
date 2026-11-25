@@ -63,6 +63,8 @@ The root README is intentionally title-only. This file is the navigational entry
 
 | SG-037 | [Second-language realization](approaches/adaptive-interpreter/papers/SG-037.md) | Source-certified Horn backdoor exclusion routes to a second exact SAT/UNSAT algorithm within the remaining work allowance |
 
+| SG-038 | [Conditional product Grounds](approaches/adaptive-interpreter/papers/SG-038.md) | Verified obstruction supports select one observation that splits a connected original CNF into checked independent SAT/UNSAT factors; qualified dense refusals |
+
 ## Organization convention
 
 New methods live in `approaches/<method>/` with an approach README and, as needed, `papers/`, `experiments/`, `evidence/`, `src/`, and `tests/`. Papers use stable study IDs and describe mathematical claims, executable evidence, source references and the next development. Shared theory remains in `docs/`. The initial SG-001 files retain their original paths so earlier links remain valid. Add new studies to the index, rather than expanding the root README.

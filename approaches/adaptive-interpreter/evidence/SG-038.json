@@ -1,0 +1,112 @@
+{
+  "schema": "sg-038",
+  "controls": [
+    {
+      "goal": "SAT",
+      "n": 72,
+      "clauses": 92,
+      "sourceComponents": 1,
+      "gateLower": 9,
+      "gateBound": 8,
+      "pivotsExamined": 1,
+      "pivot": 1,
+      "largestComponent": 6,
+      "branchSummary": [
+        {
+          "bit": 0,
+          "status": "SAT",
+          "checkedComponents": 12
+        }
+      ],
+      "previousWork": 22931,
+      "conditionalWork": 24395,
+      "independentReplayWork": 3255
+    },
+    {
+      "goal": "UNSAT",
+      "n": 75,
+      "clauses": 99,
+      "sourceComponents": 1,
+      "gateLower": 9,
+      "gateBound": 8,
+      "pivotsExamined": 1,
+      "pivot": 1,
+      "largestComponent": 6,
+      "branchSummary": [
+        {
+          "bit": 0,
+          "status": "UNSAT",
+          "checkedComponents": 2
+        },
+        {
+          "bit": 1,
+          "status": "UNSAT",
+          "checkedComponents": 2
+        }
+      ],
+      "previousWork": 67475,
+      "conditionalWork": 23707,
+      "independentReplayWork": 3200
+    }
+  ],
+  "tamper": {
+    "gate": 2,
+    "plan": 2,
+    "factor": 2,
+    "witness": 1,
+    "refutation": 1
+  },
+  "differential": {
+    "sources": 70,
+    "partitions": 140,
+    "assignments": 3472
+  },
+  "dense": [
+    {
+      "source": "192/0",
+      "originalVariables": 192,
+      "obstructionLower": 12,
+      "inspectedPivots": 16,
+      "largestResidual": 191,
+      "sourceActive": 192,
+      "planningWork": 116439,
+      "sharedWork": 599593,
+      "verifiedRefusal": true
+    },
+    {
+      "source": "192/1",
+      "originalVariables": 192,
+      "obstructionLower": 12,
+      "inspectedPivots": 16,
+      "largestResidual": 191,
+      "sourceActive": 192,
+      "planningWork": 116439,
+      "sharedWork": 596931,
+      "verifiedRefusal": true
+    },
+    {
+      "source": "384/0",
+      "originalVariables": 384,
+      "obstructionLower": 13,
+      "inspectedPivots": 16,
+      "largestResidual": 383,
+      "sourceActive": 384,
+      "planningWork": 233013,
+      "sharedWork": 1093863,
+      "verifiedRefusal": true
+    },
+    {
+      "source": "384/1",
+      "originalVariables": 384,
+      "obstructionLower": 13,
+      "inspectedPivots": 16,
+      "largestResidual": 383,
+      "sourceActive": 384,
+      "planningWork": 233013,
+      "sharedWork": 1108825,
+      "verifiedRefusal": true
+    }
+  ],
+  "zeroWork": "UNKNOWN",
+  "invalidRoutePolicy": "rejected"
+}
