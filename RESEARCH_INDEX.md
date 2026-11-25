@@ -1,6 +1,6 @@
 # Research index
 
-The root README is intentionally title-only. This file is the navigational entry point for methods, papers, experiments and verified evidence.
+This is the navigational entry point for methods, papers, experiments and verified evidence. The [root README](README.md) states the private research intention; the [discovery doctrine](docs/DISCOVERY_DOCTRINE.md) distinguishes mathematical obligations from provisional laboratory limits. See the [boundary audit](docs/ARBITRARY_BOUNDARY_AUDIT.md) for specific code and research gates under review.
 
 ## Foundations
 

@@ -7,7 +7,7 @@ requires independently recomputable counting evidence (or a checked affine
 interpreter with complete original-source evaluation). All backends are
 existing classical algorithms; this module is a cost-accounting experiment.
 
-Place next to the SPN-008 modules under pnp-ground-navigation/.
+Located with the SPN-008 modules in direct-ground-navigation/spectral_phase_navigation/.
 """
 from __future__ import annotations
 from collections import defaultdict
@@ -157,8 +157,6 @@ def _produce_sfi(clauses,n,free_cap,part_cap):
              maximum_free=min(free_cap,16),partition_size=part_cap,verifier_free=16)
     if program["mode"]=="undetermined":
         return None,"SFI interpreter had insufficient admitted coordinate capacity"
-    if len(program["partitions"])>32:
-        return None,"SFI interpreter needs more than 32 partitions"
     parts=[execute_partition(program,i) for i in range(len(program["partitions"]))]
     result=aggregate(program,parts,source_receipt=source)
     if result["status"]=="UNDETERMINED":
@@ -237,8 +235,8 @@ def verify_language_receipt(clauses,n,receipt,*,frontier_cell_cap=200000):
         # identities. The source proof is independently replayed by `form`.
         if json.dumps(built,sort_keys=True)!=json.dumps(program,sort_keys=True):
             raise ValueError("SFI source-bound program does not reconstruct")
-        if len(parts)>32 or len(parts)!=len(program["partitions"]):
-            raise ValueError("missing or excessive SFI partitions")
+        if len(parts)!=len(program["partitions"]):
+            raise ValueError("missing SFI partitions")
         # `aggregate` reexecutes every segment against the original CNF.
         # For a refutation it additionally calls the native proof checker,
         # so use the freshly reconstructed, typed program.
@@ -351,9 +349,11 @@ def compile_language(clauses,n,*,goal="decision",node_budget=512,
                     language="spectral_direct_sum"
                 mark("spectral_ground",t,"exact" if proof else "refused")
 
-    # SFI interpreter construction is more expensive; admit only source
-    # syntax with actual consensus twins, and only for counting.
-    if proof is None and goal=="count" and allow_sfi and n<=32:
+    # SFI interpreter construction is more expensive; require source evidence
+    # of consensus twins, not a fixed ceiling on original variable count.
+    # SFI itself qualifies the free dimension and allowed partition topology;
+    # its formed program is independently reconstructed during verification.
+    if proof is None and goal=="count" and allow_sfi:
         t=perf_counter();twins=_twin_pairs(clauses)
         mark("consensus_twin_probe",t,"eligible" if twins>=2 else "refused",pairs=twins)
         if twins>=2:
