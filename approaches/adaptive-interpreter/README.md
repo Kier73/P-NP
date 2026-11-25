@@ -291,6 +291,22 @@ console.log(r.free, r.gates, r.count, h.unrank("3"), h.rank([1,1,1]));
 
 Discover complete total Boolean graphs from bounded local clause scopes, choose an acyclic reconstruction order, pull uncovered clauses back to independent coordinates, and invoke the SG-026 cube engine there. Each selected graph is independently verified in both directions. The free coordinates remain unchanged, making reconstruction injective; residual completeness is separately qualified. An admitted exact chart supports rank/unrank in residual cube order with little-endian free bits. Partial covers and width/budget refusal remain explicit. The chart need not be optimal, and nonlinear definitions are local truth tables rather than unrestricted executable code.
 
+## Counterexample-guided dependency geometry (SG-028)
+
+[Paper](papers/SG-028.md) · [Evidence](evidence/SG-028.json).
+
+```js
+const I = require("./approaches/adaptive-interpreter/src");
+const s = {kind:"cnf",n:3,clauses:[[-1,-2,3],[1,-3],[2,-3]]};
+const d = I.dependencyGeometry.discover(s,[3],[1,2]);
+const k = I.dependencyGeometry.discoverKey(s);
+const r = I.dependencyGeometry.compile(s,k.key,{unitContract:true});
+const h = I.dependencyGeometry.admit(s,r);
+console.log(d.inputs,k.inputs,r.count,h.rank(h.unrank("3")));
+```
+
+A two-copy SAT miter tests whether two models can agree on candidate inputs while differing on a target or anywhere outside the candidate key. Verified counterexamples induce hitting-set obligations; a checked UNSAT proof qualifies the dependency. For a whole-space key, an independently verified exact existential projection preserves original model multiplicity. Optional unit contraction uses every admitted RUP consequence, including wide clauses, before bounded projection. Exact residual cube covers support rank and unique original reconstruction. UNKNOWN means a pending obligation, not a positive dependency. See the paper for separate work and replay costs and the retained dense corpus results.
+
 ## Reproduce
 
 ```sh
@@ -319,6 +335,7 @@ node approaches/adaptive-interpreter/experiments/memory_campaign.js
 node approaches/adaptive-interpreter/experiments/dense_count_campaign.js
 node approaches/adaptive-interpreter/experiments/solution_geometry_campaign.js
 node approaches/adaptive-interpreter/experiments/generative_geometry_campaign.js
+node approaches/adaptive-interpreter/experiments/dependency_geometry_campaign.js
 python approaches/adaptive-interpreter/experiments/rank_transport_campaign.py
 ```
 

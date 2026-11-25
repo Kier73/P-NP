@@ -60,3 +60,5 @@ exports.denseCount = require("./dense_count.js");
 exports.solutionGeometry = require("./solution_geometry.js");
 
 exports.generativeGeometry = require("./generative_geometry.js");
+
+exports.dependencyGeometry = require("./dependency_geometry.js");
