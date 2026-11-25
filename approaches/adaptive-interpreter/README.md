@@ -420,6 +420,21 @@ console.log(I.radiusGround.inequality(s,r));
 
 Relative flips turn clauses into signed set implications. A bounded monotone flip tree, with checked disjoint-support packing leaves, admits a witness within the ball or an exact radius exclusion. A qualified exclusion is a globally valid signed pseudo-Boolean inequality, not a global UNSAT result. The fixed total envelope charges construction and initial admission; independent consumer transport charges a separate replay. Four residual sources now carry exact lower distance bounds from observed centers.
 
+## Obstruction-directed algorithm formation (SG-036)
+
+[Mathematics](papers/SG-036.md) · [Evidence](evidence/SG-036.json) · [Live atlas](../../docs/COMPLEXITY_OBSTRUCTION_ATLAS.md).
+
+```js
+const I = require("./approaches/adaptive-interpreter/src");
+const s = {kind:"cnf",n:3,clauses:[[1,2,3],[-1,2,3],[1,-2,3],[-1,-2,3],[-3]]};
+const r = I.algorithmFormation.run(s,{pilot:false});
+console.log(r.status,r.metrics,I.algorithmFormation.verify(s,r));
+const q = I.languageObstruction.run(s,{mode:"packing"});
+console.log(q.status,q.lower,I.languageObstruction.verify(s,q));
+```
+
+Renamable-Horn recognition exposes source-indexed contradictory implication paths. Disjoint path supports lower-bound deletion backdoors. Exact consensus contractions can erase the obstruction and compile a different Horn-fiber algorithm. The paid default sequence is weighted pilot, renaming probe, contraction, then bounded backdoor formation or a qualified algorithm-space gate. `verifyFailure` checks a language exclusion independently; it is not a global UNSAT proof. This is a partial language-formation experiment, not a replacement for the general portfolio.
+
 ## Reproduce
 
 ```sh
@@ -458,6 +473,7 @@ node approaches/adaptive-interpreter/experiments/intention_portfolio_campaign.js
 node approaches/adaptive-interpreter/experiments/intention_portfolio_holdout.js
 node approaches/adaptive-interpreter/experiments/residual_potential_campaign.js
 node approaches/adaptive-interpreter/experiments/radius_ground_campaign.js
+node approaches/adaptive-interpreter/experiments/algorithm_formation_campaign.js
 python approaches/adaptive-interpreter/experiments/rank_transport_campaign.py
 ```
 
