@@ -1,0 +1,333 @@
+{
+  "study": "DGN-014",
+  "small": 36,
+  "smallEvents": 360,
+  "tamperRejected": 5,
+  "controls": 4,
+  "rows": [
+    {
+      "n": 20,
+      "trial": 0,
+      "status": "exact",
+      "count": "6",
+      "setup": 56028,
+      "build": {
+        "work": 482,
+        "verification": 27713
+      },
+      "admission": {
+        "work": 120,
+        "verification": 27713
+      },
+      "train": {
+        "events": 16,
+        "dag": 507,
+        "geometry": 179
+      },
+      "heldOut": {
+        "events": 144,
+        "dag": 4924,
+        "geometry": 1264
+      },
+      "chosen": "dag",
+      "chosenHeldOut": 4924,
+      "breakeven": null,
+      "totalDag": 5431,
+      "totalGeometry": 1443,
+      "external": {
+        "dag": 34927,
+        "geometry": 31113
+      },
+      "modelBytes": 1202
+    },
+    {
+      "n": 20,
+      "trial": 1,
+      "status": "exact",
+      "count": "10",
+      "setup": 68192,
+      "build": {
+        "work": 804,
+        "verification": 33594
+      },
+      "admission": {
+        "work": 200,
+        "verification": 33594
+      },
+      "train": {
+        "events": 16,
+        "dag": 942,
+        "geometry": 185
+      },
+      "heldOut": {
+        "events": 144,
+        "dag": 11144,
+        "geometry": 1371
+      },
+      "chosen": "dag",
+      "chosenHeldOut": 11144,
+      "breakeven": null,
+      "totalDag": 12086,
+      "totalGeometry": 1556,
+      "external": {
+        "dag": 44157,
+        "geometry": 40272
+      },
+      "modelBytes": 1300
+    },
+    {
+      "n": 28,
+      "trial": 0,
+      "status": "exact",
+      "count": "0",
+      "setup": 120340,
+      "build": {
+        "work": 0,
+        "verification": 60170
+      },
+      "admission": {
+        "work": 0,
+        "verification": 60170
+      },
+      "train": {
+        "events": 16,
+        "dag": 18,
+        "geometry": 172
+      },
+      "heldOut": {
+        "events": 144,
+        "dag": 162,
+        "geometry": 1344
+      },
+      "chosen": "dag",
+      "chosenHeldOut": 162,
+      "breakeven": null,
+      "totalDag": 180,
+      "totalGeometry": 1516,
+      "external": {
+        "dag": 61175,
+        "geometry": 60510
+      },
+      "modelBytes": 1492
+    },
+    {
+      "n": 28,
+      "trial": 1,
+      "status": "exact",
+      "count": "34",
+      "setup": 200100,
+      "build": {
+        "work": 3798,
+        "verification": 97675
+      },
+      "admission": {
+        "work": 952,
+        "verification": 97675
+      },
+      "train": {
+        "events": 16,
+        "dag": 1334,
+        "geometry": 234
+      },
+      "heldOut": {
+        "events": 144,
+        "dag": 13045,
+        "geometry": 1301
+      },
+      "chosen": "dag",
+      "chosenHeldOut": 13045,
+      "breakeven": null,
+      "totalDag": 14379,
+      "totalGeometry": 1535,
+      "external": {
+        "dag": 103104,
+        "geometry": 123687
+      },
+      "modelBytes": 2533
+    },
+    {
+      "n": 36,
+      "trial": 0,
+      "status": "exact",
+      "count": "0",
+      "setup": 177148,
+      "build": {
+        "work": 0,
+        "verification": 88574
+      },
+      "admission": {
+        "work": 0,
+        "verification": 88574
+      },
+      "train": {
+        "events": 16,
+        "dag": 18,
+        "geometry": 174
+      },
+      "heldOut": {
+        "events": 144,
+        "dag": 162,
+        "geometry": 1488
+      },
+      "chosen": "dag",
+      "chosenHeldOut": 162,
+      "breakeven": null,
+      "totalDag": 180,
+      "totalGeometry": 1662,
+      "external": {
+        "dag": 89723,
+        "geometry": 88914
+      },
+      "modelBytes": 1924
+    },
+    {
+      "n": 36,
+      "trial": 1,
+      "status": "exact",
+      "count": "45",
+      "setup": 329391,
+      "build": {
+        "work": 6495,
+        "verification": 160638
+      },
+      "admission": {
+        "work": 1620,
+        "verification": 160638
+      },
+      "train": {
+        "events": 16,
+        "dag": 1897,
+        "geometry": 325
+      },
+      "heldOut": {
+        "events": 144,
+        "dag": 19625,
+        "geometry": 1401
+      },
+      "chosen": "dag",
+      "chosenHeldOut": 19625,
+      "breakeven": null,
+      "totalDag": 21522,
+      "totalGeometry": 1726,
+      "external": {
+        "dag": 182148,
+        "geometry": 213238
+      },
+      "modelBytes": 3679
+    },
+    {
+      "n": 44,
+      "trial": 0,
+      "status": "UNKNOWN",
+      "reason": "model-cap",
+      "count": "536",
+      "buildWork": 0,
+      "buildVerification": 346866
+    },
+    {
+      "n": 44,
+      "trial": 1,
+      "status": "exact",
+      "count": "0",
+      "setup": 445306,
+      "build": {
+        "work": 0,
+        "verification": 222653
+      },
+      "admission": {
+        "work": 0,
+        "verification": 222653
+      },
+      "train": {
+        "events": 16,
+        "dag": 18,
+        "geometry": 187
+      },
+      "heldOut": {
+        "events": 144,
+        "dag": 162,
+        "geometry": 1489
+      },
+      "chosen": "dag",
+      "chosenHeldOut": 162,
+      "breakeven": null,
+      "totalDag": 180,
+      "totalGeometry": 1676,
+      "external": {
+        "dag": 223946,
+        "geometry": 222993
+      },
+      "modelBytes": 2334
+    },
+    {
+      "n": 52,
+      "trial": 0,
+      "status": "exact",
+      "count": "6",
+      "setup": 994446,
+      "build": {
+        "work": 1250,
+        "verification": 496442
+      },
+      "admission": {
+        "work": 312,
+        "verification": 496442
+      },
+      "train": {
+        "events": 16,
+        "dag": 1329,
+        "geometry": 205
+      },
+      "heldOut": {
+        "events": 144,
+        "dag": 12806,
+        "geometry": 1603
+      },
+      "chosen": "dag",
+      "chosenHeldOut": 12806,
+      "breakeven": null,
+      "totalDag": 14135,
+      "totalGeometry": 1808,
+      "external": {
+        "dag": 534298,
+        "geometry": 501000
+      },
+      "modelBytes": 3077
+    },
+    {
+      "n": 52,
+      "trial": 1,
+      "status": "exact",
+      "count": "52",
+      "setup": 988482,
+      "build": {
+        "work": 10980,
+        "verification": 487399
+      },
+      "admission": {
+        "work": 2704,
+        "verification": 487399
+      },
+      "train": {
+        "events": 16,
+        "dag": 1297,
+        "geometry": 226
+      },
+      "heldOut": {
+        "events": 144,
+        "dag": 11058,
+        "geometry": 1400
+      },
+      "chosen": "dag",
+      "chosenHeldOut": 11058,
+      "breakeven": null,
+      "totalDag": 12355,
+      "totalGeometry": 1626,
+      "external": {
+        "dag": 483343,
+        "geometry": 537973
+      },
+      "modelBytes": 5608
+    }
+  ]
+}

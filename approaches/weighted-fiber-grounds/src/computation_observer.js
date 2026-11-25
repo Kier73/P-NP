@@ -67,7 +67,27 @@ function open(s,r,{verification=1200000,work=600000}={}){
    revision++;return {status:"exact",version:"DGN-013-event-v1",events:copy(E),baseRevision:revision-1,revision,count,work:T.work,dirty:dirty.size};
   }catch(e){if(e.message==="budget")return {status:"UNKNOWN",reason:"budget",revision,work:T.work};throw e}
  }
- return {status:"admitted",...metrics,query,revision:()=>revision,count:()=>String(values[g.root])};
+ 
+ function unrank(k,{work=600000}={}){
+  const T=meter(work);try{
+   if(typeof k!=="string"||!/^(0|[1-9][0-9]*)$/.test(k)||k.length>156)throw Error("rank");
+   let rank=BigInt(k);if(rank>=BigInt(N[g.root].count))throw Error("rank");
+   const a=Array(s.n+1).fill(-1);
+   function put(v,b){T.tick();if(a[v]!==-1)throw Error("rank");a[v]=b}
+   function visit(i,k){T.tick();const d=N[i];if(k<0n||k>=BigInt(d.count))throw Error("rank");
+    if(d.op==="free"||d.op==="factor"){for(const v of d.vars){put(v,Number(k&1n));k>>=1n}if(d.op==="factor")visit(d.children[0],k);else if(k)throw Error("rank")}
+    else if(d.op==="unit"){put(d.vars[0],Number(d.l>0));visit(d.children[0],k)}
+    else if(d.op==="branch"){let left=BigInt(N[d.children[0]].count),b=Number(k>=left);put(d.vars[0],b);visit(d.children[b],b?k-left:k)}
+    else if(d.op==="product"){for(const j of d.children){let n=BigInt(N[j].count);T.tick();visit(j,k%n);k/=n}if(k)throw Error("rank")}
+    else throw Error("rank");
+   }
+   visit(g.root,rank);
+   for(let v=1;v<=s.n;v++){T.tick();if(a[v]===-1)throw Error("rank")}
+   return {status:"exact",rank:String(rank),witness:a.slice(1),work:T.work};
+  }catch(e){if(["rank","budget"].includes(e.message))return {status:"UNKNOWN",reason:e.message,work:T.work};throw e}
+ }
+
+ return {status:"admitted",...metrics,query,unrank,revision:()=>revision,count:()=>String(values[g.root])};
  }catch(e){if(e.message==="budget")return {status:"UNKNOWN",reason:"compile",work:T.work,verificationWork:V.work};throw e}
 }
 // External receiver independently admits the original count proof once,

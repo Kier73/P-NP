@@ -229,3 +229,7 @@ jobs:
         run: |
           node approaches/weighted-fiber-grounds/experiments/computation_observer_campaign.js > "$RUNNER_TEMP/DGN-013.json"
           diff -u approaches/weighted-fiber-grounds/evidence/DGN-013.json "$RUNNER_TEMP/DGN-013.json"
+      - name: DGN-014 second-order Ground replay
+        run: |
+          node approaches/weighted-fiber-grounds/experiments/model_geometry_campaign.js > "$RUNNER_TEMP/DGN-014.json"
+          diff -u approaches/weighted-fiber-grounds/evidence/DGN-014.json "$RUNNER_TEMP/DGN-014.json"
