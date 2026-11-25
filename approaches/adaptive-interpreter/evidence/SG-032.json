@@ -1,0 +1,2627 @@
+{
+  "diff": {
+    "sources": 96,
+    "observations": 384,
+    "SAT": 344,
+    "UNSAT": 40,
+    "unknown": 0,
+    "tamper": 396
+  },
+  "dense": [
+    {
+      "i": 0,
+      "n": 24,
+      "work": 2999824,
+      "prior": {
+        "i": 0,
+        "n": 24,
+        "length": 433,
+        "labCap": 2999824,
+        "status": "SAT",
+        "reason": null,
+        "metrics": {
+          "work": 833744,
+          "nodes": 117333,
+          "stages": 24,
+          "cofactors": 20048,
+          "distributed": 20948,
+          "contract": 2999824,
+          "verificationWork": 726747,
+          "total": 1560491
+        },
+        "witness": [
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "policies": {
+        "forward": {
+          "status": "SAT",
+          "reason": null,
+          "admission": "structural",
+          "metrics": {
+            "work": 45934,
+            "nodes": 5877,
+            "stages": 24,
+            "peakFactorCount": 102,
+            "peakJoinedNodes": 756,
+            "mergeCalls": 19711,
+            "hits": 2992,
+            "allocated": 5875,
+            "wholeRoot": null,
+            "contract": 2999824,
+            "lastCompleted": {
+              "v": 24,
+              "bucket": 1,
+              "joinedNodes": 1,
+              "afterNodes": 0,
+              "allocated": 5875,
+              "work": 45350
+            },
+            "verificationWork": 37317,
+            "total": 83251
+          },
+          "witness": [
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "occurrence": {
+          "status": "SAT",
+          "reason": null,
+          "admission": "structural",
+          "metrics": {
+            "work": 49126,
+            "nodes": 6301,
+            "stages": 23,
+            "peakFactorCount": 102,
+            "peakJoinedNodes": 872,
+            "mergeCalls": 21100,
+            "hits": 3606,
+            "allocated": 6299,
+            "wholeRoot": null,
+            "contract": 2999824,
+            "lastCompleted": {
+              "v": 8,
+              "bucket": 1,
+              "joinedNodes": 1,
+              "afterNodes": 0,
+              "allocated": 6299,
+              "work": 48571
+            },
+            "verificationWork": 39998,
+            "total": 89124
+          },
+          "witness": [
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "minDegree": {
+          "status": "SAT",
+          "reason": null,
+          "admission": "structural",
+          "metrics": {
+            "work": 40789,
+            "nodes": 5264,
+            "stages": 24,
+            "peakFactorCount": 102,
+            "peakJoinedNodes": 656,
+            "mergeCalls": 17732,
+            "hits": 3143,
+            "allocated": 5262,
+            "wholeRoot": null,
+            "contract": 2999824,
+            "lastCompleted": {
+              "v": 24,
+              "bucket": 1,
+              "joinedNodes": 1,
+              "afterNodes": 0,
+              "allocated": 5262,
+              "work": 40231
+            },
+            "verificationWork": 33761,
+            "total": 74550
+          },
+          "witness": [
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "minFillSupport": {
+          "status": "SAT",
+          "reason": null,
+          "admission": "decision",
+          "metrics": {
+            "work": 70240,
+            "nodes": 4629,
+            "stages": 24,
+            "peakFactorCount": 102,
+            "peakJoinedNodes": 712,
+            "mergeCalls": 15971,
+            "hits": 2542,
+            "allocated": 4627,
+            "wholeRoot": null,
+            "contract": 2999824,
+            "lastCompleted": {
+              "v": 24,
+              "bucket": 1,
+              "joinedNodes": 1,
+              "afterNodes": 0,
+              "allocated": 4627,
+              "work": 69666
+            },
+            "verificationWork": 432,
+            "total": 70672
+          },
+          "witness": [
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "i": 1,
+      "n": 24,
+      "work": 2999824,
+      "prior": {
+        "i": 1,
+        "n": 24,
+        "length": 433,
+        "labCap": 2999824,
+        "status": "UNKNOWN",
+        "reason": "verification-cap",
+        "metrics": {
+          "work": 1635120,
+          "nodes": 325656,
+          "stages": 23,
+          "cofactors": 51135,
+          "distributed": 57382,
+          "contract": 2999824,
+          "verificationWork": 1364704
+        }
+      },
+      "policies": {
+        "forward": {
+          "status": "UNSAT",
+          "reason": null,
+          "admission": "structural",
+          "metrics": {
+            "work": 35544,
+            "nodes": 4750,
+            "stages": 17,
+            "peakFactorCount": 102,
+            "peakJoinedNodes": 561,
+            "mergeCalls": 15715,
+            "hits": 2109,
+            "allocated": 4748,
+            "wholeRoot": null,
+            "contract": 2999824,
+            "lastCompleted": {
+              "v": 17,
+              "bucket": 4,
+              "joinedNodes": 0,
+              "afterNodes": 0,
+              "allocated": 4748,
+              "work": 35544
+            },
+            "verificationWork": 29824,
+            "total": 65368
+          }
+        },
+        "occurrence": {
+          "status": "UNSAT",
+          "reason": null,
+          "admission": "structural",
+          "metrics": {
+            "work": 60824,
+            "nodes": 7507,
+            "stages": 17,
+            "peakFactorCount": 102,
+            "peakJoinedNodes": 1226,
+            "mergeCalls": 27166,
+            "hits": 5972,
+            "allocated": 7505,
+            "wholeRoot": null,
+            "contract": 2999824,
+            "lastCompleted": {
+              "v": 20,
+              "bucket": 3,
+              "joinedNodes": 0,
+              "afterNodes": 0,
+              "allocated": 7505,
+              "work": 60824
+            },
+            "verificationWork": 49896,
+            "total": 110720
+          }
+        },
+        "minDegree": {
+          "status": "UNSAT",
+          "reason": null,
+          "admission": "structural",
+          "metrics": {
+            "work": 27942,
+            "nodes": 3820,
+            "stages": 17,
+            "peakFactorCount": 102,
+            "peakJoinedNodes": 436,
+            "mergeCalls": 10987,
+            "hits": 1724,
+            "allocated": 3818,
+            "wholeRoot": null,
+            "contract": 2999824,
+            "lastCompleted": {
+              "v": 17,
+              "bucket": 4,
+              "joinedNodes": 0,
+              "afterNodes": 0,
+              "allocated": 3818,
+              "work": 27942
+            },
+            "verificationWork": 21887,
+            "total": 49829
+          }
+        },
+        "minFillSupport": {
+          "status": "UNSAT",
+          "reason": null,
+          "admission": "structural",
+          "metrics": {
+            "work": 54271,
+            "nodes": 3058,
+            "stages": 17,
+            "peakFactorCount": 102,
+            "peakJoinedNodes": 436,
+            "mergeCalls": 9703,
+            "hits": 1253,
+            "allocated": 3056,
+            "wholeRoot": null,
+            "contract": 2999824,
+            "lastCompleted": {
+              "v": 17,
+              "bucket": 4,
+              "joinedNodes": 0,
+              "afterNodes": 0,
+              "allocated": 3056,
+              "work": 54271
+            },
+            "verificationWork": 19653,
+            "total": 73924
+          }
+        }
+      }
+    },
+    {
+      "i": 2,
+      "n": 24,
+      "work": 2999824,
+      "prior": {
+        "i": 2,
+        "n": 24,
+        "length": 433,
+        "labCap": 2999824,
+        "status": "UNKNOWN",
+        "reason": "verification-cap",
+        "metrics": {
+          "work": 1619432,
+          "nodes": 233252,
+          "stages": 23,
+          "cofactors": 35901,
+          "distributed": 38274,
+          "contract": 2999824,
+          "verificationWork": 1380392
+        }
+      },
+      "policies": {
+        "forward": {
+          "status": "SAT",
+          "reason": null,
+          "admission": "structural",
+          "metrics": {
+            "work": 76291,
+            "nodes": 9880,
+            "stages": 23,
+            "peakFactorCount": 102,
+            "peakJoinedNodes": 1151,
+            "mergeCalls": 32396,
+            "hits": 7294,
+            "allocated": 9878,
+            "wholeRoot": null,
+            "contract": 2999824,
+            "lastCompleted": {
+              "v": 23,
+              "bucket": 1,
+              "joinedNodes": 1,
+              "afterNodes": 0,
+              "allocated": 9878,
+              "work": 75688
+            },
+            "verificationWork": 60388,
+            "total": 136679
+          },
+          "witness": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0
+          ]
+        },
+        "occurrence": {
+          "status": "SAT",
+          "reason": null,
+          "admission": "structural",
+          "metrics": {
+            "work": 50655,
+            "nodes": 6102,
+            "stages": 23,
+            "peakFactorCount": 102,
+            "peakJoinedNodes": 780,
+            "mergeCalls": 21574,
+            "hits": 4294,
+            "allocated": 6100,
+            "wholeRoot": null,
+            "contract": 2999824,
+            "lastCompleted": {
+              "v": 3,
+              "bucket": 1,
+              "joinedNodes": 2,
+              "afterNodes": 0,
+              "allocated": 6100,
+              "work": 50077
+            },
+            "verificationWork": 40516,
+            "total": 91171
+          },
+          "witness": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0
+          ]
+        },
+        "minDegree": {
+          "status": "SAT",
+          "reason": null,
+          "admission": "structural",
+          "metrics": {
+            "work": 48190,
+            "nodes": 5094,
+            "stages": 23,
+            "peakFactorCount": 102,
+            "peakJoinedNodes": 910,
+            "mergeCalls": 20174,
+            "hits": 3565,
+            "allocated": 5092,
+            "wholeRoot": null,
+            "contract": 2999824,
+            "lastCompleted": {
+              "v": 22,
+              "bucket": 1,
+              "joinedNodes": 2,
+              "afterNodes": 0,
+              "allocated": 5092,
+              "work": 47614
+            },
+            "verificationWork": 37274,
+            "total": 85464
+          },
+          "witness": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0
+          ]
+        },
+        "minFillSupport": {
+          "status": "SAT",
+          "reason": null,
+          "admission": "decision",
+          "metrics": {
+            "work": 74381,
+            "nodes": 4873,
+            "stages": 23,
+            "peakFactorCount": 102,
+            "peakJoinedNodes": 755,
+            "mergeCalls": 18080,
+            "hits": 3454,
+            "allocated": 4871,
+            "wholeRoot": null,
+            "contract": 2999824,
+            "lastCompleted": {
+              "v": 22,
+              "bucket": 1,
+              "joinedNodes": 2,
+              "afterNodes": 0,
+              "allocated": 4871,
+              "work": 73817
+            },
+            "verificationWork": 432,
+            "total": 74813
+          },
+          "witness": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "i": 3,
+      "n": 24,
+      "work": 2999824,
+      "prior": {
+        "i": 3,
+        "n": 24,
+        "length": 433,
+        "labCap": 2999824,
+        "status": "SAT",
+        "reason": null,
+        "metrics": {
+          "work": 874049,
+          "nodes": 125286,
+          "stages": 23,
+          "cofactors": 20367,
+          "distributed": 23066,
+          "contract": 2999824,
+          "verificationWork": 760498,
+          "total": 1634547
+        },
+        "witness": [
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "policies": {
+        "forward": {
+          "status": "SAT",
+          "reason": null,
+          "admission": "structural",
+          "metrics": {
+            "work": 71633,
+            "nodes": 8886,
+            "stages": 23,
+            "peakFactorCount": 101,
+            "peakJoinedNodes": 1445,
+            "mergeCalls": 28040,
+            "hits": 5840,
+            "allocated": 8884,
+            "wholeRoot": null,
+            "contract": 2999824,
+            "lastCompleted": {
+              "v": 23,
+              "bucket": 1,
+              "joinedNodes": 1,
+              "afterNodes": 0,
+              "allocated": 8884,
+              "work": 71011
+            },
+            "verificationWork": 52882,
+            "total": 124515
+          },
+          "witness": [
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        "occurrence": {
+          "status": "SAT",
+          "reason": null,
+          "admission": "structural",
+          "metrics": {
+            "work": 62434,
+            "nodes": 6726,
+            "stages": 23,
+            "peakFactorCount": 101,
+            "peakJoinedNodes": 1088,
+            "mergeCalls": 26635,
+            "hits": 5063,
+            "allocated": 6724,
+            "wholeRoot": null,
+            "contract": 2999824,
+            "lastCompleted": {
+              "v": 22,
+              "bucket": 1,
+              "joinedNodes": 2,
+              "afterNodes": 0,
+              "allocated": 6724,
+              "work": 61829
+            },
+            "verificationWork": 48703,
+            "total": 111137
+          },
+          "witness": [
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        "minDegree": {
+          "status": "SAT",
+          "reason": null,
+          "admission": "structural",
+          "metrics": {
+            "work": 34895,
+            "nodes": 3795,
+            "stages": 22,
+            "peakFactorCount": 101,
+            "peakJoinedNodes": 329,
+            "mergeCalls": 15418,
+            "hits": 2630,
+            "allocated": 3793,
+            "wholeRoot": null,
+            "contract": 2999824,
+            "lastCompleted": {
+              "v": 23,
+              "bucket": 1,
+              "joinedNodes": 1,
+              "afterNodes": 0,
+              "allocated": 3793,
+              "work": 34315
+            },
+            "verificationWork": 28861,
+            "total": 63756
+          },
+          "witness": [
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        "minFillSupport": {
+          "status": "SAT",
+          "reason": null,
+          "admission": "decision",
+          "metrics": {
+            "work": 65201,
+            "nodes": 3795,
+            "stages": 22,
+            "peakFactorCount": 101,
+            "peakJoinedNodes": 329,
+            "mergeCalls": 15418,
+            "hits": 2630,
+            "allocated": 3793,
+            "wholeRoot": null,
+            "contract": 2999824,
+            "lastCompleted": {
+              "v": 23,
+              "bucket": 1,
+              "joinedNodes": 1,
+              "afterNodes": 0,
+              "allocated": 3793,
+              "work": 64621
+            },
+            "verificationWork": 432,
+            "total": 65633
+          },
+          "witness": [
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "i": 4,
+      "n": 48,
+      "work": 3000000,
+      "prior": {
+        "i": 4,
+        "n": 48,
+        "length": 865,
+        "labCap": 3000000,
+        "status": "UNKNOWN",
+        "reason": "work",
+        "metrics": {
+          "work": 3000000,
+          "nodes": 886094,
+          "stages": 16,
+          "cofactors": 86743,
+          "distributed": 86730,
+          "contract": 11971600
+        }
+      },
+      "policies": {
+        "forward": {
+          "status": "UNKNOWN",
+          "reason": "work",
+          "admission": null,
+          "metrics": {
+            "work": 3000000,
+            "nodes": 525132,
+            "stages": 3,
+            "peakFactorCount": 204,
+            "peakJoinedNodes": 63842,
+            "mergeCalls": 1380092,
+            "hits": 387093,
+            "allocated": 525130,
+            "wholeRoot": null,
+            "contract": 11971600,
+            "lastCompleted": {
+              "v": 3,
+              "bucket": 15,
+              "joinedNodes": 63842,
+              "afterNodes": 394582,
+              "allocated": 407806,
+              "work": 2621186
+            }
+          }
+        },
+        "occurrence": {
+          "status": "UNKNOWN",
+          "reason": "work",
+          "admission": null,
+          "metrics": {
+            "work": 3000000,
+            "nodes": 486003,
+            "stages": 11,
+            "peakFactorCount": 204,
+            "peakJoinedNodes": 135782,
+            "mergeCalls": 1554159,
+            "hits": 448696,
+            "allocated": 486001,
+            "wholeRoot": null,
+            "contract": 11971600,
+            "lastCompleted": {
+              "v": 8,
+              "bucket": 10,
+              "joinedNodes": 135782,
+              "afterNodes": 171157,
+              "allocated": 362230,
+              "work": 2432270
+            }
+          }
+        },
+        "minDegree": {
+          "status": "UNKNOWN",
+          "reason": "work",
+          "admission": null,
+          "metrics": {
+            "work": 3000000,
+            "nodes": 339886,
+            "stages": 14,
+            "peakFactorCount": 204,
+            "peakJoinedNodes": 51672,
+            "mergeCalls": 1778789,
+            "hits": 462022,
+            "allocated": 339884,
+            "wholeRoot": null,
+            "contract": 11971600,
+            "lastCompleted": {
+              "v": 21,
+              "bucket": 11,
+              "joinedNodes": 51672,
+              "afterNodes": 66394,
+              "allocated": 149464,
+              "work": 1062822
+            }
+          }
+        },
+        "minFillSupport": {
+          "status": "SAT",
+          "reason": null,
+          "admission": "decision",
+          "metrics": {
+            "work": 2794622,
+            "nodes": 282597,
+            "stages": 46,
+            "peakFactorCount": 204,
+            "peakJoinedNodes": 30868,
+            "mergeCalls": 1254906,
+            "hits": 300934,
+            "allocated": 282595,
+            "wholeRoot": null,
+            "contract": 11971600,
+            "lastCompleted": {
+              "v": 47,
+              "bucket": 1,
+              "joinedNodes": 1,
+              "afterNodes": 0,
+              "allocated": 282595,
+              "work": 2793318
+            },
+            "verificationWork": 864,
+            "total": 2795486
+          },
+          "witness": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "i": 5,
+      "n": 48,
+      "work": 3000000,
+      "prior": {
+        "i": 5,
+        "n": 48,
+        "length": 865,
+        "labCap": 3000000,
+        "status": "UNKNOWN",
+        "reason": "work",
+        "metrics": {
+          "work": 3000000,
+          "nodes": 977534,
+          "stages": 16,
+          "cofactors": 70480,
+          "distributed": 70474,
+          "contract": 11971600
+        }
+      },
+      "policies": {
+        "forward": {
+          "status": "UNKNOWN",
+          "reason": "work",
+          "admission": null,
+          "metrics": {
+            "work": 3000000,
+            "nodes": 560083,
+            "stages": 5,
+            "peakFactorCount": 204,
+            "peakJoinedNodes": 128516,
+            "mergeCalls": 1420285,
+            "hits": 379035,
+            "allocated": 560081,
+            "wholeRoot": null,
+            "contract": 11971600,
+            "lastCompleted": {
+              "v": 5,
+              "bucket": 11,
+              "joinedNodes": 64865,
+              "afterNodes": 97013,
+              "allocated": 326339,
+              "work": 1853534
+            }
+          }
+        },
+        "occurrence": {
+          "status": "UNKNOWN",
+          "reason": "work",
+          "admission": null,
+          "metrics": {
+            "work": 3000000,
+            "nodes": 464479,
+            "stages": 8,
+            "peakFactorCount": 204,
+            "peakJoinedNodes": 25633,
+            "mergeCalls": 1866258,
+            "hits": 708822,
+            "allocated": 464477,
+            "wholeRoot": null,
+            "contract": 11971600,
+            "lastCompleted": {
+              "v": 8,
+              "bucket": 8,
+              "joinedNodes": 25633,
+              "afterNodes": 22018,
+              "allocated": 90359,
+              "work": 578265
+            }
+          }
+        },
+        "minDegree": {
+          "status": "UNKNOWN",
+          "reason": "work",
+          "admission": null,
+          "metrics": {
+            "work": 3000000,
+            "nodes": 274059,
+            "stages": 15,
+            "peakFactorCount": 204,
+            "peakJoinedNodes": 67415,
+            "mergeCalls": 1678952,
+            "hits": 406678,
+            "allocated": 274057,
+            "wholeRoot": null,
+            "contract": 11971600,
+            "lastCompleted": {
+              "v": 39,
+              "bucket": 12,
+              "joinedNodes": 24594,
+              "afterNodes": 29130,
+              "allocated": 255889,
+              "work": 2206361
+            }
+          }
+        },
+        "minFillSupport": {
+          "status": "SAT",
+          "reason": null,
+          "admission": "decision",
+          "metrics": {
+            "work": 2389175,
+            "nodes": 211507,
+            "stages": 46,
+            "peakFactorCount": 204,
+            "peakJoinedNodes": 27153,
+            "mergeCalls": 1084051,
+            "hits": 281691,
+            "allocated": 211505,
+            "wholeRoot": null,
+            "contract": 11971600,
+            "lastCompleted": {
+              "v": 47,
+              "bucket": 1,
+              "joinedNodes": 1,
+              "afterNodes": 0,
+              "allocated": 211505,
+              "work": 2387965
+            },
+            "verificationWork": 864,
+            "total": 2390039
+          },
+          "witness": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "i": 6,
+      "n": 48,
+      "work": 3000000,
+      "prior": {
+        "i": 6,
+        "n": 48,
+        "length": 865,
+        "labCap": 3000000,
+        "status": "UNKNOWN",
+        "reason": "work",
+        "metrics": {
+          "work": 3000000,
+          "nodes": 952034,
+          "stages": 17,
+          "cofactors": 45103,
+          "distributed": 45096,
+          "contract": 11971600
+        }
+      },
+      "policies": {
+        "forward": {
+          "status": "UNKNOWN",
+          "reason": "work",
+          "admission": null,
+          "metrics": {
+            "work": 3000000,
+            "nodes": 438062,
+            "stages": 8,
+            "peakFactorCount": 204,
+            "peakJoinedNodes": 84059,
+            "mergeCalls": 1337782,
+            "hits": 399408,
+            "allocated": 438060,
+            "wholeRoot": null,
+            "contract": 11971600,
+            "lastCompleted": {
+              "v": 8,
+              "bucket": 7,
+              "joinedNodes": 84059,
+              "afterNodes": 114627,
+              "allocated": 422165,
+              "work": 2864184
+            }
+          }
+        },
+        "occurrence": {
+          "status": "UNKNOWN",
+          "reason": "work",
+          "admission": null,
+          "metrics": {
+            "work": 3000000,
+            "nodes": 479988,
+            "stages": 10,
+            "peakFactorCount": 204,
+            "peakJoinedNodes": 157410,
+            "mergeCalls": 1518913,
+            "hits": 574161,
+            "allocated": 479986,
+            "wholeRoot": null,
+            "contract": 11971600,
+            "lastCompleted": {
+              "v": 3,
+              "bucket": 11,
+              "joinedNodes": 51,
+              "afterNodes": 115,
+              "allocated": 428108,
+              "work": 2670103
+            }
+          }
+        },
+        "minDegree": {
+          "status": "UNKNOWN",
+          "reason": "work",
+          "admission": null,
+          "metrics": {
+            "work": 3000000,
+            "nodes": 338873,
+            "stages": 14,
+            "peakFactorCount": 204,
+            "peakJoinedNodes": 53027,
+            "mergeCalls": 1751355,
+            "hits": 470367,
+            "allocated": 338871,
+            "wholeRoot": null,
+            "contract": 11971600,
+            "lastCompleted": {
+              "v": 22,
+              "bucket": 9,
+              "joinedNodes": 53027,
+              "afterNodes": 93459,
+              "allocated": 142320,
+              "work": 1012330
+            }
+          }
+        },
+        "minFillSupport": {
+          "status": "UNKNOWN",
+          "reason": "work",
+          "admission": null,
+          "metrics": {
+            "work": 3000000,
+            "nodes": 368784,
+            "stages": 13,
+            "peakFactorCount": 204,
+            "peakJoinedNodes": 35229,
+            "mergeCalls": 1377233,
+            "hits": 440695,
+            "allocated": 368782,
+            "wholeRoot": null,
+            "contract": 11971600,
+            "lastCompleted": {
+              "v": 11,
+              "bucket": 8,
+              "joinedNodes": 35229,
+              "afterNodes": 56249,
+              "allocated": 124963,
+              "work": 1193736
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 7,
+      "n": 48,
+      "work": 3000000,
+      "prior": {
+        "i": 7,
+        "n": 48,
+        "length": 865,
+        "labCap": 3000000,
+        "status": "UNKNOWN",
+        "reason": "work",
+        "metrics": {
+          "work": 3000000,
+          "nodes": 961962,
+          "stages": 16,
+          "cofactors": 79198,
+          "distributed": 79185,
+          "contract": 11971600
+        }
+      },
+      "policies": {
+        "forward": {
+          "status": "UNKNOWN",
+          "reason": "work",
+          "admission": null,
+          "metrics": {
+            "work": 3000000,
+            "nodes": 530612,
+            "stages": 3,
+            "peakFactorCount": 204,
+            "peakJoinedNodes": 104076,
+            "mergeCalls": 1459575,
+            "hits": 479692,
+            "allocated": 530610,
+            "wholeRoot": null,
+            "contract": 11971600,
+            "lastCompleted": {
+              "v": 3,
+              "bucket": 14,
+              "joinedNodes": 104076,
+              "afterNodes": 296990,
+              "allocated": 429836,
+              "work": 2425254
+            }
+          }
+        },
+        "occurrence": {
+          "status": "UNKNOWN",
+          "reason": "work",
+          "admission": null,
+          "metrics": {
+            "work": 3000000,
+            "nodes": 462928,
+            "stages": 5,
+            "peakFactorCount": 204,
+            "peakJoinedNodes": 151753,
+            "mergeCalls": 1365172,
+            "hits": 419575,
+            "allocated": 462926,
+            "wholeRoot": null,
+            "contract": 11971600,
+            "lastCompleted": {
+              "v": 34,
+              "bucket": 9,
+              "joinedNodes": 52664,
+              "afterNodes": 131097,
+              "allocated": 163054,
+              "work": 1082992
+            }
+          }
+        },
+        "minDegree": {
+          "status": "UNKNOWN",
+          "reason": "work",
+          "admission": null,
+          "metrics": {
+            "work": 3000000,
+            "nodes": 449654,
+            "stages": 13,
+            "peakFactorCount": 204,
+            "peakJoinedNodes": 108324,
+            "mergeCalls": 1648257,
+            "hits": 552352,
+            "allocated": 449652,
+            "wholeRoot": null,
+            "contract": 11971600,
+            "lastCompleted": {
+              "v": 46,
+              "bucket": 8,
+              "joinedNodes": 15669,
+              "afterNodes": 27644,
+              "allocated": 122848,
+              "work": 894665
+            }
+          }
+        },
+        "minFillSupport": {
+          "status": "UNKNOWN",
+          "reason": "work",
+          "admission": null,
+          "metrics": {
+            "work": 3000000,
+            "nodes": 350120,
+            "stages": 12,
+            "peakFactorCount": 204,
+            "peakJoinedNodes": 122002,
+            "mergeCalls": 1272871,
+            "hits": 366542,
+            "allocated": 350118,
+            "wholeRoot": null,
+            "contract": 11971600,
+            "lastCompleted": {
+              "v": 34,
+              "bucket": 9,
+              "joinedNodes": 122002,
+              "afterNodes": 184915,
+              "allocated": 301766,
+              "work": 2787747
+            }
+          }
+        }
+      }
+    },
+    {
+      "i": 8,
+      "n": 96,
+      "work": 3000000,
+      "prior": {
+        "i": 8,
+        "n": 96,
+        "length": 1729,
+        "labCap": 3000000,
+        "status": "UNKNOWN",
+        "reason": "work",
+        "metrics": {
+          "work": 3000000,
+          "nodes": 994320,
+          "stages": 17,
+          "cofactors": 69620,
+          "distributed": 69611,
+          "contract": 20000000
+        }
+      },
+      "policies": {
+        "forward": {
+          "status": "UNKNOWN",
+          "reason": "work",
+          "admission": null,
+          "metrics": {
+            "work": 3000000,
+            "nodes": 724709,
+            "stages": 4,
+            "peakFactorCount": 408,
+            "peakJoinedNodes": 56536,
+            "mergeCalls": 1573572,
+            "hits": 452776,
+            "allocated": 724707,
+            "wholeRoot": null,
+            "contract": 20000000,
+            "lastCompleted": {
+              "v": 4,
+              "bucket": 11,
+              "joinedNodes": 2175,
+              "afterNodes": 6027,
+              "allocated": 274625,
+              "work": 1605492
+            }
+          }
+        },
+        "occurrence": {
+          "status": "UNKNOWN",
+          "reason": "work",
+          "admission": null,
+          "metrics": {
+            "work": 3000000,
+            "nodes": 726673,
+            "stages": 11,
+            "peakFactorCount": 408,
+            "peakJoinedNodes": 36546,
+            "mergeCalls": 1683662,
+            "hits": 668882,
+            "allocated": 726671,
+            "wholeRoot": null,
+            "contract": 20000000,
+            "lastCompleted": {
+              "v": 57,
+              "bucket": 9,
+              "joinedNodes": 36546,
+              "afterNodes": 191196,
+              "allocated": 197142,
+              "work": 1133117
+            }
+          }
+        },
+        "minDegree": {
+          "status": "UNKNOWN",
+          "reason": "work",
+          "admission": null,
+          "metrics": {
+            "work": 3000000,
+            "nodes": 597879,
+            "stages": 23,
+            "peakFactorCount": 408,
+            "peakJoinedNodes": 66977,
+            "mergeCalls": 1417333,
+            "hits": 476595,
+            "allocated": 597877,
+            "wholeRoot": null,
+            "contract": 20000000,
+            "lastCompleted": {
+              "v": 47,
+              "bucket": 9,
+              "joinedNodes": 66977,
+              "afterNodes": 202860,
+              "allocated": 350550,
+              "work": 2076493
+            }
+          }
+        },
+        "minFillSupport": {
+          "status": "UNKNOWN",
+          "reason": "work",
+          "admission": null,
+          "metrics": {
+            "work": 3000000,
+            "nodes": 2,
+            "stages": 0,
+            "peakFactorCount": 0,
+            "peakJoinedNodes": 0,
+            "mergeCalls": 0,
+            "hits": 0,
+            "allocated": 0,
+            "wholeRoot": null,
+            "contract": 20000000,
+            "lastCompleted": null
+          }
+        }
+      }
+    },
+    {
+      "i": 9,
+      "n": 96,
+      "work": 3000000,
+      "prior": {
+        "i": 9,
+        "n": 96,
+        "length": 1729,
+        "labCap": 3000000,
+        "status": "UNKNOWN",
+        "reason": "work",
+        "metrics": {
+          "work": 3000000,
+          "nodes": 998195,
+          "stages": 16,
+          "cofactors": 41427,
+          "distributed": 41431,
+          "contract": 20000000
+        }
+      },
+      "policies": {
+        "forward": {
+          "status": "UNKNOWN",
+          "reason": "work",
+          "admission": null,
+          "metrics": {
+            "work": 3000000,
+            "nodes": 771849,
+            "stages": 6,
+            "peakFactorCount": 408,
+            "peakJoinedNodes": 16882,
+            "mergeCalls": 1876522,
+            "hits": 770279,
+            "allocated": 771847,
+            "wholeRoot": null,
+            "contract": 20000000,
+            "lastCompleted": {
+              "v": 6,
+              "bucket": 10,
+              "joinedNodes": 16882,
+              "afterNodes": 61690,
+              "allocated": 87252,
+              "work": 467608
+            }
+          }
+        },
+        "occurrence": {
+          "status": "UNKNOWN",
+          "reason": "work",
+          "admission": null,
+          "metrics": {
+            "work": 3000000,
+            "nodes": 470472,
+            "stages": 8,
+            "peakFactorCount": 408,
+            "peakJoinedNodes": 162682,
+            "mergeCalls": 1329747,
+            "hits": 472066,
+            "allocated": 470470,
+            "wholeRoot": null,
+            "contract": 20000000,
+            "lastCompleted": {
+              "v": 32,
+              "bucket": 8,
+              "joinedNodes": 162682,
+              "afterNodes": 287836,
+              "allocated": 414594,
+              "work": 2780142
+            }
+          }
+        },
+        "minDegree": {
+          "status": "UNKNOWN",
+          "reason": "work",
+          "admission": null,
+          "metrics": {
+            "work": 3000000,
+            "nodes": 602907,
+            "stages": 24,
+            "peakFactorCount": 408,
+            "peakJoinedNodes": 62602,
+            "mergeCalls": 1496565,
+            "hits": 543581,
+            "allocated": 602905,
+            "wholeRoot": null,
+            "contract": 20000000,
+            "lastCompleted": {
+              "v": 41,
+              "bucket": 10,
+              "joinedNodes": 35901,
+              "afterNodes": 62369,
+              "allocated": 292139,
+              "work": 1857326
+            }
+          }
+        },
+        "minFillSupport": {
+          "status": "UNKNOWN",
+          "reason": "work",
+          "admission": null,
+          "metrics": {
+            "work": 3000000,
+            "nodes": 2,
+            "stages": 0,
+            "peakFactorCount": 0,
+            "peakJoinedNodes": 0,
+            "mergeCalls": 0,
+            "hits": 0,
+            "allocated": 0,
+            "wholeRoot": null,
+            "contract": 20000000,
+            "lastCompleted": null
+          }
+        }
+      }
+    },
+    {
+      "i": 10,
+      "n": 96,
+      "work": 3000000,
+      "prior": {
+        "i": 10,
+        "n": 96,
+        "length": 1729,
+        "labCap": 3000000,
+        "status": "UNKNOWN",
+        "reason": "work",
+        "metrics": {
+          "work": 3000000,
+          "nodes": 995207,
+          "stages": 16,
+          "cofactors": 85434,
+          "distributed": 85424,
+          "contract": 20000000
+        }
+      },
+      "policies": {
+        "forward": {
+          "status": "UNKNOWN",
+          "reason": "work",
+          "admission": null,
+          "metrics": {
+            "work": 3000000,
+            "nodes": 644451,
+            "stages": 7,
+            "peakFactorCount": 408,
+            "peakJoinedNodes": 47579,
+            "mergeCalls": 1794570,
+            "hits": 775603,
+            "allocated": 644449,
+            "wholeRoot": null,
+            "contract": 20000000,
+            "lastCompleted": {
+              "v": 7,
+              "bucket": 18,
+              "joinedNodes": 353,
+              "afterNodes": 1689,
+              "allocated": 124538,
+              "work": 737412
+            }
+          }
+        },
+        "occurrence": {
+          "status": "UNKNOWN",
+          "reason": "work",
+          "admission": null,
+          "metrics": {
+            "work": 3000000,
+            "nodes": 579605,
+            "stages": 11,
+            "peakFactorCount": 408,
+            "peakJoinedNodes": 273888,
+            "mergeCalls": 1621501,
+            "hits": 625789,
+            "allocated": 579603,
+            "wholeRoot": null,
+            "contract": 20000000,
+            "lastCompleted": {
+              "v": 13,
+              "bucket": 9,
+              "joinedNodes": 480,
+              "afterNodes": 1480,
+              "allocated": 5471,
+              "work": 38916
+            }
+          }
+        },
+        "minDegree": {
+          "status": "UNKNOWN",
+          "reason": "work",
+          "admission": null,
+          "metrics": {
+            "work": 3000000,
+            "nodes": 468027,
+            "stages": 23,
+            "peakFactorCount": 408,
+            "peakJoinedNodes": 13858,
+            "mergeCalls": 1791244,
+            "hits": 763376,
+            "allocated": 468025,
+            "wholeRoot": null,
+            "contract": 20000000,
+            "lastCompleted": {
+              "v": 78,
+              "bucket": 11,
+              "joinedNodes": 4841,
+              "afterNodes": 10468,
+              "allocated": 110233,
+              "work": 699334
+            }
+          }
+        },
+        "minFillSupport": {
+          "status": "UNKNOWN",
+          "reason": "work",
+          "admission": null,
+          "metrics": {
+            "work": 3000000,
+            "nodes": 2,
+            "stages": 0,
+            "peakFactorCount": 0,
+            "peakJoinedNodes": 0,
+            "mergeCalls": 0,
+            "hits": 0,
+            "allocated": 0,
+            "wholeRoot": null,
+            "contract": 20000000,
+            "lastCompleted": null
+          }
+        }
+      }
+    },
+    {
+      "i": 11,
+      "n": 96,
+      "work": 3000000,
+      "prior": {
+        "i": 11,
+        "n": 96,
+        "length": 1729,
+        "labCap": 3000000,
+        "status": "UNKNOWN",
+        "reason": "work",
+        "metrics": {
+          "work": 3000000,
+          "nodes": 977332,
+          "stages": 15,
+          "cofactors": 63311,
+          "distributed": 63299,
+          "contract": 20000000
+        }
+      },
+      "policies": {
+        "forward": {
+          "status": "UNKNOWN",
+          "reason": "work",
+          "admission": null,
+          "metrics": {
+            "work": 3000000,
+            "nodes": 848323,
+            "stages": 3,
+            "peakFactorCount": 408,
+            "peakJoinedNodes": 7344,
+            "mergeCalls": 1961327,
+            "hits": 794651,
+            "allocated": 848321,
+            "wholeRoot": null,
+            "contract": 20000000,
+            "lastCompleted": {
+              "v": 3,
+              "bucket": 15,
+              "joinedNodes": 145,
+              "afterNodes": 1125,
+              "allocated": 23086,
+              "work": 133793
+            }
+          }
+        },
+        "occurrence": {
+          "status": "UNKNOWN",
+          "reason": "work",
+          "admission": null,
+          "metrics": {
+            "work": 3000000,
+            "nodes": 567017,
+            "stages": 17,
+            "peakFactorCount": 408,
+            "peakJoinedNodes": 46534,
+            "mergeCalls": 1602246,
+            "hits": 606310,
+            "allocated": 567015,
+            "wholeRoot": null,
+            "contract": 20000000,
+            "lastCompleted": {
+              "v": 14,
+              "bucket": 10,
+              "joinedNodes": 36105,
+              "afterNodes": 60911,
+              "allocated": 292163,
+              "work": 1620320
+            }
+          }
+        },
+        "minDegree": {
+          "status": "UNKNOWN",
+          "reason": "work",
+          "admission": null,
+          "metrics": {
+            "work": 3000000,
+            "nodes": 620982,
+            "stages": 21,
+            "peakFactorCount": 408,
+            "peakJoinedNodes": 176940,
+            "mergeCalls": 1616026,
+            "hits": 512135,
+            "allocated": 620980,
+            "wholeRoot": null,
+            "contract": 20000000,
+            "lastCompleted": {
+              "v": 15,
+              "bucket": 13,
+              "joinedNodes": 1722,
+              "afterNodes": 8163,
+              "allocated": 65446,
+              "work": 517252
+            }
+          }
+        },
+        "minFillSupport": {
+          "status": "UNKNOWN",
+          "reason": "work",
+          "admission": null,
+          "metrics": {
+            "work": 3000000,
+            "nodes": 2,
+            "stages": 0,
+            "peakFactorCount": 0,
+            "peakJoinedNodes": 0,
+            "mergeCalls": 0,
+            "hits": 0,
+            "allocated": 0,
+            "wholeRoot": null,
+            "contract": 20000000,
+            "lastCompleted": null
+          }
+        }
+      }
+    }
+  ],
+  "decisionControls": [
+    {
+      "i": 4,
+      "status": "UNKNOWN",
+      "reason": "verification-cap",
+      "admission": null,
+      "metrics": {
+        "work": 2794622,
+        "nodes": 282597,
+        "stages": 46,
+        "peakFactorCount": 204,
+        "peakJoinedNodes": 30868,
+        "mergeCalls": 1254906,
+        "hits": 300934,
+        "allocated": 282595,
+        "wholeRoot": null,
+        "contract": 11971600,
+        "lastCompleted": {
+          "v": 47,
+          "bucket": 1,
+          "joinedNodes": 1,
+          "afterNodes": 0,
+          "allocated": 282595,
+          "work": 2793318
+        },
+        "verificationWork": 205378
+      }
+    },
+    {
+      "i": 5,
+      "status": "UNKNOWN",
+      "reason": "verification-cap",
+      "admission": null,
+      "metrics": {
+        "work": 2389175,
+        "nodes": 211507,
+        "stages": 46,
+        "peakFactorCount": 204,
+        "peakJoinedNodes": 27153,
+        "mergeCalls": 1084051,
+        "hits": 281691,
+        "allocated": 211505,
+        "wholeRoot": null,
+        "contract": 11971600,
+        "lastCompleted": {
+          "v": 47,
+          "bucket": 1,
+          "joinedNodes": 1,
+          "afterNodes": 0,
+          "allocated": 211505,
+          "work": 2387965
+        },
+        "verificationWork": 610825
+      }
+    }
+  ],
+  "equality": [
+    {
+      "pairs": 4,
+      "n": 8,
+      "residualFunctions": "16",
+      "wholeDiagramNodes": "45",
+      "policies": {
+        "local": {
+          "status": "SAT",
+          "reason": null,
+          "admission": "structural",
+          "metrics": {
+            "work": 241,
+            "nodes": 30,
+            "stages": 4,
+            "peakFactorCount": 8,
+            "peakJoinedNodes": 3,
+            "mergeCalls": 56,
+            "hits": 0,
+            "allocated": 28,
+            "wholeRoot": null,
+            "contract": 17424,
+            "lastCompleted": {
+              "v": 4,
+              "bucket": 2,
+              "joinedNodes": 3,
+              "afterNodes": 0,
+              "allocated": 28,
+              "work": 209
+            },
+            "verificationWork": 200,
+            "total": 441
+          }
+        },
+        "whole": {
+          "status": "SAT",
+          "reason": null,
+          "admission": "structural",
+          "metrics": {
+            "work": 767,
+            "nodes": 90,
+            "stages": 4,
+            "peakFactorCount": 8,
+            "peakJoinedNodes": 45,
+            "mergeCalls": 209,
+            "hits": 8,
+            "allocated": 88,
+            "wholeRoot": 82,
+            "contract": 17424,
+            "lastCompleted": {
+              "v": 4,
+              "bucket": 1,
+              "joinedNodes": 3,
+              "afterNodes": 0,
+              "allocated": 88,
+              "work": 723
+            },
+            "verificationWork": 482,
+            "total": 1249
+          }
+        },
+        "reorderedWhole": {
+          "status": "SAT",
+          "reason": null,
+          "admission": "structural",
+          "metrics": {
+            "work": 437,
+            "nodes": 42,
+            "stages": 4,
+            "peakFactorCount": 8,
+            "peakJoinedNodes": 12,
+            "mergeCalls": 83,
+            "hits": 1,
+            "allocated": 40,
+            "wholeRoot": 41,
+            "contract": 17424,
+            "lastCompleted": {
+              "v": 4,
+              "bucket": 1,
+              "joinedNodes": 3,
+              "afterNodes": 0,
+              "allocated": 40,
+              "work": 393
+            },
+            "verificationWork": 248,
+            "total": 685
+          }
+        }
+      }
+    },
+    {
+      "pairs": 8,
+      "n": 16,
+      "residualFunctions": "256",
+      "wholeDiagramNodes": "765",
+      "policies": {
+        "local": {
+          "status": "SAT",
+          "reason": null,
+          "admission": "structural",
+          "metrics": {
+            "work": 513,
+            "nodes": 58,
+            "stages": 8,
+            "peakFactorCount": 16,
+            "peakJoinedNodes": 3,
+            "mergeCalls": 112,
+            "hits": 0,
+            "allocated": 56,
+            "wholeRoot": null,
+            "contract": 67600,
+            "lastCompleted": {
+              "v": 8,
+              "bucket": 2,
+              "joinedNodes": 3,
+              "afterNodes": 0,
+              "allocated": 56,
+              "work": 449
+            },
+            "verificationWork": 432,
+            "total": 945
+          }
+        },
+        "whole": {
+          "status": "SAT",
+          "reason": null,
+          "admission": "structural",
+          "metrics": {
+            "work": 10509,
+            "nodes": 1127,
+            "stages": 8,
+            "peakFactorCount": 16,
+            "peakJoinedNodes": 765,
+            "mergeCalls": 2789,
+            "hits": 240,
+            "allocated": 1125,
+            "wholeRoot": 898,
+            "contract": 67600,
+            "lastCompleted": {
+              "v": 8,
+              "bucket": 1,
+              "joinedNodes": 3,
+              "afterNodes": 0,
+              "allocated": 1125,
+              "work": 10389
+            },
+            "verificationWork": 5457,
+            "total": 15966
+          }
+        },
+        "reorderedWhole": {
+          "status": "SAT",
+          "reason": null,
+          "admission": "structural",
+          "metrics": {
+            "work": 1187,
+            "nodes": 94,
+            "stages": 8,
+            "peakFactorCount": 16,
+            "peakJoinedNodes": 24,
+            "mergeCalls": 191,
+            "hits": 5,
+            "allocated": 92,
+            "wholeRoot": 93,
+            "contract": 67600,
+            "lastCompleted": {
+              "v": 8,
+              "bucket": 1,
+              "joinedNodes": 3,
+              "afterNodes": 0,
+              "allocated": 92,
+              "work": 1067
+            },
+            "verificationWork": 534,
+            "total": 1721
+          }
+        }
+      }
+    },
+    {
+      "pairs": 12,
+      "n": 24,
+      "residualFunctions": "4096",
+      "wholeDiagramNodes": "12285",
+      "policies": {
+        "local": {
+          "status": "SAT",
+          "reason": null,
+          "admission": "structural",
+          "metrics": {
+            "work": 817,
+            "nodes": 86,
+            "stages": 12,
+            "peakFactorCount": 24,
+            "peakJoinedNodes": 3,
+            "mergeCalls": 168,
+            "hits": 0,
+            "allocated": 84,
+            "wholeRoot": null,
+            "contract": 150544,
+            "lastCompleted": {
+              "v": 12,
+              "bucket": 2,
+              "joinedNodes": 3,
+              "afterNodes": 0,
+              "allocated": 84,
+              "work": 721
+            },
+            "verificationWork": 696,
+            "total": 1513
+          }
+        },
+        "whole": {
+          "status": "UNKNOWN",
+          "reason": "work",
+          "admission": null,
+          "metrics": {
+            "work": 150544,
+            "nodes": 16816,
+            "stages": 3,
+            "peakFactorCount": 24,
+            "peakJoinedNodes": 12285,
+            "mergeCalls": 40774,
+            "hits": 4312,
+            "allocated": 16814,
+            "wholeRoot": 13234,
+            "contract": 150544,
+            "lastCompleted": {
+              "v": 3,
+              "bucket": 1,
+              "joinedNodes": 3069,
+              "afterNodes": 1533,
+              "allocated": 16814,
+              "work": 150448
+            }
+          }
+        },
+        "reorderedWhole": {
+          "status": "SAT",
+          "reason": null,
+          "admission": "structural",
+          "metrics": {
+            "work": 2267,
+            "nodes": 158,
+            "stages": 12,
+            "peakFactorCount": 24,
+            "peakJoinedNodes": 36,
+            "mergeCalls": 323,
+            "hits": 13,
+            "allocated": 156,
+            "wholeRoot": 157,
+            "contract": 150544,
+            "lastCompleted": {
+              "v": 12,
+              "bucket": 1,
+              "joinedNodes": 3,
+              "afterNodes": 0,
+              "allocated": 156,
+              "work": 2039
+            },
+            "verificationWork": 874,
+            "total": 3141
+          }
+        }
+      }
+    },
+    {
+      "pairs": 16,
+      "n": 32,
+      "residualFunctions": "65536",
+      "wholeDiagramNodes": "196605",
+      "policies": {
+        "local": {
+          "status": "SAT",
+          "reason": null,
+          "admission": "structural",
+          "metrics": {
+            "work": 1153,
+            "nodes": 114,
+            "stages": 16,
+            "peakFactorCount": 32,
+            "peakJoinedNodes": 3,
+            "mergeCalls": 224,
+            "hits": 0,
+            "allocated": 112,
+            "wholeRoot": null,
+            "contract": 266256,
+            "lastCompleted": {
+              "v": 16,
+              "bucket": 2,
+              "joinedNodes": 3,
+              "afterNodes": 0,
+              "allocated": 112,
+              "work": 1025
+            },
+            "verificationWork": 992,
+            "total": 2145
+          }
+        },
+        "whole": {
+          "status": "UNKNOWN",
+          "reason": "work",
+          "admission": null,
+          "metrics": {
+            "work": 266256,
+            "nodes": 88661,
+            "stages": 0,
+            "peakFactorCount": 32,
+            "peakJoinedNodes": 0,
+            "mergeCalls": 177309,
+            "hits": 18174,
+            "allocated": 88659,
+            "wholeRoot": null,
+            "contract": 266256,
+            "lastCompleted": null
+          }
+        },
+        "reorderedWhole": {
+          "status": "SAT",
+          "reason": null,
+          "admission": "structural",
+          "metrics": {
+            "work": 3599,
+            "nodes": 210,
+            "stages": 16,
+            "peakFactorCount": 32,
+            "peakJoinedNodes": 48,
+            "mergeCalls": 431,
+            "hits": 17,
+            "allocated": 208,
+            "wholeRoot": 209,
+            "contract": 266256,
+            "lastCompleted": {
+              "v": 16,
+              "bucket": 1,
+              "joinedNodes": 3,
+              "afterNodes": 0,
+              "allocated": 208,
+              "work": 3231
+            },
+            "verificationWork": 1166,
+            "total": 4765
+          }
+        }
+      }
+    },
+    {
+      "pairs": 24,
+      "n": 48,
+      "residualFunctions": "16777216",
+      "wholeDiagramNodes": "50331645",
+      "policies": {
+        "local": {
+          "status": "SAT",
+          "reason": null,
+          "admission": "structural",
+          "metrics": {
+            "work": 1921,
+            "nodes": 170,
+            "stages": 24,
+            "peakFactorCount": 48,
+            "peakJoinedNodes": 3,
+            "mergeCalls": 336,
+            "hits": 0,
+            "allocated": 168,
+            "wholeRoot": null,
+            "contract": 595984,
+            "lastCompleted": {
+              "v": 24,
+              "bucket": 2,
+              "joinedNodes": 3,
+              "afterNodes": 0,
+              "allocated": 168,
+              "work": 1729
+            },
+            "verificationWork": 1680,
+            "total": 3601
+          }
+        },
+        "whole": {
+          "status": "UNKNOWN",
+          "reason": "work",
+          "admission": null,
+          "metrics": {
+            "work": 595984,
+            "nodes": 198527,
+            "stages": 0,
+            "peakFactorCount": 48,
+            "peakJoinedNodes": 0,
+            "mergeCalls": 397027,
+            "hits": 65618,
+            "allocated": 198525,
+            "wholeRoot": null,
+            "contract": 595984,
+            "lastCompleted": null
+          }
+        },
+        "reorderedWhole": {
+          "status": "SAT",
+          "reason": null,
+          "admission": "structural",
+          "metrics": {
+            "work": 7235,
+            "nodes": 350,
+            "stages": 24,
+            "peakFactorCount": 48,
+            "peakJoinedNodes": 72,
+            "mergeCalls": 719,
+            "hits": 37,
+            "allocated": 348,
+            "wholeRoot": 349,
+            "contract": 595984,
+            "lastCompleted": {
+              "v": 24,
+              "bucket": 1,
+              "joinedNodes": 3,
+              "afterNodes": 0,
+              "allocated": 348,
+              "work": 6491
+            },
+            "verificationWork": 1894,
+            "total": 9129
+          }
+        }
+      }
+    },
+    {
+      "pairs": 48,
+      "n": 96,
+      "residualFunctions": "281474976710656",
+      "wholeDiagramNodes": "844424930131965",
+      "policies": {
+        "local": {
+          "status": "SAT",
+          "reason": null,
+          "admission": "structural",
+          "metrics": {
+            "work": 4993,
+            "nodes": 338,
+            "stages": 48,
+            "peakFactorCount": 96,
+            "peakJoinedNodes": 3,
+            "mergeCalls": 672,
+            "hits": 0,
+            "allocated": 336,
+            "wholeRoot": null,
+            "contract": 2371600,
+            "lastCompleted": {
+              "v": 48,
+              "bucket": 2,
+              "joinedNodes": 3,
+              "afterNodes": 0,
+              "allocated": 336,
+              "work": 4609
+            },
+            "verificationWork": 4512,
+            "total": 9505
+          }
+        },
+        "whole": {
+          "status": "UNKNOWN",
+          "reason": "work",
+          "admission": null,
+          "metrics": {
+            "work": 2371600,
+            "nodes": 790266,
+            "stages": 0,
+            "peakFactorCount": 96,
+            "peakJoinedNodes": 0,
+            "mergeCalls": 1580472,
+            "hits": 196512,
+            "allocated": 790264,
+            "wholeRoot": null,
+            "contract": 2371600,
+            "lastCompleted": null
+          }
+        },
+        "reorderedWhole": {
+          "status": "SAT",
+          "reason": null,
+          "admission": "structural",
+          "metrics": {
+            "work": 25055,
+            "nodes": 770,
+            "stages": 48,
+            "peakFactorCount": 96,
+            "peakJoinedNodes": 144,
+            "mergeCalls": 1583,
+            "hits": 97,
+            "allocated": 768,
+            "wholeRoot": 769,
+            "contract": 2371600,
+            "lastCompleted": {
+              "v": 48,
+              "bucket": 1,
+              "joinedNodes": 3,
+              "afterNodes": 0,
+              "allocated": 768,
+              "work": 22415
+            },
+            "verificationWork": 4078,
+            "total": 29133
+          }
+        }
+      }
+    }
+  ],
+  "grids": [
+    {
+      "k": 8,
+      "n": 64,
+      "clauses": 112,
+      "cuts": {
+        "row": {
+          "crossing": 8,
+          "matching": 4,
+          "lower": "16"
+        },
+        "checker": {
+          "crossing": 112,
+          "matching": 16,
+          "lower": "65536"
+        },
+        "random": {
+          "crossing": 53,
+          "matching": 11,
+          "lower": "2048"
+        }
+      },
+      "universalLower": "2",
+      "zeroWitness": true
+    },
+    {
+      "k": 16,
+      "n": 256,
+      "clauses": 480,
+      "cuts": {
+        "row": {
+          "crossing": 16,
+          "matching": 8,
+          "lower": "256"
+        },
+        "checker": {
+          "crossing": 480,
+          "matching": 64,
+          "lower": "18446744073709551616"
+        },
+        "random": {
+          "crossing": 240,
+          "matching": 47,
+          "lower": "140737488355328"
+        }
+      },
+      "universalLower": "2",
+      "zeroWitness": true
+    },
+    {
+      "k": 32,
+      "n": 1024,
+      "clauses": 1984,
+      "cuts": {
+        "row": {
+          "crossing": 32,
+          "matching": 16,
+          "lower": "65536"
+        },
+        "checker": {
+          "crossing": 1984,
+          "matching": 256,
+          "lower": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+        },
+        "random": {
+          "crossing": 1030,
+          "matching": 180,
+          "lower": "1532495540865888858358347027150309183618739122183602176"
+        }
+      },
+      "universalLower": "2",
+      "zeroWitness": true
+    },
+    {
+      "k": 64,
+      "n": 4096,
+      "clauses": 8064,
+      "cuts": {
+        "row": {
+          "crossing": 64,
+          "matching": 32,
+          "lower": "4294967296"
+        },
+        "checker": {
+          "crossing": 8064,
+          "matching": 1024,
+          "lower": "179769313486231590772930519078902473361797697894230657273430081157732675805500963132708477322407536021120113879871393357658789768814416622492847430639474124377767893424865485276302219601246094119453082952085005768838150682342462881473913110540827237163350510684586298239947245938479716304835356329624224137216"
+        },
+        "random": {
+          "crossing": 4069,
+          "matching": 722,
+          "lower": "22062609052407949194914912829723655182432452436340449411589077584864795549696863280514640007775234351335139574205343723266588256764674929278332446003804266456490594464708719691973688066349246310341854370928394768482304"
+        }
+      },
+      "universalLower": "2",
+      "zeroWitness": true
+    }
+  ]
+}

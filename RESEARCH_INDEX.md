@@ -11,7 +11,7 @@ The root README is intentionally title-only. This file is the navigational entry
 | Approach | Current studies | Current direction |
 |---|---|---|
 | [Spectral Grounds](approaches/spectral-grounds/) | SG-001–010 | Exact constraints on spectral points; rank geometry and observer composition; price-closure navigation |
-| [Adaptive interpreter](approaches/adaptive-interpreter/) | SG-011–030 | Source-qualified proof languages, exact counting, navigable memory and solution geometry |
+| [Adaptive interpreter](approaches/adaptive-interpreter/) | SG-011–036 | Source-qualified proof languages, exact counting, navigable memory and solution geometry |
 
 ## Papers and research results
 
@@ -48,6 +48,18 @@ The root README is intentionally title-only. This file is the navigational entry
 | SG-029 | [Persistent paired-source mathematical investigation](approaches/adaptive-interpreter/papers/SG-029.md) | Qualified clause and semantic memory, cross-pair relational atlas, restart replay and matched total-work comparisons |
 
 | SG-030 | [Utility-directed semantic memory](approaches/adaptive-interpreter/papers/SG-030.md) | Bounded active atlas, online lookup utility, independent revision admission and held-out comparisons |
+
+| SG-031 | [Complexity-constrained mathematical intention](approaches/adaptive-interpreter/papers/SG-031.md) | Universal witness-circuit counterexamples, checked elimination obstructions and cost-constrained factored Grounds |
+
+| SG-032 | [Canonical residual-function Ground](approaches/adaptive-interpreter/papers/SG-032.md) | Local semantic quotient, decision-specific admission, representation obstructions and fixed-envelope tests |
+
+| SG-033 | [Complexity-constrained composition](approaches/adaptive-interpreter/papers/SG-033.md) | Signed Hall, witness orientation, independent watched RUP, matched cost contracts and 192-variable residuals |
+
+| SG-034 | [Adaptive residual potential](approaches/adaptive-interpreter/papers/SG-034.md) | Weighted witness potential, watched conflict propagation, retained Hall translation, 192-variable residual realization and fresh 384-variable tests |
+
+| SG-035 | [Source-relative flip algebra](approaches/adaptive-interpreter/papers/SG-035.md) · [Complexity obstruction atlas](docs/COMPLEXITY_OBSTRUCTION_ATLAS.md) | Exact local exclusion, signed inequalities, 36 live obstruction entries and four global residuals |
+
+| SG-036 | [Obstruction-directed algorithm formation](approaches/adaptive-interpreter/papers/SG-036.md) | Source-indexed renaming obstructions, backdoor hitting constraints, exact consensus translation, qualified language gates and concealed controls |
 
 ## Organization convention
 
