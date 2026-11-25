@@ -1,0 +1,27 @@
+// SG-023: conflict-directed alternative SAT language with independent RUP replay.
+function makeConflict(){
+"use strict";
+const ok=(b,m)=>{if(!b)throw Error(m)},bind=s=>JSON.stringify({kind:s.kind,n:s.n,clauses:s.clauses}),canon=c=>[...new Set(c)].sort((a,b)=>a-b);
+const valid=s=>s?.kind==="cnf"&&Number.isInteger(s.n)&&s.n>=1&&s.n<=4096&&Array.isArray(s.clauses)&&s.clauses.length<=50000&&s.clauses.every(c=>Array.isArray(c)&&c.length<=12&&c.every(l=>Number.isInteger(l)&&l!==0&&Math.abs(l)<=s.n));
+function meter(limit){ok(Number.isSafeInteger(limit)&&limit>=0&&limit<=20000000,"budget");return{work:0,tick(n=1){if(this.work+n>limit)throw Error("work");this.work+=n}}}
+function verify(s,r,limit=10000000,audit=null){let M;try{M=meter(limit);if(!valid(s)||r?.source!==bind(s)||r.status!=="exact")return false;if(r.decision==="SAT"){let a=r.witness;if(!Array.isArray(a)||a.length!==s.n||!a.every(x=>x===0||x===1))return false;for(let c of s.clauses){M.tick(c.length+1);if(!c.some(l=>a[Math.abs(l)-1]===Number(l>0)))return false}return true}
+if(r.decision!=="UNSAT"||!Array.isArray(r.learned)||!r.learned.length||r.learned.length>100000||r.learned.at(-1).length!==0)return false;let C=s.clauses.map(c=>canon(c));for(let q of r.learned){if(!Array.isArray(q)||q.length>s.n||!q.every(l=>Number.isInteger(l)&&l&&Math.abs(l)<=s.n)||JSON.stringify(q)!==JSON.stringify(canon(q))||q.some(l=>q.includes(-l)))return false;
+let a=Array(s.n+1).fill(-1);for(let l of q)a[Math.abs(l)]=Number(l<0);let conflict=false,changed=true;while(changed&&!conflict){changed=false;for(let c of C){M.tick(c.length+1);let u=0,last=0,sat=false;for(let l of c){let v=a[Math.abs(l)];if(v===Number(l>0)){sat=true;break}if(v===-1){u++;last=l}}if(sat)continue;if(!u){conflict=true;break}if(u===1){a[Math.abs(last)]=Number(last>0);changed=true}}}if(!conflict)return false;C.push(q)}return true
+}catch{return false}finally{if(audit&&M)audit.work=M.work}}
+function solve(s,{work=5000000,verification=10000000,clauseCap=100000}={}){ok(valid(s)&&Number.isInteger(clauseCap)&&clauseCap>=1&&clauseCap<=100000,"source");let M=meter(work),source=bind(s),C=[],learned=[],occ=Array.from({length:2*s.n+1},()=>[]),a=Array(s.n+1).fill(-1),lev=Array(s.n+1).fill(0),why=Array(s.n+1).fill(-1),phase=Array(s.n+1).fill(1),score=Array(s.n+1).fill(0),trail=[],starts=[],head=0,decisions=0,conflicts=0,propagations=0,jumps=0,inc=1;
+function metrics(){return {work:M.work,decisions,conflicts,propagations,jumps,learned:learned.length}}
+function add(c,learn=false){let id=C.length;C.push(c);for(let l of c){M.tick();occ[l+s.n].push(id);if(!learn)score[Math.abs(l)]++}if(learn){if(learned.length>=clauseCap)throw Error("clause-cap");learned.push(c)}return id}
+function put(l,id){let v=Math.abs(l),x=Number(l>0);if(a[v]!==-1)return a[v]===x;M.tick();a[v]=x;phase[v]=x;lev[v]=starts.length;why[v]=id;trail.push(l);if(id>=0)propagations++;return true}
+function propagate(){while(head<trail.length){let l=trail[head++];for(let id of occ[-l+s.n]){let c=C[id],n=0,u=0,yes=false;M.tick(c.length+1);for(let t of c){let x=a[Math.abs(t)];if(x===Number(t>0)){yes=true;break}if(x===-1){u=t;n++}}if(yes)continue;if(!n)return id;if(n===1&&!put(u,id))return id}}return -1}
+function back(level){if(starts.length<=level)return;let cut=starts[level];while(trail.length>cut){M.tick();let v=Math.abs(trail.pop());a[v]=-1;lev[v]=0;why[v]=-1}starts.length=level;head=Math.min(head,cut);jumps++}
+function finish(decision){let r={source,status:"exact",decision,...(decision==="SAT"?{witness:a.slice(1)}:{learned}),metrics:metrics()},audit={work:0};if(!verify(s,r,verification,audit))return {source,status:"UNKNOWN",reason:"verification-refused",metrics:metrics(),verificationWork:audit.work};r.verificationWork=audit.work;return r}
+try{let units=[];for(let c0 of s.clauses){M.tick(c0.length+1);let c=canon(c0);if(c.some(l=>c.includes(-l)))continue;let id=add(c);if(!c.length){learned.push([]);return finish("UNSAT")}if(c.length===1)units.push([c[0],id])}for(let [l,id] of units)if(!put(l,id)){learned.push([]);return finish("UNSAT")}
+while(true){let id=propagate();if(id>=0){conflicts++;if(!starts.length){learned.push([]);return finish("UNSAT")}
+let L=new Set(C[id]),current=starts.length,at=trail.length-1;function count(){let n=0;for(let l of L){M.tick();if(lev[Math.abs(l)]===current)n++}return n}
+while(count()>1){while(at>=0&&!L.has(-trail[at])){M.tick();at--}ok(at>=0,"analysis");let t=trail[at--],v=Math.abs(t),r=why[v];ok(r>=0,"reason");L.delete(-t);for(let l of C[r]){M.tick();if(l!==t)L.add(l)}}
+let c=canon([...L]),u=c.find(l=>lev[Math.abs(l)]===current);ok(u!==undefined&&!c.some(l=>L.has(-l)),"asserting clause");let level=0;for(let l of c){M.tick();let v=Math.abs(l);score[v]+=inc;if(l!==u)level=Math.max(level,lev[v])}inc*=1.05;if(inc>1e100){for(let v=1;v<=s.n;v++){M.tick();score[v]*=1e-100}inc*=1e-100}let j=add(c,true);back(level);ok(put(u,j),"assertion");continue}
+let v=0;for(let j=1;j<=s.n;j++){M.tick();if(a[j]===-1&&(!v||score[j]>score[v]))v=j}if(!v)return finish("SAT");starts.push(trail.length);decisions++;put(phase[v]?v:-v,-1)}
+}catch(e){if(["work","clause-cap"].includes(e.message))return {source,status:"UNKNOWN",reason:e.message,metrics:metrics()};throw e}}
+return {solve,verify}
+}
+module.exports=makeConflict();
