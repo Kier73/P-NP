@@ -12,6 +12,9 @@ This is the navigational entry point for methods, papers, experiments and verifi
 |---|---|---|
 | [Spectral Grounds](approaches/spectral-grounds/) | SG-001–010 | Exact constraints on spectral points; rank geometry and observer composition; price-closure navigation |
 | [Adaptive interpreter](approaches/adaptive-interpreter/) | SG-011–036 | Source-qualified proof languages, exact counting, navigable memory and solution geometry |
+| [Direct Ground navigation](approaches/direct-ground-navigation/) | DGN-001 / PNG / SFI / SPN | Original-source SAT/#SAT interpretation, spectral navigation, cross-language translation and self-forming machines |
+| [Weighted-fiber Grounds](approaches/weighted-fiber-grounds/) | DGN-002–025 | Retained interfaces, symbolic preimages, heterogeneous qualified Grounds and candidate computational fabrics |
+| [Matrix-multiplication Grounds](approaches/matrix-multiplication-grounds/) | MMG-001 | Exact matrix-tensor rank identity and heuristic navigation below the nine-fourths target |
 
 ## Papers and research results
 
@@ -60,6 +63,12 @@ This is the navigational entry point for methods, papers, experiments and verifi
 | SG-035 | [Source-relative flip algebra](approaches/adaptive-interpreter/papers/SG-035.md) · [Complexity obstruction atlas](docs/COMPLEXITY_OBSTRUCTION_ATLAS.md) | Exact local exclusion, signed inequalities, 36 live obstruction entries and four global residuals |
 
 | SG-036 | [Obstruction-directed algorithm formation](approaches/adaptive-interpreter/papers/SG-036.md) | Source-indexed renaming obstructions, backdoor hitting constraints, exact consensus translation, qualified language gates and concealed controls |
+
+## Matrix multiplication
+
+| Study | Implementation and evidence |
+|---|---|
+| MMG-001 | [Strict nine-fourths counterexample campaign](approaches/matrix-multiplication-grounds/README.md) · [exact F2 tensor navigator](approaches/matrix-multiplication-grounds/mm_ground.py) |
 
 ## Organization convention
 
