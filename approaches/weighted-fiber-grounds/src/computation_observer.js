@@ -69,6 +69,19 @@ function open(s,r,{verification=1200000,work=600000}={}){
   }catch(e){if(e.message==="budget")return {status:"UNKNOWN",reason:"budget",revision,work:T.work};throw e}
  }
  
+
+ // Absolute, non-mutating observations of the admitted original proof.
+ function peek(E,{work=600000}={}){
+  if(!checkEvents(s,E))throw Error("events");
+  const T=meter(work),mask=new Map(),dirty=new Set(),Q=[],z=new Map();
+  try{for(const e of E){T.tick();if(e.mask===3)continue;mask.set(e.v,e.mask);for(const i of g.watch[e.v]){T.tick();if(!dirty.has(i)){dirty.add(i);Q.push(i)}}}
+   for(let at=0;at<Q.length;at++)for(const p of g.parents[Q[at]]){T.tick();if(!dirty.has(p)){dirty.add(p);Q.push(p)}}
+   const get=i=>z.get(i)??BigInt(N[i].count);
+   for(const i of [...dirty].sort((a,b)=>a-b))z.set(i,evaluate(N[i],v=>mask.get(v)??3,get,T));
+   return {status:"exact",count:String(get(g.root)),work:T.work,dirty:dirty.size};
+  }catch(e){if(e.message==="budget")return {status:"UNKNOWN",reason:"budget",work:T.work};throw e}
+ }
+
  function unrank(k,{work=600000}={}){
   const T=meter(work);try{
    if(typeof k!=="string"||!/^(0|[1-9][0-9]*)$/.test(k)||k.length>156)throw Error("rank");
@@ -108,7 +121,7 @@ function open(s,r,{verification=1200000,work=600000}={}){
   }catch(e){if(["budget","cap"].includes(e.message))return {status:"UNKNOWN",reason:e.message,work:T.work};throw e}
  }
 
- const handle={status:"admitted",...metrics,query,unrank,revision:()=>revision,count:()=>String(values[g.root])};
+ const handle={status:"admitted",...metrics,query,peek,unrank,revision:()=>revision,count:()=>String(values[g.root])};
  authority.set(handle,Object.freeze({source:bind(s),count:N[g.root].count,unrank,quote}));
  return handle;
  }catch(e){if(e.message==="budget")return {status:"UNKNOWN",reason:"compile",work:T.work,verificationWork:V.work};throw e}
