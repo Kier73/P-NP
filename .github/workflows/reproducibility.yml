@@ -269,3 +269,11 @@ jobs:
         run: |
           node approaches/weighted-fiber-grounds/experiments/heterogeneous_network_campaign.js > "$RUNNER_TEMP/DGN-022.json"
           diff -u approaches/weighted-fiber-grounds/evidence/DGN-022.json "$RUNNER_TEMP/DGN-022.json"
+      - name: DGN-023 symbolic preimage replay
+        run: |
+          node approaches/weighted-fiber-grounds/experiments/symbolic_preimage_campaign.js > "$RUNNER_TEMP/DGN-023.json"
+          diff -u approaches/weighted-fiber-grounds/evidence/DGN-023.json "$RUNNER_TEMP/DGN-023.json"
+      - name: DGN-024 retained transformation plan replay
+        run: |
+          node approaches/weighted-fiber-grounds/experiments/prepared_preimage_campaign.js > "$RUNNER_TEMP/DGN-024.json"
+          diff -u approaches/weighted-fiber-grounds/evidence/DGN-024.json "$RUNNER_TEMP/DGN-024.json"

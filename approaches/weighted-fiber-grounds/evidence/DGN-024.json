@@ -1,0 +1,751 @@
+{
+  "study": "DGN-024",
+  "small": 32,
+  "observations": 256,
+  "tamperRejected": 5,
+  "controls": 5,
+  "workCap": 1200000,
+  "verificationCap": 4000000,
+  "rows": [
+    {
+      "k": 4,
+      "sourceN": 22,
+      "queries": 16,
+      "formation": 1169,
+      "edgeVerification": 1103,
+      "prepared": {
+        "producer": 4270,
+        "verification": 236,
+        "total": 6778,
+        "first": {
+          "producer": 1397,
+          "verification": 236,
+          "prepare": 371,
+          "computed": 36
+        },
+        "meanWarm": 191.53333333333333,
+        "reused": 399,
+        "computed": 177,
+        "peak": 8,
+        "external": 29743,
+        "templates": 1
+      },
+      "cold": {
+        "producer": 21764,
+        "verification": 7632,
+        "total": 31668
+      },
+      "nativeFirstTwo": {
+        "work": 21452,
+        "exact": 2
+      }
+    },
+    {
+      "k": 8,
+      "sourceN": 42,
+      "queries": 16,
+      "formation": 2337,
+      "edgeVerification": 2207,
+      "prepared": {
+        "producer": 8204,
+        "verification": 480,
+        "total": 13228,
+        "first": {
+          "producer": 2983,
+          "verification": 480,
+          "prepare": 897,
+          "computed": 72
+        },
+        "meanWarm": 348.06666666666666,
+        "reused": 865,
+        "computed": 287,
+        "peak": 8,
+        "external": 76095,
+        "templates": 1
+      },
+      "cold": {
+        "producer": 45764,
+        "verification": 15760,
+        "total": 66068
+      },
+      "nativeFirstTwo": {
+        "work": 115696,
+        "exact": 2
+      }
+    },
+    {
+      "k": 16,
+      "sourceN": 82,
+      "queries": 16,
+      "formation": 4673,
+      "edgeVerification": 4415,
+      "prepared": {
+        "producer": 15452,
+        "verification": 968,
+        "total": 25508,
+        "first": {
+          "producer": 6587,
+          "verification": 968,
+          "prepare": 2381,
+          "computed": 144
+        },
+        "meanWarm": 591,
+        "reused": 1842,
+        "computed": 462,
+        "peak": 8,
+        "external": 216415,
+        "templates": 1
+      },
+      "cold": {
+        "producer": 96836,
+        "verification": 32016,
+        "total": 137940
+      },
+      "nativeFirstTwo": {
+        "work": 795064,
+        "exact": 2
+      }
+    },
+    {
+      "k": 24,
+      "sourceN": 122,
+      "queries": 16,
+      "formation": 7009,
+      "edgeVerification": 6623,
+      "prepared": {
+        "producer": 24228,
+        "verification": 1456,
+        "total": 39316,
+        "first": {
+          "producer": 10767,
+          "verification": 1456,
+          "prepare": 4441,
+          "computed": 216
+        },
+        "meanWarm": 897.4,
+        "reused": 2777,
+        "computed": 679,
+        "peak": 8,
+        "external": 420223,
+        "templates": 1
+      },
+      "cold": {
+        "producer": 152004,
+        "verification": 48272,
+        "total": 213908
+      },
+      "nativeFirstTwo": {
+        "work": 2160160,
+        "exact": 2
+      }
+    },
+    {
+      "k": 32,
+      "sourceN": 162,
+      "queries": 16,
+      "formation": 9345,
+      "edgeVerification": 8831,
+      "prepared": {
+        "producer": 35292,
+        "verification": 1944,
+        "total": 55412,
+        "first": {
+          "producer": 15523,
+          "verification": 1944,
+          "prepare": 7077,
+          "computed": 288
+        },
+        "meanWarm": 1317.9333333333334,
+        "reused": 3636,
+        "computed": 972,
+        "peak": 8,
+        "external": 687519,
+        "templates": 1
+      },
+      "cold": {
+        "producer": 211268,
+        "verification": 64528,
+        "total": 293972
+      },
+      "nativeFirstTwo": {
+        "work": 2766844,
+        "exact": 2
+      }
+    },
+    {
+      "k": 48,
+      "sourceN": 242,
+      "queries": 16,
+      "formation": 14017,
+      "edgeVerification": 13247,
+      "prepared": {
+        "producer": 57648,
+        "verification": 2920,
+        "total": 87832,
+        "first": {
+          "producer": 26763,
+          "verification": 2920,
+          "prepare": 14077,
+          "computed": 432
+        },
+        "meanWarm": 2059,
+        "reused": 5423,
+        "computed": 1489,
+        "peak": 8,
+        "external": 1412575,
+        "templates": 1
+      },
+      "cold": {
+        "producer": 342084,
+        "verification": 97040,
+        "total": 466388
+      },
+      "nativeFirstTwo": {
+        "work": 2399996,
+        "exact": 0
+      }
+    }
+  ],
+  "random": [
+    {
+      "n": 20,
+      "sourceN": 28,
+      "queries": 8,
+      "exact": 8,
+      "dense": 8,
+      "prepared": 0,
+      "nativeExact": 8,
+      "total": 218374,
+      "nativeTotal": 208676,
+      "formation": 1165,
+      "edgeVerification": 1213,
+      "external": 142379,
+      "attempts": [
+        {
+          "status": "exact",
+          "mode": "dense",
+          "attempts": [
+            {
+              "mode": "prepare",
+              "status": "UNKNOWN",
+              "reason": "width",
+              "producer": 2919,
+              "verification": 0
+            },
+            {
+              "mode": "dense",
+              "status": "exact",
+              "producer": 23978,
+              "verification": 20594
+            }
+          ],
+          "producer": 31671,
+          "verification": 20594
+        },
+        {
+          "status": "exact",
+          "mode": "dense",
+          "attempts": [
+            {
+              "mode": "dense",
+              "status": "exact",
+              "producer": 16383,
+              "verification": 14519
+            }
+          ],
+          "producer": 16396,
+          "verification": 14519
+        },
+        {
+          "status": "exact",
+          "mode": "dense",
+          "attempts": [
+            {
+              "mode": "dense",
+              "status": "exact",
+              "producer": 11017,
+              "verification": 10393
+            }
+          ],
+          "producer": 11030,
+          "verification": 10393
+        },
+        {
+          "status": "exact",
+          "mode": "dense",
+          "attempts": [
+            {
+              "mode": "dense",
+              "status": "exact",
+              "producer": 9667,
+              "verification": 9667
+            }
+          ],
+          "producer": 9680,
+          "verification": 9667
+        },
+        {
+          "status": "exact",
+          "mode": "dense",
+          "attempts": [
+            {
+              "mode": "dense",
+              "status": "exact",
+              "producer": 9532,
+              "verification": 9532
+            }
+          ],
+          "producer": 9545,
+          "verification": 9532
+        },
+        {
+          "status": "exact",
+          "mode": "dense",
+          "attempts": [
+            {
+              "mode": "dense",
+              "status": "exact",
+              "producer": 9667,
+              "verification": 9667
+            }
+          ],
+          "producer": 9680,
+          "verification": 9667
+        },
+        {
+          "status": "exact",
+          "mode": "dense",
+          "attempts": [
+            {
+              "mode": "dense",
+              "status": "exact",
+              "producer": 10031,
+              "verification": 10031
+            }
+          ],
+          "producer": 10044,
+          "verification": 10031
+        },
+        {
+          "status": "exact",
+          "mode": "dense",
+          "attempts": [
+            {
+              "mode": "dense",
+              "status": "exact",
+              "producer": 17811,
+              "verification": 15723
+            }
+          ],
+          "producer": 17824,
+          "verification": 15723
+        }
+      ]
+    },
+    {
+      "n": 28,
+      "sourceN": 36,
+      "queries": 8,
+      "exact": 8,
+      "dense": 8,
+      "prepared": 0,
+      "nativeExact": 8,
+      "total": 413638,
+      "nativeTotal": 400870,
+      "formation": 1403,
+      "edgeVerification": 1485,
+      "external": 248529,
+      "attempts": [
+        {
+          "status": "exact",
+          "mode": "dense",
+          "attempts": [
+            {
+              "mode": "prepare",
+              "status": "UNKNOWN",
+              "reason": "width",
+              "producer": 3951,
+              "verification": 0
+            },
+            {
+              "mode": "dense",
+              "status": "exact",
+              "producer": 48298,
+              "verification": 41766
+            }
+          ],
+          "producer": 58679,
+          "verification": 41766
+        },
+        {
+          "status": "exact",
+          "mode": "dense",
+          "attempts": [
+            {
+              "mode": "dense",
+              "status": "exact",
+              "producer": 28710,
+              "verification": 26486
+            }
+          ],
+          "producer": 28723,
+          "verification": 26486
+        },
+        {
+          "status": "exact",
+          "mode": "dense",
+          "attempts": [
+            {
+              "mode": "dense",
+              "status": "exact",
+              "producer": 16767,
+              "verification": 16767
+            }
+          ],
+          "producer": 16780,
+          "verification": 16767
+        },
+        {
+          "status": "exact",
+          "mode": "dense",
+          "attempts": [
+            {
+              "mode": "dense",
+              "status": "exact",
+              "producer": 28710,
+              "verification": 26486
+            }
+          ],
+          "producer": 28723,
+          "verification": 26486
+        },
+        {
+          "status": "exact",
+          "mode": "dense",
+          "attempts": [
+            {
+              "mode": "dense",
+              "status": "exact",
+              "producer": 21435,
+              "verification": 20213
+            }
+          ],
+          "producer": 21448,
+          "verification": 20213
+        },
+        {
+          "status": "exact",
+          "mode": "dense",
+          "attempts": [
+            {
+              "mode": "dense",
+              "status": "exact",
+              "producer": 24551,
+              "verification": 23291
+            }
+          ],
+          "producer": 24564,
+          "verification": 23291
+        },
+        {
+          "status": "exact",
+          "mode": "dense",
+          "attempts": [
+            {
+              "mode": "dense",
+              "status": "exact",
+              "producer": 16707,
+              "verification": 16707
+            }
+          ],
+          "producer": 16720,
+          "verification": 16707
+        },
+        {
+          "status": "exact",
+          "mode": "dense",
+          "attempts": [
+            {
+              "mode": "dense",
+              "status": "exact",
+              "producer": 22344,
+              "verification": 21040
+            }
+          ],
+          "producer": 22357,
+          "verification": 21040
+        }
+      ]
+    },
+    {
+      "n": 36,
+      "sourceN": 44,
+      "queries": 8,
+      "exact": 8,
+      "dense": 8,
+      "prepared": 0,
+      "nativeExact": 8,
+      "total": 743177,
+      "nativeTotal": 727246,
+      "formation": 1641,
+      "edgeVerification": 1757,
+      "external": 414102,
+      "attempts": [
+        {
+          "status": "exact",
+          "mode": "dense",
+          "attempts": [
+            {
+              "mode": "prepare",
+              "status": "UNKNOWN",
+              "reason": "width",
+              "producer": 5076,
+              "verification": 0
+            },
+            {
+              "mode": "dense",
+              "status": "exact",
+              "producer": 107450,
+              "verification": 94162
+            }
+          ],
+          "producer": 120612,
+          "verification": 94162
+        },
+        {
+          "status": "exact",
+          "mode": "dense",
+          "attempts": [
+            {
+              "mode": "dense",
+              "status": "exact",
+              "producer": 56709,
+              "verification": 51285
+            }
+          ],
+          "producer": 56722,
+          "verification": 51285
+        },
+        {
+          "status": "exact",
+          "mode": "dense",
+          "attempts": [
+            {
+              "mode": "dense",
+              "status": "exact",
+              "producer": 32076,
+              "verification": 30096
+            }
+          ],
+          "producer": 32089,
+          "verification": 30096
+        },
+        {
+          "status": "exact",
+          "mode": "dense",
+          "attempts": [
+            {
+              "mode": "dense",
+              "status": "exact",
+              "producer": 47499,
+              "verification": 41823
+            }
+          ],
+          "producer": 47512,
+          "verification": 41823
+        },
+        {
+          "status": "exact",
+          "mode": "dense",
+          "attempts": [
+            {
+              "mode": "dense",
+              "status": "exact",
+              "producer": 32414,
+              "verification": 29474
+            }
+          ],
+          "producer": 32427,
+          "verification": 29474
+        },
+        {
+          "status": "exact",
+          "mode": "dense",
+          "attempts": [
+            {
+              "mode": "dense",
+              "status": "exact",
+              "producer": 28733,
+              "verification": 27057
+            }
+          ],
+          "producer": 28746,
+          "verification": 27057
+        },
+        {
+          "status": "exact",
+          "mode": "dense",
+          "attempts": [
+            {
+              "mode": "dense",
+              "status": "exact",
+              "producer": 46890,
+              "verification": 42138
+            }
+          ],
+          "producer": 46903,
+          "verification": 42138
+        },
+        {
+          "status": "exact",
+          "mode": "dense",
+          "attempts": [
+            {
+              "mode": "dense",
+              "status": "exact",
+              "producer": 29946,
+              "verification": 28774
+            }
+          ],
+          "producer": 29959,
+          "verification": 28774
+        }
+      ]
+    },
+    {
+      "n": 44,
+      "sourceN": 52,
+      "queries": 8,
+      "exact": 8,
+      "dense": 8,
+      "prepared": 0,
+      "nativeExact": 8,
+      "total": 1381258,
+      "nativeTotal": 1362310,
+      "formation": 1879,
+      "edgeVerification": 2029,
+      "external": 731352,
+      "attempts": [
+        {
+          "status": "exact",
+          "mode": "dense",
+          "attempts": [
+            {
+              "mode": "prepare",
+              "status": "UNKNOWN",
+              "reason": "width",
+              "producer": 6055,
+              "verification": 0
+            },
+            {
+              "mode": "dense",
+              "status": "exact",
+              "producer": 121084,
+              "verification": 108548
+            }
+          ],
+          "producer": 136881,
+          "verification": 108548
+        },
+        {
+          "status": "exact",
+          "mode": "dense",
+          "attempts": [
+            {
+              "mode": "dense",
+              "status": "exact",
+              "producer": 79860,
+              "verification": 72976
+            }
+          ],
+          "producer": 79873,
+          "verification": 72976
+        },
+        {
+          "status": "exact",
+          "mode": "dense",
+          "attempts": [
+            {
+              "mode": "dense",
+              "status": "exact",
+              "producer": 45570,
+              "verification": 42462
+            }
+          ],
+          "producer": 45583,
+          "verification": 42462
+        },
+        {
+          "status": "exact",
+          "mode": "dense",
+          "attempts": [
+            {
+              "mode": "dense",
+              "status": "exact",
+              "producer": 79860,
+              "verification": 72976
+            }
+          ],
+          "producer": 79873,
+          "verification": 72976
+        },
+        {
+          "status": "exact",
+          "mode": "dense",
+          "attempts": [
+            {
+              "mode": "dense",
+              "status": "exact",
+              "producer": 121084,
+              "verification": 108548
+            }
+          ],
+          "producer": 121097,
+          "verification": 108548
+        },
+        {
+          "status": "exact",
+          "mode": "dense",
+          "attempts": [
+            {
+              "mode": "dense",
+              "status": "exact",
+              "producer": 132743,
+              "verification": 118351
+            }
+          ],
+          "producer": 132756,
+          "verification": 118351
+        },
+        {
+          "status": "exact",
+          "mode": "dense",
+          "attempts": [
+            {
+              "mode": "dense",
+              "status": "exact",
+              "producer": 90011,
+              "verification": 83559
+            }
+          ],
+          "producer": 90024,
+          "verification": 83559
+        },
+        {
+          "status": "exact",
+          "mode": "dense",
+          "attempts": [
+            {
+              "mode": "dense",
+              "status": "exact",
+              "producer": 42711,
+              "verification": 41119
+            }
+          ],
+          "producer": 42724,
+          "verification": 41119
+        }
+      ]
+    }
+  ]
+}
