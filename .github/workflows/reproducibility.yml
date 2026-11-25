@@ -213,6 +213,10 @@ jobs:
           node approaches/adaptive-interpreter/experiments/algorithm_formation_campaign.js > "$RUNNER_TEMP/SG-036.json"
           diff -u approaches/adaptive-interpreter/evidence/SG-036.json "$RUNNER_TEMP/SG-036.json"
           node -e 'const I=require("./approaches/adaptive-interpreter/src");const s={kind:"cnf",n:3,clauses:[[1,2,3],[-1,2,3],[1,-2,3],[-1,-2,3],[-3]]};const r=I.algorithmFormation.run(s,{pilot:false});if(r.status!=="UNSAT"||!I.algorithmFormation.verify(s,r))throw Error("formation");'
+      - name: SG-037 exact obstruction-routed second-language replay
+        run: |
+          node approaches/adaptive-interpreter/experiments/obstruction_routing_campaign.js > "$RUNNER_TEMP/SG-037.json"
+          diff -u approaches/adaptive-interpreter/evidence/SG-037.json "$RUNNER_TEMP/SG-037.json"
       - name: Preserve title-only root README
         run: |
           printf '# P vs NP in the Virtual Layer\n' > "$RUNNER_TEMP/expected-readme"

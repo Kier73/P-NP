@@ -26,14 +26,23 @@ function contract(s,{work=P.cap(s),focus=[]}={}){
 function verify(s,r,work=P.cap(s),audit={}){
  audit.work=0;try{
  if(!valid(s)||!Number.isSafeInteger(work)||work<0||work>P.cap(s)||r?.source!==bind(s))return false;
+ if(r.method==="obstruction-portfolio"){
+  if(!["SAT","UNSAT"].includes(r.status)||r.fallback?.status!==r.status)return false;
+  // Independently qualify the algorithm-space gate and the original decision.
+  const a={};
+  const qualified=verifyFailure(s,{source:r.source,status:"UNKNOWN",reason:"language-excluded",translation:r.translation,gate:r.gate},work,a);
+  audit.work=a.work??0;if(!qualified)return false;
+  const b={};const ok=P.verify(s,r.fallback,Math.min(P.cap(s),Math.max(0,work-audit.work)),b);
+  audit.work+=b.work??0;return ok;
+ }
  if(r.status==="SAT")return A.verify(s,r,work,audit);
  if(r.status!=="UNSAT")return false;
  if(r.method!=="consensus-horn")return A.verify(s,r,work,audit);
  const a={};const ok=verifyTranslation(s,r.translation,work,a);audit.work=a.work;if(!ok)return false;const b={};const yes=r.decision?.status==="UNSAT"&&A.verify(r.translation.reduced,r.decision,Math.min(P.cap(r.translation.reduced),work-a.work),b);audit.work+=b.work??0;return yes;
  }catch{return false;}
 }
-function run(s,{work=P.cap(s),pilot=true,seed=33033}={}){
- if(!valid(s)||!Number.isSafeInteger(work)||work<0||work>P.cap(s)||typeof pilot!=="boolean")throw Error("options");
+function run(s,{work=P.cap(s),pilot=true,seed=33033,routeExcluded=true}={}){
+ if(!valid(s)||!Number.isSafeInteger(work)||work<0||work>P.cap(s)||(typeof pilot!=="boolean"||typeof routeExcluded!=="boolean"))throw Error("options");
  let used=0,attempts=[];const source=bind(s),reserve=Math.min(work,P.length(s)-1);
  const remaining=()=>Math.max(0,work-used);
  const unknown=(reason,extra={})=>({source,status:"UNKNOWN",reason,...extra,metrics:{work:used,cap:work,attempts}});
@@ -59,7 +68,21 @@ function run(s,{work=P.cap(s),pilot=true,seed=33033}={}){
  if(bound<t.reduced.n){
  const gate=A.run(t.reduced,{mode:"packing",stopAfter:bound+1,work:Math.min(P.cap(t.reduced),Math.max(0,remaining()-reserve),Math.floor(work/4))});used+=gate.metrics.total;
  attempts.push({method:"algorithm-space-gate",status:gate.status,reason:gate.reason??null,work:gate.metrics.total,lower:gate.lower??null,bound});
- if(gate.status==="OBSTRUCTION"&&gate.lower>bound)return unknown("language-excluded",{obstruction,translation:t,translationMetrics:t.metrics,gate});
+ if(gate.status==="OBSTRUCTION"&&gate.lower>bound){
+   // A source-qualified obstruction to the chosen algorithm is a routing
+   // signal, not a contradiction of the original mathematical intention.
+   const excluded={obstruction,translation:t,translationMetrics:t.metrics,gate};
+   let route=null;
+   if(routeExcluded && remaining()>reserve){
+     const q=P.run(s,{policy:"composed",work:remaining()-reserve,seed});
+     used+=q.metrics.work;
+     attempts.push({method:"obstruction-routed-composed",status:q.status,reason:q.reason??null,work:q.metrics.work});
+     route={status:q.status,reason:q.reason??null,work:q.metrics.work};
+     if(q.status==="SAT"||q.status==="UNSAT")
+       return {source,status:q.status,method:"obstruction-portfolio",fallback:q,...excluded,metrics:{work:used,cap:work,attempts}};
+   }
+   return unknown("language-excluded",{...excluded,...(route?{route}:{})});
+  }
  }
  }
  // A failed gate is only an observation; a bounded compiler may still
