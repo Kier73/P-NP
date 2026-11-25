@@ -132,7 +132,11 @@ function apply(s,policy){
      if(bad){blockers.push(bad);if(policy!=="adaptive")break;continue;}
      chosen={v,P,N,R};break;
     }
-    if(!chosen)return {status:"UNKNOWN",reason:"wide-resolvent-frontier",source:id,width,policy,steps,remaining:[...remaining],residual:[...C.values()],blockers,metrics:metrics()};
+    if(!chosen){
+     const r={status:"UNKNOWN",reason:"wide-resolvent-frontier",source:id,width,policy,steps,remaining:[...remaining],residual:[...C.values()],blockers,metrics:metrics()},a={};
+     if(!verifyNavigation(s,r,work-charged,a))return {status:"UNKNOWN",reason:"frontier-replay-cap",metrics:{...metrics(),verificationWork:a.work}};
+     return {...r,metrics:{...metrics(),verificationWork:a.work,total:charged+a.work}};
+    }
     const {v,P,N,R}=chosen;steps.push({v,positive:P,negative:N});C.clear();for(const [k,c] of R)C.set(k,c);remaining.delete(v);
    }
    let result;
@@ -150,7 +154,7 @@ function apply(s,policy){
  function verifyNavigation(s,r,work=20000000,audit={}){
   let used=0;try{
    const tick=k=>{if(used+k>work)throw Error("work");used+=k;};
-   if(!valid(s)||r?.source!==JSON.stringify(s)||!["SAT","UNSAT"].includes(r.status)||!Number.isInteger(r.width)||r.width<1||r.width>3||!Array.isArray(r.steps)||r.steps.length>s.n)return false;
+   if(!valid(s)||r?.source!==JSON.stringify(s)||!["SAT","UNSAT","UNKNOWN"].includes(r.status)||!Number.isInteger(r.width)||r.width<1||r.width>3||!Array.isArray(r.steps)||r.steps.length>s.n)return false;
    if(r.status==="SAT"){for(const c of s.clauses)tick(c.length+1);if(!holds(s,r.witness))return false;}
    let C=new Map(),seen=new Set();for(const c0 of s.clauses){tick(c0.length+1);const c=canon(c0);if(!taut(c))C.set(key(c),c);}
    for(const q of r.steps){
@@ -164,6 +168,20 @@ function apply(s,policy){
    }
    if(!same([...C.values()],r.residual))return false;
    if(r.status==="UNSAT")return C.has("");
+   if(r.status==="UNKNOWN"){
+    if(r.reason!=="wide-resolvent-frontier"||C.has("")||!Array.isArray(r.blockers)||!Array.isArray(r.remaining)||!["adaptive","forward","reverse","odd-first","even-first"].includes(r.policy))return false;
+    const remaining=[...new Set(s.clauses.flat().map(Math.abs))].filter(v=>!seen.has(v)).sort((a,b)=>a-b);
+    if(!same(r.remaining,remaining)||!remaining.length)return false;
+    const pivots=new Set();
+    for(const b of r.blockers){
+     const v=b.v;if(!remaining.includes(v)||pivots.has(v)||!Array.isArray(b.positive)||!Array.isArray(b.negative)||!same(C.get(key(b.positive)),b.positive)||!same(C.get(key(b.negative)),b.negative)||!b.positive.includes(v)||!b.negative.includes(-v))return false;
+     const c=canon([...b.positive.filter(l=>l!==v),...b.negative.filter(l=>l!==-v)]);tick(b.positive.length+b.negative.length+1);
+     if(taut(c)||c.length<=r.width||!same(c,b.resolvent))return false;pivots.add(v);
+    }
+    if(r.policy==="adaptive")return pivots.size===remaining.length;
+    const p=r.policy==="odd-first"?1:0;const first=remaining.slice().sort((a,b)=>r.policy==="reverse"?b-a:r.policy==="odd-first"||r.policy==="even-first"?Number(b%2===p)-Number(a%2===p)||a-b:a-b)[0];
+    return pivots.size===1&&pivots.has(first);
+   }
    return C.size===0;
   }catch{return false;}finally{audit.work=used;}
  }
@@ -185,6 +203,36 @@ function apply(s,policy){
   return {source:{kind:"cnf",n,clauses},witness:Array(n).fill(1),pivots};
  }
 
-return {compile,evaluate,inspect,verify,apply,universe,navigate,verifyNavigation,obstruction};
+
+ // A specified satisfiable source refutes a particular witness circuit if
+ // the independently evaluated generated assignment is not a source model.
+ function counterexample(s,witness,policy){
+  if(!valid(s)||!holds(s,witness))throw Error("counterexample source");
+  const g=compile(s.n,policy);if(g.status!=="compiled")return g;
+  const K=new Map();for(const c0 of s.clauses){const c=canon(c0);if(!taut(c))K.set(key(c),c);}
+  const mask=g.universe.map(c=>Number(K.has(key(c)))),source={kind:"cnf",n:s.n,clauses:g.universe.filter((_,i)=>mask[i])},a=evaluate(g,mask);
+  if(holds(source,a.witness))return {status:"not-counterexample"};
+  const r={status:"counterexample",n:s.n,policy:g.policy,source,witness:witness.slice(),generated:a.witness,routes:a.routes,metrics:g.metrics};
+  if(!verify(r))throw Error("replay");return r;
+ }
+ function minimize(r){
+  if(r?.status!=="counterexample"||!verify(r))throw Error("receipt");
+  let s=r.source,changed=true;
+  while(changed){changed=false;for(let i=0;i<s.clauses.length;i++){
+   const q={...s,clauses:s.clauses.filter((_,j)=>j!==i)},z=counterexample(q,r.witness,r.policy);
+   if(z.status==="counterexample"){s=z.source;r=z;changed=true;break;}
+  }}return r;
+ }
+ function allBlocked(width){
+  if(!Number.isInteger(width)||width<1||width>3)throw Error("width");
+  const n=width+2,clauses=[];
+  for(let v=1;v<=n;v++){
+   const V=Array.from({length:n},(_,i)=>i+1).filter(x=>x!==v);
+   clauses.push([v,...V.slice(0,width===1?1:2)],[-v,...V.slice(width===1?1:V.length-2)]);
+  }
+  return {source:{kind:"cnf",n,clauses},witness:Array(n).fill(1)};
+ }
+
+return {compile,evaluate,inspect,verify,apply,universe,navigate,verifyNavigation,obstruction,counterexample,minimize,allBlocked};
 }
 module.exports=makeIntention(require('./conflict_ground.js'));
