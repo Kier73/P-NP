@@ -1,7 +1,7 @@
 "use strict";
-function towerLevel(s,{width=5,cap=3000000,prefix=[]}={}){
+function towerLevel(s,{width=5,cap=3000000,prefix=[],mode='copy'}={}){
  if(!Number.isSafeInteger(s.n)||s.n<0||!Array.isArray(s.clauses)||s.clauses.some(c=>!Array.isArray(c)||c.length>3||c.some(l=>!Number.isSafeInteger(l)||!l||Math.abs(l)>s.n)))throw Error("source");
- if(!Number.isSafeInteger(cap)||cap<0||!Number.isInteger(width)||width<3||width>14||!Array.isArray(prefix)||prefix.length>s.n||!prefix.every(x=>x===0||x===1))throw Error("options");
+ if(!Number.isSafeInteger(cap)||cap<0||!Number.isInteger(width)||width<3||width>14||!Array.isArray(prefix)||prefix.length>s.n||!prefix.every(x=>x===0||x===1)||!['copy','normalized'].includes(mode))throw Error("options");
  let work=0,peak=0,splits=0,copies=0,rows=0,formed=0;const n=s.n,I=Array.from({length:n},()=>new Set()),F=new Map(),trace=[],stages=[];
  const tick=(k=1)=>{if(work+k>cap)throw Error("work");work+=k;};
  const pow=k=>1n<<BigInt(k),bound=pow(n-prefix.length);
@@ -23,9 +23,9 @@ function towerLevel(s,{width=5,cap=3000000,prefix=[]}={}){
   if(!groups.length)groups.push({scope:[v],fs:[]});
   copies+=groups.length;splits+=groups.length-1;
   const ids=[];
-  for(const g of groups){
+  for(let gi=0;gi<groups.length;gi++){const g=groups[gi],takeMax=mode==='normalized'&&gi>0;
    const S=g.scope.filter(u=>u!==v),maps=g.fs.map(f=>f.scope.map(u=>u===v?-1:S.indexOf(u))),vals=[];
-   for(let b=0;b<2**S.length;b++){tick();let sum=0n;for(let x=0;x<2;x++){let prod=1n;for(let i=0;i<g.fs.length;i++){tick(maps[i].length+1);let k=0;for(let j=0;j<maps[i].length;j++){const p=maps[i][j];k|=(p===-1?x:(b>>p)&1)<<j;}prod*=g.fs[i].val[k];}sum+=prod;}vals.push(sum);rows++;}
+   for(let b=0;b<2**S.length;b++){tick();let sum=0n;for(let x=0;x<2;x++){let prod=1n;for(let i=0;i<g.fs.length;i++){tick(maps[i].length+1);let k=0;for(let j=0;j<maps[i].length;j++){const p=maps[i][j];k|=(p===-1?x:(b>>p)&1)<<j;}prod*=g.fs[i].val[k];}sum=takeMax?(sum>prod?sum:prod):sum+prod;}vals.push(sum);rows++;}
    for(const f of g.fs){tick(f.scope.length+1);detach(f);}
    tick(S.length+1);attach(S,vals);ids.push(g.fs.map(f=>f.id));
   }
@@ -46,11 +46,11 @@ function towerLevel(s,{width=5,cap=3000000,prefix=[]}={}){
  }
  }
  if(splits===0)lower=upper;
- return {status:upper===0n?"UNSAT":lower>0n?"SAT":"UNKNOWN",complete:true,width,prefix,raw:raw.toString(),upper:upper.toString(),lower:lower.toString(),witness,cube,trace,metrics:{work,peak,splits,copies,rows,formed}};
- }catch(e){if(e.message!=="work")throw e;return {status:"UNKNOWN",complete:false,width,prefix,raw:null,upper:bound.toString(),lower:"0",witness:null,cube:null,trace:[],metrics:{work,peak,splits,copies,rows,formed}};}
+ return {status:upper===0n?"UNSAT":lower>0n?"SAT":"UNKNOWN",complete:true,width,prefix,mode,raw:raw.toString(),upper:upper.toString(),lower:lower.toString(),witness,cube,trace,metrics:{work,peak,splits,copies,rows,formed}};
+ }catch(e){if(e.message!=="work")throw e;return {status:"UNKNOWN",complete:false,width,prefix,mode,raw:null,upper:bound.toString(),lower:"0",witness:null,cube:null,trace:[],metrics:{work,peak,splits,copies,rows,formed}};}
 }
 function replay(s,r,{cap=15000000}={}){
- if(!r.complete||!Array.isArray(r.trace)||r.trace.length!==s.n||!Number.isInteger(r.width)||r.width<3||r.width>14||!Array.isArray(r.prefix)||r.prefix.length>s.n||!r.prefix.every(x=>x===0||x===1))return false;
+ if(!r.complete||!Array.isArray(r.trace)||r.trace.length!==s.n||!Number.isInteger(r.width)||r.width<3||r.width>14||!Array.isArray(r.prefix)||r.prefix.length>s.n||!r.prefix.every(x=>x===0||x===1)||!['copy','normalized'].includes(r.mode))return false;
  let work=0;const tick=(k=1)=>{work+=k;if(work>cap)throw Error("work");};
  const F=new Map(),seen=new Set(),C=[...s.clauses,...r.prefix.map((b,i)=>[b?i+1:-i-1])];let next=0,copies=0,splits=0;
  function table(scope,fn){const values=new Map();for(let j=0;j<2**scope.length;j++){tick(scope.length+1);const bits=scope.map((_,i)=>(j>>i)&1);values.set(bits.join(""),fn(new Map(scope.map((u,i)=>[u,bits[i]]))));}F.set(next++,{scope,values});}
@@ -62,8 +62,8 @@ function replay(s,r,{cap=15000000}={}){
  const flat=st.groups.flat();if(flat.length!==bucket.length||new Set(flat).size!==flat.length||flat.some(id=>!bucket.includes(id))||st.groups.some(g=>!Array.isArray(g)||(!g.length&&bucket.length)))return false;
  if(!bucket.length&&st.groups.length!==1)return false;
  copies+=st.groups.length;splits+=st.groups.length-1;
- for(const ids of st.groups){const G=ids.map(id=>F.get(id)),S=[...new Set(G.flatMap(f=>f.scope).filter(u=>u!==v))].sort((a,b)=>a-b);if(S.length+1>r.width)return false;
- table(S,a=>{let sum=0n;for(const x of [0,1]){a.set(v,x);let p=1n;for(const f of G){tick(f.scope.length+1);p*=f.values.get(f.scope.map(u=>a.get(u)).join(""));}sum+=p;}return sum;});for(const id of ids)F.delete(id);
+ for(let gi=0;gi<st.groups.length;gi++){const ids=st.groups[gi],takeMax=r.mode==='normalized'&&gi>0;const G=ids.map(id=>F.get(id)),S=[...new Set(G.flatMap(f=>f.scope).filter(u=>u!==v))].sort((a,b)=>a-b);if(S.length+1>r.width)return false;
+ table(S,a=>{let sum=0n;for(const x of [0,1]){a.set(v,x);let p=1n;for(const f of G){tick(f.scope.length+1);p*=f.values.get(f.scope.map(u=>a.get(u)).join(""));}sum=takeMax?(sum>p?sum:p):sum+p;}return sum;});for(const id of ids)F.delete(id);
  }
  }
  let raw=1n;for(const f of F.values()){if(f.scope.length)return false;raw*=f.values.get("");}const bound=1n<<BigInt(s.n-r.prefix.length),u=raw<bound?raw:bound;
@@ -93,5 +93,16 @@ function campaign(target){
  const dense=[];for(const width of [3,5,7]){const r=towerLevel(target,{width,cap:1000000});if(r.complete&&!replay(target,r))throw Error("dense replay");dense.push(r);}
  return {seed:5112626,stats,controls,dense};
 }
-module.exports={towerLevel,replay,amplify,campaign};
+function normalizedCampaign(){
+ let seed=5112726;const rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n;};
+ let stats={sources:0,levels:0,splitLevels:0,strict:0,exact:0,unknown:0,sat:0,unsat:0,tamper:0,nontrivial:0};
+ for(let i=0;i<120;i++){const n=8+rnd(5),m=2*n+rnd(2*n),clauses=[],w=Array.from({length:n},()=>rnd(2));
+ for(let j=0;j<m;j++){let v=new Set();while(v.size<3)v.add(1+rnd(n));const c=[...v].map(v=>rnd(2)?v:-v);if(i%2===0&&!c.some(l=>w[Math.abs(l)-1]===Number(l>0)))c[0]=-c[0];clauses.push(c);}
+ const s={n,clauses};let count=0n;for(let j=0;j<2**n;j++)if(clauses.every(c=>c.some(l=>((j>>>(Math.abs(l)-1))&1)===Number(l>0))))count++;
+ stats.sources++;
+ for(const width of [3,5,7]){const a=towerLevel(s,{width,mode:"copy"}),b=towerLevel(s,{width,mode:"normalized"});if(!a.complete||!b.complete||!replay(s,a)||!replay(s,b)||BigInt(b.upper)>BigInt(a.upper)||BigInt(b.upper)<count||BigInt(b.lower)>count)throw Error("normalized oracle");stats.levels++;stats.splitLevels+=Number(b.metrics.splits>0);stats.strict+=Number(BigInt(b.upper)<BigInt(a.upper));stats.nontrivial+=Number(BigInt(b.upper)<(1n<<BigInt(n)));stats.exact+=Number(BigInt(b.upper)===count&&BigInt(b.lower)===count);stats[b.status==="SAT"?"sat":b.status==="UNSAT"?"unsat":"unknown"]++;if(replay(s,{...b,raw:(BigInt(b.raw)+1n).toString()}))throw Error("tamper");stats.tamper++;}
+ }
+ return stats;
+}
+module.exports={towerLevel,replay,amplify,campaign,normalizedCampaign};
 if(require.main===module)console.log(JSON.stringify(campaign(require('../002/fresh-counterexample.json').source),null,2));
