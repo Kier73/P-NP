@@ -154,7 +154,16 @@ let mixed=[];
 for(let n of [8,16,32]){let s={n,clauses:[]};for(let i=1;i<n-1;i++)for(let x=0;x<8;x++){let parity=((x&1)^((x>>1)&1)^((x>>2)&1));if(parity!==i%2)s.clauses.push([i,i+1,i+2].map((v,j)=>x&(1<<j)?-v:v))}s.clauses.push([1],[-2]);let a=summary(s,"hybrid"),g=summary(s,"guided");ok(a.status==="SAT"&&g.status==="SAT","mixed");mixed.push({n,...a,guided:g})}
 let heldout=[];
 for(let i=0;i<16;i++){let s=gen(12+i%3,48+4*(i%4)),truth=brute(s),f=summary(s,"forward"),g=summary(s,"guided");for(let q of [f,g])if(q.status!=="UNKNOWN")ok(q.status===truth,"heldout");heldout.push({i,n:s.n,m:s.clauses.length,truth,forward:f,guided:g})}
+let large=[];
+for(let n of [24,32,40])for(let i=0;i<4;i++){
+ let s=gen(n,Math.floor(4.3*n)),row={n,i,m:s.clauses.length};
+ for(let p of ["forward","circuit","guided"]){
+  let c=run(s,p,300000),v=c.status==="UNKNOWN"?{ok:false,work:0}:verify(s,c);
+  row[p]={status:v.ok?c.status:"UNKNOWN",reason:c.status==="UNKNOWN"?c.reason:v.ok?null:"checker-refusal",...c.stats,checker:v.work,completed:c.completed??c.stages.length};
+ }
+ let decisions=[row.forward,row.circuit,row.guided].filter(q=>q.status!=="UNKNOWN");ok(decisions.every(q=>q.status===decisions[0].status),"large divergence");large.push(row);
+}
 ok(run({n:2,clauses:[[1,2]]},"hybrid",0).status==="UNKNOWN","budget");
-return {small,unsat,unknown,tamper,dense,hubs,mixed,heldout,budgetRefused:true};
+return {small,unsat,unknown,tamper,dense,hubs,mixed,heldout,large,budgetRefused:true};
 }
 console.log(JSON.stringify(campaign(),null,2));
