@@ -1,0 +1,104 @@
+{
+  "examples": [
+    {
+      "d": 4,
+      "h": 2,
+      "hidden": false,
+      "n": 8,
+      "m": 16,
+      "energy": {
+        "deficit": 2,
+        "congestion": 1,
+        "lowerEnergy": 2,
+        "obligations": 16,
+        "sourceSupport": 16
+      },
+      "oracle": 2
+    },
+    {
+      "d": 5,
+      "h": 2,
+      "hidden": false,
+      "n": 10,
+      "m": 25,
+      "energy": {
+        "deficit": 3,
+        "congestion": 1,
+        "lowerEnergy": 3,
+        "obligations": 25,
+        "sourceSupport": 25
+      },
+      "oracle": 3
+    },
+    {
+      "d": 6,
+      "h": 2,
+      "hidden": false,
+      "n": 12,
+      "m": 36,
+      "energy": {
+        "deficit": 4,
+        "congestion": 1,
+        "lowerEnergy": 4,
+        "obligations": 36,
+        "sourceSupport": 36
+      },
+      "oracle": 4
+    },
+    {
+      "d": 4,
+      "h": 2,
+      "hidden": true,
+      "n": 10,
+      "m": 28,
+      "energy": {
+        "deficit": 2,
+        "congestion": 1,
+        "lowerEnergy": 2,
+        "obligations": 16,
+        "sourceSupport": 28
+      },
+      "oracle": 2
+    },
+    {
+      "d": 5,
+      "h": 3,
+      "hidden": true,
+      "n": 18,
+      "m": 65,
+      "energy": {
+        "deficit": 2,
+        "congestion": 1,
+        "lowerEnergy": 2,
+        "obligations": 35,
+        "sourceSupport": 65
+      },
+      "oracle": 2
+    },
+    {
+      "d": 7,
+      "h": 3,
+      "hidden": false,
+      "n": 21,
+      "m": 70,
+      "energy": {
+        "deficit": 4,
+        "congestion": 1,
+        "lowerEnergy": 4,
+        "obligations": 70,
+        "sourceSupport": 70
+      },
+      "oracle": null
+    }
+  ],
+  "stats": {
+    "sources": 160,
+    "negative": 116,
+    "positive": 2,
+    "unknown": 42,
+    "zeroEnergyBound": 0,
+    "positiveEnergyChecks": 116,
+    "tamper": 116
+  },
+  "seed": 7112726
+}
