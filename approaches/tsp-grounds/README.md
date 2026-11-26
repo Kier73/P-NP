@@ -48,6 +48,32 @@ node approaches/tsp-grounds/experiments/cut_path_campaign.js
 
 The **unchanged 16-city paired source** goes from 3,972,437 to **2,422 charged producer operations**, with the same exact optimum 70,585 and an independent verifier cost of 6,664 operations. The family also has checked 128-city results. Source graphs without a sufficiently strong cut-price certificate return `UNKNOWN` rather than falsely reporting the restricted-path optimum as global. This specialized method currently requires an even number of cities; TSP-001 remains available for general instances.
 
+## TSP-003 — One-exception priced-cut path forests
+
+[Mathematical proof and results](TSP-003.md) · [Source and independent verifier](src/exception_frontier_ground.js) · [Campaign](experiments/exception_frontier_campaign.js) · [Evidence](evidence/TSP-003.json).
+
+TSP-002's 128-city 5,000-spacing instance refused because its nonnegative cut-price proof could not guarantee two crossings at **every** prefix. TSP-003 treats the gap as an exact budget for **additional path components**. If `S = U - 2*sum(lambda)` is nonnegative and `S < 4*min(lambda)`, then any tour costing no more than the original feasible tour `U` has **at most one prefix with two path components** (four cut crossings); all other prefixes are one path (two crossings). The proof holds for the original edge-cost matrix, without metricity assumptions.
+
+The route carries a source-certified forest of one or two paths, using only endpoint pairs plus a used-exception bit. The producer uses union-find and persistent edge histories; its independent verifier re-enumerates exact edge masks and reconstructs prefix connectivity by BFS. Both solve the full minimum-cost tour intention, not a heuristic local route.
+
+```js
+const P = require('./approaches/tsp-grounds/src/exception_frontier_ground.js');
+const result = P.solve(source);
+if (result.status === 'OPTIMAL') {
+  console.log(result.cost, result.tour, P.verify(source,result));
+} else {
+  console.log(result.reason);
+}
+```
+
+```sh
+node approaches/tsp-grounds/experiments/exception_frontier_campaign.js
+```
+
+The original **128-city retained refusal** now has a verified exact global optimum **630,491**, using **6,813,046** charged producer and **5,905,614** independently replayed verifier operations, with only **1,236 peak frontier states**. Its cheapest tour actually uses no exception; the new state space is required to **rule out cheaper exceptional competitors**. A separate fixed **8-city source** has a restricted all-two-crossing minimum **238**, while the newly admitted one-exception exact tour costs **236**, matching dense Held–Karp and crossing its nested cuts `(2,4,2)`. The exception is necessary to **find** the optimum in that source.
+
+This is a source-qualified width-two algorithm, not a generic polynomial-time TSP result. Rejected nonqualifying sources remain explicitly UNKNOWN.
+
 ## Contract
 
 The source is a complete undirected symmetric, nonnegative *safe integer* cost matrix, with depot 0. The solver does **not** assume metricity or Euclidean geometry. `solve(source,{maxWork,rounds,skipThreshold,forceDP})` returns `OPTIMAL` with a proof or `UNKNOWN` with a scoped reason. `verify(source,receipt,{maxWork})` replays the source, tour, all edge exclusions, and the final optimality proof. `denseReference(source)` supplies a complete-graph Held–Karp benchmark.
@@ -56,4 +82,4 @@ Three realization methods: `degree-two-ground`, `sparse-held-karp`, and `dense-h
 
 The input parser currently permits 3–128 cities and the demonstration DP implementation supports 3–19; source-certified degree-two structural proofs work on larger instances. These are engineering envelopes, not mathematical limits. Charged work counts selected operations, not elapsed seconds, full bit complexity, or a universal runtime bound.
 
-**Next task:** when only some cuts have sufficient prices, construct a partial two-frontier separator Ground without assuming the unqualified cuts are exact. The saved 128-city 5,000-spacing refusal is the first counterexample.
+**Next task:** the width budget generalizes to `2*sum_j(r_j-1)*lambda_j <= U-L`. Form and verify a multi-exception, cost-limited path-forest interface on sources where the single-exception certificate is insufficient; retain dense and arbitrary-nonmetric source controls.
