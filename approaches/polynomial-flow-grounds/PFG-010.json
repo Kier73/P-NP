@@ -390,6 +390,19 @@
         "nodes": 162,
         "prop": 135,
         "checker": 13714
+      },
+      "portfolio": {
+        "status": "UNSAT",
+        "route": "direct",
+        "work": 20403,
+        "checker": 13714,
+        "attempts": [
+          {
+            "route": "direct",
+            "status": "UNSAT",
+            "work": 20091
+          }
+        ]
       }
     },
     {
@@ -778,6 +791,19 @@
         "nodes": 171,
         "prop": 140,
         "checker": 13859
+      },
+      "portfolio": {
+        "status": "UNSAT",
+        "route": "direct",
+        "work": 21569,
+        "checker": 13859,
+        "attempts": [
+          {
+            "route": "direct",
+            "status": "UNSAT",
+            "work": 21257
+          }
+        ]
       }
     },
     {
@@ -1186,6 +1212,19 @@
         "nodes": 53,
         "prop": 41,
         "checker": 312
+      },
+      "portfolio": {
+        "status": "SAT",
+        "route": "direct",
+        "work": 8172,
+        "checker": 312,
+        "attempts": [
+          {
+            "route": "direct",
+            "status": "SAT",
+            "work": 7860
+          }
+        ]
       }
     },
     {
@@ -1574,6 +1613,19 @@
         "nodes": 115,
         "prop": 96,
         "checker": 11231
+      },
+      "portfolio": {
+        "status": "UNSAT",
+        "route": "direct",
+        "work": 16743,
+        "checker": 11231,
+        "attempts": [
+          {
+            "route": "direct",
+            "status": "UNSAT",
+            "work": 16431
+          }
+        ]
       }
     },
     {
@@ -1982,6 +2034,19 @@
         "nodes": 87,
         "prop": 74,
         "checker": 8359
+      },
+      "portfolio": {
+        "status": "UNSAT",
+        "route": "direct",
+        "work": 12606,
+        "checker": 8359,
+        "attempts": [
+          {
+            "route": "direct",
+            "status": "UNSAT",
+            "work": 12294
+          }
+        ]
       }
     },
     {
@@ -2370,6 +2435,19 @@
         "nodes": 91,
         "prop": 78,
         "checker": 8895
+      },
+      "portfolio": {
+        "status": "UNSAT",
+        "route": "direct",
+        "work": 13232,
+        "checker": 8895,
+        "attempts": [
+          {
+            "route": "direct",
+            "status": "UNSAT",
+            "work": 12920
+          }
+        ]
       }
     },
     {
@@ -2778,6 +2856,19 @@
         "nodes": 18,
         "prop": 14,
         "checker": 312
+      },
+      "portfolio": {
+        "status": "SAT",
+        "route": "direct",
+        "work": 3597,
+        "checker": 312,
+        "attempts": [
+          {
+            "route": "direct",
+            "status": "SAT",
+            "work": 3285
+          }
+        ]
       }
     },
     {
@@ -3206,6 +3297,19 @@
         "nodes": 87,
         "prop": 73,
         "checker": 312
+      },
+      "portfolio": {
+        "status": "SAT",
+        "route": "direct",
+        "work": 12048,
+        "checker": 312,
+        "attempts": [
+          {
+            "route": "direct",
+            "status": "SAT",
+            "work": 11736
+          }
+        ]
       }
     },
     {
@@ -3614,6 +3718,19 @@
         "nodes": 74,
         "prop": 61,
         "checker": 312
+      },
+      "portfolio": {
+        "status": "SAT",
+        "route": "direct",
+        "work": 11265,
+        "checker": 312,
+        "attempts": [
+          {
+            "route": "direct",
+            "status": "SAT",
+            "work": 10953
+          }
+        ]
       }
     },
     {
@@ -4042,6 +4159,19 @@
         "nodes": 56,
         "prop": 46,
         "checker": 312
+      },
+      "portfolio": {
+        "status": "SAT",
+        "route": "direct",
+        "work": 9743,
+        "checker": 312,
+        "attempts": [
+          {
+            "route": "direct",
+            "status": "SAT",
+            "work": 9431
+          }
+        ]
       }
     },
     {
@@ -4390,6 +4520,19 @@
         "nodes": 104,
         "prop": 87,
         "checker": 9180
+      },
+      "portfolio": {
+        "status": "UNSAT",
+        "route": "direct",
+        "work": 14579,
+        "checker": 9180,
+        "attempts": [
+          {
+            "route": "direct",
+            "status": "UNSAT",
+            "work": 14267
+          }
+        ]
       }
     },
     {
@@ -4818,6 +4961,19 @@
         "nodes": 83,
         "prop": 70,
         "checker": 312
+      },
+      "portfolio": {
+        "status": "SAT",
+        "route": "direct",
+        "work": 12711,
+        "checker": 312,
+        "attempts": [
+          {
+            "route": "direct",
+            "status": "SAT",
+            "work": 12399
+          }
+        ]
       }
     }
   ],
@@ -5128,6 +5284,19 @@
         "nodes": 45,
         "prop": 34,
         "checker": 192
+      },
+      "portfolio": {
+        "status": "SAT",
+        "route": "direct",
+        "work": 4816,
+        "checker": 192,
+        "attempts": [
+          {
+            "route": "direct",
+            "status": "SAT",
+            "work": 4624
+          }
+        ]
       }
     },
     {
@@ -5436,6 +5605,19 @@
         "nodes": 24,
         "prop": 18,
         "checker": 208
+      },
+      "portfolio": {
+        "status": "SAT",
+        "route": "direct",
+        "work": 3113,
+        "checker": 208,
+        "attempts": [
+          {
+            "route": "direct",
+            "status": "SAT",
+            "work": 2905
+          }
+        ]
       }
     },
     {
@@ -5764,6 +5946,19 @@
         "nodes": 27,
         "prop": 19,
         "checker": 224
+      },
+      "portfolio": {
+        "status": "SAT",
+        "route": "direct",
+        "work": 3864,
+        "checker": 224,
+        "attempts": [
+          {
+            "route": "direct",
+            "status": "SAT",
+            "work": 3640
+          }
+        ]
       }
     },
     {
@@ -6072,6 +6267,19 @@
         "nodes": 66,
         "prop": 53,
         "checker": 240
+      },
+      "portfolio": {
+        "status": "SAT",
+        "route": "direct",
+        "work": 7667,
+        "checker": 240,
+        "attempts": [
+          {
+            "route": "direct",
+            "status": "SAT",
+            "work": 7427
+          }
+        ]
       }
     },
     {
@@ -6380,6 +6588,19 @@
         "nodes": 25,
         "prop": 20,
         "checker": 192
+      },
+      "portfolio": {
+        "status": "SAT",
+        "route": "direct",
+        "work": 2420,
+        "checker": 192,
+        "attempts": [
+          {
+            "route": "direct",
+            "status": "SAT",
+            "work": 2228
+          }
+        ]
       }
     },
     {
@@ -6708,6 +6929,19 @@
         "nodes": 13,
         "prop": 9,
         "checker": 208
+      },
+      "portfolio": {
+        "status": "SAT",
+        "route": "direct",
+        "work": 2269,
+        "checker": 208,
+        "attempts": [
+          {
+            "route": "direct",
+            "status": "SAT",
+            "work": 2061
+          }
+        ]
       }
     },
     {
@@ -6996,6 +7230,19 @@
         "nodes": 52,
         "prop": 43,
         "checker": 4048
+      },
+      "portfolio": {
+        "status": "UNSAT",
+        "route": "direct",
+        "work": 6268,
+        "checker": 4048,
+        "attempts": [
+          {
+            "route": "direct",
+            "status": "UNSAT",
+            "work": 6044
+          }
+        ]
       }
     },
     {
@@ -7324,6 +7571,19 @@
         "nodes": 14,
         "prop": 10,
         "checker": 240
+      },
+      "portfolio": {
+        "status": "SAT",
+        "route": "direct",
+        "work": 2253,
+        "checker": 240,
+        "attempts": [
+          {
+            "route": "direct",
+            "status": "SAT",
+            "work": 2013
+          }
+        ]
       }
     },
     {
@@ -7652,6 +7912,19 @@
         "nodes": 21,
         "prop": 11,
         "checker": 192
+      },
+      "portfolio": {
+        "status": "SAT",
+        "route": "direct",
+        "work": 2871,
+        "checker": 192,
+        "attempts": [
+          {
+            "route": "direct",
+            "status": "SAT",
+            "work": 2679
+          }
+        ]
       }
     },
     {
@@ -7960,6 +8233,19 @@
         "nodes": 33,
         "prop": 25,
         "checker": 208
+      },
+      "portfolio": {
+        "status": "SAT",
+        "route": "direct",
+        "work": 4012,
+        "checker": 208,
+        "attempts": [
+          {
+            "route": "direct",
+            "status": "SAT",
+            "work": 3804
+          }
+        ]
       }
     },
     {
@@ -8288,6 +8574,19 @@
         "nodes": 26,
         "prop": 21,
         "checker": 224
+      },
+      "portfolio": {
+        "status": "SAT",
+        "route": "direct",
+        "work": 3555,
+        "checker": 224,
+        "attempts": [
+          {
+            "route": "direct",
+            "status": "SAT",
+            "work": 3331
+          }
+        ]
       }
     },
     {
@@ -8616,6 +8915,19 @@
         "nodes": 33,
         "prop": 26,
         "checker": 240
+      },
+      "portfolio": {
+        "status": "SAT",
+        "route": "direct",
+        "work": 4275,
+        "checker": 240,
+        "attempts": [
+          {
+            "route": "direct",
+            "status": "SAT",
+            "work": 4035
+          }
+        ]
       }
     },
     {
@@ -8904,6 +9216,19 @@
         "nodes": 26,
         "prop": 17,
         "checker": 192
+      },
+      "portfolio": {
+        "status": "SAT",
+        "route": "direct",
+        "work": 3182,
+        "checker": 192,
+        "attempts": [
+          {
+            "route": "direct",
+            "status": "SAT",
+            "work": 2990
+          }
+        ]
       }
     },
     {
@@ -9232,6 +9557,19 @@
         "nodes": 26,
         "prop": 17,
         "checker": 208
+      },
+      "portfolio": {
+        "status": "SAT",
+        "route": "direct",
+        "work": 3325,
+        "checker": 208,
+        "attempts": [
+          {
+            "route": "direct",
+            "status": "SAT",
+            "work": 3117
+          }
+        ]
       }
     },
     {
@@ -9580,6 +9918,19 @@
         "nodes": 24,
         "prop": 17,
         "checker": 224
+      },
+      "portfolio": {
+        "status": "SAT",
+        "route": "direct",
+        "work": 3071,
+        "checker": 224,
+        "attempts": [
+          {
+            "route": "direct",
+            "status": "SAT",
+            "work": 2847
+          }
+        ]
       }
     },
     {
@@ -9888,6 +10239,19 @@
         "nodes": 39,
         "prop": 30,
         "checker": 2607
+      },
+      "portfolio": {
+        "status": "UNSAT",
+        "route": "direct",
+        "work": 5193,
+        "checker": 2607,
+        "attempts": [
+          {
+            "route": "direct",
+            "status": "UNSAT",
+            "work": 4953
+          }
+        ]
       }
     }
   ],
@@ -10418,6 +10782,32 @@
         "nodes": 167,
         "prop": 138,
         "checker": 412
+      },
+      "portfolio": {
+        "status": "SAT",
+        "route": "direct",
+        "work": 35491,
+        "checker": 412,
+        "attempts": [
+          {
+            "route": "direct",
+            "status": "SAT",
+            "work": 35079
+          }
+        ]
+      },
+      "portfolioFull": {
+        "status": "SAT",
+        "route": "direct",
+        "work": 35491,
+        "checker": 412,
+        "attempts": [
+          {
+            "route": "direct",
+            "status": "SAT",
+            "work": 35079
+          }
+        ]
       }
     },
     {
@@ -10866,6 +11256,32 @@
         "nodes": 198,
         "prop": 171,
         "checker": 412
+      },
+      "portfolio": {
+        "status": "SAT",
+        "route": "direct",
+        "work": 37451,
+        "checker": 412,
+        "attempts": [
+          {
+            "route": "direct",
+            "status": "SAT",
+            "work": 37039
+          }
+        ]
+      },
+      "portfolioFull": {
+        "status": "SAT",
+        "route": "direct",
+        "work": 37451,
+        "checker": 412,
+        "attempts": [
+          {
+            "route": "direct",
+            "status": "SAT",
+            "work": 37039
+          }
+        ]
       }
     },
     {
@@ -11294,6 +11710,32 @@
         "nodes": 30,
         "prop": 21,
         "checker": 412
+      },
+      "portfolio": {
+        "status": "SAT",
+        "route": "direct",
+        "work": 7966,
+        "checker": 412,
+        "attempts": [
+          {
+            "route": "direct",
+            "status": "SAT",
+            "work": 7554
+          }
+        ]
+      },
+      "portfolioFull": {
+        "status": "SAT",
+        "route": "direct",
+        "work": 7966,
+        "checker": 412,
+        "attempts": [
+          {
+            "route": "direct",
+            "status": "SAT",
+            "work": 7554
+          }
+        ]
       }
     },
     {
@@ -11822,6 +12264,32 @@
         "nodes": 76,
         "prop": 66,
         "checker": 412
+      },
+      "portfolio": {
+        "status": "SAT",
+        "route": "direct",
+        "work": 14725,
+        "checker": 412,
+        "attempts": [
+          {
+            "route": "direct",
+            "status": "SAT",
+            "work": 14313
+          }
+        ]
+      },
+      "portfolioFull": {
+        "status": "SAT",
+        "route": "direct",
+        "work": 14725,
+        "checker": 412,
+        "attempts": [
+          {
+            "route": "direct",
+            "status": "SAT",
+            "work": 14313
+          }
+        ]
       }
     },
     {
@@ -12260,6 +12728,32 @@
         "nodes": 423,
         "prop": 374,
         "checker": 75283
+      },
+      "portfolio": {
+        "status": "UNSAT",
+        "route": "direct",
+        "work": 102016,
+        "checker": 75283,
+        "attempts": [
+          {
+            "route": "direct",
+            "status": "UNSAT",
+            "work": 101468
+          }
+        ]
+      },
+      "portfolioFull": {
+        "status": "UNSAT",
+        "route": "direct",
+        "work": 102016,
+        "checker": 75283,
+        "attempts": [
+          {
+            "route": "direct",
+            "status": "UNSAT",
+            "work": 101468
+          }
+        ]
       }
     },
     {
@@ -12698,6 +13192,32 @@
         "nodes": 447,
         "prop": 398,
         "checker": 80615
+      },
+      "portfolio": {
+        "status": "UNSAT",
+        "route": "direct",
+        "work": 109896,
+        "checker": 80615,
+        "attempts": [
+          {
+            "route": "direct",
+            "status": "UNSAT",
+            "work": 109348
+          }
+        ]
+      },
+      "portfolioFull": {
+        "status": "UNSAT",
+        "route": "direct",
+        "work": 109896,
+        "checker": 80615,
+        "attempts": [
+          {
+            "route": "direct",
+            "status": "UNSAT",
+            "work": 109348
+          }
+        ]
       }
     },
     {
@@ -13176,6 +13696,32 @@
         "nodes": 279,
         "prop": 252,
         "checker": 54819
+      },
+      "portfolio": {
+        "status": "UNSAT",
+        "route": "direct",
+        "work": 69119,
+        "checker": 54819,
+        "attempts": [
+          {
+            "route": "direct",
+            "status": "UNSAT",
+            "work": 68571
+          }
+        ]
+      },
+      "portfolioFull": {
+        "status": "UNSAT",
+        "route": "direct",
+        "work": 69119,
+        "checker": 54819,
+        "attempts": [
+          {
+            "route": "direct",
+            "status": "UNSAT",
+            "work": 68571
+          }
+        ]
       }
     },
     {
@@ -13634,6 +14180,32 @@
         "nodes": 33,
         "prop": 29,
         "checker": 548
+      },
+      "portfolio": {
+        "status": "SAT",
+        "route": "direct",
+        "work": 10140,
+        "checker": 548,
+        "attempts": [
+          {
+            "route": "direct",
+            "status": "SAT",
+            "work": 9592
+          }
+        ]
+      },
+      "portfolioFull": {
+        "status": "SAT",
+        "route": "direct",
+        "work": 10140,
+        "checker": 548,
+        "attempts": [
+          {
+            "route": "direct",
+            "status": "SAT",
+            "work": 9592
+          }
+        ]
       }
     },
     {
@@ -14142,6 +14714,37 @@
         "nodes": 846,
         "prop": 763,
         "checker": 198718
+      },
+      "portfolio": {
+        "status": "UNKNOWN",
+        "route": null,
+        "work": 300000,
+        "checker": 0,
+        "attempts": [
+          {
+            "route": "direct",
+            "status": "UNKNOWN",
+            "work": 200000
+          },
+          {
+            "route": "projection",
+            "status": "UNKNOWN",
+            "work": 99312
+          }
+        ]
+      },
+      "portfolioFull": {
+        "status": "UNSAT",
+        "route": "direct",
+        "work": 246784,
+        "checker": 198718,
+        "attempts": [
+          {
+            "route": "direct",
+            "status": "UNSAT",
+            "work": 246096
+          }
+        ]
       }
     },
     {
@@ -14660,6 +15263,32 @@
         "nodes": 467,
         "prop": 424,
         "checker": 110075
+      },
+      "portfolio": {
+        "status": "UNSAT",
+        "route": "direct",
+        "work": 145367,
+        "checker": 110075,
+        "attempts": [
+          {
+            "route": "direct",
+            "status": "UNSAT",
+            "work": 144679
+          }
+        ]
+      },
+      "portfolioFull": {
+        "status": "UNSAT",
+        "route": "direct",
+        "work": 145367,
+        "checker": 110075,
+        "attempts": [
+          {
+            "route": "direct",
+            "status": "UNSAT",
+            "work": 144679
+          }
+        ]
       }
     },
     {
@@ -15158,6 +15787,32 @@
         "nodes": 361,
         "prop": 329,
         "checker": 688
+      },
+      "portfolio": {
+        "status": "SAT",
+        "route": "direct",
+        "work": 106903,
+        "checker": 688,
+        "attempts": [
+          {
+            "route": "direct",
+            "status": "SAT",
+            "work": 106215
+          }
+        ]
+      },
+      "portfolioFull": {
+        "status": "SAT",
+        "route": "direct",
+        "work": 106903,
+        "checker": 688,
+        "attempts": [
+          {
+            "route": "direct",
+            "status": "SAT",
+            "work": 106215
+          }
+        ]
       }
     },
     {
@@ -15686,6 +16341,32 @@
         "nodes": 144,
         "prop": 129,
         "checker": 688
+      },
+      "portfolio": {
+        "status": "SAT",
+        "route": "direct",
+        "work": 47191,
+        "checker": 688,
+        "attempts": [
+          {
+            "route": "direct",
+            "status": "SAT",
+            "work": 46503
+          }
+        ]
+      },
+      "portfolioFull": {
+        "status": "SAT",
+        "route": "direct",
+        "work": 47191,
+        "checker": 688,
+        "attempts": [
+          {
+            "route": "direct",
+            "status": "SAT",
+            "work": 46503
+          }
+        ]
       }
     }
   ],
@@ -15856,6 +16537,27 @@
         "nodes": 13,
         "prop": 10,
         "checker": 139
+      },
+      "hall": {
+        "demands": 3,
+        "resources": 2,
+        "derived": 0,
+        "matching": 2,
+        "work": 152,
+        "checker": 51
+      },
+      "portfolio": {
+        "status": "UNSAT",
+        "route": "hall",
+        "work": 179,
+        "checker": 51,
+        "attempts": [
+          {
+            "route": "hall",
+            "status": "UNSAT",
+            "work": 152
+          }
+        ]
       }
     },
     {
@@ -16144,6 +16846,27 @@
         "nodes": 57,
         "prop": 46,
         "checker": 1579
+      },
+      "hall": {
+        "demands": 4,
+        "resources": 3,
+        "derived": 0,
+        "matching": 3,
+        "work": 369,
+        "checker": 124
+      },
+      "portfolio": {
+        "status": "UNSAT",
+        "route": "hall",
+        "work": 439,
+        "checker": 124,
+        "attempts": [
+          {
+            "route": "hall",
+            "status": "UNSAT",
+            "work": 369
+          }
+        ]
       }
     },
     {
@@ -16592,6 +17315,27 @@
         "nodes": 278,
         "prop": 231,
         "checker": 16335
+      },
+      "hall": {
+        "demands": 5,
+        "resources": 4,
+        "derived": 0,
+        "matching": 4,
+        "work": 731,
+        "checker": 245
+      },
+      "portfolio": {
+        "status": "UNSAT",
+        "route": "hall",
+        "work": 876,
+        "checker": 245,
+        "attempts": [
+          {
+            "route": "hall",
+            "status": "UNSAT",
+            "work": 731
+          }
+        ]
       }
     },
     {
@@ -17360,7 +18104,202 @@
         "nodes": 2621,
         "prop": 2211,
         "checker": 0
+      },
+      "hall": {
+        "demands": 6,
+        "resources": 5,
+        "derived": 6,
+        "matching": 5,
+        "work": 1359,
+        "checker": 444
+      },
+      "portfolio": {
+        "status": "UNSAT",
+        "route": "hall",
+        "work": 1638,
+        "checker": 444,
+        "attempts": [
+          {
+            "route": "hall",
+            "status": "UNSAT",
+            "work": 1359
+          }
+        ]
       }
     }
-  ]
+  ],
+  "matching": [
+    {
+      "k": 4,
+      "m": 3,
+      "n": 12,
+      "clauses": 22,
+      "status": "UNSAT",
+      "reason": null,
+      "demands": 4,
+      "resources": 3,
+      "derived": 0,
+      "matching": 3,
+      "work": 369,
+      "checker": 124
+    },
+    {
+      "k": 4,
+      "m": 4,
+      "n": 16,
+      "clauses": 28,
+      "status": "UNKNOWN",
+      "reason": "no-obstruction",
+      "demands": 4,
+      "resources": 4,
+      "derived": 0,
+      "matching": 4,
+      "work": 454,
+      "checker": 0
+    },
+    {
+      "k": 6,
+      "m": 5,
+      "n": 30,
+      "clauses": 81,
+      "status": "UNSAT",
+      "reason": null,
+      "demands": 6,
+      "resources": 5,
+      "derived": 0,
+      "matching": 5,
+      "work": 1275,
+      "checker": 426
+    },
+    {
+      "k": 6,
+      "m": 6,
+      "n": 36,
+      "clauses": 96,
+      "status": "UNKNOWN",
+      "reason": "no-obstruction",
+      "demands": 6,
+      "resources": 6,
+      "derived": 0,
+      "matching": 6,
+      "work": 1457,
+      "checker": 0
+    },
+    {
+      "k": 8,
+      "m": 7,
+      "n": 56,
+      "clauses": 204,
+      "status": "UNSAT",
+      "reason": null,
+      "demands": 8,
+      "resources": 7,
+      "derived": 0,
+      "matching": 7,
+      "work": 3057,
+      "checker": 1016
+    },
+    {
+      "k": 8,
+      "m": 8,
+      "n": 64,
+      "clauses": 232,
+      "status": "UNKNOWN",
+      "reason": "no-obstruction",
+      "demands": 8,
+      "resources": 8,
+      "derived": 0,
+      "matching": 8,
+      "work": 3372,
+      "checker": 0
+    },
+    {
+      "k": 10,
+      "m": 9,
+      "n": 90,
+      "clauses": 415,
+      "status": "UNSAT",
+      "reason": null,
+      "demands": 10,
+      "resources": 9,
+      "derived": 0,
+      "matching": 9,
+      "work": 6011,
+      "checker": 1990
+    },
+    {
+      "k": 10,
+      "m": 10,
+      "n": 100,
+      "clauses": 460,
+      "status": "UNKNOWN",
+      "reason": "no-obstruction",
+      "demands": 10,
+      "resources": 10,
+      "derived": 0,
+      "matching": 10,
+      "work": 6495,
+      "checker": 0
+    },
+    {
+      "k": 12,
+      "m": 11,
+      "n": 132,
+      "clauses": 738,
+      "status": "UNSAT",
+      "reason": null,
+      "demands": 12,
+      "resources": 11,
+      "derived": 0,
+      "matching": 11,
+      "work": 10433,
+      "checker": 3444
+    },
+    {
+      "k": 12,
+      "m": 12,
+      "n": 144,
+      "clauses": 804,
+      "status": "UNKNOWN",
+      "reason": "no-obstruction",
+      "demands": 12,
+      "resources": 12,
+      "derived": 0,
+      "matching": 12,
+      "work": 11122,
+      "checker": 0
+    },
+    {
+      "k": 16,
+      "m": 15,
+      "n": 240,
+      "clauses": 1816,
+      "status": "UNSAT",
+      "reason": null,
+      "demands": 16,
+      "resources": 15,
+      "derived": 0,
+      "matching": 15,
+      "work": 24865,
+      "checker": 8176
+    },
+    {
+      "k": 16,
+      "m": 16,
+      "n": 256,
+      "clauses": 1936,
+      "status": "UNKNOWN",
+      "reason": "no-obstruction",
+      "demands": 16,
+      "resources": 16,
+      "derived": 0,
+      "matching": 16,
+      "work": 26072,
+      "checker": 0
+    }
+  ],
+  "hallTamper": 12,
+  "terminalTests": 100,
+  "hallRandom": 600,
+  "tautologicalPivotRefusals": 2
 }
