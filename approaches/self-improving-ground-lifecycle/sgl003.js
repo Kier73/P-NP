@@ -1,5 +1,5 @@
 "use strict";
-function campaign(C,W){
+function campaign(C,W,apiOnly){
 "use strict";
 const ok=(p,m)=>{if(!p)throw Error(m)},canon=c=>[...new Set(c)].sort((a,b)=>a-b),key=c=>canon(c).join(","),same=(a,b)=>key(a)===key(b),taut=c=>c.some(x=>c.includes(-x)),copy=x=>JSON.parse(JSON.stringify(x));
 function meter(cap=20000000){return {work:0,tick(n=1){if(this.work+n>cap)throw Error("budget");this.work+=n;}}}
@@ -92,6 +92,7 @@ function fixture(seed,groups,kind,broken=false){
  for(let i=clauses.length-1;i;i--){const j=rng()%(i+1);[clauses[i],clauses[j]]=[clauses[j],clauses[i]];}
  return {s:{kind:"cnf",n,clauses},queries};
 }
+if(apiOnly)return {fixture,sourceIndex,match,verify,native};
 const templates=[],training=[];
 for(const kind of [2,3]){const {s,queries}=fixture(137+kind,1,kind),{a,b}=queries[0],d=native(s,a,b);ok(d.r.decision==="UNSAT","training decision");const f=form(s,a,b,d.r),v=verify(s,a,b,f.program);ok(v.valid,"formed program");const t=abstract(a,b,f.program);templates.push(t.template);training.push({kind,source:s,a,b,proofRows:d.r.learned.length,program:f.program,template:t.template,native:d.work,formation:f.work,admission:v.work,abstraction:t.work,total:d.work+f.work+v.work+t.work});}
 const rows=[];
