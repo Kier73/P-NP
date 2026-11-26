@@ -1,10 +1,168 @@
 {
-  "randomComparisons": 480,
+  "guided": [
+    {
+      "n": 8,
+      "equality": {
+        "status": "SAT",
+        "reason": null,
+        "work": 848,
+        "peak": 32,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 8,
+        "checker": 528
+      },
+      "linear": {
+        "status": "SAT",
+        "reason": null,
+        "work": 1770,
+        "peak": 84,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 8,
+        "rank": 0,
+        "checker": 1110
+      },
+      "star": {
+        "status": "SAT",
+        "reason": null,
+        "work": 2785,
+        "peak": 35,
+        "trialWork": 1498,
+        "trials": 23,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 7,
+        "checker": 506
+      }
+    },
+    {
+      "n": 16,
+      "equality": {
+        "status": "SAT",
+        "reason": null,
+        "work": 2976,
+        "peak": 64,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 16,
+        "checker": 1696
+      },
+      "linear": {
+        "status": "SAT",
+        "reason": null,
+        "work": 7606,
+        "peak": 192,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 16,
+        "rank": 0,
+        "checker": 4297
+      },
+      "star": {
+        "status": "SAT",
+        "reason": null,
+        "work": 14545,
+        "peak": 75,
+        "trialWork": 6074,
+        "trials": 55,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 15,
+        "checker": 1786
+      }
+    },
+    {
+      "n": 32,
+      "equality": {
+        "status": "SAT",
+        "reason": null,
+        "work": 11072,
+        "peak": 128,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 32,
+        "checker": 5952
+      },
+      "linear": {
+        "status": "SAT",
+        "reason": null,
+        "work": 31409,
+        "peak": 408,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 32,
+        "rank": 0,
+        "checker": 16638
+      },
+      "star": {
+        "status": "SAT",
+        "reason": null,
+        "work": 85425,
+        "peak": 155,
+        "trialWork": 24442,
+        "trials": 119,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 31,
+        "checker": 6650
+      }
+    },
+    {
+      "n": 64,
+      "equality": {
+        "status": "SAT",
+        "reason": null,
+        "work": 42624,
+        "peak": 256,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 64,
+        "checker": 22144
+      },
+      "linear": {
+        "status": "SAT",
+        "reason": null,
+        "work": 127529,
+        "peak": 840,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 64,
+        "rank": 0,
+        "checker": 65113
+      },
+      "star": {
+        "status": "SAT",
+        "reason": null,
+        "work": 559985,
+        "peak": 315,
+        "trialWork": 98042,
+        "trials": 247,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 63,
+        "checker": 25594
+      }
+    }
+  ],
+  "randomComparisons": 720,
   "randomUnsat": 34,
   "randomRefusals": 0,
-  "tamperRefusals": 480,
-  "rankSteps": 1870,
-  "functionalSteps": 188,
+  "tamperRefusals": 720,
+  "rankSteps": 2790,
+  "functionalSteps": 272,
   "equality": [
     {
       "pairs": 4,
@@ -370,6 +528,9 @@
   "dense": [
     {
       "i": 0,
+      "guided": "UNKNOWN",
+      "guidedReason": "work",
+      "guidedWork": 300000,
       "forward": "UNKNOWN",
       "forwardReason": "work",
       "adaptive": "UNKNOWN",
@@ -379,6 +540,9 @@
     },
     {
       "i": 1,
+      "guided": "UNKNOWN",
+      "guidedReason": "work",
+      "guidedWork": 300000,
       "forward": "UNKNOWN",
       "forwardReason": "work",
       "adaptive": "UNKNOWN",
@@ -388,6 +552,9 @@
     },
     {
       "i": 2,
+      "guided": "UNKNOWN",
+      "guidedReason": "work",
+      "guidedWork": 300000,
       "forward": "UNKNOWN",
       "forwardReason": "work",
       "adaptive": "UNKNOWN",
@@ -397,6 +564,9 @@
     },
     {
       "i": 3,
+      "guided": "UNKNOWN",
+      "guidedReason": "work",
+      "guidedWork": 300000,
       "forward": "UNKNOWN",
       "forwardReason": "work",
       "adaptive": "UNKNOWN",
@@ -406,6 +576,9 @@
     },
     {
       "i": 4,
+      "guided": "UNKNOWN",
+      "guidedReason": "work",
+      "guidedWork": 300000,
       "forward": "UNKNOWN",
       "forwardReason": "work",
       "adaptive": "UNKNOWN",
@@ -415,6 +588,9 @@
     },
     {
       "i": 5,
+      "guided": "UNKNOWN",
+      "guidedReason": "work",
+      "guidedWork": 300000,
       "forward": "UNKNOWN",
       "forwardReason": "equations",
       "adaptive": "UNKNOWN",
@@ -424,6 +600,9 @@
     },
     {
       "i": 6,
+      "guided": "UNKNOWN",
+      "guidedReason": "work",
+      "guidedWork": 300000,
       "forward": "UNKNOWN",
       "forwardReason": "equations",
       "adaptive": "UNKNOWN",
@@ -433,6 +612,9 @@
     },
     {
       "i": 7,
+      "guided": "UNKNOWN",
+      "guidedReason": "work",
+      "guidedWork": 300000,
       "forward": "UNKNOWN",
       "forwardReason": "work",
       "adaptive": "UNKNOWN",
@@ -442,6 +624,9 @@
     },
     {
       "i": 8,
+      "guided": "UNKNOWN",
+      "guidedReason": "work",
+      "guidedWork": 300000,
       "forward": "UNKNOWN",
       "forwardReason": "equations",
       "adaptive": "UNKNOWN",
@@ -451,6 +636,9 @@
     },
     {
       "i": 9,
+      "guided": "UNKNOWN",
+      "guidedReason": "work",
+      "guidedWork": 300000,
       "forward": "UNKNOWN",
       "forwardReason": "work",
       "adaptive": "UNKNOWN",
@@ -460,6 +648,9 @@
     },
     {
       "i": 10,
+      "guided": "UNKNOWN",
+      "guidedReason": "work",
+      "guidedWork": 300000,
       "forward": "UNKNOWN",
       "forwardReason": "work",
       "adaptive": "UNKNOWN",
@@ -469,6 +660,9 @@
     },
     {
       "i": 11,
+      "guided": "UNKNOWN",
+      "guidedReason": "work",
+      "guidedWork": 300000,
       "forward": "UNKNOWN",
       "forwardReason": "equations",
       "adaptive": "UNKNOWN",
