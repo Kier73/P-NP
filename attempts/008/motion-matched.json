@@ -1,0 +1,1077 @@
+{
+  "stats": {
+    "negative": 40,
+    "positive": 20,
+    "provedNegative": 38,
+    "provedPositive": 18,
+    "unknown": 4,
+    "tamper": 38
+  },
+  "rows": [
+    {
+      "t": 0,
+      "truth": false,
+      "status": "UNSAT",
+      "terminal": "affine",
+      "work": 5253,
+      "stages": 2,
+      "dimensions": [
+        16,
+        null
+      ],
+      "routes": []
+    },
+    {
+      "t": 1,
+      "truth": true,
+      "status": "SAT",
+      "terminal": "role",
+      "work": 29942,
+      "stages": 2,
+      "dimensions": [
+        75,
+        75
+      ],
+      "routes": [
+        [
+          "role",
+          "SAT",
+          null
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "truth": true,
+      "status": "SAT",
+      "terminal": "role",
+      "work": 12597,
+      "stages": 4,
+      "dimensions": [
+        34,
+        32,
+        31,
+        29
+      ],
+      "routes": [
+        [
+          "role",
+          "SAT",
+          null
+        ]
+      ]
+    },
+    {
+      "t": 3,
+      "truth": false,
+      "status": "UNSAT",
+      "terminal": "affine",
+      "work": 8115,
+      "stages": 2,
+      "dimensions": [
+        23,
+        null
+      ],
+      "routes": []
+    },
+    {
+      "t": 4,
+      "truth": false,
+      "status": "UNSAT",
+      "terminal": "affine",
+      "work": 8042,
+      "stages": 2,
+      "dimensions": [
+        23,
+        null
+      ],
+      "routes": []
+    },
+    {
+      "t": 5,
+      "truth": true,
+      "status": "SAT",
+      "terminal": "role",
+      "work": 3735,
+      "stages": 2,
+      "dimensions": [
+        15,
+        15
+      ],
+      "routes": [
+        [
+          "role",
+          "SAT",
+          null
+        ]
+      ]
+    },
+    {
+      "t": 6,
+      "truth": false,
+      "status": "UNSAT",
+      "terminal": "role",
+      "work": 9513,
+      "stages": 4,
+      "dimensions": [
+        31,
+        27,
+        25,
+        21
+      ],
+      "routes": [
+        [
+          "role",
+          "UNSAT",
+          null
+        ]
+      ]
+    },
+    {
+      "t": 7,
+      "truth": false,
+      "status": "UNSAT",
+      "terminal": "affine",
+      "work": 1647,
+      "stages": 2,
+      "dimensions": [
+        3,
+        null
+      ],
+      "routes": []
+    },
+    {
+      "t": 8,
+      "truth": false,
+      "status": "UNSAT",
+      "terminal": "role",
+      "work": 15468,
+      "stages": 2,
+      "dimensions": [
+        51,
+        51
+      ],
+      "routes": [
+        [
+          "role",
+          "UNSAT",
+          null
+        ]
+      ]
+    },
+    {
+      "t": 9,
+      "truth": false,
+      "status": "UNSAT",
+      "terminal": "affine",
+      "work": 6985,
+      "stages": 2,
+      "dimensions": [
+        22,
+        null
+      ],
+      "routes": []
+    },
+    {
+      "t": 10,
+      "truth": false,
+      "status": "UNSAT",
+      "terminal": "affine",
+      "work": 3013,
+      "stages": 2,
+      "dimensions": [
+        5,
+        null
+      ],
+      "routes": []
+    },
+    {
+      "t": 11,
+      "truth": false,
+      "status": "UNSAT",
+      "terminal": "role",
+      "work": 25319,
+      "stages": 2,
+      "dimensions": [
+        72,
+        72
+      ],
+      "routes": [
+        [
+          "role",
+          "UNSAT",
+          null
+        ]
+      ]
+    },
+    {
+      "t": 12,
+      "truth": false,
+      "status": "UNSAT",
+      "terminal": "affine",
+      "work": 13360,
+      "stages": 4,
+      "dimensions": [
+        40,
+        35,
+        33,
+        null
+      ],
+      "routes": []
+    },
+    {
+      "t": 13,
+      "truth": true,
+      "status": "SAT",
+      "terminal": "role",
+      "work": 10705,
+      "stages": 2,
+      "dimensions": [
+        36,
+        36
+      ],
+      "routes": [
+        [
+          "role",
+          "SAT",
+          null
+        ]
+      ]
+    },
+    {
+      "t": 14,
+      "truth": true,
+      "status": "SAT",
+      "terminal": "role",
+      "work": 6920,
+      "stages": 2,
+      "dimensions": [
+        24,
+        24
+      ],
+      "routes": [
+        [
+          "role",
+          "SAT",
+          null
+        ]
+      ]
+    },
+    {
+      "t": 15,
+      "truth": true,
+      "status": "SAT",
+      "terminal": "role",
+      "work": 9008,
+      "stages": 2,
+      "dimensions": [
+        30,
+        30
+      ],
+      "routes": [
+        [
+          "role",
+          "SAT",
+          null
+        ]
+      ]
+    },
+    {
+      "t": 16,
+      "truth": false,
+      "status": "UNSAT",
+      "terminal": "affine",
+      "work": 13511,
+      "stages": 3,
+      "dimensions": [
+        41,
+        32,
+        null
+      ],
+      "routes": []
+    },
+    {
+      "t": 17,
+      "truth": true,
+      "status": "SAT",
+      "terminal": "role",
+      "work": 4879,
+      "stages": 4,
+      "dimensions": [
+        16,
+        14,
+        13,
+        12
+      ],
+      "routes": [
+        [
+          "role",
+          "SAT",
+          null
+        ]
+      ]
+    },
+    {
+      "t": 18,
+      "truth": false,
+      "status": "UNSAT",
+      "terminal": "affine",
+      "work": 4522,
+      "stages": 2,
+      "dimensions": [
+        11,
+        null
+      ],
+      "routes": []
+    },
+    {
+      "t": 19,
+      "truth": false,
+      "status": "UNSAT",
+      "terminal": "role",
+      "work": 31571,
+      "stages": 2,
+      "dimensions": [
+        93,
+        93
+      ],
+      "routes": [
+        [
+          "role",
+          "UNSAT",
+          null
+        ]
+      ]
+    },
+    {
+      "t": 20,
+      "truth": true,
+      "status": "SAT",
+      "terminal": "role",
+      "work": 8690,
+      "stages": 2,
+      "dimensions": [
+        30,
+        30
+      ],
+      "routes": [
+        [
+          "role",
+          "SAT",
+          null
+        ]
+      ]
+    },
+    {
+      "t": 21,
+      "truth": true,
+      "status": "SAT",
+      "terminal": "role",
+      "work": 3698,
+      "stages": 4,
+      "dimensions": [
+        13,
+        12,
+        11,
+        10
+      ],
+      "routes": [
+        [
+          "role",
+          "SAT",
+          null
+        ]
+      ]
+    },
+    {
+      "t": 22,
+      "truth": false,
+      "status": "UNSAT",
+      "terminal": "affine",
+      "work": 3105,
+      "stages": 2,
+      "dimensions": [
+        9,
+        null
+      ],
+      "routes": []
+    },
+    {
+      "t": 23,
+      "truth": true,
+      "status": "SAT",
+      "terminal": "role",
+      "work": 37904,
+      "stages": 2,
+      "dimensions": [
+        90,
+        90
+      ],
+      "routes": [
+        [
+          "role",
+          "SAT",
+          null
+        ]
+      ]
+    },
+    {
+      "t": 24,
+      "truth": false,
+      "status": "UNSAT",
+      "terminal": "role",
+      "work": 27064,
+      "stages": 2,
+      "dimensions": [
+        75,
+        75
+      ],
+      "routes": [
+        [
+          "role",
+          "UNSAT",
+          null
+        ]
+      ]
+    },
+    {
+      "t": 25,
+      "truth": true,
+      "status": "UNKNOWN",
+      "terminal": null,
+      "work": 8315,
+      "stages": 4,
+      "dimensions": [
+        28,
+        26,
+        25,
+        23
+      ],
+      "routes": [
+        [
+          "role",
+          "UNKNOWN",
+          "role-conflict"
+        ],
+        [
+          "capacity",
+          "UNKNOWN",
+          null
+        ]
+      ]
+    },
+    {
+      "t": 26,
+      "truth": false,
+      "status": "UNSAT",
+      "terminal": "role",
+      "work": 6688,
+      "stages": 2,
+      "dimensions": [
+        27,
+        27
+      ],
+      "routes": [
+        [
+          "role",
+          "UNSAT",
+          null
+        ]
+      ]
+    },
+    {
+      "t": 27,
+      "truth": false,
+      "status": "UNKNOWN",
+      "terminal": null,
+      "work": 44876,
+      "stages": 4,
+      "dimensions": [
+        97,
+        91,
+        90,
+        85
+      ],
+      "routes": [
+        [
+          "role",
+          "UNKNOWN",
+          "role-conflict"
+        ],
+        [
+          "capacity",
+          "UNKNOWN",
+          null
+        ]
+      ]
+    },
+    {
+      "t": 28,
+      "truth": false,
+      "status": "UNSAT",
+      "terminal": "role",
+      "work": 9429,
+      "stages": 2,
+      "dimensions": [
+        36,
+        36
+      ],
+      "routes": [
+        [
+          "role",
+          "UNSAT",
+          null
+        ]
+      ]
+    },
+    {
+      "t": 29,
+      "truth": false,
+      "status": "UNSAT",
+      "terminal": "affine",
+      "work": 11342,
+      "stages": 2,
+      "dimensions": [
+        41,
+        null
+      ],
+      "routes": []
+    },
+    {
+      "t": 30,
+      "truth": false,
+      "status": "UNSAT",
+      "terminal": "affine",
+      "work": 6320,
+      "stages": 2,
+      "dimensions": [
+        21,
+        null
+      ],
+      "routes": []
+    },
+    {
+      "t": 31,
+      "truth": false,
+      "status": "UNKNOWN",
+      "terminal": null,
+      "work": 14935,
+      "stages": 3,
+      "dimensions": [
+        43,
+        40,
+        40
+      ],
+      "routes": [
+        [
+          "role",
+          "UNKNOWN",
+          "role-conflict"
+        ],
+        [
+          "capacity",
+          "UNKNOWN",
+          null
+        ]
+      ]
+    },
+    {
+      "t": 32,
+      "truth": true,
+      "status": "SAT",
+      "terminal": "role",
+      "work": 20415,
+      "stages": 2,
+      "dimensions": [
+        57,
+        57
+      ],
+      "routes": [
+        [
+          "role",
+          "SAT",
+          null
+        ]
+      ]
+    },
+    {
+      "t": 33,
+      "truth": true,
+      "status": "SAT",
+      "terminal": "role",
+      "work": 4871,
+      "stages": 4,
+      "dimensions": [
+        16,
+        14,
+        13,
+        12
+      ],
+      "routes": [
+        [
+          "role",
+          "SAT",
+          null
+        ]
+      ]
+    },
+    {
+      "t": 34,
+      "truth": true,
+      "status": "UNKNOWN",
+      "terminal": null,
+      "work": 11172,
+      "stages": 3,
+      "dimensions": [
+        37,
+        35,
+        35
+      ],
+      "routes": [
+        [
+          "role",
+          "UNKNOWN",
+          "role-conflict"
+        ],
+        [
+          "capacity",
+          "UNKNOWN",
+          null
+        ]
+      ]
+    },
+    {
+      "t": 35,
+      "truth": false,
+      "status": "UNSAT",
+      "terminal": "role",
+      "work": 5931,
+      "stages": 4,
+      "dimensions": [
+        22,
+        19,
+        17,
+        15
+      ],
+      "routes": [
+        [
+          "role",
+          "UNSAT",
+          null
+        ]
+      ]
+    },
+    {
+      "t": 36,
+      "truth": false,
+      "status": "UNSAT",
+      "terminal": "affine",
+      "work": 13660,
+      "stages": 2,
+      "dimensions": [
+        45,
+        null
+      ],
+      "routes": []
+    },
+    {
+      "t": 37,
+      "truth": false,
+      "status": "UNSAT",
+      "terminal": "affine",
+      "work": 3262,
+      "stages": 4,
+      "dimensions": [
+        13,
+        11,
+        9,
+        null
+      ],
+      "routes": []
+    },
+    {
+      "t": 38,
+      "truth": false,
+      "status": "UNSAT",
+      "terminal": "affine",
+      "work": 6982,
+      "stages": 2,
+      "dimensions": [
+        24,
+        null
+      ],
+      "routes": []
+    },
+    {
+      "t": 39,
+      "truth": false,
+      "status": "UNSAT",
+      "terminal": "affine",
+      "work": 2961,
+      "stages": 2,
+      "dimensions": [
+        11,
+        null
+      ],
+      "routes": []
+    },
+    {
+      "t": 40,
+      "truth": false,
+      "status": "UNSAT",
+      "terminal": "role",
+      "work": 27557,
+      "stages": 2,
+      "dimensions": [
+        78,
+        78
+      ],
+      "routes": [
+        [
+          "role",
+          "UNSAT",
+          null
+        ]
+      ]
+    },
+    {
+      "t": 41,
+      "truth": false,
+      "status": "UNSAT",
+      "terminal": "role",
+      "work": 4200,
+      "stages": 2,
+      "dimensions": [
+        18,
+        18
+      ],
+      "routes": [
+        [
+          "role",
+          "UNSAT",
+          null
+        ]
+      ]
+    },
+    {
+      "t": 42,
+      "truth": false,
+      "status": "UNSAT",
+      "terminal": "affine",
+      "work": 8541,
+      "stages": 2,
+      "dimensions": [
+        28,
+        null
+      ],
+      "routes": []
+    },
+    {
+      "t": 43,
+      "truth": false,
+      "status": "UNSAT",
+      "terminal": "role",
+      "work": 11778,
+      "stages": 2,
+      "dimensions": [
+        42,
+        42
+      ],
+      "routes": [
+        [
+          "role",
+          "UNSAT",
+          null
+        ]
+      ]
+    },
+    {
+      "t": 44,
+      "truth": true,
+      "status": "SAT",
+      "terminal": "role",
+      "work": 2546,
+      "stages": 2,
+      "dimensions": [
+        12,
+        12
+      ],
+      "routes": [
+        [
+          "role",
+          "SAT",
+          null
+        ]
+      ]
+    },
+    {
+      "t": 45,
+      "truth": true,
+      "status": "SAT",
+      "terminal": "role",
+      "work": 12451,
+      "stages": 2,
+      "dimensions": [
+        39,
+        39
+      ],
+      "routes": [
+        [
+          "role",
+          "SAT",
+          null
+        ]
+      ]
+    },
+    {
+      "t": 46,
+      "truth": true,
+      "status": "SAT",
+      "terminal": "capacity",
+      "work": 4979,
+      "stages": 3,
+      "dimensions": [
+        16,
+        15,
+        15
+      ],
+      "routes": [
+        [
+          "role",
+          "UNKNOWN",
+          "role-conflict"
+        ],
+        [
+          "capacity",
+          "SAT",
+          null
+        ]
+      ]
+    },
+    {
+      "t": 47,
+      "truth": false,
+      "status": "UNSAT",
+      "terminal": "affine",
+      "work": 5928,
+      "stages": 2,
+      "dimensions": [
+        8,
+        null
+      ],
+      "routes": []
+    },
+    {
+      "t": 48,
+      "truth": false,
+      "status": "UNSAT",
+      "terminal": "role",
+      "work": 26599,
+      "stages": 2,
+      "dimensions": [
+        75,
+        75
+      ],
+      "routes": [
+        [
+          "role",
+          "UNSAT",
+          null
+        ]
+      ]
+    },
+    {
+      "t": 49,
+      "truth": true,
+      "status": "SAT",
+      "terminal": "role",
+      "work": 1958,
+      "stages": 4,
+      "dimensions": [
+        7,
+        6,
+        5,
+        5
+      ],
+      "routes": [
+        [
+          "role",
+          "SAT",
+          null
+        ]
+      ]
+    },
+    {
+      "t": 50,
+      "truth": false,
+      "status": "UNSAT",
+      "terminal": "role",
+      "work": 31077,
+      "stages": 2,
+      "dimensions": [
+        90,
+        90
+      ],
+      "routes": [
+        [
+          "role",
+          "UNSAT",
+          null
+        ]
+      ]
+    },
+    {
+      "t": 51,
+      "truth": true,
+      "status": "SAT",
+      "terminal": "role",
+      "work": 3708,
+      "stages": 2,
+      "dimensions": [
+        15,
+        15
+      ],
+      "routes": [
+        [
+          "role",
+          "SAT",
+          null
+        ]
+      ]
+    },
+    {
+      "t": 52,
+      "truth": false,
+      "status": "UNSAT",
+      "terminal": "affine",
+      "work": 5793,
+      "stages": 3,
+      "dimensions": [
+        20,
+        14,
+        null
+      ],
+      "routes": []
+    },
+    {
+      "t": 53,
+      "truth": false,
+      "status": "UNSAT",
+      "terminal": "affine",
+      "work": 12749,
+      "stages": 3,
+      "dimensions": [
+        41,
+        33,
+        null
+      ],
+      "routes": []
+    },
+    {
+      "t": 54,
+      "truth": false,
+      "status": "UNSAT",
+      "terminal": "role",
+      "work": 5228,
+      "stages": 4,
+      "dimensions": [
+        19,
+        18,
+        17,
+        15
+      ],
+      "routes": [
+        [
+          "role",
+          "UNSAT",
+          null
+        ]
+      ]
+    },
+    {
+      "t": 55,
+      "truth": true,
+      "status": "SAT",
+      "terminal": "role",
+      "work": 13245,
+      "stages": 2,
+      "dimensions": [
+        40,
+        40
+      ],
+      "routes": [
+        [
+          "role",
+          "SAT",
+          null
+        ]
+      ]
+    },
+    {
+      "t": 56,
+      "truth": false,
+      "status": "UNSAT",
+      "terminal": "affine",
+      "work": 8108,
+      "stages": 2,
+      "dimensions": [
+        23,
+        null
+      ],
+      "routes": []
+    },
+    {
+      "t": 57,
+      "truth": false,
+      "status": "UNSAT",
+      "terminal": "role",
+      "work": 28263,
+      "stages": 2,
+      "dimensions": [
+        84,
+        84
+      ],
+      "routes": [
+        [
+          "role",
+          "UNSAT",
+          null
+        ]
+      ]
+    },
+    {
+      "t": 58,
+      "truth": false,
+      "status": "UNSAT",
+      "terminal": "affine",
+      "work": 4889,
+      "stages": 4,
+      "dimensions": [
+        19,
+        17,
+        15,
+        null
+      ],
+      "routes": []
+    },
+    {
+      "t": 59,
+      "truth": false,
+      "status": "UNSAT",
+      "terminal": "role",
+      "work": 14582,
+      "stages": 2,
+      "dimensions": [
+        48,
+        48
+      ],
+      "routes": [
+        [
+          "role",
+          "UNSAT",
+          null
+        ]
+      ]
+    }
+  ]
+}
