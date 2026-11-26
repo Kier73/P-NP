@@ -341,8 +341,8 @@ function extract(s,M){
  }
  return rows
 }
-function affine(s,cap=300000,search=true){
- let M=meter(cap),stats={rows:0,rank:0,free:s.n,steps:0,visits:0,covered:0},trace=[];
+function affine(s,cap=300000,search=true,contract=true){
+ let M=meter(cap),stats={rows:0,rank:0,free:s.n,steps:0,visits:0,covered:0,implied:0},trace=[];
  try{
  let rows=extract(s,M),B=new Map(),used=new Set();stats.rows=rows.length;
  if(!rows.length)return {status:"UNKNOWN",reason:"no-affine",stats:{...stats,work:M.work},trace};
@@ -357,13 +357,19 @@ function affine(s,cap=300000,search=true){
  }
  let forms=Array.from({length:s.n},(_,v)=>({a:bit(v),b:0}));
  for(let v of [...B.keys()].sort((a,b)=>b-a)){let q=B.get(v),a=0n,b=q.b;for(let j of vs(q.a&~bit(v))){M.tick();a^=forms[j].a;b^=forms[j].b}forms[v]={a,b}}
+ let implied=[];
+ if(contract)for(let i=0;i<s.clauses.length;i++)if(!used.has(i)){
+ let c=s.clauses[i],D=new Map(),impossible=false;
+ for(let l of c){let q=forms[Math.abs(l)-1],a=q.a,b=q.b^Number(l<0);M.tick();while(a){M.tick();let v=vs(a&-a)[0];if(!D.has(v)){D.set(v,{a,b});break}let h=D.get(v);a^=h.a;b^=h.b}if(!a&&b){impossible=true;break}}
+ if(impossible){implied.push(i);used.add(i);stats.implied++}
+ }
  let C=s.clauses.filter((_,i)=>!used.has(i)),free=Array.from({length:s.n},(_,i)=>i).filter(v=>!B.has(v));
  function parity(a){let p=0;while(a){M.tick();a&=a-1n;p^=1}return p}
  function obs(k,x){let unknown=false;for(let c of C){let sat=false,maybe=false;M.tick();for(let l of c){M.tick();let q=forms[Math.abs(l)-1];if(q.a&~k){maybe=true;continue}if((parity(q.a&x)^q.b)===Number(l>0)){sat=true;break}}if(!sat&&!maybe)return 0;if(!sat)unknown=true}return unknown?2:1}
  function rec(k,x){M.tick();stats.visits++;let z=obs(k,x);if(z===0)return {proof:{leaf:true}};if(z===1)return {x};if(!search)return null;
  let v=free.find(v=>!(k&bit(v)));ok(v!==undefined,"free");let b=bit(v),l=rec(k|b,x);if(!l||l.x!==undefined)return l;let h=rec(k|b,x|b);if(!h||h.x!==undefined)return h;return {proof:{v,lo:l.proof,hi:h.proof}}}
  let r=rec(0n,0n);if(!r)return {status:"UNKNOWN",reason:"nonlinear",stats:{...stats,work:M.work},trace};
- let cert={groups:rows.map(r=>r.I),ops,kind:"residual",proof:r.proof??null};
+ let cert={groups:rows.map(r=>r.I),ops,kind:"residual",implied,proof:r.proof??null};
  if(r.x===undefined)return {status:"UNSAT",witness:null,cert,stats:{...stats,work:M.work},trace};
  let x=0n;for(let v=0;v<s.n;v++){M.tick();if(parity(forms[v].a&r.x)^forms[v].b)x|=bit(v)}
  M.tick(s.clauses.reduce((a,c)=>a+c.length+1,0));ok(holds(s,x),"witness");
@@ -396,6 +402,17 @@ function verifyAffine(s,c,cap=12000000){
  if(c.cert.kind!=="residual"||contradiction||out.length!==rows.length)return {ok:false,work:M.work};
  let forms=Array.from({length:s.n},(_,v)=>({a:new Set([v]),b:0}));
  for(let v of [...B.keys()].sort((a,b)=>b-a)){let q=B.get(v),a=new Set(),b=q.b;for(let j of q.a)if(j!==v){M.tick();b^=forms[j].b;for(let k of forms[j].a){M.tick();if(a.has(k))a.delete(k);else a.add(k)}}forms[v]={a,b}}
+ // Independently check every claimed implied clause by enumerating
+ // combinations of its at most 16 falsification equations. Use a
+ // set-based row reduction instead of enumerating free assignments.
+ if(!Array.isArray(c.cert.implied)||c.cert.implied.length>s.clauses.length)return {ok:false,work:M.work};
+ for(let i of c.cert.implied){
+ if(!Number.isInteger(i)||i<0||i>=s.clauses.length||used.has(i))return {ok:false,work:M.work};
+ let D=new Map(),bad=false;for(let l of s.clauses[i]){let q=forms[Math.abs(l)-1],a=new Set(q.a),b=q.b^Number(l<0);M.tick();
+ while(a.size){M.tick();let v=Math.max(...a);if(!D.has(v)){D.set(v,{a,b});break}let h=D.get(v);for(let w of h.a){M.tick();if(a.has(w))a.delete(w);else a.add(w)}b^=h.b}
+ if(!a.size&&b){bad=true;break}}
+ if(!bad)return {ok:false,work:M.work};used.add(i)
+ }
  let C=s.clauses.filter((_,i)=>!used.has(i));
  function visit(p,A){M.tick();if(!p||typeof p!=="object")return false;
  if(p.leaf===true)return C.some(c=>{M.tick(c.length+1);return c.every(l=>{let q=forms[Math.abs(l)-1],b=q.b;for(let v of q.a){M.tick();if(!A.has(v))return false;b^=A.get(v)}return b!==Number(l>0)})});
@@ -405,7 +422,7 @@ function verifyAffine(s,c,cap=12000000){
 }
 function parityClauses(V,b){let C=[];for(let a=0;a<2**V.length;a++){let p=0;for(let x=a;x;x&=x-1)p^=1;if(p!==b)C.push(V.map((v,j)=>a&(1<<j)?-v:v))}return C}
 function tseitin(k,odd){let V=Array.from({length:k},()=>[]),n=0;function edge(i,j){V[i].push(++n);V[j].push(n)}for(let i=0;i<k;i++)edge(i,(i+1)%k);for(let i=0;i<k/2;i++)edge(i,i+k/2);return {n,clauses:V.flatMap((v,i)=>parityClauses(v,Number(odd&&i===0)))}}
-function af(s,cap=300000,search=true){let c=affine(s,cap,search),v=c.status==="UNKNOWN"?{ok:false,work:0}:verifyAffine(s,c);if(c.status!=="UNKNOWN")ok(v.ok,"affine verify");return {status:c.status,reason:c.reason??null,...c.stats,checker:v.work,trace:c.trace}}
+function af(s,cap=300000,search=true,contract=true){let c=affine(s,cap,search,contract),v=c.status==="UNKNOWN"?{ok:false,work:0}:verifyAffine(s,c);if(c.status!=="UNKNOWN")ok(v.ok,"affine verify");return {status:c.status,reason:c.reason??null,...c.stats,checker:v.work,trace:c.trace}}
 
 const holds=(s,x)=>s.clauses.every(c=>c.some(l=>Boolean(x&bit(Math.abs(l)-1))===(l>0)));
 function run(s,policy,cap=300000,width=14){
@@ -563,9 +580,37 @@ for(let k of [4,5,6,7,8]){
  let a=af(s),h=hall(s),v=h.status==="UNSAT"?verifyHall(s,h):{ok:false,work:0};ok(a.status!=="SAT"&&h.status==="UNSAT"&&v.ok,"nonlinear obstruction");
  nonlinear.push({k,n:s.n,affine:a,hall:{status:h.status,work:h.stats.work,checker:v.work}})
 }
+// Connected parity backbone plus implied nonlinear clauses.
+// x_i=x_(i+1) along a path; the long-range disjunctions are tautologies
+// on the affine fibre but not syntactically tautological in the source.
+let implication=[];
+for(let n of [16,32,64,128,240]){
+ let s={n,clauses:[]};for(let i=1;i<n;i++)s.clauses.push(...parityClauses([i,i+1],0));
+ for(let i=2;i<n;i++)s.clauses.push([1,-i,n]);
+ let a=af(s,300000,true,false),b=af(s,300000,true,true);
+ ok(a.status==="SAT"&&b.status==="SAT"&&b.implied===n-2,"implied family");
+ implication.push({n,uncontracted:a,contracted:b})
+}
+// On a large-free-dimension affine fibre, clauses involving three
+// dependent coordinates are implied even before choosing free bits.
+let fibre=[];
+for(let k of [4,8,16,32,64,80]){
+ let s={n:3*k,clauses:[]};for(let i=0;i<k;i++){let a=3*i+1,b=a+1,c=a+2;s.clauses.push(...parityClauses([a,b,c],0))}
+ for(let i=0;i<k;i++){let a=3*i+1,b=a+1,c=a+2;s.clauses.push([a,-b,c]); // not implied (odd falsifying? 010 has odd parity, so yes)
+ if(i+1<k)s.clauses.push([-a,3*(i+1)+1,3*(i+1)+2,3*(i+1)+3]); // not necessarily implied; retained
+ }
+ let a=af(s,300000,true,false),b=af(s,300000,true,true);ok(a.status!=="UNSAT"&&b.status!=="UNSAT","fibre");fibre.push({k,n:s.n,uncontracted:a,contracted:b});
+}
+let implicationForgery={n:4,clauses:[...parityClauses([1,2],0),[3],[-3,4],[-4]]};
+let q=affine(implicationForgery);ok(q.status==="UNSAT"&&verifyAffine(implicationForgery,q).ok,"implied negative baseline");
+ // Use a valid residual-UNSAT certificate, forge removal of a non-implied
+ // clause on a separate source with no unit parity extraction for that clause.
+let forgedSource={n:5,clauses:[...parityClauses([1,2],0),[3,4],[3,-4],[-3,5],[-3,-5]]};
+let forgedCert=affine(forgedSource);ok(forgedCert.status==="UNSAT"&&forgedCert.cert.kind==="residual"&&verifyAffine(forgedSource,forgedCert).ok,"residual baseline");
+let altered={...forgedCert,cert:{...forgedCert.cert,implied:[2]}};ok(!verifyAffine(forgedSource,altered).ok,"implied forgery");
 let potentialChecks=0;
 for(let q of [...graph.map(x=>x.affine),...transported,...nonlinear.map(x=>x.affine)]){let prev=q.rows+q.free+q.rank;for(let t of q.trace){ok(t.potential===t.pending+t.free&&prev-t.potential>=1&&prev-t.potential<=2,"potential");prev=t.potential;potentialChecks++}}
 ok(affine(tseitin(8,true),0).status==="UNKNOWN","zero cap");
-return {small,refused,tamper,dense,heldout,large,graph,mixed,mixedUnsat,transported,nonlinear,potentialChecks};
+return {small,refused,tamper,dense,heldout,large,graph,mixed,mixedUnsat,transported,nonlinear,potentialChecks,implication,fibre,impliedForgeryRefused:true};
 }
 console.log(JSON.stringify(campaign(),null,2));
