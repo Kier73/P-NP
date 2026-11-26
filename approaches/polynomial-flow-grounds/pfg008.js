@@ -1,5 +1,5 @@
 "use strict";
-function campaign(){
+function campaign(inventory){
 "use strict";
 const ok=(x,m)=>{if(!x)throw Error(m)},bit=i=>1n<<BigInt(i),mask=n=>(1n<<BigInt(n))-1n,vs=x=>{let a=[];while(x){let b=x&-x;a.push(b.toString(2).length-1);x^=b}return a};
 const valid=s=>s&&Number.isInteger(s.n)&&s.n>=1&&s.n<=256&&Array.isArray(s.clauses)&&s.clauses.length<=4096&&s.clauses.every(c=>Array.isArray(c)&&c.length<=4&&c.every(l=>Number.isInteger(l)&&l!==0&&Math.abs(l)<=s.n));
@@ -242,6 +242,28 @@ for(let k of [4,16,32,64,100]){
  consensus.push({k,potential:k*k,schema:a,forward:b})
 }
 ok(run({n:2,clauses:[[1,2]]},"schema",0).status==="UNKNOWN","budget");
-return {small,tamper,unknown,unsat,dense,heldout,large,blocked,counter,near,sparse,consensus,budgetRefused:true};
+
+// Requalify the retained inventory as a training-derived law audit.
+// Signed bijections (including pivot sign reversal) challenge transfer.
+let ruleAudit={rules:inventory.length,classes:{pure:0,covered:0,consensus:0,unit:0,other:0},trueResults:0,totalPairs:0,tautPairs:0,transports:0,assignments:0,work:0};
+let auditSeed=0x8871c3n;function arand(n){auditSeed^=auditSeed<<13n;auditSeed^=auditSeed>>17n;auditSeed^=auditSeed<<5n;auditSeed&=0xffffffffn;return Number(auditSeed%BigInt(n))}
+for(let r of inventory){
+ let P=r.C.filter(c=>c.includes(1)).map(c=>c.filter(l=>l!==1)),N=r.C.filter(c=>c.includes(-1)).map(c=>c.filter(l=>l!==-1));
+ let p=P.length*N.length,t=0;for(let a of P)for(let b of N)if(a.some(l=>b.includes(-l)))t++;
+ ruleAudit.totalPairs+=p;ruleAudit.tautPairs+=t;if(!r.R.length)ruleAudit.trueResults++;
+ let cl=!P.length||!N.length?"pure":t===p?"covered":P.some(c=>!c.length)||N.some(c=>!c.length)?"unit":P.some(a=>N.some(b=>a.length===b.length&&a.every(l=>b.includes(l))))?"consensus":"other";ruleAudit.classes[cl]++;
+ for(let trial=0;trial<5;trial++){
+ let V=Array.from({length:r.n},(_,i)=>i+1),sign=V.map(()=>1);
+ if(trial){for(let i=V.length-1;i>0;i--){let j=arand(i+1);[V[i],V[j]]=[V[j],V[i]]}sign=V.map(()=>arand(2)?1:-1)}
+ let tr=C=>C.map(c=>c.map(l=>Math.sign(l)*sign[Math.abs(l)-1]*V[Math.abs(l)-1]));
+ let C=tr(r.C),R=tr(r.R),v=V[0]-1,M=meter(12000000),A=arena(M),F=source(A,{n:r.n,clauses:C}),q=schema(A,F,v,M,4096);
+ ok(q!==null,"inventory schema");
+ for(let t=0;t<2**r.n;t++){if(t&(1<<v))continue;let x=BigInt(t),hi=x|bit(v),truth=Number(holds({clauses:C},x)||holds({clauses:C},hi));
+ ok(A.scalar(q.out,x)===truth&&Number(holds({clauses:R},x))===truth,"transport truth");ruleAudit.assignments++}
+ ruleAudit.transports++;ruleAudit.work+=M.work;
+ }
 }
-console.log(JSON.stringify(campaign(),null,2));
+
+return {ruleAudit,small,tamper,unknown,unsat,dense,heldout,large,blocked,counter,near,sparse,consensus,budgetRefused:true};
+}
+console.log(JSON.stringify(campaign(require("./PFG-007.json").ruleInventory),null,2));
