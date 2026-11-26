@@ -102,7 +102,33 @@ function run(seed,groups,kind,join){
 const rows=[run(3929,16,2,false),run(971,32,3,false),run(857,48,2,false),run(379,64,3,false),run(971,32,3,true),run(857,48,2,true)];
 const totals={training};for(const k of ["groups","cold","old","newer","uncached","positive","negative","unresolved","rejected","formation","workWitness","workColdWitness"])totals[k]=rows.reduce((a,r)=>a+r[k],0);
 totals.oldWithTraining=totals.old+training;totals.newWithTraining=totals.newer+training;totals.uncachedWithTraining=totals.uncached+training;
-return {version:"SGL-005",rows,totals};
+// Cross-chart incompatibility: each individual intention is feasible,
+// but they require opposite values of a source-discovered shared selector.
+const clash={kind:"cnf",n:17,clauses:[[-2,1],[-3,-1],...Array.from({length:14},(_,i)=>[i+4,i%2?1:-1])]};
+const cp=form(clash),ch=open(clash,cp,true);
+ok(cp.cut.length===1&&cp.cut[0]===1,"discover conflicting selector");
+ok(construct(clash,cp,ch,[2]).w&&construct(clash,cp,ch,[3]).w,"individual charts feasible");
+ok(!construct(clash,cp,ch,[2,3]).w,"incompatible charts must not coalesce");
+const cf={...clash,clauses:[...clash.clauses,[2],[3]]},cr=C.solve(cf,{propagation:"watched"});
+ok(cr.status==="exact"&&cr.decision==="UNSAT"&&W.check(cf,cr.learned),"independent clash refutation");
+// Small unrestricted clauses, random signs, empty clauses and contradictory
+// assumptions. Exhaustive original states are independent of decomposition.
+let x=50517,exact=0,satControls=0,unsatControls=0,states=0;
+const rng=()=>x=(Math.imul(x,1664525)+1013904223)>>>0;
+for(let t=0;t<96;t++){
+ const n=1+(rng()%8),clauses=[];
+ for(let j=0;j<1+rng()%12;j++){
+  const c=[];for(let k=0;k<rng()%5;k++){const v=1+rng()%n;c.push((rng()>>>12)&1?v:-v);}clauses.push(c);
+ }
+ const z={kind:"cnf",n,clauses},pp=form(z),hh=open(z,pp,true);
+ for(let j=0;j<4;j++){
+  const u=Array.from({length:j},()=>{const v=1+rng()%n;return (rng()>>>12)&1?v:-v;});let exists=false;
+  for(let i=0;i<2**n;i++){const val=l=>Boolean(i&(1<<(Math.abs(l)-1)))===(l>0);states++;if(clauses.every(c=>c.some(val))&&u.every(val))exists=true;}
+  const r=construct(z,pp,hh,u);ok(Boolean(r.w)===exists,"small exhaustive oracle");
+  exact++;if(exists)satControls++;else unsatControls++;
+ }
+}
+return {version:"SGL-005",rows,totals,controls:{incompatibleCharts:1,individualChartWitnesses:2,exhaustiveQueries:exact,sat:satControls,unsat:unsatControls,states}};
 }
 module.exports=campaign;
 if(require.main===module)console.log(JSON.stringify(campaign(require("../adaptive-interpreter/src/conflict_ground.js"),require("../adaptive-interpreter/src/watched_refutation.js"),require("./sgl003.js"),require("./sgl003-evidence.json")),null,2));
