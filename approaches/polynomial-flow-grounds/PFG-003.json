@@ -1,4 +1,63 @@
 {
+  "adaptive": [
+    {
+      "blocks": 8,
+      "orderFormation": 208,
+      "peak": 2,
+      "producer": 5768,
+      "checker": 2064
+    },
+    {
+      "blocks": 12,
+      "orderFormation": 408,
+      "peak": 2,
+      "producer": 17532,
+      "checker": 4536
+    },
+    {
+      "blocks": 32,
+      "orderFormation": 2368,
+      "peak": 2,
+      "producer": 288032,
+      "checker": 31296
+    },
+    {
+      "blocks": 64,
+      "orderFormation": 8832,
+      "peak": 2,
+      "producer": 2200128,
+      "checker": 124032
+    }
+  ],
+  "connected": [
+    {
+      "blocks": 8,
+      "clauses": 30,
+      "peak": 1,
+      "producer": 29089,
+      "checker": 16683,
+      "rawStatus": "SAT",
+      "rawPeak": 256
+    },
+    {
+      "blocks": 16,
+      "clauses": 62,
+      "peak": 1,
+      "producer": 224897,
+      "checker": 120887,
+      "rawStatus": "UNKNOWN",
+      "rawPeak": 2048
+    },
+    {
+      "blocks": 32,
+      "clauses": 126,
+      "peak": 1,
+      "producer": 1765889,
+      "checker": 913487,
+      "rawStatus": "UNKNOWN",
+      "rawPeak": 2048
+    }
+  ],
   "random": 300,
   "randomUnsat": 247,
   "tamperRefusals": 58,
