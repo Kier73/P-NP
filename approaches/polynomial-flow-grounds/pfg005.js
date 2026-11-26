@@ -26,12 +26,14 @@ function basis(M,cap,eqCap=4096,check=false){
 function norm(ps,M,cap,check=false){let B=basis(M,cap,4096,check);for(let p of ps)B.put(p);return B.finish()}
 function initial(s,M,cap){return norm(s.clauses.map(c=>{let p=one();for(let l of c)p=mul(p,l>0?poly(0n,bit(l-1)):poly(bit(-l-1)),M,cap);return p}),M,cap)}
 function split(p,v,M){let a=zero(),b=zero(),mask=bit(v);for(let x of p){M.tick();if(x&mask)a.add(x^mask);else b.add(x)}return {a,b}}
-function elim(P,v,M,cap,eqCap){
+function elim(P,v,M,cap,eqCap,selector=false){
 let rest=[],inc=[];for(let p of P){let q=split(p,v,M);if(q.a.size)inc.push(q);else rest.push(p)}
 const pivot=inc.find(q=>q.a.size===1&&q.a.has(0n));
-let B=basis(M,cap,eqCap),method=pivot?"functional":"rank";for(let p of rest)B.put(p);
+let B=basis(M,cap,eqCap),method=pivot?"functional":selector?"selector":"rank";for(let p of rest)B.put(p);
 function put(p){B.put(p)}
 if(pivot){for(let q of inc)if(q!==pivot)put(add(q.b,mul(q.a,pivot.b,M,cap)))}
+else if(selector){let w=zero();for(let {b} of inc){let p=mul(w,b,M,cap);M.tick(w.size+b.size+p.size);w=add(add(w,b),p);if(w.size>cap)throw Error("terms")}
+for(let {a,b} of inc)put(add(b,mul(a,w,M,cap)))}
 else{for(let i=0;i<inc.length;i++){
 let {a,b}=inc[i];put(add(b,mul(a,b,M,cap)));
 for(let j=0;j<i;j++)put(add(mul(a,inc[j].b,M,cap),mul(inc[j].a,b,M,cap)));
@@ -42,7 +44,7 @@ function value(p,x){let y=0;for(let m of p)if((m&x)===m)y^=1;return y}
 const holds=(s,x)=>s.clauses.every(c=>c.some(l=>Boolean(x&bit(Math.abs(l)-1))===(l>0)));
 const encode=P=>P.map(p=>canon(p).map(String));
 function run(s,policy,cap=2000000,terms=2048,eqCap=4096){
-ok(valid(s)&&["forward","reverse","adaptive","guided"].includes(policy),"source");
+ok(valid(s)&&["forward","reverse","adaptive","guided","selector"].includes(policy),"source");
 let M=meter(cap),stages=[],history=[],peak=0,trials=0,failedTrials=0,trialWork=0,functional=0,rank=0;
 try{let P=initial(s,M,terms),remaining=Array.from({length:s.n},(_,i)=>i);if(policy==="reverse")remaining.reverse();
 const measure=P=>P.reduce((a,p)=>a+p.size,0);
@@ -69,7 +71,7 @@ if(!best||score<best.score||score===best.score&&M.work-before<best.cost)best={v:
 trialWork+=M.work-before;
 }
 if(!best)throw Error("all-trials");v=best.v;next=best.candidate;
-}else if(!next)next=elim(P,v,M,terms,eqCap);
+}else if(!next)next=elim(P,v,M,terms,eqCap,policy==="selector");
 history.push({v,P});stages.push({v,method:next.method,after:encode(next.P)});if(next.method==="functional")functional++;else rank++;
 P=next.P;remaining=remaining.filter(w=>w!==v);peak=Math.max(peak,measure(P));
 }
@@ -95,9 +97,13 @@ if(!P.length||P.length===1&&P[0].size===1&&P[0].has(0n)||!Number.isInteger(st.v)
 seen.add(st.v);let mask=bit(st.v),rest=[],pairs=[];
 for(let p of P){let lo=zero(),hi=zero(),used=false;for(let x of p){M.tick();if(x&mask){used=true;toggle(hi,x^mask)}else{lo.add(x);toggle(hi,x)}}if(used)pairs.push({lo,hi});else rest.push(p)}
 let pivot=pairs.find(q=>{let a=add(q.lo,q.hi);return a.size===1&&a.has(0n)});
-if(st.method!==(pivot?"functional":"rank"))return {ok:false,work:M.work};
+if(pivot?st.method!=="functional":!["rank","selector"].includes(st.method))return {ok:false,work:M.work};
 let B=basis(M,terms,eqCap,true);for(let p of rest)B.put(p);function put(p){B.put(p)}
 if(pivot){for(let q of pairs)if(q!==pivot)put(add(prod(add(one(),pivot.lo),q.lo),prod(pivot.lo,q.hi)))}
+else if(st.method==="selector"){
+let noLow=one();for(let q of pairs)noLow=prod(noLow,add(one(),q.lo));let w=add(one(),noLow);
+for(let q of pairs)put(add(prod(noLow,q.lo),prod(w,q.hi)));
+}
 else for(let i=0;i<pairs.length;i++){
 let q=pairs[i];put(prod(q.lo,q.hi));for(let j=0;j<i;j++){let r=pairs[j];put(add(prod(q.lo,r.hi),prod(r.lo,q.hi)))}
 }
@@ -113,7 +119,7 @@ function brute(s){for(let x=0n;x<bit(s.n);x++)if(holds(s,x))return "SAT";return 
 let seed=0x1243abn;function rand(n){seed^=seed<<13n;seed^=seed>>17n;seed^=seed<<5n;seed&=0xffffffffn;return Number(seed%BigInt(n))}
 let random=0,unsat=0,unknown=0,tamper=0;
 for(let i=0;i<240;i++){let n=3+rand(6),s={n,clauses:Array.from({length:3+rand(28)},()=>{let vs=[];while(vs.length<3){let v=1+rand(n);if(!vs.includes(v))vs.push(v)}return vs.map(v=>rand(2)?v:-v)})};let truth=brute(s);if(truth==="UNSAT")unsat++;
-for(let policy of ["forward","guided"]){let c=run(s,policy);if(c.status==="UNKNOWN"){unknown++;continue}let v=verify(s,c);ok(c.status===truth&&v.ok,"random");random++;
+for(let policy of ["forward","guided","selector"]){let c=run(s,policy);if(c.status==="UNKNOWN"){unknown++;continue}let v=verify(s,c);ok(c.status===truth&&v.ok,"random");random++;
 if(c.stages.length){let bad={...c,stages:c.stages.map(x=>({...x,after:x.after.map(a=>a.slice())}))};bad.stages[0].after.push(["0"]);ok(!verify(s,bad).ok,"tamper");tamper++}}}
 function summary(s,policy,budget){let c=run(s,policy,budget),v=c.status==="UNKNOWN"?{ok:false,work:0}:verify(s,c,12000000);if(c.status!=="UNKNOWN")ok(v.ok,"structured check");return {status:c.status,reason:c.reason??null,...c.stats,checker:v.work,completed:c.completed??c.stages.length}}
 function xorClause(vars,target){let C=[];for(let x=0;x<2**vars.length;x++){let p=0;for(let i=0;i<vars.length;i++)p^=(x>>i)&1;if(p!==target)C.push(vars.map((v,i)=>(x>>i)&1?-v:v))}return C}
@@ -127,9 +133,15 @@ let q=[a,b,c].map(x=>summary(x,"forward",6000000));ok(q.every(r=>r.status==="SAT
 structured.push({n,equality:q[0],linear:q[1],star:q[2]});
 }
 let dense=[];
-for(let i=0;i<12;i++){let n=18,s={n,clauses:Array.from({length:78},()=>{let vs=[];while(vs.length<3){let v=1+rand(n);if(!vs.includes(v))vs.push(v)}return vs.map(v=>rand(2)?v:-v)})};let a=summary(s,"forward",300000),g=summary(s,"guided",300000);let truth=brute(s);for(let x of [a,g])if(x.status!=="UNKNOWN")ok(x.status===truth,"dense brute");dense.push({i,truth,forward:a,guided:g})}
+for(let i=0;i<12;i++){let n=18,s={n,clauses:Array.from({length:78},()=>{let vs=[];while(vs.length<3){let v=1+rand(n);if(!vs.includes(v))vs.push(v)}return vs.map(v=>rand(2)?v:-v)})};let a=summary(s,"forward",300000),g=summary(s,"guided",300000);let sel=summary(s,"selector",300000),truth=brute(s);for(let x of [a,g,sel])if(x.status!=="UNKNOWN")ok(x.status===truth,"dense brute");dense.push({i,truth,forward:a,guided:g,selector:sel})}
+let selectorControls=[];
+for(let k of [4,8,16,32,64]){
+let s={n:2*k+1,clauses:[]};for(let i=1;i<=k;i++)s.clauses.push([1,i+1],[-1,k+i+1]);
+let r=summary(s,"forward",6000000),a=summary(s,"selector",6000000);ok(a.status==="SAT","selector hub");if(r.status!=="UNKNOWN")ok(r.status==="SAT","rank hub");
+selectorControls.push({k,rank:r,selector:a});
+}
 let c=run({n:1,clauses:[[1],[-1]]},"guided");ok(c.status==="UNSAT"&&verify({n:1,clauses:[[1],[-1]]},c).ok,"contradiction");
 ok(run({n:2,clauses:[[1,2]]},"guided",0).status==="UNKNOWN","budget");
-return {random,unsat,unknown,tamper,structured,dense,contradiction:true,budgetRefused:true};
+return {random,unsat,unknown,tamper,structured,dense,selectorControls,contradiction:true,budgetRefused:true};
 }
 console.log(JSON.stringify(campaign(),null,2));
