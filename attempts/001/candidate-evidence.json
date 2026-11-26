@@ -1,0 +1,75 @@
+{
+  "base": "541bd8018cb4483e3512e7648e3db4f807262aab",
+  "modules": [
+    "factored_intention.js",
+    "canonical_fiber.js",
+    "algorithm_formation.js",
+    "residual_potential.js",
+    "intention_portfolio.js",
+    "language_obstruction.js",
+    "conflict_ground.js",
+    "watched_refutation.js",
+    "ground_memory.js",
+    "demand_refutation.js",
+    "portfolio.js",
+    "radius_ground.js",
+    "hierarchical_count.js"
+  ],
+  "source": "projection-evidence.json:firstUnknown",
+  "result": {
+    "status": "UNSAT",
+    "witness": null,
+    "attempts": [
+      {
+        "route": "projection",
+        "status": "UNKNOWN",
+        "metrics": {
+          "L": 657,
+          "cap": 657,
+          "pairs": 58941,
+          "peak": 556
+        }
+      },
+      {
+        "route": "factored",
+        "status": "UNKNOWN",
+        "reason": "work",
+        "metrics": {
+          "work": 3000000,
+          "nodes": 819026,
+          "stages": 18,
+          "cofactors": 64009,
+          "distributed": 68785,
+          "contract": 6906384
+        }
+      },
+      {
+        "route": "canonical",
+        "status": "UNSAT",
+        "reason": null,
+        "metrics": {
+          "work": 564395,
+          "nodes": 69043,
+          "stages": 29,
+          "peakFactorCount": 153,
+          "peakJoinedNodes": 10937,
+          "mergeCalls": 274291,
+          "hits": 61537,
+          "allocated": 69041,
+          "wholeRoot": null,
+          "contract": 6906384,
+          "lastCompleted": {
+            "v": 29,
+            "bucket": 3,
+            "joinedNodes": 0,
+            "afterNodes": 0,
+            "allocated": 69041,
+            "work": 564395
+          },
+          "verificationWork": 483357,
+          "total": 1047752
+        }
+      }
+    ]
+  }
+}
