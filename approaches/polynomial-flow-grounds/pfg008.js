@@ -2,7 +2,7 @@
 function campaign(){
 "use strict";
 const ok=(x,m)=>{if(!x)throw Error(m)},bit=i=>1n<<BigInt(i),mask=n=>(1n<<BigInt(n))-1n,vs=x=>{let a=[];while(x){let b=x&-x;a.push(b.toString(2).length-1);x^=b}return a};
-const valid=s=>s&&Number.isInteger(s.n)&&s.n>=1&&s.n<=256&&Array.isArray(s.clauses)&&s.clauses.length<=4096&&s.clauses.every(c=>Array.isArray(c)&&c.length<=3&&c.every(l=>Number.isInteger(l)&&l!==0&&Math.abs(l)<=s.n));
+const valid=s=>s&&Number.isInteger(s.n)&&s.n>=1&&s.n<=256&&Array.isArray(s.clauses)&&s.clauses.length<=4096&&s.clauses.every(c=>Array.isArray(c)&&c.length<=4&&c.every(l=>Number.isInteger(l)&&l!==0&&Math.abs(l)<=s.n));
 function meter(cap){return{work:0,tick(n=1){if(this.work+n>cap)throw Error("work");this.work+=n}}}
 function arena(M,nodeCap=50000){
  let N=[{op:"0",scope:0n},{op:"1",scope:0n}],K=new Map();
@@ -84,7 +84,9 @@ function tails(A,inc,v,M){
 function schema(A,inc,v,M,limit=24){
  let q=tails(A,inc,v,M);if(!q)return null;let {P,N}=q;
  if(!P.length||!N.length)return {out:1,mode:"pure",pairs:0,skipped:0};
- let left=P,right=N;if(left.length>right.length)[left,right]=[right,left];
+ let key=c=>c.slice().sort((a,b)=>a-b).join(","),neg=new Set(N.map(key)),common=P.filter(p=>neg.has(key(p))),shared=new Set(common.map(key));
+ let left=P.filter(p=>!shared.has(key(p))),right=N.filter(n=>!shared.has(key(n)));M.tick(P.length+N.length);
+ if(left.length>right.length)[left,right]=[right,left];
  // Each right-side tail occupies one bit in a signed literal incidence index.
  let idx=new Map();for(let j=0;j<right.length;j++)for(let l of right[j]){M.tick();idx.set(l,(idx.get(l)||0n)|bit(j))}
  let all=(1n<<BigInt(right.length))-1n,live=[],skipped=0,cache=new Map();
@@ -93,8 +95,8 @@ function schema(A,inc,v,M,limit=24){
  skipped+=right.length-vs(rest).length;
  for(let j of vs(rest)){M.tick();live.push([p,right[j]]);if(live.length>limit)return null}
  }
- let out=A.gate("and",live.map(([p,n])=>A.gate("or",[...p,...n].map(A.lit))));
- return {out,mode:"schema",pairs:live.length,skipped,groups:cache.size}
+ let out=A.gate("and",[...common.map(c=>A.gate("or",c.map(A.lit))),...live.map(([p,n])=>A.gate("or",[...p,...n].map(A.lit)))]);
+ return {out,mode:"schema",pairs:live.length,skipped,groups:cache.size,consensus:common.length}
 }
 function incidenceChoice(A,F,rem,M){
  for(let i of F){M.tick();if(A.N[i].op==="lit")return Math.abs(A.N[i].l)-1}
@@ -108,7 +110,7 @@ function incidenceChoice(A,F,rem,M){
 
 const holds=(s,x)=>s.clauses.every(c=>c.some(l=>Boolean(x&bit(Math.abs(l)-1))===(l>0)));
 function run(s,policy,cap=300000,width=14){
- ok(valid(s)&&["forward","circuit","hybrid","hybrid-forward","guided","schema","schema-forward"].includes(policy),"source");let M=meter(cap),A=arena(M),stages=[],hist=[],stats={circuit:0,table:0,anf:0,peakFactors:0,maxWidth:0,tableCells:0,translationTrials:0,translationAccepted:0,schema:0,pure:0,unit:0,pairs:0,skipped:0,groups:0};
+ ok(valid(s)&&["forward","circuit","hybrid","hybrid-forward","guided","schema","schema-forward"].includes(policy),"source");let M=meter(cap),A=arena(M),stages=[],hist=[],stats={circuit:0,table:0,anf:0,peakFactors:0,maxWidth:0,tableCells:0,translationTrials:0,translationAccepted:0,schema:0,pure:0,unit:0,pairs:0,skipped:0,groups:0,consensus:0};
  try{
  let F=source(A,s),rem=Array.from({length:s.n},(_,i)=>i);
  while(F.length&&F[0]!==0&&rem.length){
@@ -118,7 +120,7 @@ function run(s,policy,cap=300000,width=14){
  let unit=policy.startsWith("schema")?inc.find(i=>A.N[i].op==="lit"):undefined;
  let sr=unit===undefined&&policy.startsWith("schema")?schema(A,inc,v,M):null;
  if(unit!==undefined){let b=Number(A.N[unit].l>0),m=new Map();out=A.gate("and",inc.map(i=>A.cofactor(i,v,b,m)));mode="unit"}
- else if(sr){out=sr.out;mode=sr.mode;stats.pairs+=sr.pairs;stats.skipped+=sr.skipped;stats.groups+=sr.groups??0}
+ else if(sr){out=sr.out;mode=sr.mode;stats.pairs+=sr.pairs;stats.skipped+=sr.skipped;stats.groups+=sr.groups??0;stats.consensus+=sr.consensus??0}
  else if(policy.startsWith("hybrid")&&V.length<=width&&V.length>=3){
  let data=A.vector(A.gate("and",inc),V),j=V.indexOf(v),p=A.remove(data,V.length,j,0)|A.remove(data,V.length,j,1);let a=W.length<=6?A.anf(W,p):null;
  if(a!==null){out=a;mode="anf"}else{out=A.table(W,p);mode="table"}stats.tableCells+=2**V.length;
@@ -168,7 +170,18 @@ function verify(s,c,cap=12000000,width=14){
  }else if(st.mode==="schema"||st.mode==="pure"){
  let q=tails(A,inc,v,M);if(!q)return {ok:false,work:M.work};
  if(st.mode==="pure"&&(q.P.length&&q.N.length))return {ok:false,work:M.work};
- let ids=[],left=q.P,right=q.N;
+ let ids=[],left=[],right=[];
+ function sameTail(a,b){M.tick(a.length+1);return a.length===b.length&&a.every(l=>b.includes(l))}
+ // Distinct proof method for shared-tail extraction: compare canonical
+ // sorted tails using a merge scan, then reconstruct the shared obligations.
+ let A1=q.P.map(c=>({c,k:JSON.stringify(c.slice().sort((a,b)=>a-b))})).sort((a,b)=>a.k<b.k?-1:a.k>b.k?1:0);
+ let A2=q.N.map(c=>({c,k:JSON.stringify(c.slice().sort((a,b)=>a-b))})).sort((a,b)=>a.k<b.k?-1:a.k>b.k?1:0);
+ let i=0,j=0;
+ while(i<A1.length||j<A2.length){M.tick();
+ if(j===A2.length||i<A1.length&&A1[i].k<A2[j].k)left.push(A1[i++].c);
+ else if(i===A1.length||A2[j].k<A1[i].k)right.push(A2[j++].c);
+ else{if(!sameTail(A1[i].c,A2[j].c))return {ok:false,work:M.work};ids.push(A.gate("or",A1[i].c.map(A.lit)));i++;j++}}
+ 
  // Independent grouped checker: postings as arrays, not producer bit masks.
  // Group by the exact relevant signed literals; once per group compute
  // uncovered right indices by set union and full coverage scan.
@@ -215,17 +228,20 @@ for(let k of [4,16,32,64,100]){
 // Both sides share complementary literal in all but one pair, with
 // separate blocking coordinates, giving one surviving obligation.
 let sparse=[];
-for(let k of [4,16,32,64]){
- let s={n:2*k+5,clauses:[]};for(let i=0;i<k;i++)s.clauses.push([1,2,i+4],[-1,-2,k+i+4]);
- s.clauses.push([1,2,2*k+4],[-1,-2,2*k+5]); // fully covered extra row/column
- // Distinct alternate sides: both use a second blocker except special row and col.
- // Add independent check of a single non-tautological pair using two blockers.
- s={n:2*k+5,clauses:[]};
- for(let i=0;i<k;i++){s.clauses.push([1,2,3],[-1,-2,-3])} // duplicates intentionally normalized
- s.clauses.push([1,2*k+4,2],[-1,2*k+5,-3]); // cross with base blocked; special pair survives
- let a=summary(s,"schema-forward"),b=summary(s,"forward");ok(a.status==="SAT"&&b.status==="SAT","sparse");sparse.push({k,schema:a,forward:b})
+for(let k of [4,16,32,64,100]){
+ let s={n:2*k+6,clauses:[]};
+ for(let i=0;i<k;i++)s.clauses.push([1,2,3,i+6],[-1,-2,-4,k+i+6]);
+ s.clauses.push([1,2,4],[-1,-3,5]);
+ let a=summary(s,"schema-forward"),b=summary(s,"forward");ok(a.status==="SAT"&&b.status==="SAT"&&a.pairs===1,"one live pair");
+ sparse.push({k,potential:(k+1)**2,schema:a,forward:b});
+}
+let consensus=[];
+for(let k of [4,16,32,64,100]){
+ let s={n:2*k+1,clauses:[]};for(let i=0;i<k;i++)s.clauses.push([1,i+2,k+i+2],[-1,i+2,k+i+2]);
+ let a=summary(s,"schema-forward"),b=summary(s,"forward");ok(a.status==="SAT"&&b.status==="SAT"&&a.consensus===k,"consensus");
+ consensus.push({k,potential:k*k,schema:a,forward:b})
 }
 ok(run({n:2,clauses:[[1,2]]},"schema",0).status==="UNKNOWN","budget");
-return {small,tamper,unknown,unsat,dense,heldout,large,blocked,counter,near,sparse,budgetRefused:true};
+return {small,tamper,unknown,unsat,dense,heldout,large,blocked,counter,near,sparse,consensus,budgetRefused:true};
 }
 console.log(JSON.stringify(campaign(),null,2));
