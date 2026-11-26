@@ -1,0 +1,94 @@
+[
+  {
+    "N": 8,
+    "n": 12,
+    "m": 32,
+    "affine": {
+      "work": 1874,
+      "groups": 8,
+      "rows": 8,
+      "rank": 7
+    },
+    "proofRows": 8,
+    "polynomial": {
+      "status": "UNSAT",
+      "metrics": {
+        "work": 899,
+        "generated": 32,
+        "xors": 47,
+        "rank": 32,
+        "peak": 8
+      }
+    }
+  },
+  {
+    "N": 12,
+    "n": 18,
+    "m": 48,
+    "affine": {
+      "work": 2814,
+      "groups": 12,
+      "rows": 12,
+      "rank": 11
+    },
+    "proofRows": 12,
+    "polynomial": {
+      "status": "UNSAT",
+      "metrics": {
+        "work": 1345,
+        "generated": 48,
+        "xors": 71,
+        "rank": 48,
+        "peak": 8
+      }
+    }
+  },
+  {
+    "N": 20,
+    "n": 30,
+    "m": 80,
+    "affine": {
+      "work": 4694,
+      "groups": 20,
+      "rows": 20,
+      "rank": 19
+    },
+    "proofRows": 20,
+    "polynomial": {
+      "status": "UNSAT",
+      "metrics": {
+        "work": 2255,
+        "generated": 80,
+        "xors": 119,
+        "rank": 80,
+        "peak": 9
+      }
+    }
+  },
+  {
+    "N": 64,
+    "n": 96,
+    "m": 256,
+    "affine": {
+      "work": 15034,
+      "groups": 64,
+      "rows": 64,
+      "rank": 63
+    },
+    "proofRows": 64,
+    "polynomial": null
+  },
+  {
+    "N": 256,
+    "n": 384,
+    "m": 1024,
+    "affine": {
+      "work": 60154,
+      "groups": 256,
+      "rows": 256,
+      "rank": 255
+    },
+    "proofRows": 256,
+    "polynomial": null
+  }
+]
