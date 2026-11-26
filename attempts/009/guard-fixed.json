@@ -1,0 +1,68 @@
+[
+  {
+    "d": 3,
+    "h": 2,
+    "n": 24,
+    "m": 39,
+    "status": "UNSAT",
+    "work": 12006,
+    "increment": 4903,
+    "derived": 12,
+    "reason": null
+  },
+  {
+    "d": 4,
+    "h": 3,
+    "n": 48,
+    "m": 82,
+    "status": "UNSAT",
+    "work": 27178,
+    "increment": 11514,
+    "derived": 24,
+    "reason": null
+  },
+  {
+    "d": 4,
+    "h": 4,
+    "n": 80,
+    "m": 132,
+    "status": "SAT",
+    "work": 55292,
+    "increment": 29460,
+    "derived": 40,
+    "reason": null
+  },
+  {
+    "d": 5,
+    "h": 4,
+    "n": 100,
+    "m": 175,
+    "status": "UNSAT",
+    "work": 59820,
+    "increment": 26193,
+    "derived": 50,
+    "reason": null
+  },
+  {
+    "d": 5,
+    "h": 5,
+    "n": 140,
+    "m": 240,
+    "status": "SAT",
+    "work": 112517,
+    "increment": 65920,
+    "derived": 70,
+    "reason": null
+  },
+  {
+    "d": 8,
+    "h": 7,
+    "n": 352,
+    "m": 676,
+    "status": "UNSAT",
+    "work": 249602,
+    "increment": 121361,
+    "derived": 176,
+    "reason": null
+  }
+]
