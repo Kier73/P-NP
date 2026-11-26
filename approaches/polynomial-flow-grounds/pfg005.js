@@ -140,8 +140,14 @@ let s={n:2*k+1,clauses:[]};for(let i=1;i<=k;i++)s.clauses.push([1,i+1],[-1,k+i+1
 let r=summary(s,"forward",6000000),a=summary(s,"selector",6000000);ok(a.status==="SAT","selector hub");if(r.status!=="UNKNOWN")ok(r.status==="SAT","rank hub");
 selectorControls.push({k,rank:r,selector:a});
 }
+let selectorObstruction=[];
+for(let k of [4,8,12,16]){
+let s={n:k+1,clauses:[]};for(let i=1;i<=k;i++)s.clauses.push([1,-(i+1)]);
+let r=summary(s,"forward",300000),a=summary(s,"selector",300000);ok(r.status==="SAT","rank obstruction control");if(a.status!=="UNKNOWN")ok(a.status==="SAT","selector obstruction");
+selectorObstruction.push({k,exactSelectorTerms:(2**k-1),rank:r,selector:a});
+}
 let c=run({n:1,clauses:[[1],[-1]]},"guided");ok(c.status==="UNSAT"&&verify({n:1,clauses:[[1],[-1]]},c).ok,"contradiction");
 ok(run({n:2,clauses:[[1,2]]},"guided",0).status==="UNKNOWN","budget");
-return {random,unsat,unknown,tamper,structured,dense,selectorControls,contradiction:true,budgetRefused:true};
+return {random,unsat,unknown,tamper,structured,dense,selectorControls,selectorObstruction,contradiction:true,budgetRefused:true};
 }
 console.log(JSON.stringify(campaign(),null,2));
