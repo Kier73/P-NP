@@ -117,6 +117,40 @@ let refusal=plan({n:2,clauses:[[1,2]]},[1,2],0);ok(refusal.status==="UNKNOWN","b
 // Explicit bounded-time counterexample to existential-only projection.
 const phaseAt=t=>[t%2===1,t%3===1];
 ok(phaseAt(4)[0]===false&&phaseAt(4)[1]===true,"bounded phase");
-return {random,randomUnsat:unsat,tamperRefusals:tamper,structured,obstruction,unsatControl:true,budgetRefused:true,boundedPhaseCounterexample:{formula:"x OR y",moduli:[2,3],interval:[4,4],discardedPrefix:"x=0",dominantPrefix:"x=1"}};
+
+// Source-derived graph traversal: a deterministic low-degree seed,
+// then continue with its unvisited primal neighbors. Not a width optimum.
+function graphOrder(s){
+ const A=Array.from({length:s.n+1},()=>new Set());
+ let work=0;
+ for(const c of s.clauses){const vs=[...new Set(c.map(Math.abs))];for(const a of vs)for(const b of vs){work++;if(a!==b)A[a].add(b)}}
+ const done=new Set(),out=[];
+ while(out.length<s.n){
+  let v=null;
+  for(let i=1;i<=s.n;i++){work++;if(!done.has(i)&&(v===null||A[i].size<A[v].size))v=i}
+  const q=[v];done.add(v);
+  for(let k=0;k<q.length;k++){let u=q[k];out.push(u);for(let w of [...A[u]].sort((a,b)=>A[a].size-A[b].size||a-b)){work++;if(!done.has(w)){done.add(w);q.push(w)}}}
+ }
+ return {order:out,work};
+}
+let adaptive=[];
+for(let n of [8,12,32,64]){
+ const s={n:2*n,clauses:[]};for(let i=1;i<=n;i++)s.clauses.push([i,-(n+i)],[-i,n+i]);
+ const g=graphOrder(s),c=plan(s,g.order,15000000,256),v=verify(s,c,15000000);
+ ok(c.status==="SAT"&&v.ok,"discovered traversal");
+ adaptive.push({blocks:n,orderFormation:g.work,peak:c.stats.peak,producer:c.stats.work,checker:v.work});
+}
+let connected=[];
+for(let n of [8,16,32]){
+ // Couple the formerly independent gadgets by a path over y,z.
+ // Alternating clauses forbid simultaneous 1 on z and force a choice.
+ const s={n:3*n,clauses:[]};
+ for(let i=1;i<=n;i++){s.clauses.push([i,n+i],[-i,n+i,2*n+i]);if(i<n)s.clauses.push([-(2*n+i),-(2*n+i+1)],[n+i,n+i+1]);}
+ const c=plan(s,order(s),15000000),v=verify(s,c,15000000),raw=plan(s,order(s),15000000,2048,"raw");
+ ok(c.status==="SAT"&&v.ok,"connected");
+ connected.push({blocks:n,clauses:s.clauses.length,peak:c.stats.peak,producer:c.stats.work,checker:v.work,rawStatus:raw.status,rawPeak:raw.stats.peak});
+}
+
+return {adaptive,connected,random,randomUnsat:unsat,tamperRefusals:tamper,structured,obstruction,unsatControl:true,budgetRefused:true,boundedPhaseCounterexample:{formula:"x OR y",moduli:[2,3],interval:[4,4],discardedPrefix:"x=0",dominantPrefix:"x=1"}};
 }
 console.log(JSON.stringify(campaign(),null,2));
