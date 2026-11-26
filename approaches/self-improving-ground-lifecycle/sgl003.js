@@ -96,7 +96,7 @@ const templates=[],training=[];
 for(const kind of [2,3]){const {s,queries}=fixture(137+kind,1,kind),{a,b}=queries[0],d=native(s,a,b);ok(d.r.decision==="UNSAT","training decision");const f=form(s,a,b,d.r),v=verify(s,a,b,f.program);ok(v.valid,"formed program");const t=abstract(a,b,f.program);templates.push(t.template);training.push({kind,source:s,a,b,proofRows:d.r.learned.length,program:f.program,template:t.template,native:d.work,formation:f.work,admission:v.work,abstraction:t.work,total:d.work+f.work+v.work+t.work});}
 const rows=[];
 for(const [seed,groups,kind] of [[3929,16,2],[971,32,3],[857,48,2],[379,64,3]]){
- const {s,queries}=fixture(seed,groups,kind,true),idx=sourceIndex(s);let cold=0,warm=idx.work,local=idx.work,transferred=0,fallback=0,rejected=0,sat=0,unsat=0,matchWork=0,replayWork=0;
+ const {s,queries}=fixture(seed,groups,kind,true),idx=sourceIndex(s);let cold=0,warm=idx.work,local=idx.work,compact=idx.work,transferred=0,fallback=0,rejected=0,sat=0,unsat=0,matchWork=0,replayWork=0;
  for(const {a,b,expected} of queries){
   const d=native(s,a,b);cold+=d.work;ok(d.r.decision===expected,"held original result");
   if(expected==="SAT")sat++;else unsat++;
@@ -104,15 +104,24 @@ for(const [seed,groups,kind] of [[3929,16,2],[971,32,3],[857,48,2],[379,64,3]]){
   const ids=idx.pairs.get(key([-a,b]))||[],slice={kind:"cnf",n:s.n,clauses:ids.map(i=>s.clauses[i])};
   const loc=native(slice,a,b);local+=loc.work+ids.reduce((n,i)=>n+s.clauses[i].length+1,0);
   if(loc.r.decision==="SAT"){const f=native(s,a,b);local+=f.work;ok(f.r.decision===expected,"local SAT fallback");}else ok(expected==="UNSAT","local proof");
+  // Compact local source: remap exactly the slice variables and anchors;
+  // independently check the renaming and reverse map against original rows.
+  const vars=[...new Set([Math.abs(a),Math.abs(b),...slice.clauses.flat().map(Math.abs)])].sort((x,y)=>x-y),ren=new Map(vars.map((v,i)=>[v,i+1]));
+  const remap=l=>Math.sign(l)*ren.get(Math.abs(l)),unmap=l=>Math.sign(l)*vars[Math.abs(l)-1];
+  const small={kind:"cnf",n:vars.length,clauses:slice.clauses.map(c=>c.map(remap))};
+  compact+=vars.length+2+2*small.clauses.reduce((n,c)=>n+c.length+1,0);
+  ok(unmap(remap(a))===a&&unmap(remap(b))===b&&small.clauses.every((c,i)=>same(c.map(unmap),s.clauses[ids[i]])),"compact source identity");
+  const dsmall=native(small,remap(a),remap(b));compact+=dsmall.work;
+  if(dsmall.r.decision==="SAT"){const f=native(s,a,b);compact+=f.work;ok(f.r.decision===expected,"compact SAT fallback");}else ok(expected==="UNSAT","compact proof");
   let p=null;
   for(const T of templates){const m=match(s,idx,a,b,T);warm+=m.work;matchWork+=m.work;if(m.program){p=m.program;break;}}
   if(p){const v=verify(s,a,b,p);ok(v.valid&&expected==="UNSAT","transferred proof");warm+=v.work;replayWork+=v.work;transferred++;
    const bad=copy(p),r=bad.find(n=>n.op==="resolve");r.pivot=-r.pivot;ok(!verify(s,a,b,bad).valid,"forged pivot");ok(!verify(s,b,a,p).valid,"changed intention");const altered=copy(s);altered.clauses[p.find(n=>n.op==="source").i]=[a];ok(!verify(altered,a,b,p).valid,"changed source row");rejected+=3;
   }else{const f=native(s,a,b);ok(f.r.decision===expected,"fallback");warm+=f.work;fallback++;}
  }
- rows.push({seed,kind,groups,variables:s.n,clauses:s.clauses.length,cold,warm,local,index:idx.work,matchWork,replayWork,transferred,fallback,rejected,sat,unsat});
+ rows.push({seed,kind,groups,variables:s.n,clauses:s.clauses.length,cold,warm,local,compact,index:idx.work,matchWork,replayWork,transferred,fallback,rejected,sat,unsat});
 }
-const totals={};for(const k of ["groups","cold","warm","local","index","matchWork","replayWork","transferred","fallback","rejected","sat","unsat"])totals[k]=rows.reduce((a,r)=>a+r[k],0);totals.training=training.reduce((a,r)=>a+r.total,0);totals.withTraining=totals.warm+totals.training;
+const totals={};for(const k of ["groups","cold","warm","local","compact","index","matchWork","replayWork","transferred","fallback","rejected","sat","unsat"])totals[k]=rows.reduce((a,r)=>a+r[k],0);totals.training=training.reduce((a,r)=>a+r.total,0);totals.withTraining=totals.warm+totals.training;
 return {version:"SGL-003",training,rows,totals};
 }
 module.exports=campaign;
