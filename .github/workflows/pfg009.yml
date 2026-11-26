@@ -1,0 +1,27 @@
+name: PFG-009 recursive proof formation
+on:
+  push:
+    paths:
+      - 'approaches/polynomial-flow-grounds/pfg009.js'
+      - 'approaches/polynomial-flow-grounds/PFG-009.json'
+      - '.github/workflows/pfg009.yml'
+  pull_request:
+    paths:
+      - 'approaches/polynomial-flow-grounds/pfg009.js'
+      - 'approaches/polynomial-flow-grounds/PFG-009.json'
+      - '.github/workflows/pfg009.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node approaches/polynomial-flow-grounds/pfg009.js > /tmp/pfg009.json
+          diff -u approaches/polynomial-flow-grounds/PFG-009.json /tmp/pfg009.json
