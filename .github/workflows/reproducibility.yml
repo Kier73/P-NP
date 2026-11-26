@@ -9,6 +9,18 @@ permissions:
   contents: read
 
 jobs:
+  exact-tsp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: TSP-001 exact tour and exclusion Ground campaign
+        run: |
+          node approaches/tsp-grounds/experiments/tsp_campaign.js > "$RUNNER_TEMP/TSP-001.json"
+          diff -u approaches/tsp-grounds/evidence/TSP-001.json "$RUNNER_TEMP/TSP-001.json"
+
   spectral-grounds:
     runs-on: ubuntu-latest
     steps:
