@@ -1,0 +1,214 @@
+{
+  "version": "SGL-007",
+  "rows": [
+    {
+      "seed": 441,
+      "n": 5,
+      "width": 3,
+      "rounds": 96,
+      "form": 6060,
+      "rawForm": 3348,
+      "quotient": 19240,
+      "raw": 21248,
+      "changes": 6,
+      "controls": 6,
+      "nonzero": 49,
+      "zero": 47,
+      "crossover": 45,
+      "shadowCells": 7168,
+      "finalClasses": 35,
+      "samples": [
+        {
+          "t": 0,
+          "count": "42768",
+          "quotient": 6403,
+          "raw": 3730,
+          "classes": 26
+        },
+        {
+          "t": 31,
+          "count": "0",
+          "quotient": 10283,
+          "raw": 9752,
+          "classes": 28
+        },
+        {
+          "t": 63,
+          "count": "9396",
+          "quotient": 14728,
+          "raw": 15844,
+          "classes": 32
+        },
+        {
+          "t": 95,
+          "count": "0",
+          "quotient": 19240,
+          "raw": 21248,
+          "classes": 35
+        }
+      ]
+    },
+    {
+      "seed": 883,
+      "n": 12,
+      "width": 4,
+      "rounds": 192,
+      "form": 69576,
+      "rawForm": 38416,
+      "quotient": 88541,
+      "raw": 100862,
+      "changes": 12,
+      "controls": 12,
+      "nonzero": 13,
+      "zero": 179,
+      "crossover": 92,
+      "shadowCells": 82944,
+      "finalClasses": 67,
+      "samples": [
+        {
+          "t": 0,
+          "count": "42489071271936",
+          "quotient": 70258,
+          "raw": 41667,
+          "classes": 52
+        },
+        {
+          "t": 31,
+          "count": "0",
+          "quotient": 76150,
+          "raw": 68062,
+          "classes": 54
+        },
+        {
+          "t": 63,
+          "count": "0",
+          "quotient": 78463,
+          "raw": 74862,
+          "classes": 57
+        },
+        {
+          "t": 95,
+          "count": "0",
+          "quotient": 80829,
+          "raw": 81118,
+          "classes": 61
+        },
+        {
+          "t": 127,
+          "count": "0",
+          "quotient": 83335,
+          "raw": 87726,
+          "classes": 62
+        },
+        {
+          "t": 159,
+          "count": "0",
+          "quotient": 85900,
+          "raw": 94286,
+          "classes": 64
+        },
+        {
+          "t": 191,
+          "count": "0",
+          "quotient": 88541,
+          "raw": 100862,
+          "classes": 67
+        }
+      ]
+    },
+    {
+      "seed": 1973,
+      "n": 24,
+      "width": 5,
+      "rounds": 256,
+      "form": 644556,
+      "rawForm": 348368,
+      "quotient": 814870,
+      "raw": 3049284,
+      "changes": 16,
+      "controls": 16,
+      "nonzero": 161,
+      "zero": 95,
+      "crossover": 26,
+      "shadowCells": 540672,
+      "finalClasses": 124,
+      "samples": [
+        {
+          "t": 0,
+          "count": "3742022280179855229821474127740928",
+          "quotient": 645937,
+          "raw": 373248,
+          "classes": 100
+        },
+        {
+          "t": 31,
+          "count": "1158330185667245240322094081769472",
+          "quotient": 665380,
+          "raw": 700518,
+          "classes": 102
+        },
+        {
+          "t": 63,
+          "count": "1103701693524951771416548966662144",
+          "quotient": 687491,
+          "raw": 1087830,
+          "classes": 106
+        },
+        {
+          "t": 95,
+          "count": "0",
+          "quotient": 705189,
+          "raw": 1364100,
+          "classes": 109
+        },
+        {
+          "t": 127,
+          "count": "1149881163454747764226090636148736",
+          "quotient": 724223,
+          "raw": 1685494,
+          "classes": 112
+        },
+        {
+          "t": 159,
+          "count": "0",
+          "quotient": 743917,
+          "raw": 1990026,
+          "classes": 115
+        },
+        {
+          "t": 191,
+          "count": "751151118622726135561097463201792",
+          "quotient": 767012,
+          "raw": 2356344,
+          "classes": 118
+        },
+        {
+          "t": 223,
+          "count": "0",
+          "quotient": 791539,
+          "raw": 2693152,
+          "classes": 122
+        },
+        {
+          "t": 255,
+          "count": "1087132766200369918558817356873728",
+          "quotient": 814870,
+          "raw": 3049284,
+          "classes": 124
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "rounds": 544,
+    "form": 720192,
+    "rawForm": 390132,
+    "quotient": 922651,
+    "raw": 3171394,
+    "changes": 34,
+    "controls": 34,
+    "nonzero": 223,
+    "zero": 321,
+    "shadowCells": 630784
+  }
+}

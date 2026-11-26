@@ -1,5 +1,5 @@
 "use strict";
-function campaign(native){
+function campaign(native,apiOnly){
 "use strict";
 const ok=(p,m)=>{if(!p)throw Error(m)},copy=x=>JSON.parse(JSON.stringify(x)),range=n=>Array.from({length:n},(_,i)=>i),inter=(a,b)=>a.filter(x=>b.includes(x)),sort=a=>a.slice().sort((a,b)=>a-b),eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b),meter=()=>({work:0,t(n=1){this.work+=n;}});
 const mat=(r,c,fn)=>range(r).map(i=>range(c).map(j=>fn(i,j)));
@@ -149,6 +149,7 @@ function run(seed,n,width,rounds,nativeChecks){
  let refused=false;try{for(const i of [at-1,at].filter(i=>i>=0&&i<n))qualifiedEdge(h.s,h.p,i,bad,meter());}catch{refused=true;}ok(refused,"false equivalence");
  return {seed,n,width,variables:s.domains.length,rounds,initialRaw,initialClasses,initial,finalClasses:h.parts.map(x=>x.groups.length),formation,rawFormation,compressed:h.M.work,rawIncremental:r.M.work,rawPrefix:prefix.M.work,fullWork,nativeWork,checkedNative,zero,nonzero,changes,restrictions,split,refused:1,evidence};
 }
+if(apiOnly)return {fixture,form,rawEdge,classes,qualifiedEdge,members,oracle,prefixOpen,prefixRepair,prefixResult};
 const rows=[run(441,5,3,16,4),run(883,12,4,36,2),run(1973,24,5,48,0)];
 const totals={};for(const k of ["rounds","initialRaw","initialClasses","formation","rawFormation","compressed","rawIncremental","rawPrefix","fullWork","nativeWork","checkedNative","zero","nonzero","changes","restrictions","split","refused"])totals[k]=rows.reduce((a,r)=>a+r[k],0);
 return {version:"SGL-006",rows,totals};
