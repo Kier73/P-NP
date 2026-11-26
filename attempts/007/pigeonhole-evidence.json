@@ -5,7 +5,7 @@
     "m": 22,
     "status": "UNSAT",
     "metrics": {
-      "work": 1323,
+      "work": 1409,
       "joins": 0,
       "localEdges": 0,
       "tests": 0,
@@ -22,7 +22,7 @@
     "m": 50,
     "status": "UNSAT",
     "metrics": {
-      "work": 3119,
+      "work": 3289,
       "joins": 5,
       "localEdges": 0,
       "tests": 0,
@@ -39,7 +39,7 @@
     "m": 93,
     "status": "UNSAT",
     "metrics": {
-      "work": 5747,
+      "work": 6044,
       "joins": 12,
       "localEdges": 0,
       "tests": 0,
@@ -56,7 +56,7 @@
     "m": 342,
     "status": "UNSAT",
     "metrics": {
-      "work": 19853,
+      "work": 20879,
       "joins": 45,
       "localEdges": 0,
       "tests": 0,
@@ -73,7 +73,7 @@
     "m": 2414,
     "status": "UNSAT",
     "metrics": {
-      "work": 124745,
+      "work": 131851,
       "joins": 221,
       "localEdges": 0,
       "tests": 0,
@@ -90,7 +90,7 @@
     "m": 17886,
     "status": "UNSAT",
     "metrics": {
-      "work": 840641,
+      "work": 893507,
       "joins": 957,
       "localEdges": 0,
       "tests": 0,
