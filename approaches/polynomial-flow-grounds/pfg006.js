@@ -70,12 +70,12 @@ function arena(M,nodeCap=50000){
 function source(A,s){return A.factors(s.clauses.map(c=>A.gate("or",c.map(A.lit))))}
 function bucket(A,F,v){let inc=[],rest=[],scope=0n;for(let i of F)if(A.N[i].scope&bit(v)){inc.push(i);scope|=A.N[i].scope}else rest.push(i);return {inc,rest,scope}}
 function choose(A,F,rem,M,policy){
- if(policy==="forward"||policy==="hybrid-forward")return rem[0];
+ if(policy==="forward"||policy==="hybrid-forward"||policy==="guided")return rem[0];
  let best=null;for(let v of rem){let scope=0n,count=0;for(let i of F){M.tick();if(A.N[i].scope&bit(v)){scope|=A.N[i].scope;count++}}let score=vs(scope).length*10000+count;if(!best||score<best.score)best={v,score}}return best.v;
 }
 const holds=(s,x)=>s.clauses.every(c=>c.some(l=>Boolean(x&bit(Math.abs(l)-1))===(l>0)));
 function run(s,policy,cap=300000,width=14){
- ok(valid(s)&&["forward","circuit","hybrid","hybrid-forward"].includes(policy),"source");let M=meter(cap),A=arena(M),stages=[],hist=[],stats={circuit:0,table:0,anf:0,peakFactors:0,maxWidth:0,tableCells:0};
+ ok(valid(s)&&["forward","circuit","hybrid","hybrid-forward","guided"].includes(policy),"source");let M=meter(cap),A=arena(M),stages=[],hist=[],stats={circuit:0,table:0,anf:0,peakFactors:0,maxWidth:0,tableCells:0,translationTrials:0,translationAccepted:0};
  try{
  let F=source(A,s),rem=Array.from({length:s.n},(_,i)=>i);
  while(F.length&&F[0]!==0&&rem.length){
@@ -86,6 +86,16 @@ function run(s,policy,cap=300000,width=14){
  let data=A.vector(A.gate("and",inc),V),j=V.indexOf(v),p=A.remove(data,V.length,j,0)|A.remove(data,V.length,j,1);let a=W.length<=6?A.anf(W,p):null;
  if(a!==null){out=a;mode="anf"}else{out=A.table(W,p);mode="table"}stats.tableCells+=2**V.length;
  }else{let l=A.gate("and",inc.map(i=>A.cofactor(i,v,0))),h=A.gate("and",inc.map(i=>A.cofactor(i,v,1)));out=A.gate("or",[l,h]);mode="circuit"}
+ if(policy==="guided"&&V.length<=8&&W.length>=2&&out>=2){
+ function size(root){let seen=new Set(),todo=[root],cost=0;while(todo.length){let i=todo.pop();M.tick();if(seen.has(i))continue;seen.add(i);let q=A.N[i];cost+=1+(q.a?.length??0)+(q.op==="table"?Math.ceil(2**q.v.length/64):0);if(q.a)todo.push(...q.a)}return cost}
+ let before=size(out);
+ if(before>=16){
+  stats.translationTrials++;
+  let data=A.vector(out,W),a=W.length<=6?A.anf(W,data):null;
+  let candidate=a===null?A.table(W,data):a,form=a===null?"table":"anf";
+  if(size(candidate)*3<before){out=candidate;mode=form;stats.translationAccepted++;stats.tableCells+=2**W.length}
+ }
+ }
  stats[mode]++;hist.push({v,inc});stages.push({v,mode,out});F=A.factors([...rest,out]);
  }
  ok(!F.length||F[0]===0,"unfinished");let x=0n;
@@ -132,17 +142,19 @@ let seed=0x1243abn;function rand(n){seed^=seed<<13n;seed^=seed>>17n;seed^=seed<<
 function gen(n,m){return {n,clauses:Array.from({length:m},()=>{let v=[];while(v.length<3){let i=1+rand(n);if(!v.includes(i))v.push(i)}return v.map(i=>rand(2)?i:-i)})}}
 let small=0,tamper=0,unsat=0,unknown=0;
 for(let i=0;i<240;i++){let n=3+rand(6),s=gen(n,3+rand(28)),truth=brute(s);if(truth==="UNSAT")unsat++;
- for(let policy of ["forward","circuit","hybrid"]){let c=run(s,policy);if(c.status==="UNKNOWN"){unknown++;continue}let v=verify(s,c);ok(c.status===truth&&v.ok,"small "+i+" "+policy+" "+JSON.stringify(v));small++;
+ for(let policy of ["forward","circuit","hybrid","guided"]){let c=run(s,policy);if(c.status==="UNKNOWN"){unknown++;continue}let v=verify(s,c);ok(c.status===truth&&v.ok,"small "+i+" "+policy+" "+JSON.stringify(v));small++;
  if(c.stages.length){let st=c.stages[0],bad={...c,stages:[{...st,out:st.out===0?1:0},...c.stages.slice(1)]};ok(!verify(s,bad).ok,"tamper");tamper++}}
 }
 function summary(s,p,cap=300000){let c=run(s,p,cap),v=c.status==="UNKNOWN"?{ok:false,work:0}:verify(s,c);if(c.status!=="UNKNOWN")ok(v.ok,"check "+p+" "+JSON.stringify(v));return {status:c.status,reason:c.reason??null,...c.stats,checker:v.work,completed:c.completed??c.stages.length}}
 let dense=[];
-for(let i=0;i<12;i++){let s=gen(18,78),truth=brute(s),a=summary(s,"forward"),b=summary(s,"circuit"),h=summary(s,"hybrid");for(let q of [a,b,h])if(q.status!=="UNKNOWN")ok(q.status===truth,"dense");dense.push({i,truth,forward:a,circuit:b,hybrid:h})}
+for(let i=0;i<12;i++){let s=gen(18,78),truth=brute(s),a=summary(s,"forward"),b=summary(s,"circuit"),h=summary(s,"hybrid"),g=summary(s,"guided");for(let q of [a,b,h,g])if(q.status!=="UNKNOWN")ok(q.status===truth,"dense");dense.push({i,truth,forward:a,circuit:b,hybrid:h,guided:g})}
 let hubs=[];
-for(let k of [4,8,16,32,64]){let s={n:2*k+1,clauses:[]},o={n:k+1,clauses:[]};for(let i=1;i<=k;i++){s.clauses.push([1,i+1],[-1,k+i+1]);o.clauses.push([1,-(i+1)])}let a=summary(s,"forward"),b=summary(s,"hybrid"),c=summary(o,"forward"),d=summary(s,"hybrid-forward");for(let q of [a,b,c,d])ok(q.status!=="UNSAT","hub soundness");hubs.push({k,forward:a,hybrid:b,hybridForward:d,selectorObstruction:c,expandedSelectorTerms:String(bit(k)-1n)})}
+for(let k of [4,8,16,32,64]){let s={n:2*k+1,clauses:[]},o={n:k+1,clauses:[]};for(let i=1;i<=k;i++){s.clauses.push([1,i+1],[-1,k+i+1]);o.clauses.push([1,-(i+1)])}let a=summary(s,"forward"),b=summary(s,"hybrid"),c=summary(o,"forward"),d=summary(s,"hybrid-forward"),g=summary(s,"guided");for(let q of [a,b,c,d,g])ok(q.status!=="UNSAT","hub soundness");hubs.push({k,forward:a,hybrid:b,hybridForward:d,guided:g,selectorObstruction:c,expandedSelectorTerms:String(bit(k)-1n)})}
 let mixed=[];
-for(let n of [8,16,32]){let s={n,clauses:[]};for(let i=1;i<n-1;i++)for(let x=0;x<8;x++){let parity=((x&1)^((x>>1)&1)^((x>>2)&1));if(parity!==i%2)s.clauses.push([i,i+1,i+2].map((v,j)=>x&(1<<j)?-v:v))}s.clauses.push([1],[-2]);let a=summary(s,"hybrid");ok(a.status==="SAT","mixed");mixed.push({n,...a})}
+for(let n of [8,16,32]){let s={n,clauses:[]};for(let i=1;i<n-1;i++)for(let x=0;x<8;x++){let parity=((x&1)^((x>>1)&1)^((x>>2)&1));if(parity!==i%2)s.clauses.push([i,i+1,i+2].map((v,j)=>x&(1<<j)?-v:v))}s.clauses.push([1],[-2]);let a=summary(s,"hybrid"),g=summary(s,"guided");ok(a.status==="SAT"&&g.status==="SAT","mixed");mixed.push({n,...a,guided:g})}
+let heldout=[];
+for(let i=0;i<16;i++){let s=gen(12+i%3,48+4*(i%4)),truth=brute(s),f=summary(s,"forward"),g=summary(s,"guided");for(let q of [f,g])if(q.status!=="UNKNOWN")ok(q.status===truth,"heldout");heldout.push({i,n:s.n,m:s.clauses.length,truth,forward:f,guided:g})}
 ok(run({n:2,clauses:[[1,2]]},"hybrid",0).status==="UNKNOWN","budget");
-return {small,unsat,unknown,tamper,dense,hubs,mixed,budgetRefused:true};
+return {small,unsat,unknown,tamper,dense,hubs,mixed,heldout,budgetRefused:true};
 }
 console.log(JSON.stringify(campaign(),null,2));
