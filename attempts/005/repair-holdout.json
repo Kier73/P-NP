@@ -1,0 +1,316 @@
+{
+  "seed": 5112826,
+  "stats": {
+    "sources": 30,
+    "zero": 11,
+    "baselineZero": 0,
+    "repairedZero": 1,
+    "unknownZero": 10,
+    "positive": 18,
+    "unknownPositive": 1,
+    "tightened": 30,
+    "checks": 30
+  },
+  "rows": [
+    {
+      "t": 0,
+      "count": 3,
+      "baselineUpper": "770",
+      "upper": "26",
+      "lower": "2",
+      "status": "SAT",
+      "work": 272346,
+      "nodes": 7
+    },
+    {
+      "t": 1,
+      "count": 2,
+      "baselineUpper": "65",
+      "upper": "2",
+      "lower": "2",
+      "status": "SAT",
+      "work": 249596,
+      "nodes": 7
+    },
+    {
+      "t": 2,
+      "count": 4,
+      "baselineUpper": "274",
+      "upper": "65",
+      "lower": "4",
+      "status": "SAT",
+      "work": 269568,
+      "nodes": 7
+    },
+    {
+      "t": 3,
+      "count": 8,
+      "baselineUpper": "224",
+      "upper": "61",
+      "lower": "4",
+      "status": "SAT",
+      "work": 274715,
+      "nodes": 7
+    },
+    {
+      "t": 4,
+      "count": 1,
+      "baselineUpper": "80",
+      "upper": "32",
+      "lower": "1",
+      "status": "SAT",
+      "work": 259315,
+      "nodes": 7
+    },
+    {
+      "t": 5,
+      "count": 2,
+      "baselineUpper": "172",
+      "upper": "18",
+      "lower": "2",
+      "status": "SAT",
+      "work": 246147,
+      "nodes": 7
+    },
+    {
+      "t": 6,
+      "count": 0,
+      "baselineUpper": "114",
+      "upper": "8",
+      "lower": "0",
+      "status": "UNKNOWN",
+      "work": 237673,
+      "nodes": 7
+    },
+    {
+      "t": 7,
+      "count": 0,
+      "baselineUpper": "52",
+      "upper": "22",
+      "lower": "0",
+      "status": "UNKNOWN",
+      "work": 268281,
+      "nodes": 7
+    },
+    {
+      "t": 8,
+      "count": 1,
+      "baselineUpper": "72",
+      "upper": "3",
+      "lower": "1",
+      "status": "SAT",
+      "work": 189787,
+      "nodes": 5
+    },
+    {
+      "t": 9,
+      "count": 5,
+      "baselineUpper": "400",
+      "upper": "24",
+      "lower": "0",
+      "status": "UNKNOWN",
+      "work": 274831,
+      "nodes": 7
+    },
+    {
+      "t": 10,
+      "count": 0,
+      "baselineUpper": "64",
+      "upper": "5",
+      "lower": "0",
+      "status": "UNKNOWN",
+      "work": 244699,
+      "nodes": 7
+    },
+    {
+      "t": 11,
+      "count": 1,
+      "baselineUpper": "189",
+      "upper": "8",
+      "lower": "1",
+      "status": "SAT",
+      "work": 252310,
+      "nodes": 7
+    },
+    {
+      "t": 12,
+      "count": 0,
+      "baselineUpper": "36",
+      "upper": "9",
+      "lower": "0",
+      "status": "UNKNOWN",
+      "work": 249633,
+      "nodes": 7
+    },
+    {
+      "t": 13,
+      "count": 4,
+      "baselineUpper": "144",
+      "upper": "22",
+      "lower": "4",
+      "status": "SAT",
+      "work": 234993,
+      "nodes": 7
+    },
+    {
+      "t": 14,
+      "count": 12,
+      "baselineUpper": "124",
+      "upper": "48",
+      "lower": "8",
+      "status": "SAT",
+      "work": 176269,
+      "nodes": 5
+    },
+    {
+      "t": 15,
+      "count": 8,
+      "baselineUpper": "183",
+      "upper": "63",
+      "lower": "2",
+      "status": "SAT",
+      "work": 264339,
+      "nodes": 7
+    },
+    {
+      "t": 16,
+      "count": 14,
+      "baselineUpper": "457",
+      "upper": "68",
+      "lower": "6",
+      "status": "SAT",
+      "work": 271157,
+      "nodes": 7
+    },
+    {
+      "t": 17,
+      "count": 4,
+      "baselineUpper": "227",
+      "upper": "42",
+      "lower": "4",
+      "status": "SAT",
+      "work": 268379,
+      "nodes": 7
+    },
+    {
+      "t": 18,
+      "count": 0,
+      "baselineUpper": "126",
+      "upper": "1",
+      "lower": "0",
+      "status": "UNKNOWN",
+      "work": 191416,
+      "nodes": 5
+    },
+    {
+      "t": 19,
+      "count": 0,
+      "baselineUpper": "180",
+      "upper": "16",
+      "lower": "0",
+      "status": "UNKNOWN",
+      "work": 240713,
+      "nodes": 7
+    },
+    {
+      "t": 20,
+      "count": 6,
+      "baselineUpper": "125",
+      "upper": "30",
+      "lower": "2",
+      "status": "SAT",
+      "work": 246573,
+      "nodes": 7
+    },
+    {
+      "t": 21,
+      "count": 0,
+      "baselineUpper": "40",
+      "upper": "4",
+      "lower": "0",
+      "status": "UNKNOWN",
+      "work": 193328,
+      "nodes": 5
+    },
+    {
+      "t": 22,
+      "count": 0,
+      "baselineUpper": "6",
+      "upper": "1",
+      "lower": "0",
+      "status": "UNKNOWN",
+      "work": 177660,
+      "nodes": 5
+    },
+    {
+      "t": 23,
+      "count": 0,
+      "baselineUpper": "189",
+      "upper": "0",
+      "lower": "0",
+      "status": "UNSAT",
+      "work": 180855,
+      "nodes": 5
+    },
+    {
+      "t": 24,
+      "count": 6,
+      "baselineUpper": "176",
+      "upper": "26",
+      "lower": "4",
+      "status": "SAT",
+      "work": 264610,
+      "nodes": 7
+    },
+    {
+      "t": 25,
+      "count": 0,
+      "baselineUpper": "135",
+      "upper": "13",
+      "lower": "0",
+      "status": "UNKNOWN",
+      "work": 187599,
+      "nodes": 5
+    },
+    {
+      "t": 26,
+      "count": 3,
+      "baselineUpper": "174",
+      "upper": "7",
+      "lower": "2",
+      "status": "SAT",
+      "work": 188366,
+      "nodes": 5
+    },
+    {
+      "t": 27,
+      "count": 0,
+      "baselineUpper": "106",
+      "upper": "4",
+      "lower": "0",
+      "status": "UNKNOWN",
+      "work": 241481,
+      "nodes": 7
+    },
+    {
+      "t": 28,
+      "count": 1,
+      "baselineUpper": "213",
+      "upper": "33",
+      "lower": "1",
+      "status": "SAT",
+      "work": 285402,
+      "nodes": 7
+    },
+    {
+      "t": 29,
+      "count": 1,
+      "baselineUpper": "166",
+      "upper": "8",
+      "lower": "1",
+      "status": "SAT",
+      "work": 246329,
+      "nodes": 7
+    }
+  ]
+}
