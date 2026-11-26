@@ -40,6 +40,10 @@ jobs:
         run: |
           node approaches/tsp-grounds/experiments/threshold_path_campaign.js > "$RUNNER_TEMP/TSP-006.json"
           diff -u approaches/tsp-grounds/evidence/TSP-006.json "$RUNNER_TEMP/TSP-006.json"
+      - name: TSP-007 moving-agent revision and causal completion campaign
+        run: |
+          node approaches/tsp-grounds/experiments/moving_agent_campaign.js > "$RUNNER_TEMP/TSP-007.json"
+          diff -u approaches/tsp-grounds/evidence/TSP-007.json "$RUNNER_TEMP/TSP-007.json"
 
   spectral-grounds:
     runs-on: ubuntu-latest
