@@ -1,0 +1,35 @@
+name: SGL-004 generic algebra compiler
+on:
+  pull_request:
+    paths:
+      - 'approaches/self-improving-ground-lifecycle/**'
+      - '.github/workflows/sgl004.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  bridge:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: Kier73/Navigable-Compute
+          ref: 9df0282e4869d10b090f254fa14605fa157bd657
+          path: upstream/ncr
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Reproduce and verify generic algebra certificates
+        shell: bash
+        run: |
+          node approaches/self-improving-ground-lifecycle/sgl004.js > "$RUNNER_TEMP/sgl004.json"
+          diff -u approaches/self-improving-ground-lifecycle/sgl004-evidence.json "$RUNNER_TEMP/sgl004.json"
+          PYTHONPATH=upstream/ncr python approaches/self-improving-ground-lifecycle/sgl004_bridge.py "$RUNNER_TEMP/sgl004.json"
