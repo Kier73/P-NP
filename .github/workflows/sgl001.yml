@@ -1,0 +1,33 @@
+name: SGL-001 self-improving Ground lifecycle
+on:
+  pull_request:
+    paths:
+      - 'approaches/self-improving-ground-lifecycle/**'
+      - 'approaches/adaptive-interpreter/src/**'
+      - '.github/workflows/sgl001.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'approaches/self-improving-ground-lifecycle/**'
+      - 'approaches/adaptive-interpreter/src/**'
+      - '.github/workflows/sgl001.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Compare native campaign and retained evidence
+        shell: bash
+        run: |
+          node approaches/self-improving-ground-lifecycle/sgl001.js > "$RUNNER_TEMP/sgl001.json"
+          diff -u approaches/self-improving-ground-lifecycle/results.json "$RUNNER_TEMP/sgl001.json"
