@@ -3,7 +3,7 @@ function profile(source,{cap=3000000,seed=404,rounds=8,batch=8,restarts=4}={}){
  if(!Number.isSafeInteger(source.n)||source.n<0||!Array.isArray(source.clauses)||source.clauses.some(c=>!Array.isArray(c)||c.length>3||c.some(l=>!Number.isSafeInteger(l)||!l||Math.abs(l)>source.n)))throw Error("source");
  if(!Number.isSafeInteger(cap)||cap<0||!Number.isInteger(rounds)||rounds<1||rounds>32||!Number.isInteger(batch)||batch<1||batch>32||!Number.isInteger(restarts)||restarts<1||restarts>32)throw Error("options");
  let work=0,sweeps=0,fixes=0,forced=0,tries=0,conflicts=0,best=null;
- const tick=k=>{if(work+k>cap)throw Error("work");work+=k;};
+ const tick=(k=1)=>{if(work+k>cap)throw Error("work");work+=k;};
  const rnd=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
  const out=(status,witness=null)=>({status,witness,metrics:{work,sweeps,fixes,forced,tries,conflicts,best,cap}});
  try{
