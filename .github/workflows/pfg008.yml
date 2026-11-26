@@ -1,0 +1,29 @@
+name: PFG-008 generative vocabulary
+on:
+  push:
+    paths:
+      - 'approaches/polynomial-flow-grounds/pfg008.js'
+      - 'approaches/polynomial-flow-grounds/PFG-008.json'
+      - 'approaches/polynomial-flow-grounds/PFG-007.json'
+      - '.github/workflows/pfg008.yml'
+  pull_request:
+    paths:
+      - 'approaches/polynomial-flow-grounds/pfg008.js'
+      - 'approaches/polynomial-flow-grounds/PFG-008.json'
+      - 'approaches/polynomial-flow-grounds/PFG-007.json'
+      - '.github/workflows/pfg008.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node approaches/polynomial-flow-grounds/pfg008.js > /tmp/pfg008.json
+          diff -u approaches/polynomial-flow-grounds/PFG-008.json /tmp/pfg008.json
