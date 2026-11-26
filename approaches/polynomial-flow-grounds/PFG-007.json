@@ -5375,6 +5375,88 @@
       }
     }
   ],
+  "decomposed": [
+    {
+      "k": 4,
+      "n": 28,
+      "resolve": {
+        "status": "SAT",
+        "work": 68908,
+        "checker": 69200,
+        "hits": 0,
+        "formation": 1736,
+        "components": 4
+      },
+      "vocab": {
+        "status": "SAT",
+        "work": 32488,
+        "checker": 29952,
+        "hits": 20,
+        "formation": 1736,
+        "components": 4
+      }
+    },
+    {
+      "k": 8,
+      "n": 56,
+      "resolve": {
+        "status": "SAT",
+        "work": 137816,
+        "checker": 138400,
+        "hits": 0,
+        "formation": 3472,
+        "components": 8
+      },
+      "vocab": {
+        "status": "SAT",
+        "work": 64976,
+        "checker": 59904,
+        "hits": 40,
+        "formation": 3472,
+        "components": 8
+      }
+    },
+    {
+      "k": 16,
+      "n": 112,
+      "resolve": {
+        "status": "SAT",
+        "work": 275632,
+        "checker": 276800,
+        "hits": 0,
+        "formation": 6944,
+        "components": 16
+      },
+      "vocab": {
+        "status": "SAT",
+        "work": 129952,
+        "checker": 119808,
+        "hits": 80,
+        "formation": 6944,
+        "components": 16
+      }
+    },
+    {
+      "k": 32,
+      "n": 224,
+      "resolve": {
+        "status": "SAT",
+        "work": 551264,
+        "checker": 553600,
+        "hits": 0,
+        "formation": 13888,
+        "components": 32
+      },
+      "vocab": {
+        "status": "SAT",
+        "work": 259904,
+        "checker": 239616,
+        "hits": 160,
+        "formation": 13888,
+        "components": 32
+      }
+    }
+  ],
   "totals": {
     "dense": {
       "resolve": {
