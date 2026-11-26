@@ -1539,17 +1539,12 @@
         },
         {
           "route": "obstruction",
-          "status": "UNKNOWN",
-          "reason": "options",
-          "work": null
-        },
-        {
-          "route": "potential",
           "status": "SAT",
           "reason": null,
-          "work": 28014
+          "work": 23697
         }
-      ]
+      ],
+      "zeroWitnessValid": false
     },
     {
       "n": 128,
@@ -4591,17 +4586,12 @@
         },
         {
           "route": "obstruction",
-          "status": "UNKNOWN",
-          "reason": "options",
-          "work": null
-        },
-        {
-          "route": "potential",
           "status": "SAT",
           "reason": null,
-          "work": 63528
+          "work": 54894
         }
-      ]
+      ],
+      "zeroWitnessValid": false
     },
     {
       "n": 256,
@@ -10650,8 +10640,8 @@
         {
           "route": "obstruction",
           "status": "UNKNOWN",
-          "reason": "options",
-          "work": null
+          "reason": "language-excluded",
+          "work": 619115
         },
         {
           "route": "potential",
@@ -10659,7 +10649,8 @@
           "reason": null,
           "work": 676871
         }
-      ]
+      ],
+      "zeroWitnessValid": false
     },
     {
       "n": 384,
@@ -19334,8 +19325,8 @@
         {
           "route": "obstruction",
           "status": "UNKNOWN",
-          "reason": "options",
-          "work": null
+          "reason": "language-excluded",
+          "work": 890473
         },
         {
           "route": "potential",
@@ -19349,7 +19340,8 @@
           "reason": "work",
           "work": 2993003
         }
-      ]
+      ],
+      "zeroWitnessValid": false
     }
   ]
 }
