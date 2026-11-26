@@ -41,12 +41,17 @@ function capacity(s,{cap=3000000,local=true}={}){
  for(let root=0;root<demands.length;root++){
   const seenD=new Set([root]),seenR=new Set(),parent=new Map(),todo=[root];let end=-1;
   for(let q=0;q<todo.length&&end<0;q++){const d=todo[q];for(const k of neighbors[d]){tick();if(seenR.has(k))continue;seenR.add(k);parent.set(k,d);if(owner[k]<0){end=k;break;}const x=owner[k];if(!seenD.has(x)){seenD.add(x);todo.push(x);}}}
-  if(end<0){
-   const D=[...seenD].map(d=>demands[d]),R=[...seenR].sort((a,b)=>a-b),cliques=R.map(k=>classes[k].filter(l=>D.some(id=>nodes[id].clause.includes(l))));
-   const pairProofs=[];for(const c of cliques)for(let i=0;i<c.length;i++)for(let j=i+1;j<c.length;j++){tick();pairProofs.push({a:c[i],b:c[j],proof:edges.get(key(c[i],c[j]))});}
-   return out("UNSAT",{nodes,demands:D,classes:cliques,pairProofs});
-  }
+  if(end<0)continue;
   while(end>=0){tick();const d=parent.get(end),old=match[d];owner[end]=d;match[d]=end;end=old;}augment++;
+ }
+ // Maximum matching obtained on all demands. Recover the full Hall deficiency by alternating reachability.
+ const todo=[],seenD=new Set(),seenR=new Set();
+ for(let d=0;d<match.length;d++){tick();if(match[d]<0){todo.push(d);seenD.add(d);}}
+ if(todo.length){
+  for(let q=0;q<todo.length;q++)for(const k of neighbors[todo[q]]){tick();if(seenR.has(k))continue;seenR.add(k);const x=owner[k];if(x<0)throw Error("maximum matching invariant");if(!seenD.has(x)){seenD.add(x);todo.push(x);}}
+  const D=[...seenD].map(d=>demands[d]),R=[...seenR].sort((a,b)=>a-b),dl=new Set(D.flatMap(id=>nodes[id].clause)),cliques=R.map(k=>classes[k].filter(l=>dl.has(l)));
+  const pairProofs=[];for(const c of cliques)for(let i=0;i<c.length;i++)for(let j=i+1;j<c.length;j++){tick();pairProofs.push({a:c[i],b:c[j],proof:edges.get(key(c[i],c[j]))});}
+  return out("UNSAT",{nodes,demands:D,classes:cliques,pairProofs});
  }
  const w=Array(s.n).fill(0),fixed=new Map(),selected=new Set();
  for(let d=0;d<demands.length;d++){tick();selected.add(nodes[demands[d]].clause.find(l=>classOf.get(l)===match[d]));}
