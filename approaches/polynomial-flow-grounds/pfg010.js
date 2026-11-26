@@ -2,7 +2,7 @@
 function campaign(inventory){
 "use strict";
 const ok=(x,m)=>{if(!x)throw Error(m)},bit=i=>1n<<BigInt(i),mask=n=>(1n<<BigInt(n))-1n,vs=x=>{let a=[];while(x){let b=x&-x;a.push(b.toString(2).length-1);x^=b}return a};
-const valid=s=>s&&Number.isInteger(s.n)&&s.n>=1&&s.n<=256&&Array.isArray(s.clauses)&&s.clauses.length<=4096&&s.clauses.every(c=>Array.isArray(c)&&c.length<=4&&c.every(l=>Number.isInteger(l)&&l!==0&&Math.abs(l)<=s.n));
+const valid=s=>s&&Number.isInteger(s.n)&&s.n>=1&&s.n<=256&&Array.isArray(s.clauses)&&s.clauses.length<=4096&&s.clauses.every(c=>Array.isArray(c)&&c.length<=16&&c.every(l=>Number.isInteger(l)&&l!==0&&Math.abs(l)<=s.n));
 function meter(cap){return{work:0,tick(n=1){if(this.work+n>cap)throw Error("work");this.work+=n}}}
 function arena(M,nodeCap=50000){
  let N=[{op:"0",scope:0n},{op:"1",scope:0n}],K=new Map();
@@ -242,6 +242,86 @@ function incidenceChoice(A,F,rem,M){
  return visit(p,0n,0n)
  }
 
+
+ // Discover positive demand clauses and negative pairwise resource
+ // conflicts. A Hall obstruction is a sufficient UNSAT condition, not
+ // a full translation of arbitrary CNF to matching.
+ function hall(s,cap=300000){
+ let M=meter(cap),stats={demands:0,resources:0,derived:0,matching:0};
+ try{
+ let neg=new Map(),occ=new Map(),candidates=[],skip=new Set();
+ for(let i=0;i<s.clauses.length;i++){
+ let c=s.clauses[i];M.tick(c.length+1);
+ if(c.length===2&&c[0]<0&&c[1]<0&&c[0]!==c[1]){let a=-c[0],b=-c[1];neg.set(Math.min(a,b)+":"+Math.max(a,b),i)}
+ for(let l of c){let q=occ.get(Math.abs(l))||[];q.push({l,i});occ.set(Math.abs(l),q)}
+ }
+ // One positive resolvent can expose an encoded long disjunction.
+ for(let [v,a] of occ){M.tick(a.length+1);if(a.length!==2||a[0].l!==-a[1].l)continue;
+ let p=s.clauses[a[0].i].filter(l=>Math.abs(l)!==v),q=s.clauses[a[1].i].filter(l=>Math.abs(l)!==v);
+ M.tick(p.length+q.length);if(!p.length||!q.length||[...p,...q].some(l=>l<=0))continue;
+ let V=[...new Set([...p,...q])].sort((a,b)=>a-b);if(V.length<2)continue;
+ candidates.push({V,origin:{resolve:[a[0].i,a[1].i],pivot:v}});skip.add(a[0].i);skip.add(a[1].i);stats.derived++;
+ }
+ for(let i=0;i<s.clauses.length;i++){let c=s.clauses[i];M.tick(c.length+1);if(c.length&&c.every(l=>l>0)&&!skip.has(i))candidates.push({V:[...new Set(c)].sort((a,b)=>a-b),origin:{clause:i}})}
+ candidates.sort((a,b)=>a.V.length-b.V.length);
+ let demands=[],used=new Set();for(let d of candidates){M.tick(d.V.length+1);if(d.V.some(v=>used.has(v)))continue;demands.push(d);d.V.forEach(v=>used.add(v))}
+ stats.demands=demands.length;
+ if(demands.length<2||neg.size===0)return {status:"UNKNOWN",reason:"shape",stats:{...stats,work:M.work}};
+ // Connected components of conflict graph, greedily partition into
+ // certified cliques if a component is not complete.
+ let adj=new Map([...used].map(v=>[v,new Set()]));for(let k of neg.keys()){M.tick();let [a,b]=k.split(":").map(Number);if(used.has(a)&&used.has(b)){adj.get(a).add(b);adj.get(b).add(a)}}
+ let seen=new Set(),resources=[];
+ for(let a of used){M.tick();if(seen.has(a))continue;let todo=[a],V=[];seen.add(a);
+ for(let i=0;i<todo.length;i++){let v=todo[i];V.push(v);M.tick();for(let b of adj.get(v)){M.tick();if(!seen.has(b)){seen.add(b);todo.push(b)}}}
+ let cliques=[];for(let v of V){let found=false;for(let C of cliques){M.tick(C.length+1);if(C.every(w=>adj.get(v).has(w))){C.push(v);found=true;break}}if(!found)cliques.push([v])}
+ resources.push(...cliques)
+ }
+ stats.resources=resources.length;
+ let owner=new Map();resources.forEach((C,i)=>C.forEach(v=>owner.set(v,i)));
+ let edges=demands.map(d=>[...new Set(d.V.map(v=>owner.get(v)))]);
+ let right=new Map(),left=new Map();
+ function augment(i,S){M.tick();for(let j of edges[i]){M.tick();if(S.has(j))continue;S.add(j);if(!right.has(j)||augment(right.get(j),S)){right.set(j,i);left.set(i,j);return true}}return false}
+ for(let i=0;i<demands.length;i++)augment(i,new Set());
+ stats.matching=left.size;
+ if(left.size===demands.length)return {status:"UNKNOWN",reason:"no-obstruction",stats:{...stats,work:M.work}};
+ let L=new Set(),R=new Set(),todo=[];for(let i=0;i<demands.length;i++)if(!left.has(i)){L.add(i);todo.push(i)}
+ for(let k=0;k<todo.length;k++){let i=todo[k];M.tick();for(let j of edges[i]){M.tick();if(R.has(j))continue;R.add(j);let h=right.get(j);if(h!==undefined&&!L.has(h)){L.add(h);todo.push(h)}}}
+ ok(L.size>R.size,"Hall gap");
+ let cert={demands:[...L].map(i=>demands[i]),resources:[...R].map(j=>resources[j].filter(v=>[...L].some(i=>demands[i].V.includes(v))))};
+ return {status:"UNSAT",witness:null,cert,stats:{...stats,work:M.work}}
+ }catch(e){if(e.message==="work")return {status:"UNKNOWN",reason:"work",stats:{...stats,work:M.work}};throw e}
+ }
+ function verifyHall(s,c,cap=12000000){
+ let M=meter(cap);try{
+ if(!valid(s)||c?.status!=="UNSAT"||c.witness!==null||!Array.isArray(c.cert?.demands)||!Array.isArray(c.cert?.resources))return {ok:false,work:M.work};
+ let D=c.cert.demands,R=c.cert.resources,used=new Set(),covered=new Set();
+ if(D.length<=R.length||D.length>s.n||R.length>s.n)return {ok:false,work:M.work};
+ for(let d of D){if(!Array.isArray(d.V)||!d.V.length||d.V.some(v=>!Number.isInteger(v)||v<1||v>s.n))return {ok:false,work:M.work};
+ let C;
+ if(Number.isInteger(d.origin?.clause)){C=s.clauses[d.origin.clause];if(!C)return {ok:false,work:M.work}}
+ else {let a=d.origin?.resolve,v=d.origin?.pivot;if(!Array.isArray(a)||a.length!==2||!a.every(Number.isInteger)||!Number.isInteger(v)||v<1||v>s.n)return {ok:false,work:M.work};let p=s.clauses[a[0]],q=s.clauses[a[1]];if(!p||!q||!(p.includes(v)&&q.includes(-v)||p.includes(-v)&&q.includes(v)))return {ok:false,work:M.work};C=[...p,...q].filter(l=>Math.abs(l)!==v)}
+ M.tick(C.length+d.V.length);if(C.some(l=>l<=0)||JSON.stringify([...new Set(C)].sort((a,b)=>a-b))!==JSON.stringify(d.V))return {ok:false,work:M.work};
+ for(let v of d.V){if(used.has(v))return {ok:false,work:M.work};used.add(v)}
+ }
+ let pairs=new Set();for(let c of s.clauses){M.tick(c.length+1);if(c.length===2&&c[0]<0&&c[1]<0&&c[0]!==c[1])pairs.add(Math.min(-c[0],-c[1])+":"+Math.max(-c[0],-c[1]))}
+ for(let C of R){if(!Array.isArray(C)||!C.length)return {ok:false,work:M.work};for(let i=0;i<C.length;i++){let v=C[i];M.tick();if(!used.has(v)||covered.has(v))return {ok:false,work:M.work};covered.add(v);for(let j=0;j<i;j++){let w=C[j];M.tick();if(!pairs.has(Math.min(v,w)+":"+Math.max(v,w)))return {ok:false,work:M.work}}}}
+ return {ok:covered.size===used.size,work:M.work}
+ }catch{return {ok:false,work:M.work}}
+ }
+ function combined(s,cap=300000){
+ // Cheap source gate; if it passes, a bounded sufficient certificate
+ // attempt. Direct search then projection use only unspent producer work.
+ let M=meter(cap),neg=0,pos=0;
+ try{for(let c of s.clauses){M.tick(c.length+1);if(c.length===2&&c.every(l=>l<0))neg++;if(c.length&&c.every(l=>l>0))pos++}
+ let attempts=[];
+ if(neg>=s.n&&pos>=2){let a=hall(s,Math.min(cap-M.work,Math.floor(cap/5)));M.tick(a.stats.work);attempts.push({route:"hall",status:a.status,work:a.stats.work});if(a.status==="UNSAT"){let v=verifyHall(s,a);ok(v.ok,"portfolio Hall");return {status:a.status,route:"hall",work:M.work,checker:v.work,attempts}}}
+ let a=direct(s,Math.min(cap-M.work,Math.floor(cap*2/3)));M.tick(a.stats.work);attempts.push({route:"direct",status:a.status,work:a.stats.work});
+ if(a.status!=="UNKNOWN"){let v=verifyDirect(s,a);ok(v.ok,"portfolio direct");return {status:a.status,route:"direct",work:M.work,checker:v.work,attempts}}
+ let b=run(s,"obstruction",cap-M.work);M.tick(b.stats.work);attempts.push({route:"projection",status:b.status,work:b.stats.work});if(b.status!=="UNKNOWN"){let v=verify(s,b);ok(v.ok,"portfolio projection");return {status:b.status,route:"projection",work:M.work,checker:v.work,attempts}}
+ return {status:"UNKNOWN",route:null,work:M.work,checker:0,attempts}
+ }catch(e){if(e.message==="work")return {status:"UNKNOWN",route:null,work:M.work,checker:0};throw e}
+ }
+
 const holds=(s,x)=>s.clauses.every(c=>c.some(l=>Boolean(x&bit(Math.abs(l)-1))===(l>0)));
 function run(s,policy,cap=300000,width=14){
  ok(valid(s)&&["forward","circuit","hybrid","hybrid-forward","guided","schema","schema-forward","recursive","recursive-forward","memo","obstruction"].includes(policy),"source");let M=meter(cap),A=arena(M),stages=[],hist=[],profile=[],terminal=null,stats={circuit:0,table:0,anf:0,peakFactors:0,maxWidth:0,tableCells:0,translationTrials:0,translationAccepted:0,schema:0,pure:0,unit:0,pairs:0,skipped:0,groups:0,consensus:0,factor:0,memo:0,demand:0};
@@ -362,18 +442,37 @@ function ps(s,p,cap=300000){let c=run(s,p,cap),v=c.status==="UNKNOWN"?{ok:false,
 let small=0,tamper=0,unsat=0,unknown=0;
 for(let i=0;i<240;i++){let n=3+rand(6),s=gen(n,3+rand(28)),truth=brute(s);if(truth==="UNSAT")unsat++;
  let c=direct(s),d=run(s,"obstruction");for(let [q,v] of [[c,verifyDirect(s,c)],[d,verify(s,d)]]){if(q.status==="UNKNOWN"){unknown++;continue}ok(q.status===truth&&v.ok,"small");small++}
- if(c.status==="UNSAT"){let bad={...c,proof:{leaf:-1}};ok(!verifyDirect(s,bad).ok,"direct tamper");tamper++}
+ let h=hall(s);if(h.status==="UNSAT")ok(truth==="UNSAT"&&verifyHall(s,h).ok,"hall small");if(c.status==="UNSAT"){let bad={...c,proof:{leaf:-1}};ok(!verifyDirect(s,bad).ok,"direct tamper");tamper++}
 }
 let dense=[],heldout=[],large=[];
-for(let i=0;i<12;i++){let s=gen(18,78),truth=brute(s),a=ps(s,"recursive"),b=ps(s,"obstruction"),c=ds(s);for(let q of [a,b,c])if(q.status!=="UNKNOWN")ok(q.status===truth,"dense");dense.push({i,truth,recursive:a,obstruction:b,direct:c})}
-for(let i=0;i<16;i++){let s=gen(12+i%3,48+4*(i%4)),truth=brute(s),a=ps(s,"recursive"),b=ps(s,"obstruction"),c=ds(s);for(let q of [a,b,c])if(q.status!=="UNKNOWN")ok(q.status===truth,"heldout");heldout.push({i,truth,recursive:a,obstruction:b,direct:c})}
-for(let n of [24,32,40])for(let i=0;i<4;i++){let s=gen(n,Math.floor(4.3*n)),a=ps(s,"recursive"),b=ps(s,"obstruction"),c=ds(s);let q=[a,b,c].filter(x=>x.status!=="UNKNOWN");ok(q.every(x=>x.status===q[0].status),"large");large.push({n,i,recursive:a,obstruction:b,direct:c})}
+for(let i=0;i<12;i++){let s=gen(18,78),truth=brute(s),a=ps(s,"recursive"),b=ps(s,"obstruction"),c=ds(s);for(let q of [a,b,c])if(q.status!=="UNKNOWN")ok(q.status===truth,"dense");let h=combined(s);if(h.status!=="UNKNOWN")ok(h.status===truth,"portfolio dense");dense.push({i,truth,recursive:a,obstruction:b,direct:c,portfolio:h})}
+for(let i=0;i<16;i++){let s=gen(12+i%3,48+4*(i%4)),truth=brute(s),a=ps(s,"recursive"),b=ps(s,"obstruction"),c=ds(s);for(let q of [a,b,c])if(q.status!=="UNKNOWN")ok(q.status===truth,"heldout");let h=combined(s);if(h.status!=="UNKNOWN")ok(h.status===truth,"portfolio heldout");heldout.push({i,truth,recursive:a,obstruction:b,direct:c,portfolio:h})}
+for(let n of [24,32,40])for(let i=0;i<4;i++){let s=gen(n,Math.floor(4.3*n)),a=ps(s,"recursive"),b=ps(s,"obstruction"),c=ds(s);let q=[a,b,c].filter(x=>x.status!=="UNKNOWN");ok(q.every(x=>x.status===q[0].status),"large");let h=combined(s);if(h.status!=="UNKNOWN"&&q.length)ok(h.status===q[0].status,"portfolio large");large.push({n,i,recursive:a,obstruction:b,direct:c,portfolio:h})}
 let pigeon=[];
 for(let k of [3,4,5,6]){let s={n:k*(k-1),clauses:[]};for(let i=0;i<k;i++){let c=[];for(let j=0;j<k-1;j++)c.push(i*(k-1)+j+1);if(c.length<=4)s.clauses.push(c);else{let z=++s.n;s.clauses.push([c[0],c[1],z],[-z,...c.slice(2)])}}
  for(let j=0;j<k-1;j++)for(let i=0;i<k;i++)for(let h=i+1;h<k;h++)s.clauses.push([-(i*(k-1)+j+1),-(h*(k-1)+j+1)]);
- let a=ps(s,"recursive"),b=ps(s,"obstruction"),c=ds(s);for(let q of [a,b,c])ok(q.status!=="SAT","pigeon");pigeon.push({k,n:s.n,recursive:a,obstruction:b,direct:c})
+ let a=ps(s,"recursive"),b=ps(s,"obstruction"),c=ds(s);for(let q of [a,b,c])ok(q.status!=="SAT","pigeon");let h=hall(s),v=verifyHall(s,h);ok(h.status==="UNSAT"&&v.ok,"pigeon Hall "+k);pigeon.push({k,n:s.n,recursive:a,obstruction:b,direct:c,hall:{...h.stats,checker:v.work},portfolio:combined(s)})
 }
+
+let matching=[],hallTamper=0;
+for(let k of [4,6,8,10,12,16]){
+ for(let slack of [0,1]){
+ let m=k-1+slack;if(k*m>256)continue;let s={n:k*m,clauses:[]};for(let i=0;i<k;i++)s.clauses.push(Array.from({length:m},(_,j)=>i*m+j+1));
+ for(let j=0;j<m;j++)for(let i=0;i<k;i++)for(let h=i+1;h<k;h++)s.clauses.push([-(i*m+j+1),-(h*m+j+1)]);
+ let a=hall(s),v=a.status==="UNSAT"?verifyHall(s,a):{ok:false,work:0};
+ if(!slack){ok(a.status==="UNSAT"&&v.ok,"wide Hall");let bad={...a,cert:{...a.cert,resources:a.cert.resources.slice(1)}};ok(!verifyHall(s,bad).ok,"missing resource");hallTamper++;
+ let broken={...s,clauses:s.clauses.slice(0,-1)};ok(!verifyHall(broken,a).ok,"missing conflict");hallTamper++}
+ else {ok(a.status==="UNKNOWN","matching control");let x=0n;for(let i=0;i<k;i++)x|=bit(i*m+i);ok(holds(s,x),"matching witness")}
+ matching.push({k,m,n:s.n,clauses:s.clauses.length,status:a.status,reason:a.reason??null,...a.stats,checker:v.work})
+ }
+}
+// Directly exercise terminal observation on a contradiction not reduced
+// by syntactic simplification, and falsify a claimed rejection leaf.
+let terminalTests=0;
+for(let i=0;i<100;i++){let s=gen(5,15+rand(15)),M=meter(1000000),A=arena(M),F=source(A,s),r=demand(A,F,M),truth=brute(s);ok((r.x===undefined?"UNSAT":"SAT")===truth,"terminal truth");
+ if(r.x===undefined)ok(checkDemand(A,F,r.proof,meter(1000000)),"terminal proof");else{ok(holds(s,r.x),"terminal witness");ok(!checkDemand(A,F,{leaf:true},meter(1000000)),"false leaf")}
+ terminalTests++}
 ok(direct({n:1,clauses:[[1]]},0).status==="UNKNOWN","cap");
-return {small,tamper,unknown,unsat,dense,heldout,large,pigeon};
+return {small,tamper,unknown,unsat,dense,heldout,large,pigeon,matching,hallTamper,terminalTests};
 }
 console.log(JSON.stringify(campaign(),null,2));
