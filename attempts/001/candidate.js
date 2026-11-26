@@ -10,7 +10,7 @@ function candidate(s,projection,native){
  if(p.status==="SAT"&&check(p.witness))return {status:"SAT",witness:p.witness,attempts};
  if(p.status==="UNSAT"&&projection.replay(s,p))return {status:"UNSAT",witness:null,attempts};
  for(const [name,backend] of native){
-  const cap=Math.min(backend.cap?.(source)??backend.contract?.(source)??3000000,16*L*L,3000000);
+  const cap=Math.min((name==="factored"||name==="canonical"?backend.contract(source):native.find(([key])=>key==="portfolio")[1].cap(source)),16*L*L,3000000);
   try{
    const r=backend.run(source,{work:cap});
    attempts.push({route:name,status:r.status,reason:r.reason??null,metrics:r.metrics??null});
