@@ -130,7 +130,16 @@ function incidenceChoice(A,F,rem,M){
   for(let op of ["or","and"]){let dual=op==="or"?"and":"or",lhs=[op,[dual,0,1],[dual,0,2]],best=D.get(truth(lhs));ok(best&&best.c<shapeSize(lhs),"missing factoring");
    rules.push({op,dual,lhs,rhs:best.e,from:shapeSize(lhs),to:best.c})
   }
-  return {rules,formation:M.work,functions:D.size}
+  // Synthesize alternatives for a bounded family of deeper contexts.
+  // Candidate shapes are generated, not supplied with their answer.
+  let contexts=[];
+  for(let op of ["and","or","xor"])for(let inner of ["and","or","xor"])for(let tail of ["and","or","xor"]){
+   let lhs=[op,[inner,0,1],[tail,0,2]],best=D.get(truth(lhs));M.tick();
+   if(best&&best.c<shapeSize(lhs))contexts.push({lhs,rhs:best.e,from:shapeSize(lhs),to:best.c})
+  }
+  let mux=["or",["and",0,1],["and",["xor","1",0],2]],best=D.get(truth(mux));ok(best&&best.c<shapeSize(mux),"mux synthesis");
+  contexts.push({lhs:mux,rhs:best.e,from:shapeSize(mux),to:best.c});
+  return {rules,contexts,formation:M.work,functions:D.size}
  }
  const library=qualifyRules();
  function miter(lhs,rhs){
@@ -266,6 +275,13 @@ for(let r of library.rules){
  let wrong=miter(r.lhs,0),w=run(wrong,"schema");ok(w.status==="SAT"&&verify(wrong,w).ok,"false law");
  meta.push({...r,qualification:{producer:c.stats.work,checker:verify(s,c).work,n:s.n,clauses:s.clauses.length},falseCandidate:{witness:w.witness,producer:w.stats.work,checker:verify(wrong,w).work}});
 }
+let contextAudit=[];
+for(let r of library.contexts){
+ let s=miter(r.lhs,r.rhs),c=run(s,"schema"),v=verify(s,c);ok(c.status==="UNSAT"&&v.ok,"context qualification");
+ // Flip the candidate result, making the miter satisfiable on every formal input.
+ let wrong=miter(r.lhs,["xor","1",r.rhs]),w=run(wrong,"schema"),z=verify(wrong,w);ok(w.status==="SAT"&&z.ok,"context negative");
+ contextAudit.push({...r,positive:{producer:c.stats.work,checker:v.work},negative:{producer:w.stats.work,checker:z.work,witness:w.witness}});
+}
 let small=0,tamper=0,unknown=0,unsat=0;
 for(let i=0;i<240;i++){let n=3+rand(6),s=gen(n,3+rand(28)),truth=brute(s);if(truth==="UNSAT")unsat++;for(let p of ["recursive","recursive-forward","memo"]){let c=run(s,p);if(c.status==="UNKNOWN"){unknown++;continue}ok(c.status===truth&&verify(s,c).ok,"small "+JSON.stringify({s,p,status:c.status,truth,verify:verify(s,c)}));small++;if(c.stages.length){let st=c.stages[0],bad={...c,stages:[{...st,out:st.out===0?1:0},...c.stages.slice(1)]};ok(!verify(s,bad).ok,"tamper");tamper++}}}
 let dense=[];for(let i=0;i<12;i++){let s=gen(18,78),truth=brute(s),row={i,truth};for(let p of ["schema","recursive","recursive-forward","memo"]) {let q=summary(s,p);if(q.status!=="UNKNOWN")ok(q.status===truth,"dense");row[p]=q}dense.push(row)}
@@ -276,9 +292,9 @@ let lift=0,work=0;
 for(let i=0;i<160;i++){
  let M=meter(1000000),A=arena(M),args=[];
  for(let j=0;j<3;j++){let a=A.lit(1+rand(6)),b=A.lit((rand(2)?1:-1)*(1+rand(6))),c=A.lit(1+rand(6));args.push(A.gate(rand(2)?"and":"or",[a,A.gate("xor",[b,c])]))}
- for(let r of library.rules){let l=applyFormal(A,r.lhs,args),h=applyFormal(A,r.rhs,args);for(let x=0n;x<64n;x++){ok(A.scalar(l,x)===A.scalar(h,x),"lift");lift++}}work+=M.work
+ for(let r of [...library.rules,...library.contexts]){let l=applyFormal(A,r.lhs,args),h=applyFormal(A,r.rhs,args);for(let x=0n;x<64n;x++){ok(A.scalar(l,x)===A.scalar(h,x),"lift");lift++}}work+=M.work
 }
 ok(run({n:2,clauses:[[1,2]]},"recursive",0).status==="UNKNOWN","budget");
-return {library,meta,small,tamper,unknown,unsat,dense,heldout,large,lift,liftWork:work,budgetRefused:true};
+return {library,meta,contextAudit,small,tamper,unknown,unsat,dense,heldout,large,lift,liftWork:work,budgetRefused:true};
 }
 console.log(JSON.stringify(campaign(),null,2));
