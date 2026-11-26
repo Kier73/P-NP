@@ -1,0 +1,323 @@
+{
+  "controls": {
+    "sources": 180,
+    "grounds": 180,
+    "backboneNegative": 0,
+    "relationChecks": 8120,
+    "positiveRelations": 2855,
+    "paths": 636,
+    "tamper": 163,
+    "fullAuditTamper": 163,
+    "provedPositive": 180,
+    "provedNegative": 0,
+    "unknown": 0
+  },
+  "stress": {
+    "rows": [
+      {
+        "t": 0,
+        "n": 16,
+        "m": 70,
+        "truth": true,
+        "status": "SAT",
+        "work": 20902,
+        "terminal": "search",
+        "nodes": 12
+      },
+      {
+        "t": 1,
+        "n": 16,
+        "m": 70,
+        "truth": true,
+        "status": "SAT",
+        "work": 15999,
+        "terminal": "search",
+        "nodes": 6
+      },
+      {
+        "t": 2,
+        "n": 16,
+        "m": 70,
+        "truth": true,
+        "status": "SAT",
+        "work": 24071,
+        "terminal": "search",
+        "nodes": 16
+      },
+      {
+        "t": 3,
+        "n": 16,
+        "m": 70,
+        "truth": true,
+        "status": "SAT",
+        "work": 14344,
+        "terminal": "search",
+        "nodes": 4
+      },
+      {
+        "t": 4,
+        "n": 16,
+        "m": 70,
+        "truth": true,
+        "status": "SAT",
+        "work": 13016,
+        "terminal": "search",
+        "nodes": 3
+      },
+      {
+        "t": 5,
+        "n": 16,
+        "m": 70,
+        "truth": true,
+        "status": "SAT",
+        "work": 31964,
+        "terminal": "search",
+        "nodes": 25
+      },
+      {
+        "t": 6,
+        "n": 16,
+        "m": 70,
+        "truth": true,
+        "status": "SAT",
+        "work": 38427,
+        "terminal": "search",
+        "nodes": 35
+      },
+      {
+        "t": 7,
+        "n": 16,
+        "m": 70,
+        "truth": false,
+        "status": "UNSAT",
+        "work": 35411,
+        "terminal": "search",
+        "nodes": 29
+      },
+      {
+        "t": 8,
+        "n": 16,
+        "m": 70,
+        "truth": true,
+        "status": "SAT",
+        "work": 17828,
+        "terminal": "search",
+        "nodes": 9
+      },
+      {
+        "t": 9,
+        "n": 16,
+        "m": 70,
+        "truth": false,
+        "status": "UNSAT",
+        "work": 33377,
+        "terminal": "search",
+        "nodes": 27
+      },
+      {
+        "t": 10,
+        "n": 16,
+        "m": 70,
+        "truth": true,
+        "status": "SAT",
+        "work": 14397,
+        "terminal": "search",
+        "nodes": 4
+      },
+      {
+        "t": 11,
+        "n": 16,
+        "m": 70,
+        "truth": true,
+        "status": "SAT",
+        "work": 18217,
+        "terminal": "search",
+        "nodes": 11
+      },
+      {
+        "t": 12,
+        "n": 16,
+        "m": 70,
+        "truth": true,
+        "status": "SAT",
+        "work": 34561,
+        "terminal": "search",
+        "nodes": 29
+      },
+      {
+        "t": 13,
+        "n": 16,
+        "m": 70,
+        "truth": true,
+        "status": "SAT",
+        "work": 28210,
+        "terminal": "search",
+        "nodes": 23
+      },
+      {
+        "t": 14,
+        "n": 16,
+        "m": 70,
+        "truth": false,
+        "status": "UNSAT",
+        "work": 34450,
+        "terminal": "search",
+        "nodes": 27
+      },
+      {
+        "t": 15,
+        "n": 16,
+        "m": 70,
+        "truth": true,
+        "status": "SAT",
+        "work": 17411,
+        "terminal": "search",
+        "nodes": 8
+      },
+      {
+        "t": 16,
+        "n": 16,
+        "m": 70,
+        "truth": false,
+        "status": "UNSAT",
+        "work": 31012,
+        "terminal": "search",
+        "nodes": 23
+      },
+      {
+        "t": 17,
+        "n": 16,
+        "m": 70,
+        "truth": true,
+        "status": "SAT",
+        "work": 23671,
+        "terminal": "search",
+        "nodes": 15
+      },
+      {
+        "t": 18,
+        "n": 16,
+        "m": 70,
+        "truth": true,
+        "status": "SAT",
+        "work": 30851,
+        "terminal": "search",
+        "nodes": 23
+      },
+      {
+        "t": 19,
+        "n": 16,
+        "m": 70,
+        "truth": true,
+        "status": "SAT",
+        "work": 18908,
+        "terminal": "search",
+        "nodes": 9
+      },
+      {
+        "t": 20,
+        "n": 16,
+        "m": 70,
+        "truth": true,
+        "status": "SAT",
+        "work": 14149,
+        "terminal": "search",
+        "nodes": 4
+      },
+      {
+        "t": 21,
+        "n": 16,
+        "m": 70,
+        "truth": true,
+        "status": "SAT",
+        "work": 25142,
+        "terminal": "search",
+        "nodes": 17
+      },
+      {
+        "t": 22,
+        "n": 16,
+        "m": 70,
+        "truth": true,
+        "status": "SAT",
+        "work": 14360,
+        "terminal": "search",
+        "nodes": 4
+      },
+      {
+        "t": 23,
+        "n": 16,
+        "m": 70,
+        "truth": true,
+        "status": "SAT",
+        "work": 13026,
+        "terminal": "search",
+        "nodes": 3
+      }
+    ],
+    "planted": [
+      {
+        "n": 32,
+        "m": 137,
+        "status": "SAT",
+        "work": 135212,
+        "nodes": 56
+      },
+      {
+        "n": 64,
+        "m": 275,
+        "status": "UNKNOWN",
+        "work": 367335,
+        "nodes": 63
+      },
+      {
+        "n": 128,
+        "m": 550,
+        "status": "UNKNOWN",
+        "work": 1079727,
+        "nodes": 63
+      },
+      {
+        "n": 384,
+        "m": 1651,
+        "status": "UNKNOWN",
+        "work": 2999997,
+        "nodes": 1
+      }
+    ],
+    "php": [
+      {
+        "h": 3,
+        "n": 12,
+        "m": 22,
+        "status": "UNSAT",
+        "work": 12792,
+        "nodes": 23
+      },
+      {
+        "h": 4,
+        "n": 25,
+        "m": 50,
+        "status": "UNKNOWN",
+        "work": 65626,
+        "nodes": 63
+      },
+      {
+        "h": 5,
+        "n": 42,
+        "m": 93,
+        "status": "UNKNOWN",
+        "work": 126799,
+        "nodes": 63
+      },
+      {
+        "h": 8,
+        "n": 117,
+        "m": 342,
+        "status": "UNKNOWN",
+        "work": 663705,
+        "nodes": 63
+      }
+    ]
+  }
+}
