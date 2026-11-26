@@ -1,0 +1,33 @@
+name: SGL-003 proof program induction
+on:
+  pull_request:
+    paths:
+      - 'approaches/self-improving-ground-lifecycle/**'
+      - 'approaches/adaptive-interpreter/src/**'
+      - '.github/workflows/sgl003.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'approaches/self-improving-ground-lifecycle/**'
+      - 'approaches/adaptive-interpreter/src/**'
+      - '.github/workflows/sgl003.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Reproduce proof programs and held-out transfer
+        shell: bash
+        run: |
+          node approaches/self-improving-ground-lifecycle/sgl003.js > "$RUNNER_TEMP/sgl003.json"
+          diff -u approaches/self-improving-ground-lifecycle/sgl003-evidence.json "$RUNNER_TEMP/sgl003.json"
