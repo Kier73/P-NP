@@ -1,0 +1,1159 @@
+{
+  "sums": {
+    "old": 642899,
+    "new": 434999,
+    "oldProbe": 226800,
+    "newProbe": 18900,
+    "bypass": 840,
+    "quiet": 0,
+    "active": 0,
+    "changed": 0
+  },
+  "rows": [
+    {
+      "t": 0,
+      "count": 3,
+      "old": 14829,
+      "new": 7899,
+      "oldProbe": 7560,
+      "newProbe": 630,
+      "oldDerived": 0,
+      "newDerived": 0,
+      "metrics": {
+        "quiet": 0,
+        "active": 0,
+        "binaryConflict": 0,
+        "nonlinearConflict": 0,
+        "bypass": 28,
+        "activation": 0,
+        "scanned": 0,
+        "propagations": 0
+      },
+      "terminal": "search",
+      "nodes": 8
+    },
+    {
+      "t": 1,
+      "count": 2,
+      "old": 11335,
+      "new": 4405,
+      "oldProbe": 7560,
+      "newProbe": 630,
+      "oldDerived": 0,
+      "newDerived": 0,
+      "metrics": {
+        "quiet": 0,
+        "active": 0,
+        "binaryConflict": 0,
+        "nonlinearConflict": 0,
+        "bypass": 28,
+        "activation": 0,
+        "scanned": 0,
+        "propagations": 0
+      },
+      "terminal": "search",
+      "nodes": 3
+    },
+    {
+      "t": 2,
+      "count": 4,
+      "old": 12677,
+      "new": 5747,
+      "oldProbe": 7560,
+      "newProbe": 630,
+      "oldDerived": 0,
+      "newDerived": 0,
+      "metrics": {
+        "quiet": 0,
+        "active": 0,
+        "binaryConflict": 0,
+        "nonlinearConflict": 0,
+        "bypass": 28,
+        "activation": 0,
+        "scanned": 0,
+        "propagations": 0
+      },
+      "terminal": "search",
+      "nodes": 4
+    },
+    {
+      "t": 3,
+      "count": 8,
+      "old": 21357,
+      "new": 14427,
+      "oldProbe": 7560,
+      "newProbe": 630,
+      "oldDerived": 0,
+      "newDerived": 0,
+      "metrics": {
+        "quiet": 0,
+        "active": 0,
+        "binaryConflict": 0,
+        "nonlinearConflict": 0,
+        "bypass": 28,
+        "activation": 0,
+        "scanned": 0,
+        "propagations": 0
+      },
+      "terminal": "search",
+      "nodes": 17
+    },
+    {
+      "t": 4,
+      "count": 1,
+      "old": 24403,
+      "new": 17473,
+      "oldProbe": 7560,
+      "newProbe": 630,
+      "oldDerived": 0,
+      "newDerived": 0,
+      "metrics": {
+        "quiet": 0,
+        "active": 0,
+        "binaryConflict": 0,
+        "nonlinearConflict": 0,
+        "bypass": 28,
+        "activation": 0,
+        "scanned": 0,
+        "propagations": 0
+      },
+      "terminal": "search",
+      "nodes": 18
+    },
+    {
+      "t": 5,
+      "count": 2,
+      "old": 14234,
+      "new": 7304,
+      "oldProbe": 7560,
+      "newProbe": 630,
+      "oldDerived": 0,
+      "newDerived": 0,
+      "metrics": {
+        "quiet": 0,
+        "active": 0,
+        "binaryConflict": 0,
+        "nonlinearConflict": 0,
+        "bypass": 28,
+        "activation": 0,
+        "scanned": 0,
+        "propagations": 0
+      },
+      "terminal": "search",
+      "nodes": 6
+    },
+    {
+      "t": 6,
+      "count": 0,
+      "old": 25317,
+      "new": 18387,
+      "oldProbe": 7560,
+      "newProbe": 630,
+      "oldDerived": 0,
+      "newDerived": 0,
+      "metrics": {
+        "quiet": 0,
+        "active": 0,
+        "binaryConflict": 0,
+        "nonlinearConflict": 0,
+        "bypass": 28,
+        "activation": 0,
+        "scanned": 0,
+        "propagations": 0
+      },
+      "terminal": "search",
+      "nodes": 21
+    },
+    {
+      "t": 7,
+      "count": 0,
+      "old": 24903,
+      "new": 17973,
+      "oldProbe": 7560,
+      "newProbe": 630,
+      "oldDerived": 0,
+      "newDerived": 0,
+      "metrics": {
+        "quiet": 0,
+        "active": 0,
+        "binaryConflict": 0,
+        "nonlinearConflict": 0,
+        "bypass": 28,
+        "activation": 0,
+        "scanned": 0,
+        "propagations": 0
+      },
+      "terminal": "search",
+      "nodes": 21
+    },
+    {
+      "t": 8,
+      "count": 1,
+      "old": 24216,
+      "new": 17286,
+      "oldProbe": 7560,
+      "newProbe": 630,
+      "oldDerived": 0,
+      "newDerived": 0,
+      "metrics": {
+        "quiet": 0,
+        "active": 0,
+        "binaryConflict": 0,
+        "nonlinearConflict": 0,
+        "bypass": 28,
+        "activation": 0,
+        "scanned": 0,
+        "propagations": 0
+      },
+      "terminal": "search",
+      "nodes": 19
+    },
+    {
+      "t": 9,
+      "count": 5,
+      "old": 16862,
+      "new": 9932,
+      "oldProbe": 7560,
+      "newProbe": 630,
+      "oldDerived": 0,
+      "newDerived": 0,
+      "metrics": {
+        "quiet": 0,
+        "active": 0,
+        "binaryConflict": 0,
+        "nonlinearConflict": 0,
+        "bypass": 28,
+        "activation": 0,
+        "scanned": 0,
+        "propagations": 0
+      },
+      "terminal": "search",
+      "nodes": 10
+    },
+    {
+      "t": 10,
+      "count": 0,
+      "old": 24312,
+      "new": 17382,
+      "oldProbe": 7560,
+      "newProbe": 630,
+      "oldDerived": 0,
+      "newDerived": 0,
+      "metrics": {
+        "quiet": 0,
+        "active": 0,
+        "binaryConflict": 0,
+        "nonlinearConflict": 0,
+        "bypass": 28,
+        "activation": 0,
+        "scanned": 0,
+        "propagations": 0
+      },
+      "terminal": "search",
+      "nodes": 19
+    },
+    {
+      "t": 11,
+      "count": 1,
+      "old": 21726,
+      "new": 14796,
+      "oldProbe": 7560,
+      "newProbe": 630,
+      "oldDerived": 0,
+      "newDerived": 0,
+      "metrics": {
+        "quiet": 0,
+        "active": 0,
+        "binaryConflict": 0,
+        "nonlinearConflict": 0,
+        "bypass": 28,
+        "activation": 0,
+        "scanned": 0,
+        "propagations": 0
+      },
+      "terminal": "search",
+      "nodes": 16
+    },
+    {
+      "t": 12,
+      "count": 0,
+      "old": 21813,
+      "new": 14883,
+      "oldProbe": 7560,
+      "newProbe": 630,
+      "oldDerived": 0,
+      "newDerived": 0,
+      "metrics": {
+        "quiet": 0,
+        "active": 0,
+        "binaryConflict": 0,
+        "nonlinearConflict": 0,
+        "bypass": 28,
+        "activation": 0,
+        "scanned": 0,
+        "propagations": 0
+      },
+      "terminal": "search",
+      "nodes": 17
+    },
+    {
+      "t": 13,
+      "count": 4,
+      "old": 18925,
+      "new": 11995,
+      "oldProbe": 7560,
+      "newProbe": 630,
+      "oldDerived": 0,
+      "newDerived": 0,
+      "metrics": {
+        "quiet": 0,
+        "active": 0,
+        "binaryConflict": 0,
+        "nonlinearConflict": 0,
+        "bypass": 28,
+        "activation": 0,
+        "scanned": 0,
+        "propagations": 0
+      },
+      "terminal": "search",
+      "nodes": 12
+    },
+    {
+      "t": 14,
+      "count": 12,
+      "old": 11956,
+      "new": 5026,
+      "oldProbe": 7560,
+      "newProbe": 630,
+      "oldDerived": 0,
+      "newDerived": 0,
+      "metrics": {
+        "quiet": 0,
+        "active": 0,
+        "binaryConflict": 0,
+        "nonlinearConflict": 0,
+        "bypass": 28,
+        "activation": 0,
+        "scanned": 0,
+        "propagations": 0
+      },
+      "terminal": "search",
+      "nodes": 4
+    },
+    {
+      "t": 15,
+      "count": 8,
+      "old": 24440,
+      "new": 17510,
+      "oldProbe": 7560,
+      "newProbe": 630,
+      "oldDerived": 0,
+      "newDerived": 0,
+      "metrics": {
+        "quiet": 0,
+        "active": 0,
+        "binaryConflict": 0,
+        "nonlinearConflict": 0,
+        "bypass": 28,
+        "activation": 0,
+        "scanned": 0,
+        "propagations": 0
+      },
+      "terminal": "search",
+      "nodes": 21
+    },
+    {
+      "t": 16,
+      "count": 14,
+      "old": 17512,
+      "new": 10582,
+      "oldProbe": 7560,
+      "newProbe": 630,
+      "oldDerived": 0,
+      "newDerived": 0,
+      "metrics": {
+        "quiet": 0,
+        "active": 0,
+        "binaryConflict": 0,
+        "nonlinearConflict": 0,
+        "bypass": 28,
+        "activation": 0,
+        "scanned": 0,
+        "propagations": 0
+      },
+      "terminal": "search",
+      "nodes": 11
+    },
+    {
+      "t": 17,
+      "count": 4,
+      "old": 24506,
+      "new": 17576,
+      "oldProbe": 7560,
+      "newProbe": 630,
+      "oldDerived": 0,
+      "newDerived": 0,
+      "metrics": {
+        "quiet": 0,
+        "active": 0,
+        "binaryConflict": 0,
+        "nonlinearConflict": 0,
+        "bypass": 28,
+        "activation": 0,
+        "scanned": 0,
+        "propagations": 0
+      },
+      "terminal": "search",
+      "nodes": 19
+    },
+    {
+      "t": 18,
+      "count": 0,
+      "old": 25472,
+      "new": 18542,
+      "oldProbe": 7560,
+      "newProbe": 630,
+      "oldDerived": 0,
+      "newDerived": 0,
+      "metrics": {
+        "quiet": 0,
+        "active": 0,
+        "binaryConflict": 0,
+        "nonlinearConflict": 0,
+        "bypass": 28,
+        "activation": 0,
+        "scanned": 0,
+        "propagations": 0
+      },
+      "terminal": "search",
+      "nodes": 21
+    },
+    {
+      "t": 19,
+      "count": 0,
+      "old": 25638,
+      "new": 18708,
+      "oldProbe": 7560,
+      "newProbe": 630,
+      "oldDerived": 0,
+      "newDerived": 0,
+      "metrics": {
+        "quiet": 0,
+        "active": 0,
+        "binaryConflict": 0,
+        "nonlinearConflict": 0,
+        "bypass": 28,
+        "activation": 0,
+        "scanned": 0,
+        "propagations": 0
+      },
+      "terminal": "search",
+      "nodes": 21
+    },
+    {
+      "t": 20,
+      "count": 6,
+      "old": 14755,
+      "new": 7825,
+      "oldProbe": 7560,
+      "newProbe": 630,
+      "oldDerived": 0,
+      "newDerived": 0,
+      "metrics": {
+        "quiet": 0,
+        "active": 0,
+        "binaryConflict": 0,
+        "nonlinearConflict": 0,
+        "bypass": 28,
+        "activation": 0,
+        "scanned": 0,
+        "propagations": 0
+      },
+      "terminal": "search",
+      "nodes": 7
+    },
+    {
+      "t": 21,
+      "count": 0,
+      "old": 23987,
+      "new": 17057,
+      "oldProbe": 7560,
+      "newProbe": 630,
+      "oldDerived": 0,
+      "newDerived": 0,
+      "metrics": {
+        "quiet": 0,
+        "active": 0,
+        "binaryConflict": 0,
+        "nonlinearConflict": 0,
+        "bypass": 28,
+        "activation": 0,
+        "scanned": 0,
+        "propagations": 0
+      },
+      "terminal": "search",
+      "nodes": 19
+    },
+    {
+      "t": 22,
+      "count": 0,
+      "old": 22212,
+      "new": 15282,
+      "oldProbe": 7560,
+      "newProbe": 630,
+      "oldDerived": 0,
+      "newDerived": 0,
+      "metrics": {
+        "quiet": 0,
+        "active": 0,
+        "binaryConflict": 0,
+        "nonlinearConflict": 0,
+        "bypass": 28,
+        "activation": 0,
+        "scanned": 0,
+        "propagations": 0
+      },
+      "terminal": "search",
+      "nodes": 17
+    },
+    {
+      "t": 23,
+      "count": 0,
+      "old": 23701,
+      "new": 16771,
+      "oldProbe": 7560,
+      "newProbe": 630,
+      "oldDerived": 0,
+      "newDerived": 0,
+      "metrics": {
+        "quiet": 0,
+        "active": 0,
+        "binaryConflict": 0,
+        "nonlinearConflict": 0,
+        "bypass": 28,
+        "activation": 0,
+        "scanned": 0,
+        "propagations": 0
+      },
+      "terminal": "search",
+      "nodes": 19
+    },
+    {
+      "t": 24,
+      "count": 6,
+      "old": 16052,
+      "new": 9122,
+      "oldProbe": 7560,
+      "newProbe": 630,
+      "oldDerived": 0,
+      "newDerived": 0,
+      "metrics": {
+        "quiet": 0,
+        "active": 0,
+        "binaryConflict": 0,
+        "nonlinearConflict": 0,
+        "bypass": 28,
+        "activation": 0,
+        "scanned": 0,
+        "propagations": 0
+      },
+      "terminal": "search",
+      "nodes": 9
+    },
+    {
+      "t": 25,
+      "count": 0,
+      "old": 29554,
+      "new": 22624,
+      "oldProbe": 7560,
+      "newProbe": 630,
+      "oldDerived": 0,
+      "newDerived": 0,
+      "metrics": {
+        "quiet": 0,
+        "active": 0,
+        "binaryConflict": 0,
+        "nonlinearConflict": 0,
+        "bypass": 28,
+        "activation": 0,
+        "scanned": 0,
+        "propagations": 0
+      },
+      "terminal": "search",
+      "nodes": 27
+    },
+    {
+      "t": 26,
+      "count": 3,
+      "old": 27005,
+      "new": 20075,
+      "oldProbe": 7560,
+      "newProbe": 630,
+      "oldDerived": 0,
+      "newDerived": 0,
+      "metrics": {
+        "quiet": 0,
+        "active": 0,
+        "binaryConflict": 0,
+        "nonlinearConflict": 0,
+        "bypass": 28,
+        "activation": 0,
+        "scanned": 0,
+        "propagations": 0
+      },
+      "terminal": "search",
+      "nodes": 23
+    },
+    {
+      "t": 27,
+      "count": 0,
+      "old": 26361,
+      "new": 19431,
+      "oldProbe": 7560,
+      "newProbe": 630,
+      "oldDerived": 0,
+      "newDerived": 0,
+      "metrics": {
+        "quiet": 0,
+        "active": 0,
+        "binaryConflict": 0,
+        "nonlinearConflict": 0,
+        "bypass": 28,
+        "activation": 0,
+        "scanned": 0,
+        "propagations": 0
+      },
+      "terminal": "search",
+      "nodes": 23
+    },
+    {
+      "t": 28,
+      "count": 1,
+      "old": 34832,
+      "new": 27902,
+      "oldProbe": 7560,
+      "newProbe": 630,
+      "oldDerived": 0,
+      "newDerived": 0,
+      "metrics": {
+        "quiet": 0,
+        "active": 0,
+        "binaryConflict": 0,
+        "nonlinearConflict": 0,
+        "bypass": 28,
+        "activation": 0,
+        "scanned": 0,
+        "propagations": 0
+      },
+      "terminal": "search",
+      "nodes": 32
+    },
+    {
+      "t": 29,
+      "count": 1,
+      "old": 18007,
+      "new": 11077,
+      "oldProbe": 7560,
+      "newProbe": 630,
+      "oldDerived": 0,
+      "newDerived": 0,
+      "metrics": {
+        "quiet": 0,
+        "active": 0,
+        "binaryConflict": 0,
+        "nonlinearConflict": 0,
+        "bypass": 28,
+        "activation": 0,
+        "scanned": 0,
+        "propagations": 0
+      },
+      "terminal": "search",
+      "nodes": 12
+    }
+  ],
+  "stats": {
+    "sources": 180,
+    "same": 180,
+    "oldWork": 132235,
+    "newWork": 98316,
+    "bypass": 0,
+    "quiet": 123,
+    "active": 63,
+    "derived": 1525,
+    "negative": 164,
+    "positive": 16,
+    "unknown": 0,
+    "tamper": 164
+  },
+  "fixtures": [
+    {
+      "s": {
+        "n": 5,
+        "clauses": [
+          [
+            -3
+          ],
+          [
+            2
+          ],
+          [
+            1
+          ],
+          [
+            5,
+            4,
+            -1
+          ],
+          [
+            3,
+            5,
+            -1
+          ],
+          [
+            -2,
+            -3
+          ],
+          [
+            -1
+          ],
+          [
+            -3,
+            5,
+            2
+          ],
+          [
+            -4,
+            -3
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            -3,
+            4
+          ],
+          [
+            -5,
+            2,
+            -3
+          ],
+          [
+            3,
+            -5,
+            -4
+          ],
+          [
+            2,
+            -5,
+            -3
+          ],
+          [
+            -3,
+            -2
+          ],
+          [
+            5,
+            -2
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            -5,
+            -3
+          ],
+          [
+            -3,
+            4
+          ],
+          [
+            4,
+            -2,
+            3
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            -1
+          ],
+          [
+            5,
+            -3,
+            4
+          ],
+          [
+            -5,
+            3,
+            4
+          ]
+        ]
+      },
+      "a": {
+        "status": "UNSAT",
+        "work": 303
+      },
+      "b": {
+        "status": "UNSAT",
+        "work": 379,
+        "metrics": {
+          "quiet": 0,
+          "active": 0,
+          "binaryConflict": 6,
+          "nonlinearConflict": 0,
+          "bypass": 0,
+          "activation": 0,
+          "scanned": 24,
+          "propagations": 16
+        }
+      }
+    },
+    {
+      "s": {
+        "n": 8,
+        "clauses": [
+          [
+            4,
+            8
+          ],
+          [
+            -6,
+            3
+          ],
+          [
+            1,
+            5,
+            8
+          ],
+          [
+            -4,
+            1
+          ],
+          [
+            7,
+            8,
+            4
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            8
+          ],
+          [
+            2,
+            -3
+          ],
+          [
+            -4,
+            -3
+          ],
+          [
+            -6,
+            5
+          ],
+          [
+            2,
+            8,
+            -4
+          ],
+          [
+            8,
+            1,
+            7
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            -3,
+            -4,
+            2
+          ],
+          [
+            -6,
+            7,
+            -5
+          ],
+          [
+            2,
+            -7
+          ],
+          [
+            -8,
+            4,
+            5
+          ],
+          [
+            -1,
+            5
+          ],
+          [
+            -1
+          ],
+          [
+            7,
+            6
+          ],
+          [
+            -1
+          ],
+          [
+            -6
+          ],
+          [
+            5,
+            3,
+            -6
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            5
+          ],
+          [
+            5,
+            -6
+          ],
+          [
+            -6,
+            2
+          ],
+          [
+            -1,
+            -4,
+            3
+          ],
+          [
+            -3,
+            4,
+            5
+          ],
+          [
+            -4
+          ],
+          [
+            -3
+          ],
+          [
+            -7,
+            6
+          ],
+          [
+            -6,
+            4,
+            -5
+          ],
+          [
+            6,
+            -8,
+            5
+          ],
+          [
+            -3
+          ],
+          [
+            -5,
+            -2,
+            6
+          ]
+        ]
+      },
+      "a": {
+        "status": "UNSAT",
+        "work": 1215
+      },
+      "b": {
+        "status": "UNSAT",
+        "work": 708,
+        "metrics": {
+          "quiet": 0,
+          "active": 0,
+          "binaryConflict": 10,
+          "nonlinearConflict": 0,
+          "bypass": 0,
+          "activation": 0,
+          "scanned": 91,
+          "propagations": 54
+        }
+      }
+    },
+    {
+      "s": {
+        "n": 7,
+        "clauses": [
+          [
+            5
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            6,
+            -3,
+            -7
+          ],
+          [
+            -6,
+            -2
+          ],
+          [
+            -4,
+            2,
+            -3
+          ],
+          [
+            -7,
+            6,
+            -1
+          ],
+          [
+            -1
+          ],
+          [
+            -6,
+            -4,
+            7
+          ],
+          [
+            -3,
+            -2,
+            -7
+          ],
+          [
+            -2
+          ],
+          [
+            6
+          ],
+          [
+            6,
+            -3,
+            -1
+          ],
+          [
+            2
+          ],
+          [
+            -1,
+            5
+          ],
+          [
+            -7,
+            -5,
+            -2
+          ],
+          [
+            -6,
+            7
+          ],
+          [
+            -6
+          ],
+          [
+            7,
+            -5
+          ],
+          [
+            -2,
+            7,
+            1
+          ],
+          [
+            -6,
+            -7,
+            3
+          ],
+          [
+            -5,
+            6,
+            -2
+          ],
+          [
+            -1,
+            -4,
+            7
+          ],
+          [
+            -4,
+            -2,
+            7
+          ]
+        ]
+      },
+      "a": {
+        "status": "UNSAT",
+        "work": 494
+      },
+      "b": {
+        "status": "UNSAT",
+        "work": 409,
+        "metrics": {
+          "quiet": 0,
+          "active": 0,
+          "binaryConflict": 8,
+          "nonlinearConflict": 0,
+          "bypass": 0,
+          "activation": 0,
+          "scanned": 40,
+          "propagations": 30
+        }
+      }
+    }
+  ],
+  "stress": [
+    {
+      "n": 32,
+      "m": 137,
+      "old": "SAT",
+      "new": "SAT",
+      "oldWork": 91251,
+      "newWork": 57138,
+      "oldNodes": 33,
+      "newNodes": 33,
+      "bypass": 64
+    },
+    {
+      "n": 64,
+      "m": 275,
+      "old": "SAT",
+      "new": "SAT",
+      "oldWork": 269031,
+      "newWork": 130156,
+      "oldNodes": 35,
+      "newNodes": 35,
+      "bypass": 128
+    },
+    {
+      "n": 128,
+      "m": 550,
+      "old": "UNKNOWN",
+      "new": "UNKNOWN",
+      "oldWork": 1065336,
+      "newWork": 505986,
+      "oldNodes": 63,
+      "newNodes": 63,
+      "bypass": 256
+    },
+    {
+      "n": 384,
+      "m": 1651,
+      "old": "UNKNOWN",
+      "new": "UNKNOWN",
+      "oldWork": 2999997,
+      "newWork": 1895536,
+      "oldNodes": 1,
+      "newNodes": 63,
+      "bypass": 768
+    }
+  ]
+}
