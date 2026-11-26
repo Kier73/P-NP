@@ -27,16 +27,23 @@ function value(p,x){let y=0;for(let m of p)if((m&x)===m)y^=1;return y}
 const holds=(s,x)=>s.clauses.every(c=>c.some(l=>Boolean(x&bit(Math.abs(l)-1))===(l>0)));
 const encode=P=>P.map(p=>canon(p).map(String));
 function run(s,policy,cap=2000000,terms=2048,eqCap=4096){
-ok(valid(s)&&["forward","reverse","adaptive"].includes(policy),"source");
+ok(valid(s)&&["forward","reverse","adaptive","guided"].includes(policy),"source");
 let M=meter(cap),stages=[],history=[],peak=0,trials=0,failedTrials=0,trialWork=0,functional=0,rank=0;
 try{let P=initial(s,M,terms),remaining=Array.from({length:s.n},(_,i)=>i);if(policy==="reverse")remaining.reverse();
 const measure=P=>P.reduce((a,p)=>a+p.size,0);
 peak=measure(P);
 while(P.length&&!(P.length===1&&P[0].has(0n)&&P[0].size===1)&&remaining.length){
 let v=remaining[0],next;
-if(policy==="adaptive"){
+let probe=true;
+if(policy==="guided"){
+ let count=0,constant=false;
+ for(let p of P){let q=split(p,v,M);if(q.a.size){count++;if(q.a.size===1&&q.a.has(0n))constant=true}}
+ if(!count){remaining.shift();continue}
+ if(count<=2||constant){next=elim(P,v,M,terms,eqCap);probe=false}
+}
+if(policy==="adaptive"||policy==="guided"&&probe){
 // Look at source incidence and a conservative pair cost before choosing at most 4 actual compiler trials.
-let scores=remaining.map(v=>{let count=0,size=0,constant=false;for(let p of P){let q=split(p,v,M);if(q.a.size){count++;size+=q.a.size+q.b.size;if(q.a.size===1&&q.a.has(0n))constant=true}}return {v,estimate:constant?size:count*size}});
+let scores=remaining.map(v=>{let count=0,size=0,constant=false;for(let p of P){let q=split(p,v,M);if(q.a.size){count++;size+=q.a.size+q.b.size;if(q.a.size===1&&q.a.has(0n))constant=true}}return {v,count,estimate:constant?size:count*size}}).filter(q=>policy!=="guided"||q.count);
 scores.sort((a,b)=>a.estimate-b.estimate||a.v-b.v);
 let best=null;
 for(let {v:w} of scores.slice(0,4)){
@@ -47,7 +54,7 @@ if(!best||score<best.score||score===best.score&&M.work-before<best.cost)best={v:
 trialWork+=M.work-before;
 }
 if(!best)throw Error("all-trials");v=best.v;next=best.candidate;
-}else next=elim(P,v,M,terms,eqCap);
+}else if(!next)next=elim(P,v,M,terms,eqCap);
 history.push({v,P});stages.push({v,method:next.method,after:encode(next.P)});if(next.method==="functional")functional++;else rank++;
 P=next.P;remaining=remaining.filter(w=>w!==v);peak=Math.max(peak,measure(P));
 }
@@ -91,7 +98,7 @@ function brute(s){for(let x=0n;x<bit(s.n);x++)if(holds(s,x))return "SAT";return 
 let seed=0x1243abn;function rand(n){seed^=seed<<13n;seed^=seed>>17n;seed^=seed<<5n;seed&=0xffffffffn;return Number(seed%BigInt(n))}
 let random=0,unsat=0,unknown=0,tamper=0,rankSteps=0,functionalSteps=0;
 for(let i=0;i<240;i++){let n=3+rand(6),s={n,clauses:Array.from({length:3+rand(28)},()=>{let vs=[];while(vs.length<3){let v=1+rand(n);if(!vs.includes(v))vs.push(v)}return vs.map(v=>rand(2)?v:-v)})};let truth=brute(s);if(truth==="UNSAT")unsat++;
-for(let policy of ["forward","adaptive"]){let c=run(s,policy);if(c.status==="UNKNOWN"){unknown++;continue}let v=verify(s,c);ok(c.status===truth&&v.ok,"random");random++;rankSteps+=c.stats.rank;functionalSteps+=c.stats.functional;
+for(let policy of ["forward","adaptive","guided"]){let c=run(s,policy);if(c.status==="UNKNOWN"){unknown++;continue}let v=verify(s,c);ok(c.status===truth&&v.ok,"random");random++;rankSteps+=c.stats.rank;functionalSteps+=c.stats.functional;
 if(c.stages.length){let bad={...c,stages:c.stages.map(x=>({...x,after:x.after.map(a=>a.slice())}))};bad.stages[0].after.push(["0"]);ok(!verify(s,bad).ok,"tamper");tamper++}}}
 function xorClause(vars,target){let C=[];for(let x=0;x<2**vars.length;x++){let p=0;for(let i=0;i<vars.length;i++)p^=(x>>i)&1;if(p!==target)C.push(vars.map((v,i)=>(x>>i)&1?-v:v))}return C}
 function summary(s,policy,budget=2000000){let c=run(s,policy,budget),v=c.status==="UNKNOWN"?{ok:false,work:0}:verify(s,c,12000000);if(c.status!=="UNKNOWN")ok(v.ok,"structured check");return {status:c.status,reason:c.reason??null,...c.stats,checker:v.work}}
@@ -110,10 +117,19 @@ for(let n of [8,16,32,64]){
 let s={n,clauses:[]};for(let i=2;i<=n;i++)s.clauses.push([1,i],[-1,-i]); // equality-like, nonfunctional in raw clause equations
 let a=summary(s,"forward",6000000),b=summary(s,"adaptive",6000000);ok(b.status==="SAT","star");if(a.status!=="UNKNOWN")ok(a.status==="SAT","star forward");hidden.push({n,forward:a,adaptive:b});
 }
+let guided=[];
+for(let n of [8,16,32,64]){
+ let a={n:2*n,clauses:[]},b={n,clauses:[]},c={n,clauses:[]};
+ for(let i=1;i<=n;i++)a.clauses.push([i,-(n+i)],[-i,n+i]);
+ for(let i=1;i<n-1;i++)b.clauses.push(...xorClause([i,i+1,i+2],i%2));b.clauses.push([1],[-2]);
+ for(let i=2;i<=n;i++)c.clauses.push([1,i],[-1,-i]);
+ let q=[a,b,c].map(s=>summary(s,"guided",6000000));ok(q.every(r=>r.status==="SAT"),"guided control");
+ guided.push({n,equality:q[0],linear:q[1],star:q[2]});
+}
 let dense=[];
-for(let i=0;i<12;i++){let n=18,s={n,clauses:Array.from({length:78},()=>{let vs=[];while(vs.length<3){let v=1+rand(n);if(!vs.includes(v))vs.push(v)}return vs.map(v=>rand(2)?v:-v)})};let a=summary(s,"forward",300000),b=summary(s,"adaptive",300000);dense.push({i,forward:a.status,forwardReason:a.reason,adaptive:b.status,adaptiveReason:b.reason,forwardWork:a.work,adaptiveWork:b.work});if(a.status!=="UNKNOWN"&&b.status!=="UNKNOWN")ok(a.status===b.status,"dense divergence")}
+for(let i=0;i<12;i++){let n=18,s={n,clauses:Array.from({length:78},()=>{let vs=[];while(vs.length<3){let v=1+rand(n);if(!vs.includes(v))vs.push(v)}return vs.map(v=>rand(2)?v:-v)})};let a=summary(s,"forward",300000),b=summary(s,"adaptive",300000);let g=summary(s,"guided",300000);dense.push({i,guided:g.status,guidedReason:g.reason,guidedWork:g.work,forward:a.status,forwardReason:a.reason,adaptive:b.status,adaptiveReason:b.reason,forwardWork:a.work,adaptiveWork:b.work});if(a.status!=="UNKNOWN"&&b.status!=="UNKNOWN")ok(a.status===b.status,"dense divergence")}
 let c=run({n:1,clauses:[[1],[-1]]},"adaptive");ok(c.status==="UNSAT"&&verify({n:1,clauses:[[1],[-1]]},c).ok,"contradiction");
 ok(run({n:2,clauses:[[1,2]]},"adaptive",0).status==="UNKNOWN","budget");
-return {randomComparisons:random,randomUnsat:unsat,randomRefusals:unknown,tamperRefusals:tamper,rankSteps,functionalSteps,equality,linear,hidden,dense,contradiction:true,budgetRefused:true};
+return {guided,randomComparisons:random,randomUnsat:unsat,randomRefusals:unknown,tamperRefusals:tamper,rankSteps,functionalSteps,equality,linear,hidden,dense,contradiction:true,budgetRefused:true};
 }
 console.log(JSON.stringify(campaign(),null,2));
