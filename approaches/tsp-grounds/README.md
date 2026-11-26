@@ -114,6 +114,29 @@ node approaches/tsp-grounds/experiments/symbolic_selector_campaign.js
 
 On the unchanged **128-city** difficult TSP source, the symbolic compiler forms the 126 source-qualified future selector classes using 63 price guards, versus **2,027 raw historical spend states** in TSP-004. The original-source verified minimum remains **630,491**. Full producer work changes from 8,555,671 to 8,553,707 diagnostic operations; the exact weighted path processor remains the dominant cost. This is a genuine reduction in selector *construction*, not a large full-TSP runtime speedup.
 
+## TSP-006 — Symbolic suffix thresholds and persistent path repair
+
+[Mathematical proof](TSP-006.md) · [Processor](src/threshold_path_ground.js) · [Campaign](experiments/threshold_path_campaign.js) · [Evidence](evidence/TSP-006.json).
+
+The two-unit price envelope `0<=B<6*min(price)` admits two extra components over all cuts: either two four-crossing prefixes or one six-crossing prefix. A selector class is the rank of remaining capacity among the affordable **future suffix price thresholds**. This gives exact future-action equivalence without enumerating historical spend totals. An independent verifier reconstructs suffix thresholds and original-source tour optimality.
+
+```js
+const R=require('./approaches/tsp-grounds/src/threshold_path_ground.js');
+const result=R.solve(source);
+if(result.status==='OPTIMAL') console.log(result.cost,result.tour,R.verify(source,result));
+
+// A persistent fixed-envelope processor; each snapshot must admit a witness.
+const session=R.createSession(groups,prices,budget);
+const first=session.update(source,feasibleTour);
+const next=session.update(changedSource,changedFeasibleTour);
+```
+
+Two constructed eight-city sources, under explicitly supplied and independently checked price/order Grounds, each certify the global optimum **100** versus **110** in their narrower restricted classes. The second requires three simultaneous prefix paths. On a separate 16-city changing-cost source, four successive edge changes force new exact optimal routes. A final-layer revision reuses seven of eight layers, charging **144,254** update operations versus **491,695** for a fresh solve. Full source observation/price validation is retained; independent optimum replay costs 131,291 diagnostic operations. An invalid envelope refuses without corrupting the prior cache. This solves revised complete snapshots, not an online moving-agent tour with unknown future costs.
+
+```sh
+node approaches/tsp-grounds/experiments/threshold_path_campaign.js
+```
+
 ## Contract
 
 The source is a complete undirected symmetric, nonnegative *safe integer* cost matrix, with depot 0. The solver does **not** assume metricity or Euclidean geometry. `solve(source,{maxWork,rounds,skipThreshold,forceDP})` returns `OPTIMAL` with a proof or `UNKNOWN` with a scoped reason. `verify(source,receipt,{maxWork})` replays the source, tour, all edge exclusions, and the final optimality proof. `denseReference(source)` supplies a complete-graph Held–Karp benchmark.
@@ -122,4 +145,4 @@ Three realization methods: `degree-two-ground`, `sparse-held-karp`, and `dense-h
 
 The input parser currently permits 3–128 cities and the demonstration DP implementation supports 3–19; source-certified degree-two structural proofs work on larger instances. These are engineering envelopes, not mathematical limits. Charged work counts selected operations, not elapsed seconds, full bit complexity, or a universal runtime bound.
 
-**Next task:** move beyond one exceptional cut to **multiple source-priced exceptions**, forming minimal future action languages by proof-qualified price thresholds without enumerating historical spend totals. Independently verify all completions and preserve the existing exact controls.
+**Next task:** integrate authoritative revision streams with dependency-indexed guard checks and a committed visited/current-city state; derive a source-qualified completion Ground for a navigating agent in a changing city.

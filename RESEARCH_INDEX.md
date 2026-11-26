@@ -12,7 +12,7 @@ The root README is intentionally title-only. This file is the navigational entry
 |---|---|---|
 | [Spectral Grounds](approaches/spectral-grounds/) | SG-001–010 | Exact constraints on spectral points; rank geometry and observer composition; price-closure navigation |
 | [Adaptive interpreter](approaches/adaptive-interpreter/) | SG-011–036 | Source-qualified proof languages, exact counting, navigable memory and solution geometry |
-| [Exact TSP Grounds](approaches/tsp-grounds/) | TSP-001–005 | Exact tour certificates; source-price selectors; min-plus path operators; symbolically derived minimal future-congruence quotient without historical budget enumeration |
+| [Exact TSP Grounds](approaches/tsp-grounds/) | TSP-001–006 | Exact tour certificates; source-price future thresholds; multi-exception path forests; persistent dependency-directed repair under changing costs |
 
 ## Papers and research results
 
@@ -23,6 +23,7 @@ The root README is intentionally title-only. This file is the navigational entry
 | TSP-003 | [One-exception priced-cut path forests](approaches/tsp-grounds/TSP-003.md) | Source-price slack bounds the number of disconnected prefix paths; exact width-two frontier certifies former 128-city UNKNOWN and improves an eight-city optimum from restricted 238 to global 236 |
 | TSP-004 | [Layered weighted path and future-sufficient selector Grounds](approaches/tsp-grounds/TSP-004.md) | Source-cost admissible cut budget forms minimal future-component-language classes; exact min-plus endpoint operators and Bellman gauge; 128-city selector 2027 raw spends -> 126 future classes |
 | TSP-005 | [Symbolic future-selector formation from source-price guards](approaches/tsp-grounds/TSP-005.md) | Direct prefix/suffix price-guard theorem produces the same exact minimal selector without forming 2027 historical spends; source-independent complete tour proof retained |
+| TSP-006 | [Symbolic suffix thresholds and persistent path repair](approaches/tsp-grounds/TSP-006.md) | Two extra components across cuts; exact minimal suffix-price interval quotient; two necessary-width counterexamples and exact dependency-directed cost-snapshot repair |
 | SG-001 | [Spectral Grounds](docs/SG_001_SPECTRAL_GROUNDS.md) | Sharp Hilbert-observer contraction and rank-metric distortion; analytical proof and finite checks |
 | SG-002 | [Witness-checked spectral constraint Grounds](approaches/spectral-grounds/papers/SG-002.md) | Finite exact propagation, general cut-fusion obstruction; analytical proof and executable evidence |
 | SG-003 | [Rank geometry beyond Hilbert and cut observers](approaches/spectral-grounds/papers/SG-003.md) | Exact CAT(0) building realization and sharp dimension-three cut distortion; analytical proof and executable evidence |
