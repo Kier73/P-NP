@@ -58,7 +58,335 @@
         "to": 5
       }
     ],
-    "formation": 9023,
+    "contexts": [
+      {
+        "lhs": [
+          "and",
+          [
+            "and",
+            0,
+            1
+          ],
+          [
+            "and",
+            0,
+            2
+          ]
+        ],
+        "rhs": [
+          "and",
+          0,
+          [
+            "and",
+            1,
+            2
+          ]
+        ],
+        "from": 7,
+        "to": 5
+      },
+      {
+        "lhs": [
+          "and",
+          [
+            "and",
+            0,
+            1
+          ],
+          [
+            "or",
+            0,
+            2
+          ]
+        ],
+        "rhs": [
+          "and",
+          0,
+          1
+        ],
+        "from": 7,
+        "to": 3
+      },
+      {
+        "lhs": [
+          "and",
+          [
+            "or",
+            0,
+            1
+          ],
+          [
+            "and",
+            0,
+            2
+          ]
+        ],
+        "rhs": [
+          "and",
+          0,
+          2
+        ],
+        "from": 7,
+        "to": 3
+      },
+      {
+        "lhs": [
+          "and",
+          [
+            "or",
+            0,
+            1
+          ],
+          [
+            "or",
+            0,
+            2
+          ]
+        ],
+        "rhs": [
+          "or",
+          0,
+          [
+            "and",
+            1,
+            2
+          ]
+        ],
+        "from": 7,
+        "to": 5
+      },
+      {
+        "lhs": [
+          "or",
+          [
+            "and",
+            0,
+            1
+          ],
+          [
+            "and",
+            0,
+            2
+          ]
+        ],
+        "rhs": [
+          "and",
+          0,
+          [
+            "or",
+            1,
+            2
+          ]
+        ],
+        "from": 7,
+        "to": 5
+      },
+      {
+        "lhs": [
+          "or",
+          [
+            "and",
+            0,
+            1
+          ],
+          [
+            "or",
+            0,
+            2
+          ]
+        ],
+        "rhs": [
+          "or",
+          0,
+          2
+        ],
+        "from": 7,
+        "to": 3
+      },
+      {
+        "lhs": [
+          "or",
+          [
+            "or",
+            0,
+            1
+          ],
+          [
+            "and",
+            0,
+            2
+          ]
+        ],
+        "rhs": [
+          "or",
+          0,
+          1
+        ],
+        "from": 7,
+        "to": 3
+      },
+      {
+        "lhs": [
+          "or",
+          [
+            "or",
+            0,
+            1
+          ],
+          [
+            "or",
+            0,
+            2
+          ]
+        ],
+        "rhs": [
+          "or",
+          0,
+          [
+            "or",
+            1,
+            2
+          ]
+        ],
+        "from": 7,
+        "to": 5
+      },
+      {
+        "lhs": [
+          "or",
+          [
+            "or",
+            0,
+            1
+          ],
+          [
+            "xor",
+            0,
+            2
+          ]
+        ],
+        "rhs": [
+          "or",
+          0,
+          [
+            "or",
+            1,
+            2
+          ]
+        ],
+        "from": 7,
+        "to": 5
+      },
+      {
+        "lhs": [
+          "or",
+          [
+            "xor",
+            0,
+            1
+          ],
+          [
+            "or",
+            0,
+            2
+          ]
+        ],
+        "rhs": [
+          "or",
+          0,
+          [
+            "or",
+            1,
+            2
+          ]
+        ],
+        "from": 7,
+        "to": 5
+      },
+      {
+        "lhs": [
+          "xor",
+          [
+            "and",
+            0,
+            1
+          ],
+          [
+            "and",
+            0,
+            2
+          ]
+        ],
+        "rhs": [
+          "and",
+          0,
+          [
+            "xor",
+            1,
+            2
+          ]
+        ],
+        "from": 7,
+        "to": 5
+      },
+      {
+        "lhs": [
+          "xor",
+          [
+            "xor",
+            0,
+            1
+          ],
+          [
+            "xor",
+            0,
+            2
+          ]
+        ],
+        "rhs": [
+          "xor",
+          1,
+          2
+        ],
+        "from": 7,
+        "to": 3
+      },
+      {
+        "lhs": [
+          "or",
+          [
+            "and",
+            0,
+            1
+          ],
+          [
+            "and",
+            [
+              "xor",
+              "1",
+              0
+            ],
+            2
+          ]
+        ],
+        "rhs": [
+          "xor",
+          2,
+          [
+            "and",
+            0,
+            [
+              "xor",
+              1,
+              2
+            ]
+          ]
+        ],
+        "from": 9,
+        "to": 7
+      }
+    ],
+    "formation": 9050,
     "functions": 238
   },
   "meta": [
@@ -138,6 +466,451 @@
         "witness": "62",
         "producer": 700,
         "checker": 594
+      }
+    }
+  ],
+  "contextAudit": [
+    {
+      "lhs": [
+        "and",
+        [
+          "and",
+          0,
+          1
+        ],
+        [
+          "and",
+          0,
+          2
+        ]
+      ],
+      "rhs": [
+        "and",
+        0,
+        [
+          "and",
+          1,
+          2
+        ]
+      ],
+      "from": 7,
+      "to": 5,
+      "positive": {
+        "producer": 1681,
+        "checker": 1891
+      },
+      "negative": {
+        "producer": 1925,
+        "checker": 1949,
+        "witness": "192"
+      }
+    },
+    {
+      "lhs": [
+        "and",
+        [
+          "and",
+          0,
+          1
+        ],
+        [
+          "or",
+          0,
+          2
+        ]
+      ],
+      "rhs": [
+        "and",
+        0,
+        1
+      ],
+      "from": 7,
+      "to": 3,
+      "positive": {
+        "producer": 979,
+        "checker": 947
+      },
+      "negative": {
+        "producer": 1260,
+        "checker": 1212,
+        "witness": "192"
+      }
+    },
+    {
+      "lhs": [
+        "and",
+        [
+          "or",
+          0,
+          1
+        ],
+        [
+          "and",
+          0,
+          2
+        ]
+      ],
+      "rhs": [
+        "and",
+        0,
+        2
+      ],
+      "from": 7,
+      "to": 3,
+      "positive": {
+        "producer": 979,
+        "checker": 947
+      },
+      "negative": {
+        "producer": 1262,
+        "checker": 1212,
+        "witness": "192"
+      }
+    },
+    {
+      "lhs": [
+        "and",
+        [
+          "or",
+          0,
+          1
+        ],
+        [
+          "or",
+          0,
+          2
+        ]
+      ],
+      "rhs": [
+        "or",
+        0,
+        [
+          "and",
+          1,
+          2
+        ]
+      ],
+      "from": 7,
+      "to": 5,
+      "positive": {
+        "producer": 1666,
+        "checker": 1858
+      },
+      "negative": {
+        "producer": 1864,
+        "checker": 1839,
+        "witness": "192"
+      }
+    },
+    {
+      "lhs": [
+        "or",
+        [
+          "and",
+          0,
+          1
+        ],
+        [
+          "and",
+          0,
+          2
+        ]
+      ],
+      "rhs": [
+        "and",
+        0,
+        [
+          "or",
+          1,
+          2
+        ]
+      ],
+      "from": 7,
+      "to": 5,
+      "positive": {
+        "producer": 1666,
+        "checker": 1855
+      },
+      "negative": {
+        "producer": 1855,
+        "checker": 1839,
+        "witness": "192"
+      }
+    },
+    {
+      "lhs": [
+        "or",
+        [
+          "and",
+          0,
+          1
+        ],
+        [
+          "or",
+          0,
+          2
+        ]
+      ],
+      "rhs": [
+        "or",
+        0,
+        2
+      ],
+      "from": 7,
+      "to": 3,
+      "positive": {
+        "producer": 978,
+        "checker": 947
+      },
+      "negative": {
+        "producer": 1263,
+        "checker": 1212,
+        "witness": "192"
+      }
+    },
+    {
+      "lhs": [
+        "or",
+        [
+          "or",
+          0,
+          1
+        ],
+        [
+          "and",
+          0,
+          2
+        ]
+      ],
+      "rhs": [
+        "or",
+        0,
+        1
+      ],
+      "from": 7,
+      "to": 3,
+      "positive": {
+        "producer": 978,
+        "checker": 947
+      },
+      "negative": {
+        "producer": 1264,
+        "checker": 1212,
+        "witness": "192"
+      }
+    },
+    {
+      "lhs": [
+        "or",
+        [
+          "or",
+          0,
+          1
+        ],
+        [
+          "or",
+          0,
+          2
+        ]
+      ],
+      "rhs": [
+        "or",
+        0,
+        [
+          "or",
+          1,
+          2
+        ]
+      ],
+      "from": 7,
+      "to": 5,
+      "positive": {
+        "producer": 1681,
+        "checker": 1885
+      },
+      "negative": {
+        "producer": 1935,
+        "checker": 1945,
+        "witness": "192"
+      }
+    },
+    {
+      "lhs": [
+        "or",
+        [
+          "or",
+          0,
+          1
+        ],
+        [
+          "xor",
+          0,
+          2
+        ]
+      ],
+      "rhs": [
+        "or",
+        0,
+        [
+          "or",
+          1,
+          2
+        ]
+      ],
+      "from": 7,
+      "to": 5,
+      "positive": {
+        "producer": 1562,
+        "checker": 1690
+      },
+      "negative": {
+        "producer": 1946,
+        "checker": 1972,
+        "witness": "192"
+      }
+    },
+    {
+      "lhs": [
+        "or",
+        [
+          "xor",
+          0,
+          1
+        ],
+        [
+          "or",
+          0,
+          2
+        ]
+      ],
+      "rhs": [
+        "or",
+        0,
+        [
+          "or",
+          1,
+          2
+        ]
+      ],
+      "from": 7,
+      "to": 5,
+      "positive": {
+        "producer": 1584,
+        "checker": 1747
+      },
+      "negative": {
+        "producer": 2017,
+        "checker": 2085,
+        "witness": "192"
+      }
+    },
+    {
+      "lhs": [
+        "xor",
+        [
+          "and",
+          0,
+          1
+        ],
+        [
+          "and",
+          0,
+          2
+        ]
+      ],
+      "rhs": [
+        "and",
+        0,
+        [
+          "xor",
+          1,
+          2
+        ]
+      ],
+      "from": 7,
+      "to": 5,
+      "positive": {
+        "producer": 1820,
+        "checker": 2068
+      },
+      "negative": {
+        "producer": 2094,
+        "checker": 2176,
+        "witness": "192"
+      }
+    },
+    {
+      "lhs": [
+        "xor",
+        [
+          "xor",
+          0,
+          1
+        ],
+        [
+          "xor",
+          0,
+          2
+        ]
+      ],
+      "rhs": [
+        "xor",
+        1,
+        2
+      ],
+      "from": 7,
+      "to": 3,
+      "positive": {
+        "producer": 1572,
+        "checker": 1952
+      },
+      "negative": {
+        "producer": 1654,
+        "checker": 1750,
+        "witness": "192"
+      }
+    },
+    {
+      "lhs": [
+        "or",
+        [
+          "and",
+          0,
+          1
+        ],
+        [
+          "and",
+          [
+            "xor",
+            "1",
+            0
+          ],
+          2
+        ]
+      ],
+      "rhs": [
+        "xor",
+        2,
+        [
+          "and",
+          0,
+          [
+            "xor",
+            1,
+            2
+          ]
+        ]
+      ],
+      "from": 9,
+      "to": 7,
+      "positive": {
+        "producer": 2624,
+        "checker": 2895
+      },
+      "negative": {
+        "producer": 2996,
+        "checker": 3019,
+        "witness": "960"
       }
     }
   ],
@@ -4311,7 +5084,7 @@
       }
     }
   ],
-  "lift": 20480,
-  "liftWork": 306150,
+  "lift": 153600,
+  "liftWork": 2084427,
   "budgetRefused": true
 }
