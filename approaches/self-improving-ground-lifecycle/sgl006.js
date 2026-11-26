@@ -97,6 +97,29 @@ function oracle(s,p,allowed){
  for(let i=0;i<raw.length;i++){const w=range(p.sizes[i+1]).map(()=>0n);for(let a=0;a<v.length;a++)for(let b=0;b<w.length;b++){M.t();if(raw[i][a][b]&&allowed[i+1].has(b))w[b]+=v[a];}v=w;}
  return v.reduce((a,b)=>a+b,0n);
 }
+// Stronger direct baseline: retain original transition rows and prefix
+// count vectors. Recompute only the affected suffix; reconstruct a witness
+// by backtracking nonzero prefix entries against original relations.
+function prefixOpen(s){
+ const M=meter(),p=form(s,M),raw=p.order.map((_,i)=>rawEdge(s,p,i,M)),allowed=p.sizes.map(n=>new Set(range(n))),h={s:copy(s),p,raw,allowed,M,v:[]};
+ prefixRepair(h,0);return h;
+}
+function prefixRepair(h,start){
+ if(start===0){h.v[0]=range(h.p.sizes[0]).map(x=>h.allowed[0].has(x)?1n:0n);h.M.t(h.p.sizes[0]);start=1;}
+ for(let i=start;i<h.p.sizes.length;i++){
+  const prev=h.v[i-1],next=range(h.p.sizes[i]).map(()=>0n),A=h.raw[i-1];
+  for(let a=0;a<prev.length;a++){h.M.t();if(!prev[a])continue;for(let b=0;b<next.length;b++){h.M.t();if(A[a][b]&&h.allowed[i].has(b))next[b]+=prev[a];}}
+  h.v[i]=next;
+ }
+}
+function prefixResult(h){
+ const v=h.v.at(-1);h.M.t(v.length);const count=v.reduce((a,b)=>a+b,0n);if(!count)return count;
+ const codes=[v.findIndex(x=>x>0n)];for(let i=h.raw.length-1;i>=0;i--){const b=codes[0],j=h.v[i].findIndex((x,a)=>{h.M.t();return x>0n&&h.raw[i][a][b];});ok(j>=0,"prefix witness");codes.unshift(j);}
+ const w=Array(h.s.domains.length).fill(0);for(let i=0;i<codes.length;i++)for(let j=0;j<h.p.blocks[i].length;j++){h.M.t();w[h.p.blocks[i][j]]=(codes[i]>>j)&1;}
+ for(const f of h.s.factors){let z=0;for(let j=f.scope.length-1;j>=0;j--)z=2*z+w[f.scope[j]];h.M.t(f.scope.length+1);ok(f.cells[z]!==null,"prefix original witness");}
+ for(let i=0;i<codes.length;i++){h.M.t(h.p.blocks[i].length);ok(h.allowed[i].has(codes[i]),"prefix restrictions");}
+ return count;
+}
 function fixture(seed,n,width){
  let x=seed>>>0;const next=()=>x=(Math.imul(x,1664525)+1013904223)>>>0;
  const vars=range((n+1)*width);for(let i=vars.length-1;i;i--){const j=next()%(i+1);[vars[i],vars[j]]=[vars[j],vars[i]];}
@@ -107,12 +130,12 @@ function fixture(seed,n,width){
  return {kind:"relations",domains:vars.map(()=>2),affine:[],factors};
 }
 function run(seed,n,width,rounds,nativeChecks){
- const s=fixture(seed,n,width),h=open(s,true),r=open(s,false),formation=h.M.work,rawFormation=r.M.work,initial=h.parts.map(x=>x.groups.length),initialRaw=h.p.sizes.reduce((a,b)=>a+b,0),initialClasses=initial.reduce((a,b)=>a+b,0);
+ const s=fixture(seed,n,width),h=open(s,true),r=open(s,false),prefix=prefixOpen(s),formation=h.M.work,rawFormation=r.M.work,initial=h.parts.map(x=>x.groups.length),initialRaw=h.p.sizes.reduce((a,b)=>a+b,0),initialClasses=initial.reduce((a,b)=>a+b,0);
  let nativeWork=0,checkedNative=0,zero=0,nonzero=0,changes=0,restrictions=0,fullWork=0,split=0;const evidence=[];
  for(let t=0;t<rounds;t++){
-  if(t%4===0){const i=(t*7+1)%n,id=h.p.order[i],index=(seed+13*t)%s.factors[id].cells.length,value=h.s.factors[id].cells[index]===null?"1":null,before=h.parts.reduce((a,b)=>a+b.groups.length,0);revise(h,id,index,value);revise(r,id,index,value);changes++;if(h.parts.reduce((a,b)=>a+b.groups.length,0)>before)split++;}
-  else{const i=(t*5+2)%(n+1),N=h.p.sizes[i],allowed=t%11===0?[]:range(N).filter(x=>t%3===0||((x+t)%3!==0));restrict(h,i,allowed);restrict(r,i,allowed);restrictions++;}
-  const a=result(h),b=result(r),o=oracle(h.s,h.p,h.allowed);ok(a.count===b.count&&b.count===o,"exact count");
+  if(t%4===0){const i=(t*7+1)%n,id=h.p.order[i],index=(seed+13*t)%s.factors[id].cells.length,value=h.s.factors[id].cells[index]===null?"1":null,before=h.parts.reduce((a,b)=>a+b.groups.length,0);revise(h,id,index,value);revise(r,id,index,value);prefix.s.factors[id].cells[index]=value;prefix.raw[i]=rawEdge(prefix.s,prefix.p,i,prefix.M);prefixRepair(prefix,i+1);changes++;if(h.parts.reduce((a,b)=>a+b.groups.length,0)>before)split++;}
+  else{const i=(t*5+2)%(n+1),N=h.p.sizes[i],allowed=t%11===0?[]:range(N).filter(x=>t%3===0||((x+t)%3!==0));restrict(h,i,allowed);restrict(r,i,allowed);prefix.allowed[i]=new Set(allowed);prefixRepair(prefix,i);restrictions++;}
+  const a=result(h),b=result(r),o=oracle(h.s,h.p,h.allowed);ok(a.count===b.count&&b.count===o&&prefixResult(prefix)===o,"exact count");
   const cold=open(h.s,false);for(let i=0;i<h.allowed.length;i++)if(h.allowed[i].size!==h.p.sizes[i])restrict(cold,i,[...h.allowed[i]]);ok(result(cold).count===o,"cold exact");fullWork+=cold.M.work;
   if(o)nonzero++;else zero++;
   if(t<nativeChecks){const src=copy(h.s);for(let i=0;i<h.allowed.length;i++)if(h.allowed[i].size!==h.p.sizes[i])src.factors.push({scope:h.p.blocks[i],cells:range(h.p.sizes[i]).map(x=>h.allowed[i].has(x)?"1":null)});
@@ -124,10 +147,10 @@ function run(seed,n,width,rounds,nativeChecks){
  // must reject rather than trust the producer's proposed partition.
  const bad=h.parts.map(p=>({groups:p.groups.map(g=>g.slice()),id:p.id.slice()}));let at=bad.findIndex(p=>p.groups.length>1);ok(at>=0,"distinct classes");bad[at].groups[0].push(...bad[at].groups[1]);bad[at].groups.splice(1,1);bad[at].id=bad[at].id.map(x=>x===1?0:x>1?x-1:x);
  let refused=false;try{for(const i of [at-1,at].filter(i=>i>=0&&i<n))qualifiedEdge(h.s,h.p,i,bad,meter());}catch{refused=true;}ok(refused,"false equivalence");
- return {seed,n,width,variables:s.domains.length,rounds,initialRaw,initialClasses,initial,finalClasses:h.parts.map(x=>x.groups.length),formation,rawFormation,compressed:h.M.work,rawIncremental:r.M.work,fullWork,nativeWork,checkedNative,zero,nonzero,changes,restrictions,split,refused:1,evidence};
+ return {seed,n,width,variables:s.domains.length,rounds,initialRaw,initialClasses,initial,finalClasses:h.parts.map(x=>x.groups.length),formation,rawFormation,compressed:h.M.work,rawIncremental:r.M.work,rawPrefix:prefix.M.work,fullWork,nativeWork,checkedNative,zero,nonzero,changes,restrictions,split,refused:1,evidence};
 }
 const rows=[run(441,5,3,16,4),run(883,12,4,36,2),run(1973,24,5,48,0)];
-const totals={};for(const k of ["rounds","initialRaw","initialClasses","formation","rawFormation","compressed","rawIncremental","fullWork","nativeWork","checkedNative","zero","nonzero","changes","restrictions","split","refused"])totals[k]=rows.reduce((a,r)=>a+r[k],0);
+const totals={};for(const k of ["rounds","initialRaw","initialClasses","formation","rawFormation","compressed","rawIncremental","rawPrefix","fullWork","nativeWork","checkedNative","zero","nonzero","changes","restrictions","split","refused"])totals[k]=rows.reduce((a,r)=>a+r[k],0);
 return {version:"SGL-006",rows,totals};
 }
 module.exports=campaign;
