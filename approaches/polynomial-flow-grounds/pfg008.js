@@ -87,15 +87,17 @@ function schema(A,inc,v,M,limit=24){
  let left=P,right=N;if(left.length>right.length)[left,right]=[right,left];
  // Each right-side tail occupies one bit in a signed literal incidence index.
  let idx=new Map();for(let j=0;j<right.length;j++)for(let l of right[j]){M.tick();idx.set(l,(idx.get(l)||0n)|bit(j))}
- let all=(1n<<BigInt(right.length))-1n,live=[],skipped=0;
- for(let p of left){let cover=0n;for(let l of p){M.tick();cover|=idx.get(-l)||0n}
- let rest=all&~cover;skipped+=right.length-vs(rest).length;
+ let all=(1n<<BigInt(right.length))-1n,live=[],skipped=0,cache=new Map();
+ for(let p of left){let k=p.filter(l=>{M.tick();return idx.has(-l)}).sort((a,b)=>a-b).join(","),rest;
+ if(cache.has(k))rest=cache.get(k);else{let cover=0n;for(let l of p){M.tick();cover|=idx.get(-l)||0n}rest=all&~cover;cache.set(k,rest)}
+ skipped+=right.length-vs(rest).length;
  for(let j of vs(rest)){M.tick();live.push([p,right[j]]);if(live.length>limit)return null}
  }
  let out=A.gate("and",live.map(([p,n])=>A.gate("or",[...p,...n].map(A.lit))));
- return {out,mode:"schema",pairs:live.length,skipped}
+ return {out,mode:"schema",pairs:live.length,skipped,groups:cache.size}
 }
 function incidenceChoice(A,F,rem,M){
+ for(let i of F){M.tick();if(A.N[i].op==="lit")return Math.abs(A.N[i].l)-1}
  let counts=new Map();
  for(let i of F){let q=A.N[i],ids=q.op==="lit"?[i]:q.op==="or"?q.a:null;
  if(ids&&ids.every(j=>A.N[j].op==="lit")){for(let j of ids){M.tick();let l=A.N[j].l,v=Math.abs(l)-1,a=counts.get(v)||[0,0,0,0n];a[l>0?0:1]++;a[3]|=q.scope;counts.set(v,a)}}
@@ -106,15 +108,17 @@ function incidenceChoice(A,F,rem,M){
 
 const holds=(s,x)=>s.clauses.every(c=>c.some(l=>Boolean(x&bit(Math.abs(l)-1))===(l>0)));
 function run(s,policy,cap=300000,width=14){
- ok(valid(s)&&["forward","circuit","hybrid","hybrid-forward","guided","schema","schema-forward"].includes(policy),"source");let M=meter(cap),A=arena(M),stages=[],hist=[],stats={circuit:0,table:0,anf:0,peakFactors:0,maxWidth:0,tableCells:0,translationTrials:0,translationAccepted:0,schema:0,pure:0,pairs:0,skipped:0};
+ ok(valid(s)&&["forward","circuit","hybrid","hybrid-forward","guided","schema","schema-forward"].includes(policy),"source");let M=meter(cap),A=arena(M),stages=[],hist=[],stats={circuit:0,table:0,anf:0,peakFactors:0,maxWidth:0,tableCells:0,translationTrials:0,translationAccepted:0,schema:0,pure:0,unit:0,pairs:0,skipped:0,groups:0};
  try{
  let F=source(A,s),rem=Array.from({length:s.n},(_,i)=>i);
  while(F.length&&F[0]!==0&&rem.length){
  stats.peakFactors=Math.max(stats.peakFactors,F.length);
  let v=policy==="schema"?incidenceChoice(A,F,rem,M):policy==="schema-forward"?rem[0]:choose(A,F,rem,M,policy),{inc,rest,scope}=bucket(A,F,v);M.tick(F.length);rem=rem.filter(w=>w!==v);if(!inc.length)continue;
  let V=vs(scope),W=V.filter(w=>w!==v),out,mode;stats.maxWidth=Math.max(stats.maxWidth,V.length);
- let sr=policy.startsWith("schema")?schema(A,inc,v,M):null;
- if(sr){out=sr.out;mode=sr.mode;stats.pairs+=sr.pairs;stats.skipped+=sr.skipped}
+ let unit=policy.startsWith("schema")?inc.find(i=>A.N[i].op==="lit"):undefined;
+ let sr=unit===undefined&&policy.startsWith("schema")?schema(A,inc,v,M):null;
+ if(unit!==undefined){let b=Number(A.N[unit].l>0),m=new Map();out=A.gate("and",inc.map(i=>A.cofactor(i,v,b,m)));mode="unit"}
+ else if(sr){out=sr.out;mode=sr.mode;stats.pairs+=sr.pairs;stats.skipped+=sr.skipped;stats.groups+=sr.groups??0}
  else if(policy.startsWith("hybrid")&&V.length<=width&&V.length>=3){
  let data=A.vector(A.gate("and",inc),V),j=V.indexOf(v),p=A.remove(data,V.length,j,0)|A.remove(data,V.length,j,1);let a=W.length<=6?A.anf(W,p):null;
  if(a!==null){out=a;mode="anf"}else{out=A.table(W,p);mode="table"}stats.tableCells+=2**V.length;
@@ -159,10 +163,21 @@ function verify(s,c,cap=12000000,width=14){
  for(let st of c.stages){
  if(!F.length||F[0]===0||!Number.isInteger(st.v)||st.v<0||st.v>=s.n||seen.has(st.v))return {ok:false,work:M.work};let v=st.v;seen.add(v);let {inc,rest,scope}=bucket(A,F,v);M.tick(F.length);if(!inc.length)return {ok:false,work:M.work};
  let out=load(st.out);if(A.N[out].scope&~(scope&~bit(v)))return {ok:false,work:M.work};
- if(st.mode==="schema"||st.mode==="pure"){
+ if(st.mode==="unit"){
+ if(!inc.some(i=>A.N[i].op==="lit")||circuit(inc,v)!==out)return {ok:false,work:M.work}
+ }else if(st.mode==="schema"||st.mode==="pure"){
  let q=tails(A,inc,v,M);if(!q)return {ok:false,work:M.work};
  if(st.mode==="pure"&&(q.P.length&&q.N.length))return {ok:false,work:M.work};
- let ids=[];for(let p of q.P)for(let n of q.N){M.tick(p.length+n.length+1);if(p.some(l=>n.includes(-l)))continue;ids.push(A.gate("or",[...p,...n].map(A.lit)))}
+ let ids=[],left=q.P,right=q.N;
+ // Independent grouped checker: postings as arrays, not producer bit masks.
+ // Group by the exact relevant signed literals; once per group compute
+ // uncovered right indices by set union and full coverage scan.
+ let post=new Map();for(let j=0;j<right.length;j++)for(let l of right[j]){M.tick();if(!post.has(l))post.set(l,[]);post.get(l).push(j)}
+ let groups=new Map();for(let p of left){let k=p.filter(l=>{M.tick();return post.has(-l)}).sort((a,b)=>a-b).join(",");if(!groups.has(k))groups.set(k,[]);groups.get(k).push(p)}
+ for(let g of groups.values()){let covered=new Set();for(let l of g[0])for(let j of post.get(-l)||[]){M.tick();covered.add(j)}
+ let misses=[];for(let j=0;j<right.length;j++){M.tick();if(!covered.has(j))misses.push(j)}
+ for(let p of g)for(let j of misses){M.tick(p.length+right[j].length+1);ids.push(A.gate("or",[...p,...right[j]].map(A.lit)))}
+ }
  if(A.gate("and",ids)!==out)return {ok:false,work:M.work}
  }else if(st.mode==="circuit"){if(circuit(inc,v)!==out)return {ok:false,work:M.work}}
  else if(["table","anf"].includes(st.mode)){
@@ -191,7 +206,26 @@ let a=summary(s,"schema-forward"),b=summary(s,"forward");ok(a.status==="SAT"&&b.
 let counter=[];
 for(let k of [4,16,32,64]){let s={n:2*k+1,clauses:[]};for(let i=0;i<k;i++)s.clauses.push([1,i+2],[-1,k+i+2]);
 let a=summary(s,"schema-forward"),b=summary(s,"forward");ok(a.status==="SAT"&&b.status==="SAT","nonblocked");counter.push({k,potential:k*k,schema:a,forward:b})}
+let near=[];
+for(let k of [4,16,32,64,100]){
+ let s={n:2*k+4,clauses:[]};for(let i=0;i<k;i++)s.clauses.push([1,2,i+3],[-1,-2,k+i+3]);
+ s.clauses.push([1,2*k+3],[-1,2*k+4]); // 2k+1 live pairs, force fallback at large size
+ let a=summary(s,"schema-forward"),b=summary(s,"forward");ok(a.status==="SAT"&&b.status==="SAT","near");near.push({k,schema:a,forward:b});
+}
+// Both sides share complementary literal in all but one pair, with
+// separate blocking coordinates, giving one surviving obligation.
+let sparse=[];
+for(let k of [4,16,32,64]){
+ let s={n:2*k+5,clauses:[]};for(let i=0;i<k;i++)s.clauses.push([1,2,i+4],[-1,-2,k+i+4]);
+ s.clauses.push([1,2,2*k+4],[-1,-2,2*k+5]); // fully covered extra row/column
+ // Distinct alternate sides: both use a second blocker except special row and col.
+ // Add independent check of a single non-tautological pair using two blockers.
+ s={n:2*k+5,clauses:[]};
+ for(let i=0;i<k;i++){s.clauses.push([1,2,3],[-1,-2,-3])} // duplicates intentionally normalized
+ s.clauses.push([1,2*k+4,2],[-1,2*k+5,-3]); // cross with base blocked; special pair survives
+ let a=summary(s,"schema-forward"),b=summary(s,"forward");ok(a.status==="SAT"&&b.status==="SAT","sparse");sparse.push({k,schema:a,forward:b})
+}
 ok(run({n:2,clauses:[[1,2]]},"schema",0).status==="UNKNOWN","budget");
-return {small,tamper,unknown,unsat,dense,heldout,large,blocked,counter,budgetRefused:true};
+return {small,tamper,unknown,unsat,dense,heldout,large,blocked,counter,near,sparse,budgetRefused:true};
 }
 console.log(JSON.stringify(campaign(),null,2));
