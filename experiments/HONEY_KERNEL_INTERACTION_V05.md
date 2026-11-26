@@ -1,0 +1,22 @@
+# HONEY-LANG v0.5 — Kernel interaction compiler and boundary messages
+
+## General gauge coordinates
+Fix F with columns a_i. For each scalar matrix coordinate, any tensor-preserving slice difference lies in ker F. Therefore a basis K describes every change within this fixed factor dictionary as M_i'=M_i+sum_j K_ij X_j. This is exact, but not a description of arbitrary tensor decompositions with new factor vectors unless those are added to F.
+
+Any vector in rowspace(F) gives an invariant linear combination of the slices. Over GF(2), rank subadditivity implies rank-allocation inequalities sum_{i:z_i=1} r_i >= rank(sum_{i:z_i=1} M_i). Feasibility with a total rank below the current sum is necessary, not sufficient, for compression. Joint row/column support ranks yield further necessary constraints. HONEY-011 uses all seven nonzero invariant combinations of the five-factor/two-kernel motif. Normalizing B,D to zero leaves A+B+D,B+C,D+E, all invariant. Projection onto joint row/column spaces of these matrices cannot increase any realized rank, so exact optimization can be restricted to these spaces. Cap at eight reduced bits.
+
+## Tests
+HONEY-011: 1024 small synthetic controls agree with full enumeration. 336 full MM states, 39336 examined overlapping motifs, 37017 saturated lower bounds, 2318 dimension skips, one successful 18-to-17 rank reduction also found by rank-one oracle. Eligible motifs 960069, capped and early-stop, not exhaustive. No exclusive coupled improvement established.
+HONEY-012: reverse-wave 2x2 rank-eight states; capped library 1000, sample 160, 8631 eligible motifs, 7146 with all three individual bounds saturated, 1878 excluded by flattening, 160 examined by rank <=1 pair search, 5108 skipped by cap. 133662 evaluated pairs after safe peripheral cost filter, zero hits. Full sweep timed out; bounded version executed. No arbitrary-update or global irreducibility inference.
+
+## Tree interaction compiler
+Construct independent factor coordinates a_i for each vertex and e_ij for each edge. Add b_i=a_i+sum_{j~i} e_ij. Kernel basis has one relation per vertex, since private b_i is unique and a_i,e_ij are independent. Each vertex variable X_i shifts its two private slices A_i,B_i, and each edge slice C_ij shifts by X_i+X_j. Exact cost:
+sum_i [rank(A_i+X_i)+rank(B_i+X_i)] + sum_edges rank(C_ij+X_i+X_j).
+Root a tree. For child i with parent p, message
+m_{i->p}(y)=min_x [rank(A_i+x)+rank(B_i+x)+rank(C_ip+x+y)+sum_{j child of i}m_{j->i}(x)].
+The recurrence is exact by subtree independence conditional on the interface variable. Store argmin for witness reconstruction. With k nodes, D matrix states per variable, O(k D^2) pair evaluations and O(k D) table/backpointer storage; full enumeration D^k. D=2^(mn) for binary m-by-n slices. Not polynomial in matrix dimensions. For general graph, variable elimination depends on induced width (treewidth with optimal elimination); small width is not guaranteed. No physical dynamics/free computation claim.
+
+HONEY-013: 492 synthetic instances, 32251904 message-pair evaluations, 160 brute-force comparisons (2621440 full assignments) all agree; 492 invariant audits. Exact coordinate descent trapped in 367 instances. In 160 small graph tests, 117 local optima were also optimal along every nonzero scalar kernel direction with arbitrary common update; 29 of these still admitted a joint improvement. 64-node binary tree, 2x2 slices: per-instance 16128 pair evaluations, 1008 table entries per table type, vs 16^64 full assignments; total initial rank 16042, coordinate descent 8904, optimal 7889 (64 samples). This is a synthetic tensor family, not an MM rank breakthrough.
+
+## Conjecture and next experiment
+A fixed tensor factor dictionary induces a kernel-interaction constraint graph. Conjecture: some useful multiplication families admit coordinate changes in ker F and support compression that yield bounded or sufficiently slowly growing effective separator sizes, and a joint optimization that improves known realizations after all costs. Search for sparse kernel bases and low-width decompositions of actual MM factor dictionaries; compare adding new factor directions, exact local and coupled optimizers, and known flip/plus baselines. Need measurable end-to-end discovery and linear realization costs. The tree theorem does not imply actual MM has such a structure. GF(2), CI unverified, no new best-known rank or exponent.
