@@ -1,0 +1,1682 @@
+{
+  "fixed": [
+    {
+      "name": "proper Hall subset",
+      "n": 9,
+      "m": 10,
+      "status": "UNSAT",
+      "metrics": {
+        "work": 542,
+        "joins": 0,
+        "localEdges": 0,
+        "tests": 0,
+        "augment": 3,
+        "edges": 9,
+        "derived": 10
+      },
+      "demands": 3,
+      "classes": 2
+    },
+    {
+      "name": "hidden proper Hall subset",
+      "n": 14,
+      "m": 16,
+      "status": "UNSAT",
+      "metrics": {
+        "work": 1328,
+        "joins": 0,
+        "localEdges": 6,
+        "tests": 0,
+        "augment": 2,
+        "edges": 9,
+        "derived": 16
+      },
+      "demands": 3,
+      "classes": 2
+    },
+    {
+      "name": "hidden dense",
+      "n": 125,
+      "m": 630,
+      "status": "UNSAT",
+      "metrics": {
+        "work": 55793,
+        "joins": 45,
+        "localEdges": 288,
+        "tests": 0,
+        "augment": 8,
+        "edges": 288,
+        "derived": 675
+      },
+      "demands": 9,
+      "classes": 8
+    },
+    {
+      "name": "satisfiable square",
+      "n": 35,
+      "m": 65,
+      "status": "UNKNOWN",
+      "metrics": {
+        "work": 4305,
+        "joins": 10,
+        "localEdges": 0,
+        "tests": 0,
+        "augment": 5,
+        "edges": 50,
+        "derived": 75
+      }
+    }
+  ],
+  "stats": {
+    "sources": 100,
+    "sat": 7,
+    "unsat": 60,
+    "unknownSat": 33,
+    "unknownUnsat": 0,
+    "verified": 67,
+    "tamper": 60,
+    "hiddenProofs": 26
+  },
+  "rows": [
+    {
+      "t": 0,
+      "holes": 3,
+      "d": 7,
+      "truth": false,
+      "status": "UNSAT",
+      "metrics": {
+        "work": 4853,
+        "joins": 0,
+        "localEdges": 26,
+        "tests": 0,
+        "augment": 3,
+        "edges": 31,
+        "derived": 59
+      }
+    },
+    {
+      "t": 1,
+      "holes": 6,
+      "d": 6,
+      "truth": true,
+      "status": "UNKNOWN",
+      "metrics": {
+        "work": 4004,
+        "joins": 9,
+        "localEdges": 0,
+        "tests": 0,
+        "augment": 8,
+        "edges": 45,
+        "derived": 68
+      }
+    },
+    {
+      "t": 2,
+      "holes": 3,
+      "d": 6,
+      "truth": false,
+      "status": "UNSAT",
+      "metrics": {
+        "work": 5267,
+        "joins": 0,
+        "localEdges": 28,
+        "tests": 0,
+        "augment": 2,
+        "edges": 30,
+        "derived": 62
+      }
+    },
+    {
+      "t": 3,
+      "holes": 2,
+      "d": 4,
+      "truth": false,
+      "status": "UNSAT",
+      "metrics": {
+        "work": 235,
+        "joins": 0,
+        "localEdges": 0,
+        "tests": 0,
+        "augment": 2,
+        "edges": 5,
+        "derived": 8
+      }
+    },
+    {
+      "t": 4,
+      "holes": 4,
+      "d": 3,
+      "truth": true,
+      "status": "UNKNOWN",
+      "metrics": {
+        "work": 2438,
+        "joins": 3,
+        "localEdges": 10,
+        "tests": 0,
+        "augment": 3,
+        "edges": 10,
+        "derived": 28
+      }
+    },
+    {
+      "t": 5,
+      "holes": 3,
+      "d": 5,
+      "truth": false,
+      "status": "UNSAT",
+      "metrics": {
+        "work": 1035,
+        "joins": 0,
+        "localEdges": 0,
+        "tests": 0,
+        "augment": 7,
+        "edges": 17,
+        "derived": 20
+      }
+    },
+    {
+      "t": 6,
+      "holes": 4,
+      "d": 2,
+      "truth": true,
+      "status": "UNKNOWN",
+      "metrics": {
+        "work": 1386,
+        "joins": 6,
+        "localEdges": 4,
+        "tests": 0,
+        "augment": 2,
+        "edges": 4,
+        "derived": 18
+      }
+    },
+    {
+      "t": 7,
+      "holes": 3,
+      "d": 6,
+      "truth": false,
+      "status": "UNSAT",
+      "metrics": {
+        "work": 1148,
+        "joins": 0,
+        "localEdges": 0,
+        "tests": 0,
+        "augment": 7,
+        "edges": 23,
+        "derived": 25
+      }
+    },
+    {
+      "t": 8,
+      "holes": 7,
+      "d": 3,
+      "truth": true,
+      "status": "UNKNOWN",
+      "metrics": {
+        "work": 2267,
+        "joins": 5,
+        "localEdges": 7,
+        "tests": 0,
+        "augment": 5,
+        "edges": 8,
+        "derived": 26
+      }
+    },
+    {
+      "t": 9,
+      "holes": 4,
+      "d": 5,
+      "truth": false,
+      "status": "UNSAT",
+      "metrics": {
+        "work": 1472,
+        "joins": 0,
+        "localEdges": 0,
+        "tests": 0,
+        "augment": 6,
+        "edges": 21,
+        "derived": 25
+      }
+    },
+    {
+      "t": 10,
+      "holes": 5,
+      "d": 2,
+      "truth": true,
+      "status": "UNKNOWN",
+      "metrics": {
+        "work": 835,
+        "joins": 3,
+        "localEdges": 2,
+        "tests": 0,
+        "augment": 2,
+        "edges": 2,
+        "derived": 10
+      }
+    },
+    {
+      "t": 11,
+      "holes": 4,
+      "d": 5,
+      "truth": false,
+      "status": "UNSAT",
+      "metrics": {
+        "work": 1360,
+        "joins": 2,
+        "localEdges": 0,
+        "tests": 0,
+        "augment": 8,
+        "edges": 17,
+        "derived": 24
+      }
+    },
+    {
+      "t": 12,
+      "holes": 2,
+      "d": 6,
+      "truth": false,
+      "status": "UNSAT",
+      "metrics": {
+        "work": 1926,
+        "joins": 1,
+        "localEdges": 11,
+        "tests": 0,
+        "augment": 2,
+        "edges": 12,
+        "derived": 29
+      }
+    },
+    {
+      "t": 13,
+      "holes": 2,
+      "d": 5,
+      "truth": false,
+      "status": "UNSAT",
+      "metrics": {
+        "work": 356,
+        "joins": 0,
+        "localEdges": 0,
+        "tests": 0,
+        "augment": 1,
+        "edges": 8,
+        "derived": 12
+      }
+    },
+    {
+      "t": 14,
+      "holes": 5,
+      "d": 2,
+      "truth": true,
+      "status": "UNKNOWN",
+      "metrics": {
+        "work": 721,
+        "joins": 3,
+        "localEdges": 2,
+        "tests": 0,
+        "augment": 4,
+        "edges": 3,
+        "derived": 10
+      }
+    },
+    {
+      "t": 15,
+      "holes": 4,
+      "d": 9,
+      "truth": false,
+      "status": "UNSAT",
+      "metrics": {
+        "work": 2482,
+        "joins": 1,
+        "localEdges": 0,
+        "tests": 0,
+        "augment": 10,
+        "edges": 45,
+        "derived": 52
+      }
+    },
+    {
+      "t": 16,
+      "holes": 7,
+      "d": 4,
+      "truth": true,
+      "status": "UNKNOWN",
+      "metrics": {
+        "work": 7030,
+        "joins": 12,
+        "localEdges": 28,
+        "tests": 0,
+        "augment": 4,
+        "edges": 28,
+        "derived": 83
+      }
+    },
+    {
+      "t": 17,
+      "holes": 6,
+      "d": 4,
+      "truth": true,
+      "status": "UNKNOWN",
+      "metrics": {
+        "work": 1481,
+        "joins": 3,
+        "localEdges": 0,
+        "tests": 0,
+        "augment": 6,
+        "edges": 13,
+        "derived": 22
+      }
+    },
+    {
+      "t": 18,
+      "holes": 4,
+      "d": 4,
+      "truth": true,
+      "status": "UNKNOWN",
+      "metrics": {
+        "work": 2946,
+        "joins": 3,
+        "localEdges": 13,
+        "tests": 0,
+        "augment": 4,
+        "edges": 13,
+        "derived": 35
+      }
+    },
+    {
+      "t": 19,
+      "holes": 7,
+      "d": 2,
+      "truth": true,
+      "status": "SAT",
+      "metrics": {
+        "work": 521,
+        "joins": 1,
+        "localEdges": 0,
+        "tests": 0,
+        "augment": 2,
+        "edges": 1,
+        "derived": 5
+      }
+    },
+    {
+      "t": 20,
+      "holes": 6,
+      "d": 8,
+      "truth": false,
+      "status": "UNSAT",
+      "metrics": {
+        "work": 13775,
+        "joins": 8,
+        "localEdges": 69,
+        "tests": 0,
+        "augment": 8,
+        "edges": 70,
+        "derived": 162
+      }
+    },
+    {
+      "t": 21,
+      "holes": 6,
+      "d": 4,
+      "truth": true,
+      "status": "UNKNOWN",
+      "metrics": {
+        "work": 1637,
+        "joins": 3,
+        "localEdges": 0,
+        "tests": 0,
+        "augment": 4,
+        "edges": 14,
+        "derived": 24
+      }
+    },
+    {
+      "t": 22,
+      "holes": 5,
+      "d": 6,
+      "truth": false,
+      "status": "UNSAT",
+      "metrics": {
+        "work": 5983,
+        "joins": 3,
+        "localEdges": 29,
+        "tests": 0,
+        "augment": 7,
+        "edges": 30,
+        "derived": 69
+      }
+    },
+    {
+      "t": 23,
+      "holes": 3,
+      "d": 3,
+      "truth": false,
+      "status": "UNSAT",
+      "metrics": {
+        "work": 58,
+        "joins": 0,
+        "localEdges": 0,
+        "tests": 0,
+        "augment": 1,
+        "edges": 1,
+        "derived": 4
+      }
+    },
+    {
+      "t": 24,
+      "holes": 3,
+      "d": 9,
+      "truth": false,
+      "status": "UNSAT",
+      "metrics": {
+        "work": 10656,
+        "joins": 0,
+        "localEdges": 59,
+        "tests": 0,
+        "augment": 2,
+        "edges": 62,
+        "derived": 127
+      }
+    },
+    {
+      "t": 25,
+      "holes": 7,
+      "d": 9,
+      "truth": false,
+      "status": "UNSAT",
+      "metrics": {
+        "work": 6325,
+        "joins": 10,
+        "localEdges": 0,
+        "tests": 0,
+        "augment": 7,
+        "edges": 87,
+        "derived": 116
+      }
+    },
+    {
+      "t": 26,
+      "holes": 3,
+      "d": 7,
+      "truth": false,
+      "status": "UNSAT",
+      "metrics": {
+        "work": 3543,
+        "joins": 0,
+        "localEdges": 19,
+        "tests": 0,
+        "augment": 1,
+        "edges": 22,
+        "derived": 45
+      }
+    },
+    {
+      "t": 27,
+      "holes": 2,
+      "d": 3,
+      "truth": false,
+      "status": "UNSAT",
+      "metrics": {
+        "work": 281,
+        "joins": 0,
+        "localEdges": 0,
+        "tests": 0,
+        "augment": 4,
+        "edges": 6,
+        "derived": 7
+      }
+    },
+    {
+      "t": 28,
+      "holes": 6,
+      "d": 8,
+      "truth": false,
+      "status": "UNSAT",
+      "metrics": {
+        "work": 12968,
+        "joins": 7,
+        "localEdges": 65,
+        "tests": 0,
+        "augment": 8,
+        "edges": 66,
+        "derived": 152
+      }
+    },
+    {
+      "t": 29,
+      "holes": 2,
+      "d": 7,
+      "truth": false,
+      "status": "UNSAT",
+      "metrics": {
+        "work": 566,
+        "joins": 0,
+        "localEdges": 0,
+        "tests": 0,
+        "augment": 2,
+        "edges": 13,
+        "derived": 19
+      }
+    },
+    {
+      "t": 30,
+      "holes": 3,
+      "d": 4,
+      "truth": false,
+      "status": "UNSAT",
+      "metrics": {
+        "work": 1130,
+        "joins": 0,
+        "localEdges": 6,
+        "tests": 0,
+        "augment": 1,
+        "edges": 8,
+        "derived": 16
+      }
+    },
+    {
+      "t": 31,
+      "holes": 2,
+      "d": 9,
+      "truth": false,
+      "status": "UNSAT",
+      "metrics": {
+        "work": 2387,
+        "joins": 0,
+        "localEdges": 0,
+        "tests": 0,
+        "augment": 1,
+        "edges": 57,
+        "derived": 60
+      }
+    },
+    {
+      "t": 32,
+      "holes": 7,
+      "d": 9,
+      "truth": false,
+      "status": "UNSAT",
+      "metrics": {
+        "work": 23257,
+        "joins": 14,
+        "localEdges": 120,
+        "tests": 0,
+        "augment": 7,
+        "edges": 120,
+        "derived": 277
+      }
+    },
+    {
+      "t": 33,
+      "holes": 6,
+      "d": 9,
+      "truth": false,
+      "status": "UNSAT",
+      "metrics": {
+        "work": 7189,
+        "joins": 11,
+        "localEdges": 0,
+        "tests": 0,
+        "augment": 6,
+        "edges": 106,
+        "derived": 137
+      }
+    },
+    {
+      "t": 34,
+      "holes": 6,
+      "d": 8,
+      "truth": false,
+      "status": "UNSAT",
+      "metrics": {
+        "work": 17047,
+        "joins": 11,
+        "localEdges": 86,
+        "tests": 0,
+        "augment": 6,
+        "edges": 86,
+        "derived": 202
+      }
+    },
+    {
+      "t": 35,
+      "holes": 6,
+      "d": 5,
+      "truth": true,
+      "status": "UNKNOWN",
+      "metrics": {
+        "work": 2650,
+        "joins": 6,
+        "localEdges": 0,
+        "tests": 0,
+        "augment": 7,
+        "edges": 28,
+        "derived": 44
+      }
+    },
+    {
+      "t": 36,
+      "holes": 2,
+      "d": 4,
+      "truth": false,
+      "status": "UNSAT",
+      "metrics": {
+        "work": 757,
+        "joins": 1,
+        "localEdges": 4,
+        "tests": 0,
+        "augment": 2,
+        "edges": 5,
+        "derived": 13
+      }
+    },
+    {
+      "t": 37,
+      "holes": 2,
+      "d": 5,
+      "truth": false,
+      "status": "UNSAT",
+      "metrics": {
+        "work": 483,
+        "joins": 0,
+        "localEdges": 0,
+        "tests": 0,
+        "augment": 2,
+        "edges": 11,
+        "derived": 14
+      }
+    },
+    {
+      "t": 38,
+      "holes": 3,
+      "d": 8,
+      "truth": false,
+      "status": "UNSAT",
+      "metrics": {
+        "work": 11633,
+        "joins": 0,
+        "localEdges": 64,
+        "tests": 0,
+        "augment": 4,
+        "edges": 67,
+        "derived": 136
+      }
+    },
+    {
+      "t": 39,
+      "holes": 5,
+      "d": 4,
+      "truth": true,
+      "status": "UNKNOWN",
+      "metrics": {
+        "work": 2004,
+        "joins": 4,
+        "localEdges": 0,
+        "tests": 0,
+        "augment": 4,
+        "edges": 19,
+        "derived": 31
+      }
+    },
+    {
+      "t": 40,
+      "holes": 3,
+      "d": 3,
+      "truth": true,
+      "status": "UNKNOWN",
+      "metrics": {
+        "work": 645,
+        "joins": 0,
+        "localEdges": 3,
+        "tests": 0,
+        "augment": 4,
+        "edges": 5,
+        "derived": 9
+      }
+    },
+    {
+      "t": 41,
+      "holes": 5,
+      "d": 4,
+      "truth": true,
+      "status": "UNKNOWN",
+      "metrics": {
+        "work": 850,
+        "joins": 1,
+        "localEdges": 0,
+        "tests": 0,
+        "augment": 5,
+        "edges": 9,
+        "derived": 14
+      }
+    },
+    {
+      "t": 42,
+      "holes": 3,
+      "d": 2,
+      "truth": true,
+      "status": "UNKNOWN",
+      "metrics": {
+        "work": 239,
+        "joins": 1,
+        "localEdges": 1,
+        "tests": 0,
+        "augment": 3,
+        "edges": 2,
+        "derived": 5
+      }
+    },
+    {
+      "t": 43,
+      "holes": 3,
+      "d": 7,
+      "truth": false,
+      "status": "UNSAT",
+      "metrics": {
+        "work": 1768,
+        "joins": 0,
+        "localEdges": 0,
+        "tests": 0,
+        "augment": 7,
+        "edges": 32,
+        "derived": 37
+      }
+    },
+    {
+      "t": 44,
+      "holes": 6,
+      "d": 7,
+      "truth": false,
+      "status": "UNSAT",
+      "metrics": {
+        "work": 13974,
+        "joins": 11,
+        "localEdges": 68,
+        "tests": 0,
+        "augment": 8,
+        "edges": 69,
+        "derived": 165
+      }
+    },
+    {
+      "t": 45,
+      "holes": 6,
+      "d": 6,
+      "truth": true,
+      "status": "UNKNOWN",
+      "metrics": {
+        "work": 2971,
+        "joins": 7,
+        "localEdges": 0,
+        "tests": 0,
+        "augment": 8,
+        "edges": 32,
+        "derived": 51
+      }
+    },
+    {
+      "t": 46,
+      "holes": 7,
+      "d": 6,
+      "truth": true,
+      "status": "UNKNOWN",
+      "metrics": {
+        "work": 11893,
+        "joins": 13,
+        "localEdges": 54,
+        "tests": 0,
+        "augment": 6,
+        "edges": 54,
+        "derived": 140
+      }
+    },
+    {
+      "t": 47,
+      "holes": 3,
+      "d": 8,
+      "truth": false,
+      "status": "UNSAT",
+      "metrics": {
+        "work": 2497,
+        "joins": 0,
+        "localEdges": 0,
+        "tests": 0,
+        "augment": 11,
+        "edges": 52,
+        "derived": 54
+      }
+    },
+    {
+      "t": 48,
+      "holes": 2,
+      "d": 3,
+      "truth": false,
+      "status": "UNSAT",
+      "metrics": {
+        "work": 423,
+        "joins": 2,
+        "localEdges": 2,
+        "tests": 0,
+        "augment": 2,
+        "edges": 3,
+        "derived": 9
+      }
+    },
+    {
+      "t": 49,
+      "holes": 6,
+      "d": 8,
+      "truth": false,
+      "status": "UNSAT",
+      "metrics": {
+        "work": 6293,
+        "joins": 10,
+        "localEdges": 0,
+        "tests": 0,
+        "augment": 6,
+        "edges": 90,
+        "derived": 118
+      }
+    },
+    {
+      "t": 50,
+      "holes": 5,
+      "d": 3,
+      "truth": true,
+      "status": "SAT",
+      "metrics": {
+        "work": 2042,
+        "joins": 3,
+        "localEdges": 8,
+        "tests": 0,
+        "augment": 3,
+        "edges": 8,
+        "derived": 23
+      }
+    },
+    {
+      "t": 51,
+      "holes": 5,
+      "d": 6,
+      "truth": false,
+      "status": "UNSAT",
+      "metrics": {
+        "work": 2610,
+        "joins": 3,
+        "localEdges": 0,
+        "tests": 0,
+        "augment": 7,
+        "edges": 34,
+        "derived": 45
+      }
+    },
+    {
+      "t": 52,
+      "holes": 2,
+      "d": 6,
+      "truth": false,
+      "status": "UNSAT",
+      "metrics": {
+        "work": 3632,
+        "joins": 0,
+        "localEdges": 20,
+        "tests": 0,
+        "augment": 2,
+        "edges": 24,
+        "derived": 46
+      }
+    },
+    {
+      "t": 53,
+      "holes": 7,
+      "d": 4,
+      "truth": true,
+      "status": "UNKNOWN",
+      "metrics": {
+        "work": 1760,
+        "joins": 4,
+        "localEdges": 0,
+        "tests": 0,
+        "augment": 4,
+        "edges": 12,
+        "derived": 24
+      }
+    },
+    {
+      "t": 54,
+      "holes": 7,
+      "d": 4,
+      "truth": true,
+      "status": "UNKNOWN",
+      "metrics": {
+        "work": 3317,
+        "joins": 7,
+        "localEdges": 12,
+        "tests": 0,
+        "augment": 4,
+        "edges": 12,
+        "derived": 39
+      }
+    },
+    {
+      "t": 55,
+      "holes": 5,
+      "d": 4,
+      "truth": true,
+      "status": "UNKNOWN",
+      "metrics": {
+        "work": 893,
+        "joins": 1,
+        "localEdges": 0,
+        "tests": 0,
+        "augment": 8,
+        "edges": 9,
+        "derived": 13
+      }
+    },
+    {
+      "t": 56,
+      "holes": 3,
+      "d": 8,
+      "truth": false,
+      "status": "UNSAT",
+      "metrics": {
+        "work": 6780,
+        "joins": 0,
+        "localEdges": 37,
+        "tests": 0,
+        "augment": 3,
+        "edges": 43,
+        "derived": 82
+      }
+    },
+    {
+      "t": 57,
+      "holes": 5,
+      "d": 8,
+      "truth": false,
+      "status": "UNSAT",
+      "metrics": {
+        "work": 3941,
+        "joins": 4,
+        "localEdges": 0,
+        "tests": 0,
+        "augment": 9,
+        "edges": 60,
+        "derived": 74
+      }
+    },
+    {
+      "t": 58,
+      "holes": 3,
+      "d": 9,
+      "truth": false,
+      "status": "UNSAT",
+      "metrics": {
+        "work": 10706,
+        "joins": 0,
+        "localEdges": 59,
+        "tests": 0,
+        "augment": 3,
+        "edges": 64,
+        "derived": 127
+      }
+    },
+    {
+      "t": 59,
+      "holes": 3,
+      "d": 8,
+      "truth": false,
+      "status": "UNSAT",
+      "metrics": {
+        "work": 3431,
+        "joins": 0,
+        "localEdges": 0,
+        "tests": 0,
+        "augment": 9,
+        "edges": 66,
+        "derived": 71
+      }
+    },
+    {
+      "t": 60,
+      "holes": 6,
+      "d": 3,
+      "truth": true,
+      "status": "UNKNOWN",
+      "metrics": {
+        "work": 2454,
+        "joins": 6,
+        "localEdges": 8,
+        "tests": 0,
+        "augment": 5,
+        "edges": 9,
+        "derived": 29
+      }
+    },
+    {
+      "t": 61,
+      "holes": 7,
+      "d": 9,
+      "truth": false,
+      "status": "UNSAT",
+      "metrics": {
+        "work": 7608,
+        "joins": 14,
+        "localEdges": 0,
+        "tests": 0,
+        "augment": 7,
+        "edges": 104,
+        "derived": 141
+      }
+    },
+    {
+      "t": 62,
+      "holes": 7,
+      "d": 5,
+      "truth": true,
+      "status": "UNKNOWN",
+      "metrics": {
+        "work": 5282,
+        "joins": 8,
+        "localEdges": 22,
+        "tests": 0,
+        "augment": 5,
+        "edges": 22,
+        "derived": 62
+      }
+    },
+    {
+      "t": 63,
+      "holes": 3,
+      "d": 8,
+      "truth": false,
+      "status": "UNSAT",
+      "metrics": {
+        "work": 3116,
+        "joins": 0,
+        "localEdges": 0,
+        "tests": 0,
+        "augment": 7,
+        "edges": 59,
+        "derived": 65
+      }
+    },
+    {
+      "t": 64,
+      "holes": 5,
+      "d": 2,
+      "truth": true,
+      "status": "UNKNOWN",
+      "metrics": {
+        "work": 1560,
+        "joins": 7,
+        "localEdges": 4,
+        "tests": 0,
+        "augment": 2,
+        "edges": 4,
+        "derived": 20
+      }
+    },
+    {
+      "t": 65,
+      "holes": 7,
+      "d": 2,
+      "truth": true,
+      "status": "UNKNOWN",
+      "metrics": {
+        "work": 138,
+        "joins": 0,
+        "localEdges": 0,
+        "tests": 0,
+        "augment": 3,
+        "edges": 3,
+        "derived": 3
+      }
+    },
+    {
+      "t": 66,
+      "holes": 2,
+      "d": 3,
+      "truth": false,
+      "status": "UNSAT",
+      "metrics": {
+        "work": 802,
+        "joins": 1,
+        "localEdges": 4,
+        "tests": 0,
+        "augment": 2,
+        "edges": 6,
+        "derived": 12
+      }
+    },
+    {
+      "t": 67,
+      "holes": 4,
+      "d": 5,
+      "truth": false,
+      "status": "UNSAT",
+      "metrics": {
+        "work": 1983,
+        "joins": 2,
+        "localEdges": 0,
+        "tests": 0,
+        "augment": 6,
+        "edges": 26,
+        "derived": 34
+      }
+    },
+    {
+      "t": 68,
+      "holes": 5,
+      "d": 5,
+      "truth": true,
+      "status": "UNKNOWN",
+      "metrics": {
+        "work": 5464,
+        "joins": 4,
+        "localEdges": 25,
+        "tests": 0,
+        "augment": 9,
+        "edges": 27,
+        "derived": 63
+      }
+    },
+    {
+      "t": 69,
+      "holes": 6,
+      "d": 2,
+      "truth": true,
+      "status": "UNKNOWN",
+      "metrics": {
+        "work": 920,
+        "joins": 3,
+        "localEdges": 0,
+        "tests": 0,
+        "augment": 2,
+        "edges": 3,
+        "derived": 11
+      }
+    },
+    {
+      "t": 70,
+      "holes": 5,
+      "d": 4,
+      "truth": true,
+      "status": "UNKNOWN",
+      "metrics": {
+        "work": 3084,
+        "joins": 3,
+        "localEdges": 13,
+        "tests": 0,
+        "augment": 4,
+        "edges": 13,
+        "derived": 35
+      }
+    },
+    {
+      "t": 71,
+      "holes": 7,
+      "d": 3,
+      "truth": true,
+      "status": "SAT",
+      "metrics": {
+        "work": 761,
+        "joins": 1,
+        "localEdges": 0,
+        "tests": 0,
+        "augment": 3,
+        "edges": 3,
+        "derived": 8
+      }
+    },
+    {
+      "t": 72,
+      "holes": 2,
+      "d": 8,
+      "truth": false,
+      "status": "UNSAT",
+      "metrics": {
+        "work": 4751,
+        "joins": 0,
+        "localEdges": 27,
+        "tests": 0,
+        "augment": 1,
+        "edges": 30,
+        "derived": 62
+      }
+    },
+    {
+      "t": 73,
+      "holes": 3,
+      "d": 5,
+      "truth": false,
+      "status": "UNSAT",
+      "metrics": {
+        "work": 672,
+        "joins": 0,
+        "localEdges": 0,
+        "tests": 0,
+        "augment": 2,
+        "edges": 12,
+        "derived": 15
+      }
+    },
+    {
+      "t": 74,
+      "holes": 6,
+      "d": 5,
+      "truth": true,
+      "status": "SAT",
+      "metrics": {
+        "work": 6603,
+        "joins": 7,
+        "localEdges": 28,
+        "tests": 0,
+        "augment": 5,
+        "edges": 28,
+        "derived": 74
+      }
+    },
+    {
+      "t": 75,
+      "holes": 7,
+      "d": 8,
+      "truth": false,
+      "status": "UNSAT",
+      "metrics": {
+        "work": 6263,
+        "joins": 11,
+        "localEdges": 0,
+        "tests": 0,
+        "augment": 7,
+        "edges": 84,
+        "derived": 114
+      }
+    },
+    {
+      "t": 76,
+      "holes": 6,
+      "d": 2,
+      "truth": true,
+      "status": "UNKNOWN",
+      "metrics": {
+        "work": 1384,
+        "joins": 6,
+        "localEdges": 3,
+        "tests": 0,
+        "augment": 2,
+        "edges": 3,
+        "derived": 17
+      }
+    },
+    {
+      "t": 77,
+      "holes": 4,
+      "d": 5,
+      "truth": false,
+      "status": "UNSAT",
+      "metrics": {
+        "work": 1411,
+        "joins": 1,
+        "localEdges": 0,
+        "tests": 0,
+        "augment": 6,
+        "edges": 19,
+        "derived": 25
+      }
+    },
+    {
+      "t": 78,
+      "holes": 7,
+      "d": 3,
+      "truth": true,
+      "status": "SAT",
+      "metrics": {
+        "work": 2053,
+        "joins": 6,
+        "localEdges": 6,
+        "tests": 0,
+        "augment": 3,
+        "edges": 6,
+        "derived": 24
+      }
+    },
+    {
+      "t": 79,
+      "holes": 3,
+      "d": 5,
+      "truth": false,
+      "status": "UNSAT",
+      "metrics": {
+        "work": 1250,
+        "joins": 0,
+        "localEdges": 0,
+        "tests": 0,
+        "augment": 8,
+        "edges": 22,
+        "derived": 24
+      }
+    },
+    {
+      "t": 80,
+      "holes": 7,
+      "d": 9,
+      "truth": false,
+      "status": "UNSAT",
+      "metrics": {
+        "work": 19492,
+        "joins": 13,
+        "localEdges": 98,
+        "tests": 0,
+        "augment": 7,
+        "edges": 98,
+        "derived": 231
+      }
+    },
+    {
+      "t": 81,
+      "holes": 2,
+      "d": 4,
+      "truth": false,
+      "status": "UNSAT",
+      "metrics": {
+        "work": 364,
+        "joins": 0,
+        "localEdges": 0,
+        "tests": 0,
+        "augment": 4,
+        "edges": 8,
+        "derived": 10
+      }
+    },
+    {
+      "t": 82,
+      "holes": 7,
+      "d": 2,
+      "truth": true,
+      "status": "SAT",
+      "metrics": {
+        "work": 743,
+        "joins": 3,
+        "localEdges": 1,
+        "tests": 0,
+        "augment": 3,
+        "edges": 2,
+        "derived": 9
+      }
+    },
+    {
+      "t": 83,
+      "holes": 3,
+      "d": 6,
+      "truth": false,
+      "status": "UNSAT",
+      "metrics": {
+        "work": 1146,
+        "joins": 0,
+        "localEdges": 0,
+        "tests": 0,
+        "augment": 6,
+        "edges": 20,
+        "derived": 24
+      }
+    },
+    {
+      "t": 84,
+      "holes": 5,
+      "d": 2,
+      "truth": true,
+      "status": "UNKNOWN",
+      "metrics": {
+        "work": 1188,
+        "joins": 5,
+        "localEdges": 3,
+        "tests": 0,
+        "augment": 2,
+        "edges": 3,
+        "derived": 15
+      }
+    },
+    {
+      "t": 85,
+      "holes": 2,
+      "d": 3,
+      "truth": false,
+      "status": "UNSAT",
+      "metrics": {
+        "work": 404,
+        "joins": 0,
+        "localEdges": 0,
+        "tests": 0,
+        "augment": 4,
+        "edges": 9,
+        "derived": 9
+      }
+    },
+    {
+      "t": 86,
+      "holes": 6,
+      "d": 4,
+      "truth": true,
+      "status": "UNKNOWN",
+      "metrics": {
+        "work": 3328,
+        "joins": 4,
+        "localEdges": 14,
+        "tests": 0,
+        "augment": 4,
+        "edges": 14,
+        "derived": 38
+      }
+    },
+    {
+      "t": 87,
+      "holes": 6,
+      "d": 6,
+      "truth": true,
+      "status": "UNKNOWN",
+      "metrics": {
+        "work": 2466,
+        "joins": 4,
+        "localEdges": 0,
+        "tests": 0,
+        "augment": 9,
+        "edges": 29,
+        "derived": 41
+      }
+    },
+    {
+      "t": 88,
+      "holes": 4,
+      "d": 6,
+      "truth": false,
+      "status": "UNSAT",
+      "metrics": {
+        "work": 3451,
+        "joins": 2,
+        "localEdges": 17,
+        "tests": 0,
+        "augment": 2,
+        "edges": 19,
+        "derived": 43
+      }
+    },
+    {
+      "t": 89,
+      "holes": 2,
+      "d": 9,
+      "truth": false,
+      "status": "UNSAT",
+      "metrics": {
+        "work": 1736,
+        "joins": 0,
+        "localEdges": 0,
+        "tests": 0,
+        "augment": 1,
+        "edges": 42,
+        "derived": 48
+      }
+    },
+    {
+      "t": 90,
+      "holes": 7,
+      "d": 9,
+      "truth": false,
+      "status": "UNSAT",
+      "metrics": {
+        "work": 20630,
+        "joins": 13,
+        "localEdges": 105,
+        "tests": 0,
+        "augment": 7,
+        "edges": 105,
+        "derived": 245
+      }
+    },
+    {
+      "t": 91,
+      "holes": 2,
+      "d": 2,
+      "truth": true,
+      "status": "SAT",
+      "metrics": {
+        "work": 200,
+        "joins": 0,
+        "localEdges": 0,
+        "tests": 0,
+        "augment": 4,
+        "edges": 4,
+        "derived": 4
+      }
+    },
+    {
+      "t": 92,
+      "holes": 5,
+      "d": 7,
+      "truth": false,
+      "status": "UNSAT",
+      "metrics": {
+        "work": 10366,
+        "joins": 5,
+        "localEdges": 53,
+        "tests": 0,
+        "augment": 6,
+        "edges": 54,
+        "derived": 122
+      }
+    },
+    {
+      "t": 93,
+      "holes": 6,
+      "d": 9,
+      "truth": false,
+      "status": "UNSAT",
+      "metrics": {
+        "work": 6067,
+        "joins": 8,
+        "localEdges": 0,
+        "tests": 0,
+        "augment": 6,
+        "edges": 89,
+        "derived": 114
+      }
+    },
+    {
+      "t": 94,
+      "holes": 2,
+      "d": 7,
+      "truth": false,
+      "status": "UNSAT",
+      "metrics": {
+        "work": 4229,
+        "joins": 0,
+        "localEdges": 24,
+        "tests": 0,
+        "augment": 1,
+        "edges": 27,
+        "derived": 55
+      }
+    },
+    {
+      "t": 95,
+      "holes": 3,
+      "d": 6,
+      "truth": false,
+      "status": "UNSAT",
+      "metrics": {
+        "work": 706,
+        "joins": 0,
+        "localEdges": 0,
+        "tests": 0,
+        "augment": 3,
+        "edges": 16,
+        "derived": 18
+      }
+    },
+    {
+      "t": 96,
+      "holes": 3,
+      "d": 7,
+      "truth": false,
+      "status": "UNSAT",
+      "metrics": {
+        "work": 7775,
+        "joins": 0,
+        "localEdges": 42,
+        "tests": 0,
+        "augment": 3,
+        "edges": 46,
+        "derived": 91
+      }
+    },
+    {
+      "t": 97,
+      "holes": 5,
+      "d": 5,
+      "truth": true,
+      "status": "UNKNOWN",
+      "metrics": {
+        "work": 1889,
+        "joins": 3,
+        "localEdges": 0,
+        "tests": 0,
+        "augment": 5,
+        "edges": 19,
+        "derived": 30
+      }
+    },
+    {
+      "t": 98,
+      "holes": 7,
+      "d": 7,
+      "truth": true,
+      "status": "UNKNOWN",
+      "metrics": {
+        "work": 11714,
+        "joins": 10,
+        "localEdges": 55,
+        "tests": 0,
+        "augment": 7,
+        "edges": 55,
+        "derived": 137
+      }
+    },
+    {
+      "t": 99,
+      "holes": 4,
+      "d": 6,
+      "truth": false,
+      "status": "UNSAT",
+      "metrics": {
+        "work": 2205,
+        "joins": 2,
+        "localEdges": 0,
+        "tests": 0,
+        "augment": 10,
+        "edges": 34,
+        "derived": 41
+      }
+    }
+  ]
+}
