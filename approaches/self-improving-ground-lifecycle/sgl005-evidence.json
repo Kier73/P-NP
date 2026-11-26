@@ -1,0 +1,741 @@
+{
+  "version": "SGL-005",
+  "rows": [
+    {
+      "seed": 3929,
+      "kind": 2,
+      "join": false,
+      "variables": 128,
+      "clauses": 108,
+      "groups": 16,
+      "cut": [],
+      "before": 6,
+      "largestFactor": 6,
+      "factors": 48,
+      "formation": 3193,
+      "cold": 692642,
+      "old": 266991,
+      "newer": 19383,
+      "uncached": 35311,
+      "positive": 4,
+      "negative": 12,
+      "unresolved": 0,
+      "rejected": 14,
+      "workWitness": 11700,
+      "workColdWitness": 27628,
+      "retained": {
+        "hits": 144,
+        "solves": 48,
+        "stored": 48,
+        "evicted": 0,
+        "attempts": 4
+      },
+      "uncachedStats": {
+        "hits": 0,
+        "solves": 192,
+        "stored": 0,
+        "evicted": 0,
+        "attempts": 4
+      },
+      "traces": [
+        {
+          "a": 125,
+          "b": -103,
+          "decision": "SAT",
+          "witness": 1,
+          "retainedWork": 7035,
+          "uncachedWork": 6907
+        },
+        {
+          "a": 9,
+          "b": -75,
+          "decision": "SAT",
+          "witness": 1,
+          "retainedWork": 1555,
+          "uncachedWork": 6907
+        },
+        {
+          "a": 42,
+          "b": -1,
+          "decision": "SAT",
+          "witness": 1,
+          "retainedWork": 1555,
+          "uncachedWork": 6907
+        },
+        {
+          "a": 90,
+          "b": -23,
+          "decision": "SAT",
+          "witness": 1,
+          "retainedWork": 1555,
+          "uncachedWork": 6907
+        }
+      ]
+    },
+    {
+      "seed": 971,
+      "kind": 3,
+      "join": false,
+      "variables": 288,
+      "clauses": 216,
+      "groups": 32,
+      "cut": [],
+      "before": 7,
+      "largestFactor": 7,
+      "factors": 96,
+      "formation": 6308,
+      "cold": 1902296,
+      "old": 1727887,
+      "newer": 54136,
+      "uncached": 116143,
+      "positive": 8,
+      "negative": 24,
+      "unresolved": 0,
+      "rejected": 26,
+      "workWitness": 34620,
+      "workColdWitness": 96627,
+      "retained": {
+        "hits": 672,
+        "solves": 96,
+        "stored": 96,
+        "evicted": 0,
+        "attempts": 8
+      },
+      "uncachedStats": {
+        "hits": 0,
+        "solves": 768,
+        "stored": 0,
+        "evicted": 0,
+        "attempts": 8
+      },
+      "traces": [
+        {
+          "a": 82,
+          "b": -98,
+          "decision": "SAT",
+          "witness": 1,
+          "retainedWork": 12367,
+          "uncachedWork": 12079
+        },
+        {
+          "a": 34,
+          "b": -150,
+          "decision": "SAT",
+          "witness": 1,
+          "retainedWork": 3179,
+          "uncachedWork": 12079
+        },
+        {
+          "a": 209,
+          "b": -29,
+          "decision": "SAT",
+          "witness": 1,
+          "retainedWork": 3179,
+          "uncachedWork": 12074
+        },
+        {
+          "a": 21,
+          "b": -130,
+          "decision": "SAT",
+          "witness": 1,
+          "retainedWork": 3179,
+          "uncachedWork": 12079
+        },
+        {
+          "a": 225,
+          "b": -216,
+          "decision": "SAT",
+          "witness": 1,
+          "retainedWork": 3179,
+          "uncachedWork": 12079
+        },
+        {
+          "a": 118,
+          "b": -262,
+          "decision": "SAT",
+          "witness": 1,
+          "retainedWork": 3179,
+          "uncachedWork": 12079
+        },
+        {
+          "a": 62,
+          "b": -251,
+          "decision": "SAT",
+          "witness": 1,
+          "retainedWork": 3179,
+          "uncachedWork": 12079
+        },
+        {
+          "a": 214,
+          "b": -280,
+          "decision": "SAT",
+          "witness": 1,
+          "retainedWork": 3179,
+          "uncachedWork": 12079
+        }
+      ]
+    },
+    {
+      "seed": 857,
+      "kind": 2,
+      "join": false,
+      "variables": 384,
+      "clauses": 324,
+      "groups": 48,
+      "cut": [],
+      "before": 6,
+      "largestFactor": 6,
+      "factors": 144,
+      "formation": 9572,
+      "cold": 34376813,
+      "old": 13584771,
+      "newer": 94825,
+      "uncached": 268873,
+      "positive": 12,
+      "negative": 36,
+      "unresolved": 0,
+      "rejected": 38,
+      "workWitness": 71957,
+      "workColdWitness": 246005,
+      "retained": {
+        "hits": 1584,
+        "solves": 144,
+        "stored": 144,
+        "evicted": 0,
+        "attempts": 12
+      },
+      "uncachedStats": {
+        "hits": 0,
+        "solves": 1728,
+        "stored": 0,
+        "evicted": 0,
+        "attempts": 12
+      },
+      "traces": [
+        {
+          "a": 234,
+          "b": -74,
+          "decision": "SAT",
+          "witness": 1,
+          "retainedWork": 20884,
+          "uncachedWork": 20500
+        },
+        {
+          "a": 110,
+          "b": -173,
+          "decision": "SAT",
+          "witness": 1,
+          "retainedWork": 4643,
+          "uncachedWork": 20500
+        },
+        {
+          "a": 126,
+          "b": -326,
+          "decision": "SAT",
+          "witness": 1,
+          "retainedWork": 4643,
+          "uncachedWork": 20500
+        },
+        {
+          "a": 263,
+          "b": -302,
+          "decision": "SAT",
+          "witness": 1,
+          "retainedWork": 4643,
+          "uncachedWork": 20500
+        },
+        {
+          "a": 294,
+          "b": -222,
+          "decision": "SAT",
+          "witness": 1,
+          "retainedWork": 4643,
+          "uncachedWork": 20500
+        },
+        {
+          "a": 296,
+          "b": -71,
+          "decision": "SAT",
+          "witness": 1,
+          "retainedWork": 4643,
+          "uncachedWork": 20500
+        },
+        {
+          "a": 232,
+          "b": -19,
+          "decision": "SAT",
+          "witness": 1,
+          "retainedWork": 4643,
+          "uncachedWork": 20500
+        },
+        {
+          "a": 27,
+          "b": -324,
+          "decision": "SAT",
+          "witness": 1,
+          "retainedWork": 4643,
+          "uncachedWork": 20500
+        },
+        {
+          "a": 343,
+          "b": -290,
+          "decision": "SAT",
+          "witness": 1,
+          "retainedWork": 4643,
+          "uncachedWork": 20500
+        },
+        {
+          "a": 226,
+          "b": -300,
+          "decision": "SAT",
+          "witness": 1,
+          "retainedWork": 4643,
+          "uncachedWork": 20500
+        },
+        {
+          "a": 322,
+          "b": -55,
+          "decision": "SAT",
+          "witness": 1,
+          "retainedWork": 4643,
+          "uncachedWork": 20505
+        },
+        {
+          "a": 90,
+          "b": -163,
+          "decision": "SAT",
+          "witness": 1,
+          "retainedWork": 4643,
+          "uncachedWork": 20500
+        }
+      ]
+    },
+    {
+      "seed": 379,
+      "kind": 3,
+      "join": false,
+      "variables": 576,
+      "clauses": 432,
+      "groups": 64,
+      "cut": [],
+      "before": 7,
+      "largestFactor": 7,
+      "factors": 192,
+      "formation": 12617,
+      "cold": 17205514,
+      "old": 16479466,
+      "newer": 158848,
+      "uncached": 426637,
+      "positive": 16,
+      "negative": 48,
+      "unresolved": 0,
+      "rejected": 50,
+      "workWitness": 120019,
+      "workColdWitness": 387808,
+      "retained": {
+        "hits": 2880,
+        "solves": 192,
+        "stored": 192,
+        "evicted": 0,
+        "attempts": 16
+      },
+      "uncachedStats": {
+        "hits": 0,
+        "solves": 3072,
+        "stored": 0,
+        "evicted": 0,
+        "attempts": 16
+      },
+      "traces": [
+        {
+          "a": 510,
+          "b": -206,
+          "decision": "SAT",
+          "witness": 1,
+          "retainedWork": 24814,
+          "uncachedWork": 24238
+        },
+        {
+          "a": 486,
+          "b": -42,
+          "decision": "SAT",
+          "witness": 1,
+          "retainedWork": 6347,
+          "uncachedWork": 24238
+        },
+        {
+          "a": 38,
+          "b": -351,
+          "decision": "SAT",
+          "witness": 1,
+          "retainedWork": 6347,
+          "uncachedWork": 24238
+        },
+        {
+          "a": 457,
+          "b": -503,
+          "decision": "SAT",
+          "witness": 1,
+          "retainedWork": 6347,
+          "uncachedWork": 24238
+        },
+        {
+          "a": 278,
+          "b": -325,
+          "decision": "SAT",
+          "witness": 1,
+          "retainedWork": 6347,
+          "uncachedWork": 24238
+        },
+        {
+          "a": 483,
+          "b": -484,
+          "decision": "SAT",
+          "witness": 1,
+          "retainedWork": 6347,
+          "uncachedWork": 24238
+        },
+        {
+          "a": 569,
+          "b": -466,
+          "decision": "SAT",
+          "witness": 1,
+          "retainedWork": 6347,
+          "uncachedWork": 24238
+        },
+        {
+          "a": 253,
+          "b": -268,
+          "decision": "SAT",
+          "witness": 1,
+          "retainedWork": 6347,
+          "uncachedWork": 24238
+        },
+        {
+          "a": 530,
+          "b": -558,
+          "decision": "SAT",
+          "witness": 1,
+          "retainedWork": 6347,
+          "uncachedWork": 24238
+        },
+        {
+          "a": 499,
+          "b": -344,
+          "decision": "SAT",
+          "witness": 1,
+          "retainedWork": 6347,
+          "uncachedWork": 24238
+        },
+        {
+          "a": 133,
+          "b": -119,
+          "decision": "SAT",
+          "witness": 1,
+          "retainedWork": 6347,
+          "uncachedWork": 24238
+        },
+        {
+          "a": 478,
+          "b": -199,
+          "decision": "SAT",
+          "witness": 1,
+          "retainedWork": 6347,
+          "uncachedWork": 24238
+        },
+        {
+          "a": 275,
+          "b": -163,
+          "decision": "SAT",
+          "witness": 1,
+          "retainedWork": 6347,
+          "uncachedWork": 24238
+        },
+        {
+          "a": 490,
+          "b": -309,
+          "decision": "SAT",
+          "witness": 1,
+          "retainedWork": 6347,
+          "uncachedWork": 24238
+        },
+        {
+          "a": 30,
+          "b": -89,
+          "decision": "SAT",
+          "witness": 1,
+          "retainedWork": 6347,
+          "uncachedWork": 24238
+        },
+        {
+          "a": 117,
+          "b": -279,
+          "decision": "SAT",
+          "witness": 1,
+          "retainedWork": 6347,
+          "uncachedWork": 24238
+        }
+      ]
+    },
+    {
+      "seed": 971,
+      "kind": 3,
+      "join": true,
+      "variables": 289,
+      "clauses": 248,
+      "groups": 32,
+      "cut": [
+        289
+      ],
+      "before": 225,
+      "largestFactor": 7,
+      "factors": 96,
+      "formation": 13113,
+      "cold": 1486986,
+      "old": 1291651,
+      "newer": 74967,
+      "uncached": 141619,
+      "positive": 8,
+      "negative": 24,
+      "unresolved": 0,
+      "rejected": 26,
+      "workWitness": 47841,
+      "workColdWitness": 114493,
+      "retained": {
+        "hits": 665,
+        "solves": 196,
+        "stored": 192,
+        "evicted": 0,
+        "attempts": 12
+      },
+      "uncachedStats": {
+        "hits": 0,
+        "solves": 861,
+        "stored": 0,
+        "evicted": 0,
+        "attempts": 12
+      },
+      "traces": [
+        {
+          "a": 82,
+          "b": -98,
+          "decision": "SAT",
+          "witness": 1,
+          "retainedWork": 18733,
+          "uncachedWork": 18284
+        },
+        {
+          "a": 34,
+          "b": -150,
+          "decision": "SAT",
+          "witness": 1,
+          "retainedWork": 6462,
+          "uncachedWork": 11928
+        },
+        {
+          "a": 209,
+          "b": -29,
+          "decision": "SAT",
+          "witness": 1,
+          "retainedWork": 4086,
+          "uncachedWork": 15356
+        },
+        {
+          "a": 21,
+          "b": -130,
+          "decision": "SAT",
+          "witness": 1,
+          "retainedWork": 3438,
+          "uncachedWork": 11928
+        },
+        {
+          "a": 225,
+          "b": -216,
+          "decision": "SAT",
+          "witness": 1,
+          "retainedWork": 4008,
+          "uncachedWork": 13025
+        },
+        {
+          "a": 118,
+          "b": -262,
+          "decision": "SAT",
+          "witness": 1,
+          "retainedWork": 3438,
+          "uncachedWork": 11928
+        },
+        {
+          "a": 62,
+          "b": -251,
+          "decision": "SAT",
+          "witness": 1,
+          "retainedWork": 4238,
+          "uncachedWork": 20116
+        },
+        {
+          "a": 214,
+          "b": -280,
+          "decision": "SAT",
+          "witness": 1,
+          "retainedWork": 3438,
+          "uncachedWork": 11928
+        }
+      ]
+    },
+    {
+      "seed": 857,
+      "kind": 2,
+      "join": true,
+      "variables": 385,
+      "clauses": 372,
+      "groups": 48,
+      "cut": [
+        385
+      ],
+      "before": 289,
+      "largestFactor": 6,
+      "factors": 144,
+      "formation": 19872,
+      "cold": 17701911,
+      "old": 7745827,
+      "newer": 127607,
+      "uncached": 306230,
+      "positive": 12,
+      "negative": 36,
+      "unresolved": 0,
+      "rejected": 38,
+      "workWitness": 93622,
+      "workColdWitness": 272245,
+      "retained": {
+        "hits": 1678,
+        "solves": 294,
+        "stored": 288,
+        "evicted": 0,
+        "attempts": 18
+      },
+      "uncachedStats": {
+        "hits": 0,
+        "solves": 1972,
+        "stored": 0,
+        "evicted": 0,
+        "attempts": 18
+      },
+      "traces": [
+        {
+          "a": 234,
+          "b": -74,
+          "decision": "SAT",
+          "witness": 1,
+          "retainedWork": 27419,
+          "uncachedWork": 26856
+        },
+        {
+          "a": 110,
+          "b": -173,
+          "decision": "SAT",
+          "witness": 1,
+          "retainedWork": 11676,
+          "uncachedWork": 18810
+        },
+        {
+          "a": 126,
+          "b": -326,
+          "decision": "SAT",
+          "witness": 1,
+          "retainedWork": 5679,
+          "uncachedWork": 19545
+        },
+        {
+          "a": 263,
+          "b": -302,
+          "decision": "SAT",
+          "witness": 1,
+          "retainedWork": 5030,
+          "uncachedWork": 18810
+        },
+        {
+          "a": 294,
+          "b": -222,
+          "decision": "SAT",
+          "witness": 1,
+          "retainedWork": 6055,
+          "uncachedWork": 33036
+        },
+        {
+          "a": 296,
+          "b": -71,
+          "decision": "SAT",
+          "witness": 1,
+          "retainedWork": 5030,
+          "uncachedWork": 18810
+        },
+        {
+          "a": 232,
+          "b": -19,
+          "decision": "SAT",
+          "witness": 1,
+          "retainedWork": 5773,
+          "uncachedWork": 22959
+        },
+        {
+          "a": 27,
+          "b": -324,
+          "decision": "SAT",
+          "witness": 1,
+          "retainedWork": 5030,
+          "uncachedWork": 18810
+        },
+        {
+          "a": 343,
+          "b": -290,
+          "decision": "SAT",
+          "witness": 1,
+          "retainedWork": 6010,
+          "uncachedWork": 31554
+        },
+        {
+          "a": 226,
+          "b": -300,
+          "decision": "SAT",
+          "witness": 1,
+          "retainedWork": 5030,
+          "uncachedWork": 18810
+        },
+        {
+          "a": 322,
+          "b": -55,
+          "decision": "SAT",
+          "witness": 1,
+          "retainedWork": 5860,
+          "uncachedWork": 25435
+        },
+        {
+          "a": 90,
+          "b": -163,
+          "decision": "SAT",
+          "witness": 1,
+          "retainedWork": 5030,
+          "uncachedWork": 18810
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "training": 1728,
+    "groups": 240,
+    "cold": 73366162,
+    "old": 41096593,
+    "newer": 529766,
+    "uncached": 1294813,
+    "positive": 60,
+    "negative": 180,
+    "unresolved": 0,
+    "rejected": 192,
+    "formation": 64675,
+    "workWitness": 379759,
+    "workColdWitness": 1144806,
+    "oldWithTraining": 41098321,
+    "newWithTraining": 531494,
+    "uncachedWithTraining": 1296541
+  }
+}
