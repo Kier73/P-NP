@@ -12637,7 +12637,8 @@
         "copies": 2981,
         "rows": 11573,
         "formed": 4632
-      }
+      },
+      "mode": "copy"
     },
     {
       "status": "UNKNOWN",
@@ -24478,7 +24479,8 @@
         "copies": 2750,
         "rows": 33563,
         "formed": 4401
-      }
+      },
+      "mode": "copy"
     },
     {
       "status": "UNKNOWN",
@@ -24498,7 +24500,8 @@
         "copies": 858,
         "rows": 39339,
         "formed": 2504
-      }
+      },
+      "mode": "copy"
     }
   ]
 }
