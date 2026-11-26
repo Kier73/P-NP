@@ -352,7 +352,7 @@ function affine(s,cap=300000,search=true){
  let {a,b}=rows[i],add=[];
  while(a){M.tick();let v=vs(a&-a)[0];if(!B.has(v)){B.set(v,{a,b,i});break}let q=B.get(v);a^=q.a;b^=q.b;add.push(q.i);M.tick()}
  ops.push({add,a:String(a),b});stats.rank=B.size;stats.free=s.n-B.size;stats.steps++;
- trace.push({pending:rows.length-i-1,rank:B.size,free:stats.free,work:M.work});
+ trace.push({pending:rows.length-i-1,rank:B.size,free:stats.free,potential:rows.length-i-1+stats.free,work:M.work});
  if(!a&&b)return {status:"UNSAT",witness:null,cert:{groups:rows.map(r=>r.I),ops,kind:"contradiction"},stats:{...stats,work:M.work},trace}
  }
  let forms=Array.from({length:s.n},(_,v)=>({a:bit(v),b:0}));
@@ -541,7 +541,31 @@ for(let i=0;i<240;i++){
  let n=4+rand(5),s=gen(n,3+rand(20)),count=1+rand(5);for(let j=0;j<count;j++){let V=[];while(V.length<3){let v=1+rand(n);if(!V.includes(v))V.push(v)}s.clauses.push(...parityClauses(V,rand(2)))}
  let t=brute(s),a=affine(s),v=verifyAffine(s,a);ok(a.status===t&&v.ok,"mixed "+i+" "+JSON.stringify({s,t,a,v}));if(t==="UNSAT"){mixedUnsat++;let bad={...a,cert:{...a.cert,groups:[[s.clauses.length],...a.cert.groups.slice(1)]}};ok(!verifyAffine(s,bad).ok,"mixed tamper");tamper++}mixed.push({status:a.status,kind:a.cert.kind,work:a.stats.work,checker:v.work,rank:a.stats.rank,free:a.stats.free,visits:a.stats.visits})
 }
+
+// Concealed signed coordinate permutations of connected parity sources.
+let transported=[];
+for(let k of [16,48,96,160])for(let odd of [true,false]){
+ let a=tseitin(k,odd),V=Array.from({length:a.n},(_,i)=>i+1),sign=V.map(()=>rand(2)?1:-1);
+ for(let j=V.length-1;j>0;j--){let t=rand(j+1);[V[j],V[t]]=[V[t],V[j]]}
+ let s={n:a.n,clauses:a.clauses.map(c=>c.map(l=>Math.sign(l)*sign[Math.abs(l)-1]*V[Math.abs(l)-1]))};
+ for(let j=s.clauses.length-1;j>0;j--){let t=rand(j+1);[s.clauses[j],s.clauses[t]]=[s.clauses[t],s.clauses[j]]}
+ let q=af(s);ok(q.status===(odd?"UNSAT":"SAT"),"signed transport");transported.push({k,odd,...q});
+}
+// Rank alone cannot bound the nonlinear residual. Attach an independent
+// pigeonhole contradiction to an affine subsystem, and a connected link
+// which is satisfied when the affine anchor is zero.
+let nonlinear=[];
+for(let k of [4,5,6,7,8]){
+ let n=k*(k-1),s={n:n+3,clauses:[]};
+ for(let i=0;i<k;i++)s.clauses.push(Array.from({length:k-1},(_,j)=>i*(k-1)+j+1));
+ for(let j=0;j<k-1;j++)for(let i=0;i<k;i++)for(let h=i+1;h<k;h++)s.clauses.push([-(i*(k-1)+j+1),-(h*(k-1)+j+1)]);
+ s.clauses.push(...parityClauses([n+1,n+2,n+3],0),[-n-1,1]);
+ let a=af(s),h=hall(s),v=h.status==="UNSAT"?verifyHall(s,h):{ok:false,work:0};ok(a.status!=="SAT"&&h.status==="UNSAT"&&v.ok,"nonlinear obstruction");
+ nonlinear.push({k,n:s.n,affine:a,hall:{status:h.status,work:h.stats.work,checker:v.work}})
+}
+let potentialChecks=0;
+for(let q of [...graph.map(x=>x.affine),...transported,...nonlinear.map(x=>x.affine)]){let prev=q.rows+q.free+q.rank;for(let t of q.trace){ok(t.potential===t.pending+t.free&&prev-t.potential>=1&&prev-t.potential<=2,"potential");prev=t.potential;potentialChecks++}}
 ok(affine(tseitin(8,true),0).status==="UNKNOWN","zero cap");
-return {small,refused,tamper,dense,heldout,large,graph,mixed,mixedUnsat};
+return {small,refused,tamper,dense,heldout,large,graph,mixed,mixedUnsat,transported,nonlinear,potentialChecks};
 }
 console.log(JSON.stringify(campaign(),null,2));
