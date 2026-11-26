@@ -256,7 +256,7 @@ function incidenceChoice(A,F,rem,M){
  for(let l of c){let q=occ.get(Math.abs(l))||[];q.push({l,i});occ.set(Math.abs(l),q)}
  }
  // One positive resolvent can expose an encoded long disjunction.
- for(let [v,a] of occ){M.tick(a.length+1);if(a.length!==2||a[0].l!==-a[1].l)continue;
+ for(let [v,a] of occ){M.tick(a.length+1);if(a.length!==2||a[0].i===a[1].i||a[0].l!==-a[1].l)continue;
  let p=s.clauses[a[0].i].filter(l=>Math.abs(l)!==v),q=s.clauses[a[1].i].filter(l=>Math.abs(l)!==v);
  M.tick(p.length+q.length);if(!p.length||!q.length||[...p,...q].some(l=>l<=0))continue;
  let V=[...new Set([...p,...q])].sort((a,b)=>a-b);if(V.length<2)continue;
@@ -299,7 +299,7 @@ function incidenceChoice(A,F,rem,M){
  for(let d of D){if(!Array.isArray(d.V)||!d.V.length||d.V.some(v=>!Number.isInteger(v)||v<1||v>s.n))return {ok:false,work:M.work};
  let C;
  if(Number.isInteger(d.origin?.clause)){C=s.clauses[d.origin.clause];if(!C)return {ok:false,work:M.work}}
- else {let a=d.origin?.resolve,v=d.origin?.pivot;if(!Array.isArray(a)||a.length!==2||!a.every(Number.isInteger)||!Number.isInteger(v)||v<1||v>s.n)return {ok:false,work:M.work};let p=s.clauses[a[0]],q=s.clauses[a[1]];if(!p||!q||!(p.includes(v)&&q.includes(-v)||p.includes(-v)&&q.includes(v)))return {ok:false,work:M.work};C=[...p,...q].filter(l=>Math.abs(l)!==v)}
+ else {let a=d.origin?.resolve,v=d.origin?.pivot;if(!Array.isArray(a)||a.length!==2||a[0]===a[1]||!a.every(Number.isInteger)||!Number.isInteger(v)||v<1||v>s.n)return {ok:false,work:M.work};let p=s.clauses[a[0]],q=s.clauses[a[1]];if(!p||!q||p.includes(v)&&p.includes(-v)||q.includes(v)&&q.includes(-v)||!(p.includes(v)&&q.includes(-v)||p.includes(-v)&&q.includes(v)))return {ok:false,work:M.work};C=[...p,...q].filter(l=>Math.abs(l)!==v)}
  M.tick(C.length+d.V.length);if(C.some(l=>l<=0)||JSON.stringify([...new Set(C)].sort((a,b)=>a-b))!==JSON.stringify(d.V))return {ok:false,work:M.work};
  for(let v of d.V){if(used.has(v))return {ok:false,work:M.work};used.add(v)}
  }
@@ -308,14 +308,14 @@ function incidenceChoice(A,F,rem,M){
  return {ok:covered.size===used.size,work:M.work}
  }catch{return {ok:false,work:M.work}}
  }
- function combined(s,cap=300000){
+ function combined(s,cap=300000,reserve=true){
  // Cheap source gate; if it passes, a bounded sufficient certificate
  // attempt. Direct search then projection use only unspent producer work.
  let M=meter(cap),neg=0,pos=0;
  try{for(let c of s.clauses){M.tick(c.length+1);if(c.length===2&&c.every(l=>l<0))neg++;if(c.length&&c.every(l=>l>0))pos++}
  let attempts=[];
  if(neg>=s.n&&pos>=2){let a=hall(s,Math.min(cap-M.work,Math.floor(cap/5)));M.tick(a.stats.work);attempts.push({route:"hall",status:a.status,work:a.stats.work});if(a.status==="UNSAT"){let v=verifyHall(s,a);ok(v.ok,"portfolio Hall");return {status:a.status,route:"hall",work:M.work,checker:v.work,attempts}}}
- let a=direct(s,Math.min(cap-M.work,Math.floor(cap*2/3)));M.tick(a.stats.work);attempts.push({route:"direct",status:a.status,work:a.stats.work});
+ let a=direct(s,reserve?Math.min(cap-M.work,Math.floor(cap*2/3)):cap-M.work);M.tick(a.stats.work);attempts.push({route:"direct",status:a.status,work:a.stats.work});
  if(a.status!=="UNKNOWN"){let v=verifyDirect(s,a);ok(v.ok,"portfolio direct");return {status:a.status,route:"direct",work:M.work,checker:v.work,attempts}}
  let b=run(s,"obstruction",cap-M.work);M.tick(b.stats.work);attempts.push({route:"projection",status:b.status,work:b.stats.work});if(b.status!=="UNKNOWN"){let v=verify(s,b);ok(v.ok,"portfolio projection");return {status:b.status,route:"projection",work:M.work,checker:v.work,attempts}}
  return {status:"UNKNOWN",route:null,work:M.work,checker:0,attempts}
@@ -447,14 +447,14 @@ for(let i=0;i<240;i++){let n=3+rand(6),s=gen(n,3+rand(28)),truth=brute(s);if(tru
 let dense=[],heldout=[],large=[];
 for(let i=0;i<12;i++){let s=gen(18,78),truth=brute(s),a=ps(s,"recursive"),b=ps(s,"obstruction"),c=ds(s);for(let q of [a,b,c])if(q.status!=="UNKNOWN")ok(q.status===truth,"dense");let h=combined(s);if(h.status!=="UNKNOWN")ok(h.status===truth,"portfolio dense");dense.push({i,truth,recursive:a,obstruction:b,direct:c,portfolio:h})}
 for(let i=0;i<16;i++){let s=gen(12+i%3,48+4*(i%4)),truth=brute(s),a=ps(s,"recursive"),b=ps(s,"obstruction"),c=ds(s);for(let q of [a,b,c])if(q.status!=="UNKNOWN")ok(q.status===truth,"heldout");let h=combined(s);if(h.status!=="UNKNOWN")ok(h.status===truth,"portfolio heldout");heldout.push({i,truth,recursive:a,obstruction:b,direct:c,portfolio:h})}
-for(let n of [24,32,40])for(let i=0;i<4;i++){let s=gen(n,Math.floor(4.3*n)),a=ps(s,"recursive"),b=ps(s,"obstruction"),c=ds(s);let q=[a,b,c].filter(x=>x.status!=="UNKNOWN");ok(q.every(x=>x.status===q[0].status),"large");let h=combined(s);if(h.status!=="UNKNOWN"&&q.length)ok(h.status===q[0].status,"portfolio large");large.push({n,i,recursive:a,obstruction:b,direct:c,portfolio:h})}
+for(let n of [24,32,40])for(let i=0;i<4;i++){let s=gen(n,Math.floor(4.3*n)),a=ps(s,"recursive"),b=ps(s,"obstruction"),c=ds(s);let q=[a,b,c].filter(x=>x.status!=="UNKNOWN");ok(q.every(x=>x.status===q[0].status),"large");let h=combined(s);if(h.status!=="UNKNOWN"&&q.length)ok(h.status===q[0].status,"portfolio large");let full=combined(s,300000,false);if(full.status!=="UNKNOWN"&&q.length)ok(full.status===q[0].status,"portfolio full");large.push({n,i,recursive:a,obstruction:b,direct:c,portfolio:h,portfolioFull:full})}
 let pigeon=[];
 for(let k of [3,4,5,6]){let s={n:k*(k-1),clauses:[]};for(let i=0;i<k;i++){let c=[];for(let j=0;j<k-1;j++)c.push(i*(k-1)+j+1);if(c.length<=4)s.clauses.push(c);else{let z=++s.n;s.clauses.push([c[0],c[1],z],[-z,...c.slice(2)])}}
  for(let j=0;j<k-1;j++)for(let i=0;i<k;i++)for(let h=i+1;h<k;h++)s.clauses.push([-(i*(k-1)+j+1),-(h*(k-1)+j+1)]);
  let a=ps(s,"recursive"),b=ps(s,"obstruction"),c=ds(s);for(let q of [a,b,c])ok(q.status!=="SAT","pigeon");let h=hall(s),v=verifyHall(s,h);ok(h.status==="UNSAT"&&v.ok,"pigeon Hall "+k);pigeon.push({k,n:s.n,recursive:a,obstruction:b,direct:c,hall:{...h.stats,checker:v.work},portfolio:combined(s)})
 }
 
-let matching=[],hallTamper=0;
+let matching=[],hallTamper=0,hallRandom=0;
 for(let k of [4,6,8,10,12,16]){
  for(let slack of [0,1]){
  let m=k-1+slack;if(k*m>256)continue;let s={n:k*m,clauses:[]};for(let i=0;i<k;i++)s.clauses.push(Array.from({length:m},(_,j)=>i*m+j+1));
@@ -472,7 +472,23 @@ let terminalTests=0;
 for(let i=0;i<100;i++){let s=gen(5,15+rand(15)),M=meter(1000000),A=arena(M),F=source(A,s),r=demand(A,F,M),truth=brute(s);ok((r.x===undefined?"UNSAT":"SAT")===truth,"terminal truth");
  if(r.x===undefined)ok(checkDemand(A,F,r.proof,meter(1000000)),"terminal proof");else{ok(holds(s,r.x),"terminal witness");ok(!checkDemand(A,F,{leaf:true},meter(1000000)),"false leaf")}
  terminalTests++}
-ok(direct({n:1,clauses:[[1]]},0).status==="UNKNOWN","cap");
-return {small,tamper,unknown,unsat,dense,heldout,large,pigeon,matching,hallTamper,terminalTests};
+
+ // Hostile source includes repeated literals, empty clauses, tautologies,
+ // arbitrary positive and negative signs, and repeated variable positions.
+ for(let i=0;i<600;i++){let n=2+rand(6),clauses=[];let m=4+rand(22);for(let j=0;j<m;j++){let c=[],len=rand(5);for(let k=0;k<len;k++)c.push((rand(2)?1:-1)*(1+rand(n)));clauses.push(c)}
+ let s={n,clauses},h=hall(s),truth=brute(s);
+ if(h.status==="UNSAT")ok(truth==="UNSAT"&&verifyHall(s,h).ok,"hostile Hall");
+ let d=direct(s);ok(d.status===truth&&verifyDirect(s,d).ok,"hostile direct");hallRandom++;
+ }
+ // A forged resolvent from a tautological clause must not be admitted.
+ let forgedS={n:3,clauses:[[1,-1,2],[3],[-2,-3]]};
+ let forged={status:"UNSAT",witness:null,cert:{demands:[{V:[2],origin:{resolve:[0,0],pivot:1}},{V:[3],origin:{clause:1}}],resources:[[2,3]]}};
+ ok(brute(forgedS)==="SAT"&&!verifyHall(forgedS,forged).ok,"tautological pivot forgery");
+ // An additional cross-clause tautology attack, even with distinct parents.
+ let forgedS2={n:3,clauses:[[1,-1,2],[-1,2],[3],[-2,-3]]};
+ let forged2={...forged,cert:{demands:[{V:[2],origin:{resolve:[0,1],pivot:1}},{V:[3],origin:{clause:2}}],resources:[[2,3]]}};
+ ok(brute(forgedS2)==="SAT"&&!verifyHall(forgedS2,forged2).ok,"distinct tautological pivot forgery");
+ ok(direct({n:1,clauses:[[1]]},0).status==="UNKNOWN","cap");
+return {small,tamper,unknown,unsat,dense,heldout,large,pigeon,matching,hallTamper,terminalTests,hallRandom,tautologicalPivotRefusals:2};
 }
 console.log(JSON.stringify(campaign(),null,2));
