@@ -100,7 +100,46 @@ let reuse=[],permuted=[];for(let i=0;i<128;i++){
  let a=summary(q,"resolve",new Map(),false,300000,"forward"),b=summary(q,"vocab",frozen,false,300000,"forward");ok(a.status===brute(s)&&b.status===a.status,"reuse");reuse.push({resolve:a,vocab:b});
  if(i<16){let P=[1,2,3,4,5,6,7];for(let j=P.length-1;j>0;j--){let k=rand(j+1);[P[j],P[k]]=[P[k],P[j]]}let t={n:7,clauses:s.clauses.map(c=>c.map(l=>Math.sign(l)*P[Math.abs(l)-1]))};let c=summary(t,"resolve",new Map(),false,300000,"forward"),d=summary(t,"vocab",frozen,false,300000,"forward");ok(c.status===brute(s)&&d.status===c.status,"permuted");permuted.push({resolve:c,vocab:d})}
 }
+
+function components(s,M){
+ let parent=Array.from({length:s.n+1},(_,i)=>i);
+ function root(v){while(parent[v]!==v){M.tick();v=parent[v]}return v}
+ function join(a,b){a=root(a);b=root(b);if(a!==b)parent[Math.max(a,b)]=Math.min(a,b)}
+ let empty=false,used=new Set();
+ for(let c of s.clauses){M.tick(c.length+1);if(!c.length){empty=true;continue}let a=Math.abs(c[0]);for(let l of c){let v=Math.abs(l);used.add(v);join(a,v)}}
+ if(empty)return [{V:[],s:{n:1,clauses:[[]]}}];
+ let groups=new Map();for(let v of [...used].sort(cmp)){M.tick();let r=root(v);if(!groups.has(r))groups.set(r,{V:[],C:[]});groups.get(r).V.push(v)}
+ for(let c of s.clauses){M.tick(c.length+1);groups.get(root(Math.abs(c[0]))).C.push(c)}
+ return [...groups.values()].map(g=>{let d=new Map(g.V.map((v,i)=>[v,i+1]));M.tick(g.V.length+g.C.reduce((a,c)=>a+c.length+1,0));return {V:g.V,s:{n:g.V.length,clauses:g.C.map(c=>c.map(l=>Math.sign(l)*d.get(Math.abs(l))))}}});
+}
+function composed(s,p,D,cap=3000000){
+ let M=meter(cap),C=components(s,M),formation=M.work,proofs=[],x=0n,hits=0,checker=0;
+ try{
+ for(let g of C){let r=run(g.s,p,D,false,cap-M.work,"forward");M.tick(r.stats.work);if(r.status==="UNKNOWN")return {status:"UNKNOWN",reason:r.reason,work:M.work,checker,hits,formation,components:C.length};
+ hits+=r.stats.hits;proofs.push({V:g.V,receipt:r});if(r.status==="UNSAT")break;
+ let y=BigInt(r.witness);for(let j=0;j<g.V.length;j++){M.tick();if(y&bit(j+1))x|=bit(g.V[j])}
+ }
+ // Independent outer partition checker: build clause ownership by exact
+ // original-variable support and compare every translated clause.
+ let V=meter(12000000),owner=new Map(),expected=[];
+ for(let i=0;i<C.length;i++){let g=C[i];expected.push([]);for(let v of g.V){V.tick();ok(!owner.has(v),"overlap");owner.set(v,i)}}
+ if(s.clauses.some(c=>!c.length)){ok(C.length===1&&C[0].s.clauses.length===1&&!C[0].s.clauses[0].length,"empty component")}
+ else for(let c of s.clauses){V.tick(c.length+1);let i=owner.get(Math.abs(c[0]));ok(i!==undefined&&c.every(l=>owner.get(Math.abs(l))===i),"coverage");let g=C[i];expected[i].push(c.map(l=>Math.sign(l)*(g.V.indexOf(Math.abs(l))+1)))}
+ if(!s.clauses.some(c=>!c.length))for(let i=0;i<C.length;i++)ok(eq(expected[i],C[i].s.clauses),"translated clauses");
+ for(let i=0;i<proofs.length;i++){let g=C[i],p=proofs[i];ok(eq(p.V,g.V),"component binding");let q=verify(g.s,p.receipt,D,12000000-V.work);V.tick(q.work);ok(q.ok,"child proof")}
+ let unsat=proofs.some(p=>p.receipt.status==="UNSAT");if(!unsat){ok(proofs.length===C.length&&holds(s.clauses,x),"composed witness");V.tick(s.clauses.reduce((a,c)=>a+c.length+1,0))}
+ return {status:unsat?"UNSAT":"SAT",work:M.work,checker:V.work,hits,formation,components:C.length};
+ }catch(e){if(e.message==="work")return {status:"UNKNOWN",reason:"work",work:M.work,checker,hits,formation,components:C.length};throw e}
+}
+let decomposed=[];
+for(let k of [4,8,16,32]){
+ let s={n:7*k,clauses:[]};
+ for(let j=0;j<k;j++){let g=heavy(j%2),V=Array.from({length:7},(_,i)=>i*k+j+1);for(let c of g.clauses)s.clauses.push(c.map(l=>Math.sign(l)*V[Math.abs(l)-1]))}
+ let a=composed(s,"resolve",new Map()),b=composed(s,"vocab",frozen);
+ ok(a.status==="SAT"&&b.status==="SAT","decomposed");decomposed.push({k,n:s.n,resolve:a,vocab:b})
+}
+
 function totals(A){let T={};for(let p of ["resolve","vocab"])T[p]={solved:A.filter(x=>x[p].status!=="UNKNOWN").length,producer:A.reduce((a,x)=>a+x[p].work,0),checker:A.reduce((a,x)=>a+x[p].checker,0),hits:A.reduce((a,x)=>a+x[p].hits,0),misses:A.reduce((a,x)=>a+x[p].misses,0)};return T}
-return {rules:rules.length,inventoryBytes:JSON.stringify(rules).length,trainingProducer:training.reduce((a,x)=>a+x.work,0),trainingChecker:training.reduce((a,x)=>a+x.checker,0),admissionWork:admission.work,tamper,unchanged,duplicateRefused,small,smallUnsat,smallRefused,stageTamper,dense,heldout,large,combined,reuse,permuted,totals:{dense:totals(dense),heldout:totals(heldout),large:totals(large),reuse:totals(reuse),permuted:totals(permuted)},ruleInventory:rules};
+return {rules:rules.length,inventoryBytes:JSON.stringify(rules).length,trainingProducer:training.reduce((a,x)=>a+x.work,0),trainingChecker:training.reduce((a,x)=>a+x.checker,0),admissionWork:admission.work,tamper,unchanged,duplicateRefused,small,smallUnsat,smallRefused,stageTamper,dense,heldout,large,combined,reuse,permuted,decomposed,totals:{dense:totals(dense),heldout:totals(heldout),large:totals(large),reuse:totals(reuse),permuted:totals(permuted)},ruleInventory:rules};
 }
 console.log(JSON.stringify(campaign(),null,2));
