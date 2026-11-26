@@ -1,4 +1,20 @@
 {
+  "ruleAudit": {
+    "rules": 380,
+    "classes": {
+      "pure": 69,
+      "covered": 25,
+      "consensus": 135,
+      "unit": 1,
+      "other": 150
+    },
+    "trueResults": 94,
+    "totalPairs": 3720,
+    "tautPairs": 1763,
+    "transports": 1900,
+    "assignments": 29025,
+    "work": 739078
+  },
   "small": 480,
   "tamper": 480,
   "unknown": 0,
