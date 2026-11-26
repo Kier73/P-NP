@@ -1,0 +1,27 @@
+name: PFG-005 obligation basis
+on:
+  push:
+    paths:
+      - 'approaches/polynomial-flow-grounds/pfg005.js'
+      - 'approaches/polynomial-flow-grounds/PFG-005.json'
+      - '.github/workflows/pfg005.yml'
+  pull_request:
+    paths:
+      - 'approaches/polynomial-flow-grounds/pfg005.js'
+      - 'approaches/polynomial-flow-grounds/PFG-005.json'
+      - '.github/workflows/pfg005.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node approaches/polynomial-flow-grounds/pfg005.js > /tmp/pfg005.json
+          diff -u approaches/polynomial-flow-grounds/PFG-005.json /tmp/pfg005.json
