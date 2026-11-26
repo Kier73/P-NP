@@ -838,6 +838,128 @@
       }
     }
   ],
+  "selectorObstruction": [
+    {
+      "k": 4,
+      "exactSelectorTerms": 15,
+      "rank": {
+        "status": "SAT",
+        "reason": null,
+        "work": 82,
+        "peak": 8,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 1,
+        "checker": 66,
+        "completed": 1
+      },
+      "selector": {
+        "status": "SAT",
+        "reason": null,
+        "work": 157,
+        "peak": 8,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 1,
+        "checker": 154,
+        "completed": 1
+      }
+    },
+    {
+      "k": 8,
+      "exactSelectorTerms": 255,
+      "rank": {
+        "status": "SAT",
+        "reason": null,
+        "work": 212,
+        "peak": 16,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 1,
+        "checker": 148,
+        "completed": 1
+      },
+      "selector": {
+        "status": "SAT",
+        "reason": null,
+        "work": 2909,
+        "peak": 16,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 1,
+        "checker": 2678,
+        "completed": 1
+      }
+    },
+    {
+      "k": 12,
+      "exactSelectorTerms": 4095,
+      "rank": {
+        "status": "SAT",
+        "reason": null,
+        "work": 390,
+        "peak": 24,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 1,
+        "checker": 246,
+        "completed": 1
+      },
+      "selector": {
+        "status": "UNKNOWN",
+        "reason": "terms",
+        "work": 12393,
+        "peak": 24,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 0,
+        "checker": 0,
+        "completed": 0
+      }
+    },
+    {
+      "k": 16,
+      "exactSelectorTerms": 65535,
+      "rank": {
+        "status": "SAT",
+        "reason": null,
+        "work": 616,
+        "peak": 32,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 1,
+        "checker": 360,
+        "completed": 1
+      },
+      "selector": {
+        "status": "UNKNOWN",
+        "reason": "terms",
+        "work": 12437,
+        "peak": 32,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 0,
+        "checker": 0,
+        "completed": 0
+      }
+    }
+  ],
   "contradiction": true,
   "budgetRefused": true
 }
