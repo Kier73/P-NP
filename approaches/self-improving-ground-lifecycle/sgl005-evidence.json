@@ -737,5 +737,13 @@
     "oldWithTraining": 41098321,
     "newWithTraining": 531494,
     "uncachedWithTraining": 1296541
+  },
+  "controls": {
+    "incompatibleCharts": 1,
+    "individualChartWitnesses": 2,
+    "exhaustiveQueries": 384,
+    "sat": 96,
+    "unsat": 288,
+    "states": 23360
   }
 }
