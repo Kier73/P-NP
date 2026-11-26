@@ -1,0 +1,104 @@
+[
+  {
+    "h": 3,
+    "n": 12,
+    "m": 22,
+    "status": "UNSAT",
+    "metrics": {
+      "work": 1323,
+      "joins": 0,
+      "localEdges": 0,
+      "tests": 0,
+      "augment": 3,
+      "edges": 18,
+      "derived": 22
+    },
+    "demands": 4,
+    "classes": 3
+  },
+  {
+    "h": 4,
+    "n": 25,
+    "m": 50,
+    "status": "UNSAT",
+    "metrics": {
+      "work": 3119,
+      "joins": 5,
+      "localEdges": 0,
+      "tests": 0,
+      "augment": 4,
+      "edges": 40,
+      "derived": 55
+    },
+    "demands": 5,
+    "classes": 4
+  },
+  {
+    "h": 5,
+    "n": 42,
+    "m": 93,
+    "status": "UNSAT",
+    "metrics": {
+      "work": 5747,
+      "joins": 12,
+      "localEdges": 0,
+      "tests": 0,
+      "augment": 5,
+      "edges": 75,
+      "derived": 105
+    },
+    "demands": 6,
+    "classes": 5
+  },
+  {
+    "h": 8,
+    "n": 117,
+    "m": 342,
+    "status": "UNSAT",
+    "metrics": {
+      "work": 19853,
+      "joins": 45,
+      "localEdges": 0,
+      "tests": 0,
+      "augment": 8,
+      "edges": 288,
+      "derived": 387
+    },
+    "demands": 9,
+    "classes": 8
+  },
+  {
+    "h": 16,
+    "n": 493,
+    "m": 2414,
+    "status": "UNSAT",
+    "metrics": {
+      "work": 124745,
+      "joins": 221,
+      "localEdges": 0,
+      "tests": 0,
+      "augment": 16,
+      "edges": 2176,
+      "derived": 2635
+    },
+    "demands": 17,
+    "classes": 16
+  },
+  {
+    "h": 32,
+    "n": 2013,
+    "m": 17886,
+    "status": "UNSAT",
+    "metrics": {
+      "work": 840641,
+      "joins": 957,
+      "localEdges": 0,
+      "tests": 0,
+      "augment": 32,
+      "edges": 16896,
+      "derived": 18843
+    },
+    "demands": 33,
+    "classes": 32
+  }
+]
