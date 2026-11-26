@@ -28,6 +28,8 @@ function capacity(s,{cap=3000000,local=true}={}){
  const candidates=[...active].filter(([id,c])=>c.length&&c.some(l=>adj.has(l))).sort((a,b)=>a[1].length-b[1].length||a[0]-b[0]);
  const demands=[],used=new Set();
  for(const [id,c] of candidates){tick(c.length+1);if(c.some(l=>used.has(l)))continue;demands.push(id);for(const l of c)used.add(l);}
+ // Admit isolated demand clauses only if they use fresh absolute coordinates and no mutex endpoints.
+ for(const [id,c] of active){tick(c.length+1);if(!c.length||c.some(l=>adj.has(l)||adj.has(-l)||used.has(l)||used.has(-l)))continue;demands.push(id);for(const l of c)used.add(l);}
  if(!demands.length)return out("UNKNOWN");
  // Greedy partition into certified pairwise-exclusive classes. Each class has at most one true literal.
  const order=[...used].sort((a,b)=>(adj.get(b)?.size||0)-(adj.get(a)?.size||0)||a-b),classes=[],classOf=new Map();
@@ -46,8 +48,9 @@ function capacity(s,{cap=3000000,local=true}={}){
   }
   while(end>=0){tick();const d=parent.get(end),old=match[d];owner[end]=d;match[d]=end;end=old;}augment++;
  }
- const w=Array(s.n).fill(0),fixed=new Map();
- for(let d=0;d<demands.length;d++){tick();const l=nodes[demands[d]].clause.find(l=>classOf.get(l)===match[d]);const v=Math.abs(l)-1,b=Number(l>0);if(fixed.has(v)&&fixed.get(v)!==b)return out("UNKNOWN");fixed.set(v,b);w[v]=b;}
+ const w=Array(s.n).fill(0),fixed=new Map(),selected=new Set();
+ for(let d=0;d<demands.length;d++){tick();selected.add(nodes[demands[d]].clause.find(l=>classOf.get(l)===match[d]));}
+ for(const l of used){tick();const v=Math.abs(l)-1,b=selected.has(l)?Number(l>0):Number(l<0);if(fixed.has(v)&&fixed.get(v)!==b)return out("UNKNOWN");fixed.set(v,b);w[v]=b;}
  // Restore eliminated private coordinates in reverse order; their parent clauses need only one extension.
  for(let id=nodes.length-1;id>=0;id--){const e=nodes[id];if(!e.parents)continue;tick();const [a,b]=e.parents.map(j=>nodes[j].clause);const v=e.pivot-1;const holds=c=>c.some(l=>w[Math.abs(l)-1]===Number(l>0));w[v]=0;tick(a.length+b.length);if(!holds(a)||!holds(b))w[v]=1;}
  if(s.clauses.every(c=>{tick(c.length+1);return c.some(l=>w[Math.abs(l)-1]===Number(l>0));}))return out("SAT",null,w);
