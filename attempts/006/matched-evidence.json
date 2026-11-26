@@ -1,0 +1,375 @@
+{
+  "seed": 5112826,
+  "count": 30,
+  "stats": {
+    "sources": 30,
+    "zero": 11,
+    "positive": 19,
+    "proved": 11,
+    "unknownZero": 0,
+    "unknownPositive": 19,
+    "tamper": 11
+  },
+  "rows": [
+    {
+      "t": 0,
+      "count": 3,
+      "status": "UNKNOWN",
+      "metrics": {
+        "work": 213600,
+        "generated": 4422,
+        "xors": 14326,
+        "rank": 3110,
+        "peak": 51
+      }
+    },
+    {
+      "t": 1,
+      "count": 2,
+      "status": "UNKNOWN",
+      "metrics": {
+        "work": 243808,
+        "generated": 4422,
+        "xors": 16561,
+        "rank": 3056,
+        "peak": 30
+      }
+    },
+    {
+      "t": 2,
+      "count": 4,
+      "status": "UNKNOWN",
+      "metrics": {
+        "work": 204296,
+        "generated": 4422,
+        "xors": 12558,
+        "rank": 3049,
+        "peak": 41
+      }
+    },
+    {
+      "t": 3,
+      "count": 8,
+      "status": "UNKNOWN",
+      "metrics": {
+        "work": 194366,
+        "generated": 4422,
+        "xors": 13133,
+        "rank": 3047,
+        "peak": 36
+      }
+    },
+    {
+      "t": 4,
+      "count": 1,
+      "status": "UNKNOWN",
+      "metrics": {
+        "work": 157078,
+        "generated": 4422,
+        "xors": 11142,
+        "rank": 3103,
+        "peak": 35
+      }
+    },
+    {
+      "t": 5,
+      "count": 2,
+      "status": "UNKNOWN",
+      "metrics": {
+        "work": 201898,
+        "generated": 4422,
+        "xors": 13976,
+        "rank": 3103,
+        "peak": 32
+      }
+    },
+    {
+      "t": 6,
+      "count": 0,
+      "status": "UNSAT",
+      "metrics": {
+        "work": 108206,
+        "generated": 3728,
+        "xors": 7598,
+        "rank": 2809,
+        "peak": 33
+      }
+    },
+    {
+      "t": 7,
+      "count": 0,
+      "status": "UNSAT",
+      "metrics": {
+        "work": 94950,
+        "generated": 3654,
+        "xors": 6307,
+        "rank": 2854,
+        "peak": 25
+      }
+    },
+    {
+      "t": 8,
+      "count": 1,
+      "status": "UNKNOWN",
+      "metrics": {
+        "work": 133731,
+        "generated": 4422,
+        "xors": 10954,
+        "rank": 3099,
+        "peak": 28
+      }
+    },
+    {
+      "t": 9,
+      "count": 5,
+      "status": "UNKNOWN",
+      "metrics": {
+        "work": 174833,
+        "generated": 4422,
+        "xors": 12421,
+        "rank": 3145,
+        "peak": 31
+      }
+    },
+    {
+      "t": 10,
+      "count": 0,
+      "status": "UNSAT",
+      "metrics": {
+        "work": 70514,
+        "generated": 3072,
+        "xors": 4383,
+        "rank": 2610,
+        "peak": 24
+      }
+    },
+    {
+      "t": 11,
+      "count": 1,
+      "status": "UNKNOWN",
+      "metrics": {
+        "work": 227956,
+        "generated": 4422,
+        "xors": 14884,
+        "rank": 3026,
+        "peak": 34
+      }
+    },
+    {
+      "t": 12,
+      "count": 0,
+      "status": "UNSAT",
+      "metrics": {
+        "work": 69987,
+        "generated": 2693,
+        "xors": 4014,
+        "rank": 2297,
+        "peak": 22
+      }
+    },
+    {
+      "t": 13,
+      "count": 4,
+      "status": "UNKNOWN",
+      "metrics": {
+        "work": 189289,
+        "generated": 4422,
+        "xors": 13468,
+        "rank": 3006,
+        "peak": 27
+      }
+    },
+    {
+      "t": 14,
+      "count": 12,
+      "status": "UNKNOWN",
+      "metrics": {
+        "work": 169702,
+        "generated": 4422,
+        "xors": 11940,
+        "rank": 2974,
+        "peak": 25
+      }
+    },
+    {
+      "t": 15,
+      "count": 8,
+      "status": "UNKNOWN",
+      "metrics": {
+        "work": 143286,
+        "generated": 4422,
+        "xors": 9759,
+        "rank": 3127,
+        "peak": 38
+      }
+    },
+    {
+      "t": 16,
+      "count": 14,
+      "status": "UNKNOWN",
+      "metrics": {
+        "work": 193682,
+        "generated": 4422,
+        "xors": 13147,
+        "rank": 3116,
+        "peak": 34
+      }
+    },
+    {
+      "t": 17,
+      "count": 4,
+      "status": "UNKNOWN",
+      "metrics": {
+        "work": 183941,
+        "generated": 4422,
+        "xors": 11378,
+        "rank": 3121,
+        "peak": 44
+      }
+    },
+    {
+      "t": 18,
+      "count": 0,
+      "status": "UNSAT",
+      "metrics": {
+        "work": 52488,
+        "generated": 2894,
+        "xors": 3615,
+        "rank": 2397,
+        "peak": 22
+      }
+    },
+    {
+      "t": 19,
+      "count": 0,
+      "status": "UNSAT",
+      "metrics": {
+        "work": 85834,
+        "generated": 3381,
+        "xors": 5879,
+        "rank": 2738,
+        "peak": 23
+      }
+    },
+    {
+      "t": 20,
+      "count": 6,
+      "status": "UNKNOWN",
+      "metrics": {
+        "work": 189860,
+        "generated": 4422,
+        "xors": 12982,
+        "rank": 3075,
+        "peak": 30
+      }
+    },
+    {
+      "t": 21,
+      "count": 0,
+      "status": "UNSAT",
+      "metrics": {
+        "work": 47091,
+        "generated": 2435,
+        "xors": 2823,
+        "rank": 2137,
+        "peak": 24
+      }
+    },
+    {
+      "t": 22,
+      "count": 0,
+      "status": "UNSAT",
+      "metrics": {
+        "work": 46885,
+        "generated": 2682,
+        "xors": 3234,
+        "rank": 2238,
+        "peak": 21
+      }
+    },
+    {
+      "t": 23,
+      "count": 0,
+      "status": "UNSAT",
+      "metrics": {
+        "work": 52730,
+        "generated": 2973,
+        "xors": 3737,
+        "rank": 2461,
+        "peak": 22
+      }
+    },
+    {
+      "t": 24,
+      "count": 6,
+      "status": "UNKNOWN",
+      "metrics": {
+        "work": 125003,
+        "generated": 4422,
+        "xors": 10191,
+        "rank": 3027,
+        "peak": 24
+      }
+    },
+    {
+      "t": 25,
+      "count": 0,
+      "status": "UNSAT",
+      "metrics": {
+        "work": 51313,
+        "generated": 2860,
+        "xors": 3246,
+        "rank": 2438,
+        "peak": 26
+      }
+    },
+    {
+      "t": 26,
+      "count": 3,
+      "status": "UNKNOWN",
+      "metrics": {
+        "work": 173814,
+        "generated": 4422,
+        "xors": 11618,
+        "rank": 3060,
+        "peak": 31
+      }
+    },
+    {
+      "t": 27,
+      "count": 0,
+      "status": "UNSAT",
+      "metrics": {
+        "work": 78131,
+        "generated": 3362,
+        "xors": 4841,
+        "rank": 2743,
+        "peak": 22
+      }
+    },
+    {
+      "t": 28,
+      "count": 1,
+      "status": "UNKNOWN",
+      "metrics": {
+        "work": 162871,
+        "generated": 4422,
+        "xors": 11096,
+        "rank": 3129,
+        "peak": 35
+      }
+    },
+    {
+      "t": 29,
+      "count": 1,
+      "status": "UNKNOWN",
+      "metrics": {
+        "work": 176199,
+        "generated": 4422,
+        "xors": 12450,
+        "rank": 3057,
+        "peak": 45
+      }
+    }
+  ]
+}
