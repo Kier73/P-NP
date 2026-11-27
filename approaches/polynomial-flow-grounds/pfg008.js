@@ -1,0 +1,269 @@
+"use strict";
+function campaign(inventory){
+"use strict";
+const ok=(x,m)=>{if(!x)throw Error(m)},bit=i=>1n<<BigInt(i),mask=n=>(1n<<BigInt(n))-1n,vs=x=>{let a=[];while(x){let b=x&-x;a.push(b.toString(2).length-1);x^=b}return a};
+const valid=s=>s&&Number.isInteger(s.n)&&s.n>=1&&s.n<=256&&Array.isArray(s.clauses)&&s.clauses.length<=4096&&s.clauses.every(c=>Array.isArray(c)&&c.length<=4&&c.every(l=>Number.isInteger(l)&&l!==0&&Math.abs(l)<=s.n));
+function meter(cap){return{work:0,tick(n=1){if(this.work+n>cap)throw Error("work");this.work+=n}}}
+function arena(M,nodeCap=50000){
+ let N=[{op:"0",scope:0n},{op:"1",scope:0n}],K=new Map();
+ function add(k,q){M.tick();if(K.has(k))return K.get(k);if(N.length>=nodeCap)throw Error("nodes");let i=N.length;N.push(q);K.set(k,i);return i}
+ function lit(l){return add("l"+l,{op:"lit",l,scope:bit(Math.abs(l)-1)})}
+ function gate(op,ids){
+  M.tick(ids.length+1);let a=[],ann=op==="and"?0:1,identity=1-ann;
+  for(let i of ids){
+   if(op==="xor"){if(i===0)continue}
+   else{if(i===ann)return ann;if(i===identity)continue}
+   if(N[i].op===op)a.push(...N[i].a);else a.push(i)
+  }
+  a.sort((x,y)=>x-y);let b=[];
+  for(let i=0;i<a.length;){let j=i+1;while(j<a.length&&a[j]===a[i])j++;if(op!=="xor"||(j-i)%2)b.push(a[i]);i=j}
+  if(op==="xor"){if(!b.length)return 0}
+  else{
+   const literals=new Set(b.filter(i=>N[i].op==="lit").map(i=>N[i].l));
+   for(let l of literals){M.tick();if(literals.has(-l))return ann}
+   const set=new Set(b),other=op==="and"?"or":"and";
+   b=b.filter(i=>{if(N[i].op!==other)return true;M.tick(N[i].a.length);return !N[i].a.some(j=>set.has(j))});
+   if(!b.length)return identity;
+  }
+  if(b.length===1)return b[0];
+  return add(op+":"+b.join(","),{op,a:b,scope:b.reduce((m,i)=>m|N[i].scope,0n)})
+ }
+ function table(v,data){let len=2**v.length;M.tick(Math.ceil(len/64));if(data===0n)return 0;if(data===mask(len))return 1;let h=data.toString(16);return add("t:"+v.join(",")+":"+h,{op:"table",v:v.slice(),h,scope:v.reduce((m,i)=>m|bit(i),0n)})}
+ function factors(ids){let a=[];for(let i of ids){M.tick();if(i===0)return [0];if(i===1)continue;if(N[i].op==="and")a.push(...N[i].a);else a.push(i)}return [...new Set(a)].sort((x,y)=>x-y)}
+ function scalar(i,x,m=new Map()){
+  M.tick();if(m.has(i))return m.get(i);let q=N[i],y;
+  if(i<2)y=i;else if(q.op==="lit")y=Number(Boolean(x&bit(Math.abs(q.l)-1))===(q.l>0));
+  else if(q.op==="table"){let k=0;for(let j=0;j<q.v.length;j++){M.tick();if(x&bit(q.v[j]))k+=2**j}let p=q.h.length-1-Math.floor(k/4);y=p<0?0:(parseInt(q.h[p],16)>>(k%4))&1}
+  else if(q.op==="and")y=Number(q.a.every(j=>scalar(j,x,m)));
+  else if(q.op==="or")y=Number(q.a.some(j=>scalar(j,x,m)));
+  else{y=0;for(let j of q.a)y^=scalar(j,x,m)}
+  m.set(i,y);return y;
+ }
+ const charge=n=>M.tick(Math.max(1,Math.ceil(n/64)));
+ function stripes(len,b){let z=mask(b),span=2*b;while(span<len){charge(len);z|=z<<BigInt(span);span*=2}return z}
+ function insert(data,k,j){let n=2**k,b=2**j;for(let s=n/2;s>=b;s/=2){charge(2*n);data=(data|(data<<BigInt(s)))&stripes(2*n,s)}charge(2*n);return data|(data<<BigInt(b))}
+ function remove(data,k,j,b){let n=2**(k-1),w=2**j;charge(2*n);let x=(data>>BigInt(b*w))&stripes(2*n,w);for(let s=w;s<n;s*=2){charge(2*n);x=(x|(x>>BigInt(s)))&stripes(2*n,2*s)}return x&mask(n)}
+ function cofactor(i,v,b,m=new Map()){
+  M.tick();if(!(N[i].scope&bit(v)))return i;if(m.has(i))return m.get(i);let q=N[i],r;
+  if(q.op==="lit")r=Number(b===(q.l>0?1:0));
+  else if(q.op==="table"){let j=q.v.indexOf(v);r=table(q.v.filter(w=>w!==v),remove(BigInt("0x"+q.h),q.v.length,j,b))}
+  else r=gate(q.op,q.a.map(j=>cofactor(j,v,b,m)));
+  m.set(i,r);return r;
+ }
+ function vector(i,v,m=new Map()){
+  M.tick();if(m.has(i))return m.get(i);let q=N[i],len=2**v.length,r;
+  if(i<2)r=i?mask(len):0n;
+  else if(q.op==="lit"){r=stripes(len,2**v.indexOf(Math.abs(q.l)-1));if(q.l>0)r^=mask(len)}
+  else if(q.op==="table"){r=BigInt("0x"+q.h);let curr=q.v.slice();for(let j=0;j<v.length;j++)if(curr[j]!==v[j]){r=insert(r,curr.length,j);curr.splice(j,0,v[j])}}
+  else{r=q.op==="and"?mask(len):0n;for(let j of q.a){let a=vector(j,v,m);charge(len);r=q.op==="and"?r&a:q.op==="or"?r|a:r^a}}
+  m.set(i,r);return r
+ }
+ function anf(v,data){
+  let n=2**v.length,a=Array.from({length:n},(_,i)=>Number((data>>BigInt(i))&1n));M.tick(n);
+  for(let j=0;j<v.length;j++)for(let k=0;k<n;k++)if(k&(1<<j)){M.tick();a[k]^=a[k^(1<<j)]}
+  let terms=[];for(let i=0;i<n;i++)if(a[i])terms.push(i);
+  if(terms.length>8||terms.some(t=>vs(BigInt(t)).length>2))return null;
+  return gate("xor",terms.map(t=>gate("and",v.flatMap((w,j)=>t&(1<<j)?[lit(w+1)]:[]))))
+ }
+ return {N,lit,gate,table,factors,scalar,cofactor,vector,anf,remove};
+}
+function source(A,s){return A.factors(s.clauses.map(c=>A.gate("or",c.map(A.lit))))}
+function bucket(A,F,v){let inc=[],rest=[],scope=0n;for(let i of F)if(A.N[i].scope&bit(v)){inc.push(i);scope|=A.N[i].scope}else rest.push(i);return {inc,rest,scope}}
+function choose(A,F,rem,M,policy){
+ if(policy==="forward"||policy==="hybrid-forward"||policy==="guided")return rem[0];
+ let best=null;for(let v of rem){let scope=0n,count=0;for(let i of F){M.tick();if(A.N[i].scope&bit(v)){scope|=A.N[i].scope;count++}}let score=vs(scope).length*10000+count;if(!best||score<best.score)best={v,score}}return best.v;
+}
+
+function tails(A,inc,v,M){
+ let P=[],N=[];
+ for(let i of inc){let q=A.N[i],ids=q.op==="lit"?[i]:q.op==="or"?q.a:null;if(!ids||ids.some(j=>A.N[j].op!=="lit"))return null;
+ let a=ids.map(j=>A.N[j].l);M.tick(a.length+1);let p=a.includes(v+1);if(!p&&!a.includes(-v-1))return null;
+ (p?P:N).push(a.filter(l=>Math.abs(l)!==v+1))
+ }return {P,N}
+}
+function schema(A,inc,v,M,limit=24){
+ let q=tails(A,inc,v,M);if(!q)return null;let {P,N}=q;
+ if(!P.length||!N.length)return {out:1,mode:"pure",pairs:0,skipped:0};
+ let key=c=>c.slice().sort((a,b)=>a-b).join(","),neg=new Set(N.map(key)),common=P.filter(p=>neg.has(key(p))),shared=new Set(common.map(key));
+ let left=P.filter(p=>!shared.has(key(p))),right=N.filter(n=>!shared.has(key(n)));M.tick(P.length+N.length);
+ if(left.length>right.length)[left,right]=[right,left];
+ // Each right-side tail occupies one bit in a signed literal incidence index.
+ let idx=new Map();for(let j=0;j<right.length;j++)for(let l of right[j]){M.tick();idx.set(l,(idx.get(l)||0n)|bit(j))}
+ let all=(1n<<BigInt(right.length))-1n,live=[],skipped=0,cache=new Map();
+ for(let p of left){let k=p.filter(l=>{M.tick();return idx.has(-l)}).sort((a,b)=>a-b).join(","),rest;
+ if(cache.has(k))rest=cache.get(k);else{let cover=0n;for(let l of p){M.tick();cover|=idx.get(-l)||0n}rest=all&~cover;cache.set(k,rest)}
+ skipped+=right.length-vs(rest).length;
+ for(let j of vs(rest)){M.tick();live.push([p,right[j]]);if(live.length>limit)return null}
+ }
+ let out=A.gate("and",[...common.map(c=>A.gate("or",c.map(A.lit))),...live.map(([p,n])=>A.gate("or",[...p,...n].map(A.lit)))]);
+ return {out,mode:"schema",pairs:live.length,skipped,groups:cache.size,consensus:common.length}
+}
+function incidenceChoice(A,F,rem,M){
+ for(let i of F){M.tick();if(A.N[i].op==="lit")return Math.abs(A.N[i].l)-1}
+ let counts=new Map();
+ for(let i of F){let q=A.N[i],ids=q.op==="lit"?[i]:q.op==="or"?q.a:null;
+ if(ids&&ids.every(j=>A.N[j].op==="lit")){for(let j of ids){M.tick();let l=A.N[j].l,v=Math.abs(l)-1,a=counts.get(v)||[0,0,0,0n];a[l>0?0:1]++;a[3]|=q.scope;counts.set(v,a)}}
+ else for(let v of vs(q.scope)){M.tick();let a=counts.get(v)||[0,0,0,0n];a[2]++;a[3]|=q.scope;counts.set(v,a)}
+ }
+ let best=null;for(let v of rem){M.tick();let [p,n,c,scope]=counts.get(v)||[0,0,0,0n];let score=c===0?(p*n)*16+p+n:1000+vs(scope).length*16+c+p+n;if(!best||score<best.score)best={v,score}}return best.v
+}
+
+const holds=(s,x)=>s.clauses.every(c=>c.some(l=>Boolean(x&bit(Math.abs(l)-1))===(l>0)));
+function run(s,policy,cap=300000,width=14){
+ ok(valid(s)&&["forward","circuit","hybrid","hybrid-forward","guided","schema","schema-forward"].includes(policy),"source");let M=meter(cap),A=arena(M),stages=[],hist=[],stats={circuit:0,table:0,anf:0,peakFactors:0,maxWidth:0,tableCells:0,translationTrials:0,translationAccepted:0,schema:0,pure:0,unit:0,pairs:0,skipped:0,groups:0,consensus:0};
+ try{
+ let F=source(A,s),rem=Array.from({length:s.n},(_,i)=>i);
+ while(F.length&&F[0]!==0&&rem.length){
+ stats.peakFactors=Math.max(stats.peakFactors,F.length);
+ let v=policy==="schema"?incidenceChoice(A,F,rem,M):policy==="schema-forward"?rem[0]:choose(A,F,rem,M,policy),{inc,rest,scope}=bucket(A,F,v);M.tick(F.length);rem=rem.filter(w=>w!==v);if(!inc.length)continue;
+ let V=vs(scope),W=V.filter(w=>w!==v),out,mode;stats.maxWidth=Math.max(stats.maxWidth,V.length);
+ let unit=policy.startsWith("schema")?inc.find(i=>A.N[i].op==="lit"):undefined;
+ let sr=unit===undefined&&policy.startsWith("schema")?schema(A,inc,v,M):null;
+ if(unit!==undefined){let b=Number(A.N[unit].l>0),m=new Map();out=A.gate("and",inc.map(i=>A.cofactor(i,v,b,m)));mode="unit"}
+ else if(sr){out=sr.out;mode=sr.mode;stats.pairs+=sr.pairs;stats.skipped+=sr.skipped;stats.groups+=sr.groups??0;stats.consensus+=sr.consensus??0}
+ else if(policy.startsWith("hybrid")&&V.length<=width&&V.length>=3){
+ let data=A.vector(A.gate("and",inc),V),j=V.indexOf(v),p=A.remove(data,V.length,j,0)|A.remove(data,V.length,j,1);let a=W.length<=6?A.anf(W,p):null;
+ if(a!==null){out=a;mode="anf"}else{out=A.table(W,p);mode="table"}stats.tableCells+=2**V.length;
+ }else{let l=A.gate("and",inc.map(i=>A.cofactor(i,v,0))),h=A.gate("and",inc.map(i=>A.cofactor(i,v,1)));out=A.gate("or",[l,h]);mode="circuit"}
+ if(policy==="guided"&&V.length<=8&&W.length>=2&&out>=2){
+ function size(root){let seen=new Set(),todo=[root],cost=0;while(todo.length){let i=todo.pop();M.tick();if(seen.has(i))continue;seen.add(i);let q=A.N[i];cost+=1+(q.a?.length??0)+(q.op==="table"?Math.ceil(2**q.v.length/64):0);if(q.a)todo.push(...q.a)}return cost}
+ let before=size(out);
+ if(before>=16){
+  stats.translationTrials++;
+  let data=A.vector(out,W),a=W.length<=6?A.anf(W,data):null;
+  let candidate=a===null?A.table(W,data):a,form=a===null?"table":"anf";
+  if(size(candidate)*3<before){out=candidate;mode=form;stats.translationAccepted++;stats.tableCells+=2**W.length}
+ }
+ }
+ stats[mode]++;hist.push({v,inc});stages.push({v,mode,out});F=A.factors([...rest,out]);
+ }
+ ok(!F.length||F[0]===0,"unfinished");let x=0n;
+ if(!F.length){for(let {v,inc} of hist.reverse()){let m=new Map();if(!inc.every(i=>A.scalar(i,x,m))){x|=bit(v);m=new Map();ok(inc.every(i=>A.scalar(i,x,m)),"witness")}}ok(holds(s,x),"source witness")}
+ return {status:F.length?"UNSAT":"SAT",witness:F.length?null:String(x),stages,nodes:A.N,stats:{...stats,work:M.work,nodes:A.N.length}};
+ }catch(e){if(["work","nodes"].includes(e.message)||e instanceof RangeError)return {status:"UNKNOWN",reason:e instanceof RangeError?"stack":e.message,stats:{...stats,work:M.work,nodes:A.N.length},completed:stages.length};throw e}
+}
+function verify(s,c,cap=12000000,width=14){
+ let M=meter(cap),A=arena(M,120000);
+ try{
+ if(!valid(s)||!["SAT","UNSAT"].includes(c?.status)||!Array.isArray(c.stages)||c.stages.length>s.n||!Array.isArray(c.nodes)||c.nodes.length>50000)return {ok:false,work:M.work};
+ let imported=new Map([[0,0],[1,1]]);
+ function load(i){M.tick();if(!Number.isInteger(i)||i<0||i>=c.nodes.length)throw Error("node");if(imported.has(i))return imported.get(i);let q=c.nodes[i],r;
+ if(q.op==="lit"){if(!Number.isInteger(q.l)||!q.l||Math.abs(q.l)>s.n)throw Error("lit");r=A.lit(q.l)}
+ else if(q.op==="table"){if(!Array.isArray(q.v)||q.v.length>width||q.v.some((v,j)=>!Number.isInteger(v)||v<0||v>=s.n||j&&v<=q.v[j-1])||typeof q.h!=="string"||! /^[1-9a-f][0-9a-f]*$/.test(q.h)||q.h.length>Math.ceil(2**q.v.length/4))throw Error("table");let d=BigInt("0x"+q.h);if(d>mask(2**q.v.length))throw Error("table");r=A.table(q.v,d)}
+ else if(["and","or","xor"].includes(q.op)){if(!Array.isArray(q.a)||q.a.length<2||q.a.some(j=>!Number.isInteger(j)||j<0||j>=i))throw Error("gate");r=A.gate(q.op,q.a.map(load))}
+ else throw Error("op");imported.set(i,r);return r;
+ }
+ let F=source(A,s),seen=new Set();
+ function circuit(inc,v){
+ let S=new Set(),todo=inc.slice();while(todo.length){let i=todo.pop();M.tick();if(S.has(i)||!(A.N[i].scope&bit(v)))continue;S.add(i);if(A.N[i].a)todo.push(...A.N[i].a)}
+ let maps=[new Map(),new Map()];for(let i of [...S].sort((a,b)=>a-b)){let q=A.N[i];for(let b=0;b<2;b++){let r;
+ if(q.op==="lit")r=Number((q.l>0)===Boolean(b));
+ else if(q.op==="table"){let W=q.v.filter(w=>w!==v),d=0n;for(let t=0;t<2**W.length;t++){let x=b?bit(v):0n;for(let j=0;j<W.length;j++){M.tick();if(t&(1<<j))x|=bit(W[j])}if(A.scalar(i,x))d|=bit(t)}r=A.table(W,d)}
+ else r=A.gate(q.op,q.a.map(j=>maps[b].get(j)??j));maps[b].set(i,r);
+ }}return A.gate("or",maps.map(m=>A.gate("and",inc.map(i=>m.get(i)??i))));
+ }
+ for(let st of c.stages){
+ if(!F.length||F[0]===0||!Number.isInteger(st.v)||st.v<0||st.v>=s.n||seen.has(st.v))return {ok:false,work:M.work};let v=st.v;seen.add(v);let {inc,rest,scope}=bucket(A,F,v);M.tick(F.length);if(!inc.length)return {ok:false,work:M.work};
+ let out=load(st.out);if(A.N[out].scope&~(scope&~bit(v)))return {ok:false,work:M.work};
+ if(st.mode==="unit"){
+ if(!inc.some(i=>A.N[i].op==="lit")||circuit(inc,v)!==out)return {ok:false,work:M.work}
+ }else if(st.mode==="schema"||st.mode==="pure"){
+ let q=tails(A,inc,v,M);if(!q)return {ok:false,work:M.work};
+ if(st.mode==="pure"&&(q.P.length&&q.N.length))return {ok:false,work:M.work};
+ let ids=[],left=[],right=[];
+ function sameTail(a,b){M.tick(a.length+1);return a.length===b.length&&a.every(l=>b.includes(l))}
+ // Distinct proof method for shared-tail extraction: compare canonical
+ // sorted tails using a merge scan, then reconstruct the shared obligations.
+ let A1=q.P.map(c=>({c,k:JSON.stringify(c.slice().sort((a,b)=>a-b))})).sort((a,b)=>a.k<b.k?-1:a.k>b.k?1:0);
+ let A2=q.N.map(c=>({c,k:JSON.stringify(c.slice().sort((a,b)=>a-b))})).sort((a,b)=>a.k<b.k?-1:a.k>b.k?1:0);
+ let i=0,j=0;
+ while(i<A1.length||j<A2.length){M.tick();
+ if(j===A2.length||i<A1.length&&A1[i].k<A2[j].k)left.push(A1[i++].c);
+ else if(i===A1.length||A2[j].k<A1[i].k)right.push(A2[j++].c);
+ else{if(!sameTail(A1[i].c,A2[j].c))return {ok:false,work:M.work};ids.push(A.gate("or",A1[i].c.map(A.lit)));i++;j++}}
+ 
+ // Independent grouped checker: postings as arrays, not producer bit masks.
+ // Group by the exact relevant signed literals; once per group compute
+ // uncovered right indices by set union and full coverage scan.
+ let post=new Map();for(let j=0;j<right.length;j++)for(let l of right[j]){M.tick();if(!post.has(l))post.set(l,[]);post.get(l).push(j)}
+ let groups=new Map();for(let p of left){let k=p.filter(l=>{M.tick();return post.has(-l)}).sort((a,b)=>a-b).join(",");if(!groups.has(k))groups.set(k,[]);groups.get(k).push(p)}
+ for(let g of groups.values()){let covered=new Set();for(let l of g[0])for(let j of post.get(-l)||[]){M.tick();covered.add(j)}
+ let misses=[];for(let j=0;j<right.length;j++){M.tick();if(!covered.has(j))misses.push(j)}
+ for(let p of g)for(let j of misses){M.tick(p.length+right[j].length+1);ids.push(A.gate("or",[...p,...right[j]].map(A.lit)))}
+ }
+ if(A.gate("and",ids)!==out)return {ok:false,work:M.work}
+ }else if(st.mode==="circuit"){if(circuit(inc,v)!==out)return {ok:false,work:M.work}}
+ else if(["table","anf"].includes(st.mode)){
+ let W=vs(scope&~bit(v));if(W.length+1>width)return {ok:false,work:M.work};
+ for(let t=0;t<2**W.length;t++){let x=0n;for(let j=0;j<W.length;j++){M.tick();if(t&(1<<j))x|=bit(W[j])}let m=new Map(),lo=inc.every(i=>A.scalar(i,x,m));m=new Map();let hi=inc.every(i=>A.scalar(i,x|bit(v),m));if(A.scalar(out,x)!==Number(lo||hi))return {ok:false,work:M.work}}
+ }else return {ok:false,work:M.work};F=A.factors([...rest,out]);
+ }
+ if(c.status==="UNSAT")return {ok:F.length===1&&F[0]===0&&c.witness===null,work:M.work};
+ if(F.length||typeof c.witness!=="string"||!/^(0|[1-9][0-9]*)$/.test(c.witness)||c.witness.length>bit(s.n).toString().length)return {ok:false,work:M.work};
+ let x=BigInt(c.witness);M.tick(s.clauses.reduce((a,c)=>a+c.length+1,0));return {ok:x<bit(s.n)&&holds(s,x),work:M.work}
+ }catch{return {ok:false,work:M.work}}
+}
+function brute(s){for(let x=0n;x<bit(s.n);x++)if(holds(s,x))return "SAT";return "UNSAT"}
+let seed=0x1243abn;function rand(n){seed^=seed<<13n;seed^=seed>>17n;seed^=seed<<5n;seed&=0xffffffffn;return Number(seed%BigInt(n))}
+function gen(n,m){return {n,clauses:Array.from({length:m},()=>{let v=[];while(v.length<3){let i=1+rand(n);if(!v.includes(i))v.push(i)}return v.map(i=>rand(2)?i:-i)})}}
+
+function summary(s,p,cap=300000){let c=run(s,p,cap),v=c.status==="UNKNOWN"?{ok:false,work:0}:verify(s,c);if(c.status!=="UNKNOWN")ok(v.ok,"check "+p+" "+JSON.stringify(v));return {status:c.status,reason:c.reason??null,...c.stats,checker:v.work,completed:c.completed??c.stages.length}}
+let small=0,tamper=0,unknown=0,unsat=0;
+for(let i=0;i<240;i++){let n=3+rand(6),s=gen(n,3+rand(28)),truth=brute(s);if(truth==="UNSAT")unsat++;for(let p of ["schema","schema-forward"]){let c=run(s,p);if(c.status==="UNKNOWN"){unknown++;continue}ok(c.status===truth&&verify(s,c).ok,"small");small++;if(c.stages.length){let st=c.stages[0],bad={...c,stages:[{...st,out:st.out===0?1:0},...c.stages.slice(1)]};ok(!verify(s,bad).ok,"tamper");tamper++}}}
+let dense=[];for(let i=0;i<12;i++){let s=gen(18,78),truth=brute(s),f=summary(s,"forward"),a=summary(s,"schema"),b=summary(s,"schema-forward");for(let q of [f,a,b])if(q.status!=="UNKNOWN")ok(q.status===truth,"dense");dense.push({i,truth,forward:f,schema:a,schemaForward:b})}
+let heldout=[];for(let i=0;i<16;i++){let s=gen(12+i%3,48+4*(i%4)),truth=brute(s),f=summary(s,"forward"),a=summary(s,"schema"),b=summary(s,"schema-forward");for(let q of [f,a,b])if(q.status!=="UNKNOWN")ok(q.status===truth,"heldout");heldout.push({i,truth,forward:f,schema:a,schemaForward:b})}
+let large=[];for(let n of [24,32,40])for(let i=0;i<4;i++){let s=gen(n,Math.floor(4.3*n)),a=summary(s,"schema"),b=summary(s,"schema-forward");if(a.status!=="UNKNOWN"&&b.status!=="UNKNOWN")ok(a.status===b.status,"large");large.push({n,i,schema:a,schemaForward:b})}
+let blocked=[];
+for(let k of [4,16,32,64,100]){let s={n:2*k+2,clauses:[]};for(let i=0;i<k;i++){s.clauses.push([1,2,i+3],[-1,-2,k+i+3])}
+let a=summary(s,"schema-forward"),b=summary(s,"forward");ok(a.status==="SAT"&&b.status==="SAT","blocked");blocked.push({k,potential:k*k,schema:a,forward:b})}
+let counter=[];
+for(let k of [4,16,32,64]){let s={n:2*k+1,clauses:[]};for(let i=0;i<k;i++)s.clauses.push([1,i+2],[-1,k+i+2]);
+let a=summary(s,"schema-forward"),b=summary(s,"forward");ok(a.status==="SAT"&&b.status==="SAT","nonblocked");counter.push({k,potential:k*k,schema:a,forward:b})}
+let near=[];
+for(let k of [4,16,32,64,100]){
+ let s={n:2*k+4,clauses:[]};for(let i=0;i<k;i++)s.clauses.push([1,2,i+3],[-1,-2,k+i+3]);
+ s.clauses.push([1,2*k+3],[-1,2*k+4]); // 2k+1 live pairs, force fallback at large size
+ let a=summary(s,"schema-forward"),b=summary(s,"forward");ok(a.status==="SAT"&&b.status==="SAT","near");near.push({k,schema:a,forward:b});
+}
+// Both sides share complementary literal in all but one pair, with
+// separate blocking coordinates, giving one surviving obligation.
+let sparse=[];
+for(let k of [4,16,32,64,100]){
+ let s={n:2*k+6,clauses:[]};
+ for(let i=0;i<k;i++)s.clauses.push([1,2,3,i+6],[-1,-2,-4,k+i+6]);
+ s.clauses.push([1,2,4],[-1,-3,5]);
+ let a=summary(s,"schema-forward"),b=summary(s,"forward");ok(a.status==="SAT"&&b.status==="SAT"&&a.pairs===1,"one live pair");
+ sparse.push({k,potential:(k+1)**2,schema:a,forward:b});
+}
+let consensus=[];
+for(let k of [4,16,32,64,100]){
+ let s={n:2*k+1,clauses:[]};for(let i=0;i<k;i++)s.clauses.push([1,i+2,k+i+2],[-1,i+2,k+i+2]);
+ let a=summary(s,"schema-forward"),b=summary(s,"forward");ok(a.status==="SAT"&&b.status==="SAT"&&a.consensus===k,"consensus");
+ consensus.push({k,potential:k*k,schema:a,forward:b})
+}
+ok(run({n:2,clauses:[[1,2]]},"schema",0).status==="UNKNOWN","budget");
+
+// Requalify the retained inventory as a training-derived law audit.
+// Signed bijections (including pivot sign reversal) challenge transfer.
+let ruleAudit={rules:inventory.length,classes:{pure:0,covered:0,consensus:0,unit:0,other:0},trueResults:0,totalPairs:0,tautPairs:0,transports:0,assignments:0,work:0};
+let auditSeed=0x8871c3n;function arand(n){auditSeed^=auditSeed<<13n;auditSeed^=auditSeed>>17n;auditSeed^=auditSeed<<5n;auditSeed&=0xffffffffn;return Number(auditSeed%BigInt(n))}
+for(let r of inventory){
+ let P=r.C.filter(c=>c.includes(1)).map(c=>c.filter(l=>l!==1)),N=r.C.filter(c=>c.includes(-1)).map(c=>c.filter(l=>l!==-1));
+ let p=P.length*N.length,t=0;for(let a of P)for(let b of N)if(a.some(l=>b.includes(-l)))t++;
+ ruleAudit.totalPairs+=p;ruleAudit.tautPairs+=t;if(!r.R.length)ruleAudit.trueResults++;
+ let cl=!P.length||!N.length?"pure":t===p?"covered":P.some(c=>!c.length)||N.some(c=>!c.length)?"unit":P.some(a=>N.some(b=>a.length===b.length&&a.every(l=>b.includes(l))))?"consensus":"other";ruleAudit.classes[cl]++;
+ for(let trial=0;trial<5;trial++){
+ let V=Array.from({length:r.n},(_,i)=>i+1),sign=V.map(()=>1);
+ if(trial){for(let i=V.length-1;i>0;i--){let j=arand(i+1);[V[i],V[j]]=[V[j],V[i]]}sign=V.map(()=>arand(2)?1:-1)}
+ let tr=C=>C.map(c=>c.map(l=>Math.sign(l)*sign[Math.abs(l)-1]*V[Math.abs(l)-1]));
+ let C=tr(r.C),R=tr(r.R),v=V[0]-1,M=meter(12000000),A=arena(M),F=source(A,{n:r.n,clauses:C}),q=schema(A,F,v,M,4096);
+ ok(q!==null,"inventory schema");
+ for(let t=0;t<2**r.n;t++){if(t&(1<<v))continue;let x=BigInt(t),hi=x|bit(v),truth=Number(holds({clauses:C},x)||holds({clauses:C},hi));
+ ok(A.scalar(q.out,x)===truth&&Number(holds({clauses:R},x))===truth,"transport truth");ruleAudit.assignments++}
+ ruleAudit.transports++;ruleAudit.work+=M.work;
+ }
+}
+
+return {ruleAudit,small,tamper,unknown,unsat,dense,heldout,large,blocked,counter,near,sparse,consensus,budgetRefused:true};
+}
+console.log(JSON.stringify(campaign(require("./PFG-007.json").ruleInventory),null,2));
