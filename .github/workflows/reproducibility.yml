@@ -257,6 +257,11 @@ jobs:
         run: |
           node approaches/adaptive-interpreter/experiments/obstruction_routing_dense_campaign.js > "$RUNNER_TEMP/SG-037-dense.json"
           diff -u approaches/adaptive-interpreter/evidence/SG-037-dense.json "$RUNNER_TEMP/SG-037-dense.json"
+      - name: SG-038 certified conditional products, adversarial controls and dense refusal
+        run: |
+          node approaches/adaptive-interpreter/experiments/conditional_product_campaign.js > "$RUNNER_TEMP/SG-038.json"
+          diff -u approaches/adaptive-interpreter/evidence/SG-038.json "$RUNNER_TEMP/SG-038.json"
+          node -e 'const I=require("./approaches/adaptive-interpreter/src");if(typeof I.conditionalProductGround.partition!=="function")throw Error("conditional-product export");'
       - name: Preserve title-only root README
       - name: Research intention and evidence navigation
         run: |

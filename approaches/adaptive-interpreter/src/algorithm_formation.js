@@ -1,5 +1,5 @@
 // SG-036: obstruction-selected exact consensus contraction and alternative algorithm compilation.
-function makeFormation(P,H,A){
+function makeFormation(P,H,A,G){
 "use strict";
 const valid=s=>s?.kind==="cnf"&&Number.isInteger(s.n)&&s.n>=1&&s.n<=4096&&Array.isArray(s.clauses)&&s.clauses.length<=50000&&s.clauses.every(c=>Array.isArray(c)&&c.length<=3&&c.every(l=>Number.isInteger(l)&&l&&Math.abs(l)<=s.n));
 const bind=s=>JSON.stringify({kind:s.kind,n:s.n,clauses:s.clauses}),canon=c=>[...new Set(c)].sort((a,b)=>a-b),taut=c=>c.some(l=>c.includes(-l)),key=c=>c.join(","),same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
@@ -26,6 +26,15 @@ function contract(s,{work=P.cap(s),focus=[]}={}){
 function verify(s,r,work=P.cap(s),audit={}){
  audit.work=0;try{
  if(!valid(s)||!Number.isSafeInteger(work)||work<0||work>P.cap(s)||r?.source!==bind(s))return false;
+ if(r.method==="obstruction-conditional-product"){
+  if(!["SAT","UNSAT"].includes(r.status)||r.section?.status!==r.status)return false;
+  const a={};
+  const qualified=verifyFailure(s,{source:r.source,status:"UNKNOWN",reason:"language-excluded",translation:r.translation,gate:r.gate},work,a);
+  audit.work=a.work??0;if(!qualified)return false;
+  const b={};
+  const ok=G.verify(s,r.translation.reduced,r.section,Math.min(P.cap(s),Math.max(0,work-audit.work)),b);
+  audit.work+=b.work??0;return ok;
+ }
  if(r.method==="obstruction-portfolio"){
   if(!["SAT","UNSAT"].includes(r.status)||r.fallback?.status!==r.status)return false;
   // Independently qualify the algorithm-space gate and the original decision.
@@ -41,8 +50,8 @@ function verify(s,r,work=P.cap(s),audit={}){
  const a={};const ok=verifyTranslation(s,r.translation,work,a);audit.work=a.work;if(!ok)return false;const b={};const yes=r.decision?.status==="UNSAT"&&A.verify(r.translation.reduced,r.decision,Math.min(P.cap(r.translation.reduced),work-a.work),b);audit.work+=b.work??0;return yes;
  }catch{return false;}
 }
-function run(s,{work=P.cap(s),pilot=true,seed=33033,routeExcluded=true}={}){
- if(!valid(s)||!Number.isSafeInteger(work)||work<0||work>P.cap(s)||(typeof pilot!=="boolean"||typeof routeExcluded!=="boolean"))throw Error("options");
+function run(s,{work=P.cap(s),pilot=true,seed=33033,routeExcluded=true,routePolicy="composed"}={}){
+ if(!valid(s)||!Number.isSafeInteger(work)||work<0||work>P.cap(s)||(typeof pilot!=="boolean"||typeof routeExcluded!=="boolean"||!["composed","conditional-product"].includes(routePolicy)))throw Error("options");
  let used=0,attempts=[];const source=bind(s),reserve=Math.min(work,P.length(s)-1);
  const remaining=()=>Math.max(0,work-used);
  const unknown=(reason,extra={})=>({source,status:"UNKNOWN",reason,...extra,metrics:{work:used,cap:work,attempts}});
@@ -74,12 +83,16 @@ function run(s,{work=P.cap(s),pilot=true,seed=33033,routeExcluded=true}={}){
    const excluded={obstruction,translation:t,translationMetrics:t.metrics,gate};
    let route=null;
    if(routeExcluded && remaining()>reserve){
-     const q=P.run(s,{policy:"composed",work:remaining()-reserve,seed});
+     const conditional=routePolicy==="conditional-product";
+     const q=conditional
+       ?G.run(s,t.reduced,gate,{work:remaining()-reserve,seed,maxCandidates:Math.min(24,s.n)})
+       :P.run(s,{policy:"composed",work:remaining()-reserve,seed});
      used+=q.metrics.work;
-     attempts.push({method:"obstruction-routed-composed",status:q.status,reason:q.reason??null,work:q.metrics.work});
-     route={status:q.status,reason:q.reason??null,work:q.metrics.work};
+     attempts.push({method:conditional?"obstruction-routed-product":"obstruction-routed-composed",status:q.status,reason:q.reason??null,work:q.metrics.work});
+     route={status:q.status,reason:q.reason??null,work:q.metrics.work,...(conditional?{plan:q.plan??null}:{})};
      if(q.status==="SAT"||q.status==="UNSAT")
-       return {source,status:q.status,method:"obstruction-portfolio",fallback:q,...excluded,metrics:{work:used,cap:work,attempts}};
+       return {source,status:q.status,method:conditional?"obstruction-conditional-product":"obstruction-portfolio",
+         ...(conditional?{section:q}:{fallback:q}),...excluded,metrics:{work:used,cap:work,attempts}};
    }
    return unknown("language-excluded",{...excluded,...(route?{route}:{})});
   }
@@ -103,4 +116,4 @@ function verifyFailure(s,r,work=P.cap(s),audit={}){
 }
 return {contract,verifyTranslation,run,verify,verifyFailure};
 }
-module.exports=makeFormation(require('./intention_portfolio.js'),require('./residual_potential.js'),require('./language_obstruction.js'));
+module.exports=makeFormation(require('./intention_portfolio.js'),require('./residual_potential.js'),require('./language_obstruction.js'),require('./conditional_product_ground.js'));

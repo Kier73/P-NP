@@ -79,6 +79,8 @@ This is the navigational entry point for methods, papers, experiments and verifi
 |---|---|
 | MMG-001 | [Strict nine-fourths counterexample campaign](approaches/matrix-multiplication-grounds/README.md) · [exact F2 tensor navigator](approaches/matrix-multiplication-grounds/mm_ground.py) |
 
+| SG-038 | [Conditional product Grounds](approaches/adaptive-interpreter/papers/SG-038.md) | Verified obstruction supports select one observation that splits a connected original CNF into checked independent SAT/UNSAT factors; qualified dense refusals |
+
 ## Organization convention
 
 New methods live in `approaches/<method>/` with an approach README and, as needed, `papers/`, `experiments/`, `evidence/`, `src/`, and `tests/`. Papers use stable study IDs and describe mathematical claims, executable evidence, source references and the next development. Shared theory remains in `docs/`. The initial SG-001 files retain their original paths so earlier links remain valid. Add new studies to the index, rather than expanding the root README.

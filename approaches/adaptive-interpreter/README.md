@@ -435,6 +435,16 @@ console.log(q.status,q.lower,I.languageObstruction.verify(s,q));
 
 Renamable-Horn recognition exposes source-indexed contradictory implication paths. Disjoint path supports lower-bound deletion backdoors. Exact consensus contractions can erase the obstruction and compile a different Horn-fiber algorithm. The paid default sequence is weighted pilot, renaming probe, contraction, then bounded backdoor formation or a qualified algorithm-space gate. `verifyFailure` checks a language exclusion independently; it is not a global UNSAT proof. This is a partial language-formation experiment, not a replacement for the general portfolio.
 
+## Conditional product navigation (SG-038)
+
+[Mathematics](papers/SG-038.md) · [Exact campaign](experiments/conditional_product_campaign.js) · [Evidence](evidence/SG-038.json) · [Obstruction atlas](../../docs/COMPLEXITY_OBSTRUCTION_ATLAS.md).
+
+When a verified algorithm-space obstruction contains a coordinate whose observation splits the original connected CNF into exact independent factors, `algorithmFormation.run(source,{routePolicy:"conditional-product"})` forms and verifies the components under the same remaining work allowance. Its structural hot start stops evaluating pivots when it discovers strong factorization. All claimed SAT witnesses and negative proofs are reassembled against the original source, while no-useful-section outcomes remain qualified, scoped observations rather than false impossibility claims.
+
+```sh
+node approaches/adaptive-interpreter/experiments/conditional_product_campaign.js
+```
+
 ## Reproduce
 
 ```sh
@@ -474,6 +484,9 @@ node approaches/adaptive-interpreter/experiments/intention_portfolio_holdout.js
 node approaches/adaptive-interpreter/experiments/residual_potential_campaign.js
 node approaches/adaptive-interpreter/experiments/radius_ground_campaign.js
 node approaches/adaptive-interpreter/experiments/algorithm_formation_campaign.js
+node approaches/adaptive-interpreter/experiments/obstruction_routing_campaign.js
+node approaches/adaptive-interpreter/experiments/obstruction_routing_dense_campaign.js
+node approaches/adaptive-interpreter/experiments/conditional_product_campaign.js
 python approaches/adaptive-interpreter/experiments/rank_transport_campaign.py
 ```
 
