@@ -1,0 +1,80 @@
+[
+  {
+    "d": 4,
+    "h": 3,
+    "n": 48,
+    "m": 118,
+    "base": "UNKNOWN",
+    "status": "UNSAT",
+    "work": 9644,
+    "relations": 12,
+    "rows": 24,
+    "quotient": 36,
+    "clauses": 22
+  },
+  {
+    "d": 5,
+    "h": 4,
+    "n": 100,
+    "m": 250,
+    "base": "UNKNOWN",
+    "status": "UNSAT",
+    "work": 23224,
+    "relations": 25,
+    "rows": 50,
+    "quotient": 75,
+    "clauses": 50
+  },
+  {
+    "d": 4,
+    "h": 4,
+    "n": 80,
+    "m": 192,
+    "base": "UNKNOWN",
+    "status": "SAT",
+    "work": 20603,
+    "relations": 20,
+    "rows": 40,
+    "quotient": 60,
+    "clauses": 32
+  },
+  {
+    "d": 8,
+    "h": 7,
+    "n": 352,
+    "m": 940,
+    "base": "UNKNOWN",
+    "status": "UNSAT",
+    "work": 128720,
+    "relations": 88,
+    "rows": 176,
+    "quotient": 264,
+    "clauses": 236
+  },
+  {
+    "d": 8,
+    "h": 8,
+    "n": 416,
+    "m": 1104,
+    "base": "UNKNOWN",
+    "status": "SAT",
+    "work": 243857,
+    "relations": 104,
+    "rows": 208,
+    "quotient": 312,
+    "clauses": 272
+  },
+  {
+    "d": 12,
+    "h": 11,
+    "n": 912,
+    "m": 2658,
+    "base": "UNKNOWN",
+    "status": "UNSAT",
+    "work": 598839,
+    "relations": 228,
+    "rows": 456,
+    "quotient": 684,
+    "clauses": 834
+  }
+]
