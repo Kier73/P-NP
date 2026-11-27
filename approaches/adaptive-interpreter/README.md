@@ -455,6 +455,18 @@ Source-certified binary GF(2) identities can turn **several original bridge coor
 node approaches/adaptive-interpreter/experiments/symbolic_separator_campaign.js
 ```
 
+## Higher-arity source-affine consequence formation (SG-040)
+
+[Mathematical paper](papers/SG-040.md) · [Exact campaign](experiments/higher_affine_campaign.js) · [Evidence](evidence/SG-040.json).
+
+`algorithmFormation.run(source,{pilot:false,routePolicy:"higher-affine"})` admits a new parity-based interpretation only after the original SG-036 algorithm-space gate. The local extractor learns exact GF(2) consequences from source clause groups of up to three coordinates; each equation includes its source clause IDs. Gaussian XOR composition can derive binary equalities and complemented equalities **absent from the original clauses**, or derive source-qualified UNSAT. The quotient's SAT/UNSAT result is independently reconstructed against the original source.
+
+This is a proof-producing local semantic language, not a statement that all affine consequences are visible in a three-variable local window. Later stages may admit a verified affine Ground **directly** without first disqualifying Horn representations.
+
+```sh
+node approaches/adaptive-interpreter/experiments/higher_affine_campaign.js
+```
+
 ## Reproduce
 
 ```sh
@@ -498,6 +510,7 @@ node approaches/adaptive-interpreter/experiments/obstruction_routing_campaign.js
 node approaches/adaptive-interpreter/experiments/obstruction_routing_dense_campaign.js
 node approaches/adaptive-interpreter/experiments/conditional_product_campaign.js
 node approaches/adaptive-interpreter/experiments/symbolic_separator_campaign.js
+node approaches/adaptive-interpreter/experiments/higher_affine_campaign.js
 python approaches/adaptive-interpreter/experiments/rank_transport_campaign.py
 ```
 

@@ -67,6 +67,8 @@ The root README is intentionally title-only. This file is the navigational entry
 
 | SG-039 | [Certified affine quotients and symbolic separators](approaches/adaptive-interpreter/papers/SG-039.md) | Source-derived binary GF(2) relations form exact quotient coordinates; symbolic conditional products and contradictory affine cycles give independently checked SAT/UNSAT |
 
+| SG-040 | [Higher-arity affine consequence formation](approaches/adaptive-interpreter/papers/SG-040.md) | Source-bound local GF(2) rows and XOR proof provenance derive unlisted binary virtual coordinates and contradictions; independent SAT/UNSAT realization across connected sources |
+
 ## Organization convention
 
 New methods live in `approaches/<method>/` with an approach README and, as needed, `papers/`, `experiments/`, `evidence/`, `src/`, and `tests/`. Papers use stable study IDs and describe mathematical claims, executable evidence, source references and the next development. Shared theory remains in `docs/`. The initial SG-001 files retain their original paths so earlier links remain valid. Add new studies to the index, rather than expanding the root README.

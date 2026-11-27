@@ -1,5 +1,5 @@
 // SG-036: obstruction-selected exact consensus contraction and alternative algorithm compilation.
-function makeFormation(P,H,A,G,S){
+function makeFormation(P,H,A,G,S,T){
 "use strict";
 const valid=s=>s?.kind==="cnf"&&Number.isInteger(s.n)&&s.n>=1&&s.n<=4096&&Array.isArray(s.clauses)&&s.clauses.length<=50000&&s.clauses.every(c=>Array.isArray(c)&&c.length<=3&&c.every(l=>Number.isInteger(l)&&l&&Math.abs(l)<=s.n));
 const bind=s=>JSON.stringify({kind:s.kind,n:s.n,clauses:s.clauses}),canon=c=>[...new Set(c)].sort((a,b)=>a-b),taut=c=>c.some(l=>c.includes(-l)),key=c=>c.join(","),same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
@@ -26,6 +26,15 @@ function contract(s,{work=P.cap(s),focus=[]}={}){
 function verify(s,r,work=P.cap(s),audit={}){
  audit.work=0;try{
  if(!valid(s)||!Number.isSafeInteger(work)||work<0||work>P.cap(s)||r?.source!==bind(s))return false;
+ if(r.method==="obstruction-higher-affine"){
+  if(!["SAT","UNSAT"].includes(r.status)||r.higher?.status!==r.status)return false;
+  const a={};
+  const qualified=verifyFailure(s,{source:r.source,status:"UNKNOWN",reason:"language-excluded",translation:r.translation,gate:r.gate},work,a);
+  audit.work=a.work??0;if(!qualified)return false;
+  const b={};
+  const ok=T.verify(s,r.translation.reduced,r.higher,Math.min(P.cap(s),Math.max(0,work-audit.work)),b);
+  audit.work+=b.work??0;return ok;
+ }
  if(r.method==="obstruction-symbolic-quotient"){
   if(!["SAT","UNSAT"].includes(r.status)||r.symbolic?.status!==r.status)return false;
   const a={};
@@ -60,7 +69,7 @@ function verify(s,r,work=P.cap(s),audit={}){
  }catch{return false;}
 }
 function run(s,{work=P.cap(s),pilot=true,seed=33033,routeExcluded=true,routePolicy="composed"}={}){
- if(!valid(s)||!Number.isSafeInteger(work)||work<0||work>P.cap(s)||(typeof pilot!=="boolean"||typeof routeExcluded!=="boolean"||!["composed","conditional-product","symbolic-quotient"].includes(routePolicy)))throw Error("options");
+ if(!valid(s)||!Number.isSafeInteger(work)||work<0||work>P.cap(s)||(typeof pilot!=="boolean"||typeof routeExcluded!=="boolean"||!["composed","conditional-product","symbolic-quotient","higher-affine"].includes(routePolicy)))throw Error("options");
  let used=0,attempts=[];const source=bind(s),reserve=Math.min(work,P.length(s)-1);
  const remaining=()=>Math.max(0,work-used);
  const unknown=(reason,extra={})=>({source,status:"UNKNOWN",reason,...extra,metrics:{work:used,cap:work,attempts}});
@@ -92,19 +101,21 @@ function run(s,{work=P.cap(s),pilot=true,seed=33033,routeExcluded=true,routePoli
    const excluded={obstruction,translation:t,translationMetrics:t.metrics,gate};
    let route=null;
    if(routeExcluded && remaining()>reserve){
-     const conditional=routePolicy==="conditional-product",symbolic=routePolicy==="symbolic-quotient";
-     const q=symbolic
-       ?S.run(s,t.reduced,gate,{work:remaining()-reserve,seed,maxCandidates:Math.min(24,s.n)})
-       :conditional
-         ?G.run(s,t.reduced,gate,{work:remaining()-reserve,seed,maxCandidates:Math.min(24,s.n)})
-         :P.run(s,{policy:"composed",work:remaining()-reserve,seed});
+     const conditional=routePolicy==="conditional-product",symbolic=routePolicy==="symbolic-quotient",higher=routePolicy==="higher-affine";
+     const q=higher
+       ?T.run(s,t.reduced,gate,{work:remaining()-reserve,seed,maxCandidates:Math.min(24,s.n)})
+       :symbolic
+         ?S.run(s,t.reduced,gate,{work:remaining()-reserve,seed,maxCandidates:Math.min(24,s.n)})
+         :conditional
+           ?G.run(s,t.reduced,gate,{work:remaining()-reserve,seed,maxCandidates:Math.min(24,s.n)})
+           :P.run(s,{policy:"composed",work:remaining()-reserve,seed});
      used+=q.metrics.work;
-     const method=symbolic?"obstruction-routed-symbolic":conditional?"obstruction-routed-product":"obstruction-routed-composed";
+     const method=higher?"obstruction-routed-higher-affine":symbolic?"obstruction-routed-symbolic":conditional?"obstruction-routed-product":"obstruction-routed-composed";
      attempts.push({method,status:q.status,reason:q.reason??null,work:q.metrics.work});
-     route={status:q.status,reason:q.reason??null,work:q.metrics.work,...(symbolic||conditional?{plan:q.plan??null}:{})};
+     route={status:q.status,reason:q.reason??null,work:q.metrics.work,...(higher||symbolic||conditional?{plan:q.plan??null}:{})};
      if(q.status==="SAT"||q.status==="UNSAT")
-       return {source,status:q.status,method:symbolic?"obstruction-symbolic-quotient":conditional?"obstruction-conditional-product":"obstruction-portfolio",
-         ...(symbolic?{symbolic:q}:conditional?{section:q}:{fallback:q}),...excluded,metrics:{work:used,cap:work,attempts}};
+       return {source,status:q.status,method:higher?"obstruction-higher-affine":symbolic?"obstruction-symbolic-quotient":conditional?"obstruction-conditional-product":"obstruction-portfolio",
+         ...(higher?{higher:q}:symbolic?{symbolic:q}:conditional?{section:q}:{fallback:q}),...excluded,metrics:{work:used,cap:work,attempts}};
    }
    return unknown("language-excluded",{...excluded,...(route?{route}:{})});
   }
@@ -128,4 +139,4 @@ function verifyFailure(s,r,work=P.cap(s),audit={}){
 }
 return {contract,verifyTranslation,run,verify,verifyFailure};
 }
-module.exports=makeFormation(require('./intention_portfolio.js'),require('./residual_potential.js'),require('./language_obstruction.js'),require('./conditional_product_ground.js'),require('./symbolic_separator_ground.js'));
+module.exports=makeFormation(require('./intention_portfolio.js'),require('./residual_potential.js'),require('./language_obstruction.js'),require('./conditional_product_ground.js'),require('./symbolic_separator_ground.js'),require('./higher_affine_ground.js'));
