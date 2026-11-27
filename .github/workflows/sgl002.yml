@@ -1,0 +1,36 @@
+name: SGL-002 native algebraic bridge
+on:
+  pull_request:
+    paths:
+      - 'approaches/self-improving-ground-lifecycle/**'
+      - 'approaches/adaptive-interpreter/src/**'
+      - '.github/workflows/sgl002.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  bridge:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: Kier73/Navigable-Compute
+          ref: 9df0282e4869d10b090f254fa14605fa157bd657
+          path: upstream/ncr
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Native SAT acquisition and NCR proof transfer
+        shell: bash
+        run: |
+          node approaches/self-improving-ground-lifecycle/sgl002_export.js > "$RUNNER_TEMP/sgl002.json"
+          diff -u approaches/self-improving-ground-lifecycle/bridge-evidence.json "$RUNNER_TEMP/sgl002.json"
+          PYTHONPATH=upstream/ncr python approaches/self-improving-ground-lifecycle/sgl002_bridge.py "$RUNNER_TEMP/sgl002.json"
