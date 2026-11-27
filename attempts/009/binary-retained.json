@@ -1,0 +1,152 @@
+[
+  {
+    "t": 0,
+    "n": 32,
+    "status": "UNSAT",
+    "work": 19827,
+    "increment": 512,
+    "proof": {
+      "kind": "paths",
+      "variable": 2,
+      "forward": [
+        {
+          "from": -2,
+          "to": -3,
+          "source": 4
+        },
+        {
+          "from": -3,
+          "to": -7,
+          "source": 26
+        },
+        {
+          "from": -7,
+          "to": 5,
+          "source": 16
+        },
+        {
+          "from": 5,
+          "to": -8,
+          "source": 12
+        },
+        {
+          "from": -8,
+          "to": 2,
+          "source": 22
+        }
+      ],
+      "backward": [
+        {
+          "from": 2,
+          "to": 12,
+          "source": 18
+        },
+        {
+          "from": 12,
+          "to": 23,
+          "source": 14
+        },
+        {
+          "from": 23,
+          "to": -2,
+          "source": 19
+        }
+      ]
+    }
+  },
+  {
+    "t": 3,
+    "n": 8,
+    "status": "UNSAT",
+    "work": 2083,
+    "increment": 152,
+    "proof": {
+      "kind": "paths",
+      "variable": 1,
+      "forward": [
+        {
+          "from": -1,
+          "to": -6,
+          "source": 6
+        },
+        {
+          "from": -6,
+          "to": 5,
+          "source": 2
+        },
+        {
+          "from": 5,
+          "to": 3,
+          "source": 0
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "source": 3
+        },
+        {
+          "from": 4,
+          "to": -2,
+          "source": 5
+        },
+        {
+          "from": -2,
+          "to": -3,
+          "source": 4
+        },
+        {
+          "from": -3,
+          "to": -5,
+          "source": 0
+        },
+        {
+          "from": -5,
+          "to": 6,
+          "source": 2
+        },
+        {
+          "from": 6,
+          "to": 1,
+          "source": 6
+        }
+      ],
+      "backward": [
+        {
+          "from": 1,
+          "to": 5,
+          "source": 1
+        },
+        {
+          "from": 5,
+          "to": 3,
+          "source": 0
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "source": 3
+        },
+        {
+          "from": 4,
+          "to": -2,
+          "source": 5
+        },
+        {
+          "from": -2,
+          "to": -3,
+          "source": 4
+        },
+        {
+          "from": -3,
+          "to": -5,
+          "source": 0
+        },
+        {
+          "from": -5,
+          "to": -1,
+          "source": 1
+        }
+      ]
+    }
+  }
+]
