@@ -1,0 +1,27 @@
+name: PFG-011 constructive progress invariant
+on:
+  push:
+    paths:
+      - 'approaches/polynomial-flow-grounds/pfg011.js'
+      - 'approaches/polynomial-flow-grounds/PFG-011.json'
+      - '.github/workflows/pfg011.yml'
+  pull_request:
+    paths:
+      - 'approaches/polynomial-flow-grounds/pfg011.js'
+      - 'approaches/polynomial-flow-grounds/PFG-011.json'
+      - '.github/workflows/pfg011.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node approaches/polynomial-flow-grounds/pfg011.js > /tmp/pfg011.json
+          diff -u approaches/polynomial-flow-grounds/PFG-011.json /tmp/pfg011.json
