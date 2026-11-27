@@ -1,0 +1,27 @@
+name: PFG-003 factorized flow
+on:
+  push:
+    paths:
+      - 'approaches/polynomial-flow-grounds/pfg003.js'
+      - 'approaches/polynomial-flow-grounds/PFG-003.json'
+      - '.github/workflows/pfg003.yml'
+  pull_request:
+    paths:
+      - 'approaches/polynomial-flow-grounds/pfg003.js'
+      - 'approaches/polynomial-flow-grounds/PFG-003.json'
+      - '.github/workflows/pfg003.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node approaches/polynomial-flow-grounds/pfg003.js > /tmp/pfg003.json
+          diff -u approaches/polynomial-flow-grounds/PFG-003.json /tmp/pfg003.json

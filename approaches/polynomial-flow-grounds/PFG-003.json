@@ -1,0 +1,203 @@
+{
+  "adaptive": [
+    {
+      "blocks": 8,
+      "orderFormation": 208,
+      "peak": 2,
+      "producer": 5768,
+      "checker": 2064
+    },
+    {
+      "blocks": 12,
+      "orderFormation": 408,
+      "peak": 2,
+      "producer": 17532,
+      "checker": 4536
+    },
+    {
+      "blocks": 32,
+      "orderFormation": 2368,
+      "peak": 2,
+      "producer": 288032,
+      "checker": 31296
+    },
+    {
+      "blocks": 64,
+      "orderFormation": 8832,
+      "peak": 2,
+      "producer": 2200128,
+      "checker": 124032
+    }
+  ],
+  "connected": [
+    {
+      "blocks": 8,
+      "clauses": 30,
+      "peak": 1,
+      "producer": 29089,
+      "checker": 16683,
+      "rawStatus": "SAT",
+      "rawPeak": 256
+    },
+    {
+      "blocks": 16,
+      "clauses": 62,
+      "peak": 1,
+      "producer": 224897,
+      "checker": 120887,
+      "rawStatus": "UNKNOWN",
+      "rawPeak": 2048
+    },
+    {
+      "blocks": 32,
+      "clauses": 126,
+      "peak": 1,
+      "producer": 1765889,
+      "checker": 913487,
+      "rawStatus": "UNKNOWN",
+      "rawPeak": 2048
+    }
+  ],
+  "random": 300,
+  "randomUnsat": 247,
+  "tamperRefusals": 58,
+  "structured": [
+    {
+      "blocks": 4,
+      "status": "SAT",
+      "peak": 1,
+      "discarded": 8,
+      "producer": 1392,
+      "checker": 998,
+      "rawStatus": "SAT",
+      "rawPeak": 16,
+      "rawWork": 999,
+      "rawCompleted": 12
+    },
+    {
+      "blocks": 8,
+      "status": "SAT",
+      "peak": 1,
+      "discarded": 16,
+      "producer": 7760,
+      "checker": 4988,
+      "rawStatus": "SAT",
+      "rawPeak": 256,
+      "rawWork": 11127,
+      "rawCompleted": 24
+    },
+    {
+      "blocks": 12,
+      "status": "SAT",
+      "peak": 1,
+      "discarded": 24,
+      "producer": 22496,
+      "checker": 13634,
+      "rawStatus": "UNKNOWN",
+      "rawPeak": 2048,
+      "rawWork": 16349,
+      "rawCompleted": 11
+    },
+    {
+      "blocks": 16,
+      "status": "SAT",
+      "peak": 1,
+      "discarded": 32,
+      "producer": 48992,
+      "checker": 28600,
+      "rawStatus": "UNKNOWN",
+      "rawPeak": 2048,
+      "rawWork": 17021,
+      "rawCompleted": 11
+    },
+    {
+      "blocks": 32,
+      "status": "SAT",
+      "peak": 1,
+      "discarded": 64,
+      "producer": 340416,
+      "checker": 184944,
+      "rawStatus": "UNKNOWN",
+      "rawPeak": 2048,
+      "rawWork": 19709,
+      "rawCompleted": 11
+    },
+    {
+      "blocks": 64,
+      "status": "SAT",
+      "peak": 1,
+      "discarded": 128,
+      "producer": 2518912,
+      "checker": 1306848,
+      "rawStatus": "UNKNOWN",
+      "rawPeak": 2048,
+      "rawWork": 25085,
+      "rawCompleted": 11
+    }
+  ],
+  "obstruction": [
+    {
+      "blocks": 4,
+      "necessaryCutClasses": 16,
+      "forward": "SAT",
+      "reason": null,
+      "forwardPeak": 16,
+      "forwardWork": 1750,
+      "interleaved": "SAT",
+      "interleavedPeak": 2,
+      "interleavedWork": 948,
+      "checker": 552
+    },
+    {
+      "blocks": 8,
+      "necessaryCutClasses": 256,
+      "forward": "SAT",
+      "reason": null,
+      "forwardPeak": 256,
+      "forwardWork": 123750,
+      "interleaved": "SAT",
+      "interleavedPeak": 2,
+      "interleavedWork": 5768,
+      "checker": 2064
+    },
+    {
+      "blocks": 11,
+      "necessaryCutClasses": 2048,
+      "forward": "UNKNOWN",
+      "reason": "frontier",
+      "forwardPeak": 256,
+      "forwardWork": 176935,
+      "interleaved": "SAT",
+      "interleavedPeak": 2,
+      "interleavedWork": 13772,
+      "checker": 3828
+    },
+    {
+      "blocks": 12,
+      "necessaryCutClasses": 4096,
+      "forward": "UNKNOWN",
+      "reason": "frontier",
+      "forwardPeak": 256,
+      "forwardWork": 180881,
+      "interleaved": "SAT",
+      "interleavedPeak": 2,
+      "interleavedWork": 17532,
+      "checker": 4536
+    }
+  ],
+  "unsatControl": true,
+  "budgetRefused": true,
+  "boundedPhaseCounterexample": {
+    "formula": "x OR y",
+    "moduli": [
+      2,
+      3
+    ],
+    "interval": [
+      4,
+      4
+    ],
+    "discardedPrefix": "x=0",
+    "dominantPrefix": "x=1"
+  }
+}
