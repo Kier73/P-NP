@@ -1,0 +1,676 @@
+{
+  "guided": [
+    {
+      "n": 8,
+      "equality": {
+        "status": "SAT",
+        "reason": null,
+        "work": 848,
+        "peak": 32,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 8,
+        "checker": 528
+      },
+      "linear": {
+        "status": "SAT",
+        "reason": null,
+        "work": 1770,
+        "peak": 84,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 8,
+        "rank": 0,
+        "checker": 1110
+      },
+      "star": {
+        "status": "SAT",
+        "reason": null,
+        "work": 2785,
+        "peak": 35,
+        "trialWork": 1498,
+        "trials": 23,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 7,
+        "checker": 506
+      }
+    },
+    {
+      "n": 16,
+      "equality": {
+        "status": "SAT",
+        "reason": null,
+        "work": 2976,
+        "peak": 64,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 16,
+        "checker": 1696
+      },
+      "linear": {
+        "status": "SAT",
+        "reason": null,
+        "work": 7606,
+        "peak": 192,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 16,
+        "rank": 0,
+        "checker": 4297
+      },
+      "star": {
+        "status": "SAT",
+        "reason": null,
+        "work": 14545,
+        "peak": 75,
+        "trialWork": 6074,
+        "trials": 55,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 15,
+        "checker": 1786
+      }
+    },
+    {
+      "n": 32,
+      "equality": {
+        "status": "SAT",
+        "reason": null,
+        "work": 11072,
+        "peak": 128,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 32,
+        "checker": 5952
+      },
+      "linear": {
+        "status": "SAT",
+        "reason": null,
+        "work": 31409,
+        "peak": 408,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 32,
+        "rank": 0,
+        "checker": 16638
+      },
+      "star": {
+        "status": "SAT",
+        "reason": null,
+        "work": 85425,
+        "peak": 155,
+        "trialWork": 24442,
+        "trials": 119,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 31,
+        "checker": 6650
+      }
+    },
+    {
+      "n": 64,
+      "equality": {
+        "status": "SAT",
+        "reason": null,
+        "work": 42624,
+        "peak": 256,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 64,
+        "checker": 22144
+      },
+      "linear": {
+        "status": "SAT",
+        "reason": null,
+        "work": 127529,
+        "peak": 840,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 64,
+        "rank": 0,
+        "checker": 65113
+      },
+      "star": {
+        "status": "SAT",
+        "reason": null,
+        "work": 559985,
+        "peak": 315,
+        "trialWork": 98042,
+        "trials": 247,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 63,
+        "checker": 25594
+      }
+    }
+  ],
+  "randomComparisons": 720,
+  "randomUnsat": 34,
+  "randomRefusals": 0,
+  "tamperRefusals": 720,
+  "rankSteps": 2790,
+  "functionalSteps": 272,
+  "equality": [
+    {
+      "pairs": 4,
+      "explicitFrontier": "16",
+      "forward": {
+        "status": "SAT",
+        "reason": null,
+        "work": 224,
+        "peak": 16,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 4,
+        "checker": 184
+      },
+      "adaptive": {
+        "status": "SAT",
+        "reason": null,
+        "work": 822,
+        "peak": 16,
+        "trialWork": 430,
+        "trials": 16,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 4,
+        "checker": 184
+      }
+    },
+    {
+      "pairs": 8,
+      "explicitFrontier": "256",
+      "forward": {
+        "status": "SAT",
+        "reason": null,
+        "work": 704,
+        "peak": 32,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 8,
+        "checker": 528
+      },
+      "adaptive": {
+        "status": "SAT",
+        "reason": null,
+        "work": 4550,
+        "peak": 32,
+        "trialWork": 1882,
+        "trials": 48,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 12,
+        "checker": 628
+      }
+    },
+    {
+      "pairs": 16,
+      "explicitFrontier": "65536",
+      "forward": {
+        "status": "SAT",
+        "reason": null,
+        "work": 2432,
+        "peak": 64,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 16,
+        "checker": 1696
+      },
+      "adaptive": {
+        "status": "SAT",
+        "reason": null,
+        "work": 29798,
+        "peak": 64,
+        "trialWork": 8626,
+        "trials": 112,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 28,
+        "checker": 2476
+      }
+    },
+    {
+      "pairs": 32,
+      "explicitFrontier": "4294967296",
+      "forward": {
+        "status": "SAT",
+        "reason": null,
+        "work": 8960,
+        "peak": 128,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 32,
+        "checker": 5952
+      },
+      "adaptive": {
+        "status": "SAT",
+        "reason": null,
+        "work": 208806,
+        "peak": 128,
+        "trialWork": 37474,
+        "trials": 240,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 60,
+        "checker": 10012
+      }
+    },
+    {
+      "pairs": 64,
+      "explicitFrontier": "18446744073709551616",
+      "forward": {
+        "status": "SAT",
+        "reason": null,
+        "work": 34304,
+        "peak": 256,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 64,
+        "checker": 22144
+      },
+      "adaptive": {
+        "status": "SAT",
+        "reason": null,
+        "work": 1539622,
+        "peak": 256,
+        "trialWork": 156610,
+        "trials": 496,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 124,
+        "checker": 40444
+      }
+    }
+  ],
+  "linear": [
+    {
+      "n": 8,
+      "forward": {
+        "status": "SAT",
+        "reason": null,
+        "work": 1449,
+        "peak": 84,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 8,
+        "rank": 0,
+        "checker": 1110
+      },
+      "adaptive": {
+        "status": "SAT",
+        "reason": null,
+        "work": 7007,
+        "peak": 84,
+        "trialWork": 4478,
+        "trials": 26,
+        "failedTrials": 0,
+        "functional": 4,
+        "rank": 4,
+        "checker": 1120
+      }
+    },
+    {
+      "n": 16,
+      "forward": {
+        "status": "SAT",
+        "reason": null,
+        "work": 6108,
+        "peak": 192,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 16,
+        "rank": 0,
+        "checker": 4297
+      },
+      "adaptive": {
+        "status": "SAT",
+        "reason": null,
+        "work": 37398,
+        "peak": 192,
+        "trialWork": 18302,
+        "trials": 58,
+        "failedTrials": 0,
+        "functional": 4,
+        "rank": 12,
+        "checker": 4372
+      }
+    },
+    {
+      "n": 32,
+      "forward": {
+        "status": "SAT",
+        "reason": null,
+        "work": 24960,
+        "peak": 408,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 32,
+        "rank": 0,
+        "checker": 16638
+      },
+      "adaptive": {
+        "status": "SAT",
+        "reason": null,
+        "work": 220392,
+        "peak": 408,
+        "trialWork": 69758,
+        "trials": 122,
+        "failedTrials": 0,
+        "functional": 4,
+        "rank": 28,
+        "checker": 16828
+      }
+    },
+    {
+      "n": 64,
+      "forward": {
+        "status": "SAT",
+        "reason": null,
+        "work": 100815,
+        "peak": 840,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 64,
+        "rank": 0,
+        "checker": 65113
+      },
+      "adaptive": {
+        "status": "SAT",
+        "reason": null,
+        "work": 1459449,
+        "peak": 840,
+        "trialWork": 267902,
+        "trials": 250,
+        "failedTrials": 0,
+        "functional": 4,
+        "rank": 60,
+        "checker": 65548
+      }
+    }
+  ],
+  "hidden": [
+    {
+      "n": 8,
+      "forward": {
+        "status": "SAT",
+        "reason": null,
+        "work": 2371,
+        "peak": 84,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 7,
+        "checker": 1736
+      },
+      "adaptive": {
+        "status": "SAT",
+        "reason": null,
+        "work": 2667,
+        "peak": 35,
+        "trialWork": 1524,
+        "trials": 25,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 7,
+        "checker": 506
+      }
+    },
+    {
+      "n": 16,
+      "forward": {
+        "status": "SAT",
+        "reason": null,
+        "work": 20575,
+        "peak": 420,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 15,
+        "checker": 15280
+      },
+      "adaptive": {
+        "status": "SAT",
+        "reason": null,
+        "work": 13967,
+        "peak": 75,
+        "trialWork": 6100,
+        "trials": 57,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 15,
+        "checker": 1786
+      }
+    },
+    {
+      "n": 32,
+      "forward": {
+        "status": "SAT",
+        "reason": null,
+        "work": 174039,
+        "peak": 1860,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 31,
+        "checker": 130944
+      },
+      "adaptive": {
+        "status": "SAT",
+        "reason": null,
+        "work": 82967,
+        "peak": 155,
+        "trialWork": 24468,
+        "trials": 121,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 31,
+        "checker": 6650
+      }
+    },
+    {
+      "n": 64,
+      "forward": {
+        "status": "UNKNOWN",
+        "reason": "equations",
+        "work": 24637,
+        "peak": 315,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 0,
+        "checker": 0
+      },
+      "adaptive": {
+        "status": "SAT",
+        "reason": null,
+        "work": 549927,
+        "peak": 315,
+        "trialWork": 98068,
+        "trials": 249,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 63,
+        "checker": 25594
+      }
+    }
+  ],
+  "dense": [
+    {
+      "i": 0,
+      "guided": "UNKNOWN",
+      "guidedReason": "work",
+      "guidedWork": 300000,
+      "forward": "UNKNOWN",
+      "forwardReason": "work",
+      "adaptive": "UNKNOWN",
+      "adaptiveReason": "work",
+      "forwardWork": 300000,
+      "adaptiveWork": 300000
+    },
+    {
+      "i": 1,
+      "guided": "UNKNOWN",
+      "guidedReason": "work",
+      "guidedWork": 300000,
+      "forward": "UNKNOWN",
+      "forwardReason": "work",
+      "adaptive": "UNKNOWN",
+      "adaptiveReason": "work",
+      "forwardWork": 300000,
+      "adaptiveWork": 300000
+    },
+    {
+      "i": 2,
+      "guided": "UNKNOWN",
+      "guidedReason": "work",
+      "guidedWork": 300000,
+      "forward": "UNKNOWN",
+      "forwardReason": "work",
+      "adaptive": "UNKNOWN",
+      "adaptiveReason": "work",
+      "forwardWork": 300000,
+      "adaptiveWork": 299995
+    },
+    {
+      "i": 3,
+      "guided": "UNKNOWN",
+      "guidedReason": "work",
+      "guidedWork": 300000,
+      "forward": "UNKNOWN",
+      "forwardReason": "work",
+      "adaptive": "UNKNOWN",
+      "adaptiveReason": "work",
+      "forwardWork": 300000,
+      "adaptiveWork": 300000
+    },
+    {
+      "i": 4,
+      "guided": "UNKNOWN",
+      "guidedReason": "work",
+      "guidedWork": 300000,
+      "forward": "UNKNOWN",
+      "forwardReason": "work",
+      "adaptive": "UNKNOWN",
+      "adaptiveReason": "work",
+      "forwardWork": 300000,
+      "adaptiveWork": 300000
+    },
+    {
+      "i": 5,
+      "guided": "UNKNOWN",
+      "guidedReason": "work",
+      "guidedWork": 300000,
+      "forward": "UNKNOWN",
+      "forwardReason": "equations",
+      "adaptive": "UNKNOWN",
+      "adaptiveReason": "work",
+      "forwardWork": 261089,
+      "adaptiveWork": 300000
+    },
+    {
+      "i": 6,
+      "guided": "UNKNOWN",
+      "guidedReason": "work",
+      "guidedWork": 300000,
+      "forward": "UNKNOWN",
+      "forwardReason": "equations",
+      "adaptive": "UNKNOWN",
+      "adaptiveReason": "work",
+      "forwardWork": 195049,
+      "adaptiveWork": 300000
+    },
+    {
+      "i": 7,
+      "guided": "UNKNOWN",
+      "guidedReason": "work",
+      "guidedWork": 300000,
+      "forward": "UNKNOWN",
+      "forwardReason": "work",
+      "adaptive": "UNKNOWN",
+      "adaptiveReason": "work",
+      "forwardWork": 300000,
+      "adaptiveWork": 300000
+    },
+    {
+      "i": 8,
+      "guided": "UNKNOWN",
+      "guidedReason": "work",
+      "guidedWork": 300000,
+      "forward": "UNKNOWN",
+      "forwardReason": "equations",
+      "adaptive": "UNKNOWN",
+      "adaptiveReason": "work",
+      "forwardWork": 73419,
+      "adaptiveWork": 300000
+    },
+    {
+      "i": 9,
+      "guided": "UNKNOWN",
+      "guidedReason": "work",
+      "guidedWork": 300000,
+      "forward": "UNKNOWN",
+      "forwardReason": "work",
+      "adaptive": "UNKNOWN",
+      "adaptiveReason": "work",
+      "forwardWork": 300000,
+      "adaptiveWork": 300000
+    },
+    {
+      "i": 10,
+      "guided": "UNKNOWN",
+      "guidedReason": "work",
+      "guidedWork": 300000,
+      "forward": "UNKNOWN",
+      "forwardReason": "work",
+      "adaptive": "UNKNOWN",
+      "adaptiveReason": "work",
+      "forwardWork": 300000,
+      "adaptiveWork": 300000
+    },
+    {
+      "i": 11,
+      "guided": "UNKNOWN",
+      "guidedReason": "work",
+      "guidedWork": 300000,
+      "forward": "UNKNOWN",
+      "forwardReason": "equations",
+      "adaptive": "UNKNOWN",
+      "adaptiveReason": "work",
+      "forwardWork": 30414,
+      "adaptiveWork": 300000
+    }
+  ],
+  "contradiction": true,
+  "budgetRefused": true
+}
