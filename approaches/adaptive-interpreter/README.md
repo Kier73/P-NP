@@ -445,6 +445,16 @@ When a verified algorithm-space obstruction contains a coordinate whose observat
 node approaches/adaptive-interpreter/experiments/conditional_product_campaign.js
 ```
 
+## Certified affine quotients and symbolic separators (SG-039)
+
+[Mathematics](papers/SG-039.md) · [Exact campaign](experiments/symbolic_separator_campaign.js) · [Evidence](evidence/SG-039.json).
+
+Source-certified binary GF(2) identities can turn **several original bridge coordinates into one virtual coordinate**. The `algorithmFormation.run(source,{routePolicy:"symbolic-quotient"})` path constructs and independently replays this quotient before choosing a conditional product; contradictory parity cycles may directly certify UNSAT. A source without the required exact identities is never silently classified. The affine recognition rule is an experimental starting point, not a restriction on future representation languages.
+
+```sh
+node approaches/adaptive-interpreter/experiments/symbolic_separator_campaign.js
+```
+
 ## Reproduce
 
 ```sh
@@ -487,6 +497,7 @@ node approaches/adaptive-interpreter/experiments/algorithm_formation_campaign.js
 node approaches/adaptive-interpreter/experiments/obstruction_routing_campaign.js
 node approaches/adaptive-interpreter/experiments/obstruction_routing_dense_campaign.js
 node approaches/adaptive-interpreter/experiments/conditional_product_campaign.js
+node approaches/adaptive-interpreter/experiments/symbolic_separator_campaign.js
 python approaches/adaptive-interpreter/experiments/rank_transport_campaign.py
 ```
 
