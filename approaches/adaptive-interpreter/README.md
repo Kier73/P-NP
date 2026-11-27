@@ -467,6 +467,18 @@ This is a proof-producing local semantic language, not a statement that all affi
 node approaches/adaptive-interpreter/experiments/higher_affine_campaign.js
 ```
 
+## Direct source-qualified affine admission (SG-041)
+
+[Mathematics and architecture](papers/SG-041.md) · [Exact campaign](experiments/affine_hot_start_campaign.js) · [Evidence](evidence/SG-041.json).
+
+`algorithmFormation.run(source,{routePolicy:"affine-hot-start"})` constructs and verifies source-backed affine Grounds **before** spending resources trying to exclude a Horn-based compiler. A local parity contradiction is an exact negative proof. Otherwise, a proven binary virtual-coordinate identity can reveal independent quotient factors, with fully reconstructed original-source SAT or UNSAT proofs. This is an explicit, opt-in source-derived algorithm language; earlier default and gate-conditioned routes are left unchanged.
+
+The finite controls with 2,308 and 2,314 original variables now return independently checked SAT/UNSAT at 331,326 and 237,216 diagnostic work, where the preceding gate-conditioned algorithm returned UNKNOWN after about two million units. Source-independent claims or unconditional worst-case complexity bounds do not follow.
+
+```sh
+node approaches/adaptive-interpreter/experiments/affine_hot_start_campaign.js
+```
+
 ## Reproduce
 
 ```sh
@@ -511,6 +523,7 @@ node approaches/adaptive-interpreter/experiments/obstruction_routing_dense_campa
 node approaches/adaptive-interpreter/experiments/conditional_product_campaign.js
 node approaches/adaptive-interpreter/experiments/symbolic_separator_campaign.js
 node approaches/adaptive-interpreter/experiments/higher_affine_campaign.js
+node approaches/adaptive-interpreter/experiments/affine_hot_start_campaign.js
 python approaches/adaptive-interpreter/experiments/rank_transport_campaign.py
 ```
 

@@ -86,3 +86,4 @@ exports.algorithmFormation = require("./algorithm_formation.js");
 exports.conditionalProductGround = require("./conditional_product_ground.js");
 exports.symbolicSeparatorGround = require("./symbolic_separator_ground.js");
 exports.higherAffineGround = require("./higher_affine_ground.js");
+exports.affineHotStart = require("./affine_hot_start.js");

@@ -236,6 +236,11 @@ jobs:
           node approaches/adaptive-interpreter/experiments/higher_affine_campaign.js > "$RUNNER_TEMP/SG-040.json"
           diff -u approaches/adaptive-interpreter/evidence/SG-040.json "$RUNNER_TEMP/SG-040.json"
           node -e 'const I=require("./approaches/adaptive-interpreter/src");if(typeof I.higherAffineGround.form!=="function")throw Error("higher affine export");'
+      - name: SG-041 direct source-qualified affine hot-start and scaling replay
+        run: |
+          node approaches/adaptive-interpreter/experiments/affine_hot_start_campaign.js > "$RUNNER_TEMP/SG-041.json"
+          diff -u approaches/adaptive-interpreter/evidence/SG-041.json "$RUNNER_TEMP/SG-041.json"
+          node -e 'const I=require("./approaches/adaptive-interpreter/src");if(typeof I.affineHotStart.run!=="function")throw Error("affine-hot-start export");'
       - name: Preserve title-only root README
         run: |
           printf '# P vs NP in the Virtual Layer\n' > "$RUNNER_TEMP/expected-readme"

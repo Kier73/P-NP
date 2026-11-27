@@ -1,0 +1,284 @@
+{
+  "schema": "sg-041",
+  "controls": [
+    {
+      "type": "positive",
+      "status": "SAT",
+      "originalVariables": 76,
+      "clauses": 144,
+      "gatedWork": 42803,
+      "directWork": 10520,
+      "certifiedRows": 2,
+      "rank": 2,
+      "sourceDerivedPairs": 1,
+      "selected": 73,
+      "largestFactor": 6,
+      "checkedFactors": [
+        {
+          "bit": 0,
+          "status": "SAT",
+          "checked": 13
+        }
+      ],
+      "consumerReplay": 7991
+    },
+    {
+      "type": "complement",
+      "status": "SAT",
+      "originalVariables": 76,
+      "clauses": 144,
+      "gatedWork": 43419,
+      "directWork": 11136,
+      "certifiedRows": 2,
+      "rank": 2,
+      "sourceDerivedPairs": 1,
+      "selected": 73,
+      "largestFactor": 6,
+      "checkedFactors": [
+        {
+          "bit": 0,
+          "status": "SAT",
+          "checked": 13
+        }
+      ],
+      "consumerReplay": 8607
+    },
+    {
+      "type": "negative",
+      "status": "UNSAT",
+      "originalVariables": 82,
+      "clauses": 155,
+      "gatedWork": 43110,
+      "directWork": 8869,
+      "certifiedRows": 2,
+      "rank": 2,
+      "sourceDerivedPairs": 1,
+      "selected": 73,
+      "largestFactor": 6,
+      "checkedFactors": [
+        {
+          "bit": 0,
+          "status": "UNSAT",
+          "checked": 1
+        },
+        {
+          "bit": 1,
+          "status": "UNSAT",
+          "checked": 1
+        }
+      ],
+      "consumerReplay": 8126
+    },
+    {
+      "type": "cycle",
+      "status": "UNSAT",
+      "originalVariables": 82,
+      "clauses": 162,
+      "gatedWork": 40938,
+      "directWork": 4519,
+      "certifiedRows": 6,
+      "rank": 5,
+      "sourceDerivedPairs": 0,
+      "selected": null,
+      "largestFactor": null,
+      "checkedFactors": [],
+      "consumerReplay": 4519
+    }
+  ],
+  "scaling": [
+    {
+      "gadgets": 24,
+      "goal": "SAT",
+      "n": 148,
+      "clauses": 288,
+      "status": "SAT",
+      "work": 20903,
+      "cap": 3000000,
+      "consumerReplay": 15839,
+      "checkedFactors": [
+        25
+      ]
+    },
+    {
+      "gadgets": 24,
+      "goal": "UNSAT",
+      "n": 154,
+      "clauses": 299,
+      "status": "UNSAT",
+      "work": 16266,
+      "cap": 3000000,
+      "consumerReplay": 15470,
+      "checkedFactors": [
+        1,
+        1
+      ]
+    },
+    {
+      "gadgets": 48,
+      "goal": "SAT",
+      "n": 292,
+      "clauses": 576,
+      "status": "SAT",
+      "work": 41689,
+      "cap": 3000000,
+      "consumerReplay": 31535,
+      "checkedFactors": [
+        49
+      ]
+    },
+    {
+      "gadgets": 48,
+      "goal": "UNSAT",
+      "n": 298,
+      "clauses": 587,
+      "status": "UNSAT",
+      "work": 31103,
+      "cap": 3000000,
+      "consumerReplay": 30158,
+      "checkedFactors": [
+        1,
+        1
+      ]
+    },
+    {
+      "gadgets": 96,
+      "goal": "SAT",
+      "n": 580,
+      "clauses": 1152,
+      "status": "SAT",
+      "work": 83070,
+      "cap": 3000000,
+      "consumerReplay": 62927,
+      "checkedFactors": [
+        97
+      ]
+    },
+    {
+      "gadgets": 96,
+      "goal": "UNSAT",
+      "n": 586,
+      "clauses": 1163,
+      "status": "UNSAT",
+      "work": 60603,
+      "cap": 3000000,
+      "consumerReplay": 59534,
+      "checkedFactors": [
+        1,
+        1
+      ]
+    },
+    {
+      "gadgets": 192,
+      "goal": "SAT",
+      "n": 1156,
+      "clauses": 2304,
+      "status": "SAT",
+      "work": 165822,
+      "cap": 3000000,
+      "consumerReplay": 125711,
+      "checkedFactors": [
+        193
+      ]
+    },
+    {
+      "gadgets": 192,
+      "goal": "UNSAT",
+      "n": 1162,
+      "clauses": 2315,
+      "status": "UNSAT",
+      "work": 119444,
+      "cap": 3000000,
+      "consumerReplay": 118286,
+      "checkedFactors": [
+        1,
+        1
+      ]
+    },
+    {
+      "gadgets": 384,
+      "goal": "SAT",
+      "n": 2308,
+      "clauses": 4608,
+      "status": "SAT",
+      "work": 331326,
+      "cap": 3000000,
+      "consumerReplay": 251279,
+      "checkedFactors": [
+        385
+      ],
+      "legacyGateStatus": "UNKNOWN",
+      "legacyGateReason": "backdoor-cap",
+      "legacyGateWork": 2005873
+    },
+    {
+      "gadgets": 384,
+      "goal": "UNSAT",
+      "n": 2314,
+      "clauses": 4619,
+      "status": "UNSAT",
+      "work": 237216,
+      "cap": 3000000,
+      "consumerReplay": 235790,
+      "checkedFactors": [
+        1,
+        1
+      ],
+      "legacyGateStatus": "UNKNOWN",
+      "legacyGateReason": "backdoor-cap",
+      "legacyGateWork": 2003645
+    }
+  ],
+  "tamper": {
+    "source": 4,
+    "formation": 4,
+    "separator": 3,
+    "component": 3,
+    "witness": 2,
+    "missingBranch": 1,
+    "affineConflict": 1
+  },
+  "dense": [
+    {
+      "source": "192/0",
+      "n": 192,
+      "status": "UNKNOWN",
+      "reason": "no-derived-binary-ground",
+      "localRows": 0,
+      "work": 34305,
+      "consumerReplay": 34305,
+      "verifiedRefusal": true
+    },
+    {
+      "source": "192/1",
+      "n": 192,
+      "status": "UNKNOWN",
+      "reason": "no-derived-binary-ground",
+      "localRows": 0,
+      "work": 34291,
+      "consumerReplay": 34291,
+      "verifiedRefusal": true
+    },
+    {
+      "source": "384/0",
+      "n": 384,
+      "status": "UNKNOWN",
+      "reason": "no-derived-binary-ground",
+      "localRows": 0,
+      "work": 68625,
+      "consumerReplay": 68625,
+      "verifiedRefusal": true
+    },
+    {
+      "source": "384/1",
+      "n": 384,
+      "status": "UNKNOWN",
+      "reason": "no-derived-binary-ground",
+      "localRows": 0,
+      "work": 68619,
+      "consumerReplay": 68619,
+      "verifiedRefusal": true
+    }
+  ],
+  "zeroWork": "UNKNOWN",
+  "invalidRoutePolicy": "rejected"
+}
