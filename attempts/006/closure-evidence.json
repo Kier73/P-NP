@@ -1,0 +1,50 @@
+[
+  {
+    "h": 3,
+    "degree": 4,
+    "status": "UNSAT",
+    "metrics": {
+      "work": 52584,
+      "generated": 3622,
+      "xors": 5569,
+      "rank": 790,
+      "peak": 15
+    }
+  },
+  {
+    "h": 3,
+    "degree": 5,
+    "status": "UNSAT",
+    "metrics": {
+      "work": 187595,
+      "generated": 11866,
+      "xors": 20715,
+      "rank": 1582,
+      "peak": 15
+    }
+  },
+  {
+    "h": 3,
+    "degree": 6,
+    "status": "UNSAT",
+    "metrics": {
+      "work": 62297,
+      "generated": 3689,
+      "xors": 5241,
+      "rank": 1912,
+      "peak": 43
+    }
+  },
+  {
+    "h": 4,
+    "degree": 5,
+    "status": "UNKNOWN",
+    "metrics": {
+      "work": 1000000,
+      "generated": 147001,
+      "xors": 100474,
+      "rank": 54424,
+      "peak": 18
+    }
+  }
+]
