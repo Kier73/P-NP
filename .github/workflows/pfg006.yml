@@ -1,0 +1,27 @@
+name: PFG-006 interchangeable forms
+on:
+  push:
+    paths:
+      - 'approaches/polynomial-flow-grounds/pfg006.js'
+      - 'approaches/polynomial-flow-grounds/PFG-006.json'
+      - '.github/workflows/pfg006.yml'
+  pull_request:
+    paths:
+      - 'approaches/polynomial-flow-grounds/pfg006.js'
+      - 'approaches/polynomial-flow-grounds/PFG-006.json'
+      - '.github/workflows/pfg006.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node approaches/polynomial-flow-grounds/pfg006.js > /tmp/pfg006.json
+          diff -u approaches/polynomial-flow-grounds/PFG-006.json /tmp/pfg006.json
