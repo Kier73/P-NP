@@ -1,0 +1,137 @@
+{
+  "seed": 4112626,
+  "cases": 160,
+  "prefixes": 79,
+  "marked": 612,
+  "oracleSat": 23,
+  "profileSat": 23,
+  "profileUnknown": 137,
+  "dense": {
+    "status": "UNKNOWN",
+    "witness": null,
+    "metrics": {
+      "work": 2996793,
+      "sweeps": 79,
+      "fixes": 68,
+      "forced": 38,
+      "tries": 1,
+      "conflicts": 0,
+      "best": null,
+      "cap": 3000000
+    }
+  },
+  "exploratoryDense": [
+    {
+      "rounds": 8,
+      "batch": 16,
+      "status": "UNKNOWN",
+      "witness": null,
+      "metrics": {
+        "work": 2999999,
+        "sweeps": 72,
+        "fixes": 133,
+        "forced": 98,
+        "tries": 2,
+        "conflicts": 1,
+        "best": 153,
+        "cap": 3000000
+      }
+    },
+    {
+      "rounds": 4,
+      "batch": 16,
+      "status": "UNKNOWN",
+      "witness": null,
+      "metrics": {
+        "work": 2999999,
+        "sweeps": 52,
+        "fixes": 177,
+        "forced": 94,
+        "tries": 2,
+        "conflicts": 1,
+        "best": 188,
+        "cap": 3000000
+      }
+    },
+    {
+      "rounds": 4,
+      "batch": 8,
+      "status": "UNKNOWN",
+      "witness": null,
+      "metrics": {
+        "work": 2999999,
+        "sweeps": 69,
+        "fixes": 123,
+        "forced": 127,
+        "tries": 2,
+        "conflicts": 1,
+        "best": 134,
+        "cap": 3000000
+      }
+    },
+    {
+      "rounds": 6,
+      "batch": 16,
+      "status": "UNKNOWN",
+      "witness": null,
+      "metrics": {
+        "work": 2999997,
+        "sweeps": 66,
+        "fixes": 152,
+        "forced": 89,
+        "tries": 2,
+        "conflicts": 1,
+        "best": 159,
+        "cap": 3000000
+      }
+    },
+    {
+      "rounds": 6,
+      "batch": 24,
+      "status": "UNKNOWN",
+      "witness": null,
+      "metrics": {
+        "work": 3000000,
+        "sweeps": 48,
+        "fixes": 177,
+        "forced": 115,
+        "tries": 2,
+        "conflicts": 1,
+        "best": 175,
+        "cap": 3000000
+      }
+    },
+    {
+      "rounds": 8,
+      "batch": 24,
+      "status": "UNKNOWN",
+      "witness": null,
+      "metrics": {
+        "work": 2999997,
+        "sweeps": 64,
+        "fixes": 156,
+        "forced": 102,
+        "tries": 2,
+        "conflicts": 1,
+        "best": 144,
+        "cap": 3000000
+      }
+    },
+    {
+      "rounds": 4,
+      "batch": 24,
+      "status": "UNKNOWN",
+      "witness": null,
+      "metrics": {
+        "work": 2999997,
+        "sweeps": 43,
+        "fixes": 184,
+        "forced": 150,
+        "tries": 3,
+        "conflicts": 2,
+        "best": 217,
+        "cap": 3000000
+      }
+    }
+  ]
+}
