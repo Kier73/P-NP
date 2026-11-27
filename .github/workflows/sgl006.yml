@@ -1,0 +1,33 @@
+name: SGL-006 overlapping quotient Grounds
+on:
+  pull_request:
+    paths:
+      - 'approaches/self-improving-ground-lifecycle/**'
+      - 'approaches/adaptive-interpreter/src/**'
+      - '.github/workflows/sgl006.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'approaches/self-improving-ground-lifecycle/**'
+      - 'approaches/adaptive-interpreter/src/**'
+      - '.github/workflows/sgl006.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Compare exact counts and quotient repair
+        shell: bash
+        run: |
+          node approaches/self-improving-ground-lifecycle/sgl006.js > "$RUNNER_TEMP/sgl006.json"
+          diff -u approaches/self-improving-ground-lifecycle/sgl006-evidence.json "$RUNNER_TEMP/sgl006.json"

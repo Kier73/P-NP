@@ -1,0 +1,160 @@
+{
+  "schema": "TSP-004",
+  "algebra": "ordered min-plus cost operators, source-price future-selector congruence, exact Bellman reduced-cost gauge",
+  "selector": {
+    "immediateSameFutureDifferent": true,
+    "rawA": 7,
+    "classesA": 6,
+    "rawB": 9,
+    "classesB": 6,
+    "bruteFutureWordPairChecks": 36,
+    "bruteMismatches": 0
+  },
+  "separating": {
+    "n": 8,
+    "oldTwoFrontier": 238,
+    "exactCost": 236,
+    "oracleCost": 236,
+    "sourceCutPrices": [
+      27,
+      22,
+      27
+    ],
+    "sourceCutSlack": 86,
+    "tour": [
+      0,
+      6,
+      7,
+      2,
+      3,
+      5,
+      4,
+      1
+    ],
+    "operator": {
+      "layers": 4,
+      "states": 64,
+      "peakStates": 27,
+      "attemptedLocalTransitions": 474,
+      "uniqueArcs": 151,
+      "finiteArcs": 136,
+      "zeroReducedArcs": 54,
+      "minimumReducedCost": 0,
+      "gaugeRootCost": 236,
+      "forwardMinimum": 236,
+      "selectorClassesUsed": 2
+    },
+    "rawSelectorStates": 9,
+    "futureSelectorClasses": 6,
+    "selectorClassCounts": [
+      1,
+      2,
+      2,
+      1
+    ],
+    "producerWork": 8833,
+    "independentWork": 5938,
+    "verified": true
+  },
+  "holdout128": {
+    "n": 128,
+    "spacing": 5000,
+    "minimum": 630491,
+    "status": "OPTIMAL",
+    "upperCost": 630491,
+    "cutLower": 617182,
+    "slack": 13309,
+    "rawSelectorStates": 2027,
+    "futureSelectorClasses": 126,
+    "compressedFactor": 16.08730158730159,
+    "classCountsTail": [
+      2,
+      2,
+      2,
+      2,
+      1
+    ],
+    "operator": {
+      "layers": 64,
+      "states": 39066,
+      "peakStates": 1216,
+      "attemptedLocalTransitions": 453654,
+      "uniqueArcs": 303730,
+      "finiteArcs": 303486,
+      "zeroReducedArcs": 47866,
+      "minimumReducedCost": 0,
+      "gaugeRootCost": 630491,
+      "forwardMinimum": 630491,
+      "selectorClassesUsed": 2
+    },
+    "producerWork": 8555671,
+    "producerPhases": {
+      "source-cut-construction": 220371,
+      "future-selector-compilation": 2153,
+      "min-plus-formation": 7724725,
+      "min-plus-close": 502,
+      "backpointer-lift": 702,
+      "backward-min-plus": 607218
+    },
+    "independentProofWork": 5907641,
+    "independentPeak": 1236,
+    "verified": true
+  },
+  "qualified128": {
+    "status": "OPTIMAL",
+    "method": "prior-two-frontier",
+    "minimum": 1259927,
+    "producerWork": 219744,
+    "verifierWork": 4088896
+  },
+  "midScale": {
+    "n": 64,
+    "minimum": 310398,
+    "operator": {
+      "layers": 32,
+      "states": 2016,
+      "peakStates": 125,
+      "attemptedLocalTransitions": 11346,
+      "uniqueArcs": 9349,
+      "finiteArcs": 9349,
+      "zeroReducedArcs": 2235,
+      "minimumReducedCost": 0,
+      "gaugeRootCost": 310398,
+      "forwardMinimum": 310398,
+      "selectorClassesUsed": 1
+    },
+    "rawSelectorStates": 32,
+    "futureClasses": 32,
+    "producerWork": 187363,
+    "verifierWork": 62813
+  },
+  "differential": {
+    "sources": 72,
+    "optimal": 61,
+    "prior": 41,
+    "layered": 20,
+    "refused": 11,
+    "verifiedRefusals": 11,
+    "forcedLayered": 9,
+    "mismatches": 0
+  },
+  "tamper": {
+    "source": true,
+    "price": true,
+    "lower": true,
+    "upper": true,
+    "tour": true,
+    "cost": true,
+    "group": true,
+    "rawSelector": true,
+    "classSelector": true,
+    "transition": true,
+    "gauge": true,
+    "method": true,
+    "refusal": true,
+    "sourceMatrix": true,
+    "budget": true,
+    "prior": true
+  },
+  "scope": "Finite source-qualified instance families; original-source verifier does not trust selector or operator telemetry; no universal efficient TSP theorem"
+}

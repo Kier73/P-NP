@@ -28,6 +28,10 @@ def main(argv=None):
     ap.add_argument('--spectral-state-cap',type=int,default=512)
     ap.add_argument('--frontier-cell-cap',type=int,default=200000)
     ap.add_argument('--without-sfi',action='store_true')
+    ap.add_argument('--sfi-free-cap',type=int,default=12,
+                    help='SFI formed free-coordinate allowance (0..16)')
+    ap.add_argument('--sfi-partition-size',type=int,default=512,
+                    help='SFI coordinates per execution partition (1..65536)')
     a=ap.parse_args(argv)
     clauses,n=parse_dimacs(a.source.read_text(encoding='utf-8'))
     if a.verify:
@@ -40,6 +44,8 @@ def main(argv=None):
                         node_budget=a.node_budget,rank_cap=a.rank_cap,
                         spectral_state_cap=a.spectral_state_cap,
                         frontier_cell_cap=a.frontier_cell_cap,
+                        sfi_free_cap=a.sfi_free_cap,
+                        sfi_partition_size=a.sfi_partition_size,
                         allow_sfi=not a.without_sfi)
         if a.out:
             a.out.write_text(json.dumps(receipt,sort_keys=True,indent=2)+'\n',encoding='utf-8')

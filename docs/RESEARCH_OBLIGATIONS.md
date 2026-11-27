@@ -1,6 +1,6 @@
 # Research obligations — realization targets and failure corpus
 
-This is the live acceptance ledger. Historical CP-001 is a pinned evidence checkpoint. Manuscripts should state their source, transformation, theorem, costs and evidence; record refusals as measured residuals or specific missing invariants; and link here for original conjecture obligations instead of appending repeated conjecture-status disclaimers. Preserve mathematical scope where it defines what a result proves.
+This is the live acceptance ledger. Read it alongside the [discovery doctrine](DISCOVERY_DOCTRINE.md) and [boundary audit](ARBITRARY_BOUNDARY_AUDIT.md): a measured refusal is an opportunity to change the language or Ground, never a universal exclusion. Historical CP-001 is a pinned evidence checkpoint. Manuscripts should state their source, transformation, theorem, costs and evidence; record refusals as measured residuals or specific missing invariants; and link here for original conjecture obligations instead of appending repeated conjecture-status disclaimers. Preserve mathematical scope where it defines what a result proves.
 
 ## 1. Classical complexity
 

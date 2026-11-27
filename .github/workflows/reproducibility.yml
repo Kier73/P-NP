@@ -9,6 +9,42 @@ permissions:
   contents: read
 
 jobs:
+  exact-tsp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: TSP-001 exact tour and exclusion Ground campaign
+        run: |
+          node approaches/tsp-grounds/experiments/tsp_campaign.js > "$RUNNER_TEMP/TSP-001.json"
+          diff -u approaches/tsp-grounds/evidence/TSP-001.json "$RUNNER_TEMP/TSP-001.json"
+      - name: TSP-002 priced cuts, two-frontier exactness and independent certificate replay
+        run: |
+          node approaches/tsp-grounds/experiments/cut_path_campaign.js > "$RUNNER_TEMP/TSP-002.json"
+          diff -u approaches/tsp-grounds/evidence/TSP-002.json "$RUNNER_TEMP/TSP-002.json"
+      - name: TSP-003 exact one-exception path forests and independent proof replay
+        run: |
+          node approaches/tsp-grounds/experiments/exception_frontier_campaign.js > "$RUNNER_TEMP/TSP-003.json"
+          diff -u approaches/tsp-grounds/evidence/TSP-003.json "$RUNNER_TEMP/TSP-003.json"
+      - name: TSP-004 layered min-plus future-selector exact campaign
+        run: |
+          node approaches/tsp-grounds/experiments/layered_path_campaign.js > "$RUNNER_TEMP/TSP-004.json"
+          diff -u approaches/tsp-grounds/evidence/TSP-004.json "$RUNNER_TEMP/TSP-004.json"
+      - name: TSP-005 direct symbolic future selector and independent original-source proof
+        run: |
+          node approaches/tsp-grounds/experiments/symbolic_selector_campaign.js > "$RUNNER_TEMP/TSP-005.json"
+          diff -u approaches/tsp-grounds/evidence/TSP-005.json "$RUNNER_TEMP/TSP-005.json"
+      - name: TSP-006 suffix threshold selectors and changing city exact repair
+        run: |
+          node approaches/tsp-grounds/experiments/threshold_path_campaign.js > "$RUNNER_TEMP/TSP-006.json"
+          diff -u approaches/tsp-grounds/evidence/TSP-006.json "$RUNNER_TEMP/TSP-006.json"
+      - name: TSP-007 moving-agent revision and causal completion campaign
+        run: |
+          node approaches/tsp-grounds/experiments/moving_agent_campaign.js > "$RUNNER_TEMP/TSP-007.json"
+          diff -u approaches/tsp-grounds/evidence/TSP-007.json "$RUNNER_TEMP/TSP-007.json"
+
   spectral-grounds:
     runs-on: ubuntu-latest
     steps:
@@ -222,9 +258,11 @@ jobs:
           node approaches/adaptive-interpreter/experiments/obstruction_routing_dense_campaign.js > "$RUNNER_TEMP/SG-037-dense.json"
           diff -u approaches/adaptive-interpreter/evidence/SG-037-dense.json "$RUNNER_TEMP/SG-037-dense.json"
       - name: Preserve title-only root README
+      - name: Research intention and evidence navigation
         run: |
-          printf '# P vs NP in the Virtual Layer\n' > "$RUNNER_TEMP/expected-readme"
-          diff -u "$RUNNER_TEMP/expected-readme" README.md
+          grep -Fq 'RESEARCH_INDEX.md' README.md
+          grep -Fq 'docs/DISCOVERY_DOCTRINE.md' README.md
+          grep -Fq 'docs/RESEARCH_OBLIGATIONS.md' README.md
 
   direct-ground-navigation:
     runs-on: ubuntu-latest

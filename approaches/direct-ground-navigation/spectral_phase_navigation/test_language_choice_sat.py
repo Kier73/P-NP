@@ -2,6 +2,7 @@
 import copy
 import random
 import unittest
+from unittest.mock import patch
 
 from direct_sat_compiler import check_assignment
 from language_choice_sat import (compile_language, verify_language_receipt,
@@ -144,6 +145,44 @@ class LanguageSelectionTests(unittest.TestCase):
             forged=copy.deepcopy(r)
             forged['proof']['parts'][0]['models']+=1
             with self.assertRaises(ValueError):verify_language_receipt(clauses,3,forged)
+
+
+    def test_sfi_candidate_is_not_silently_excluded_by_source_dimension(self):
+        # Original source dimension is not the remaining formed free dimension.
+        # Verify route eligibility independently of whether this probe succeeds.
+        clauses=[(1,-2,3),(1,-2,-3),(-1,2,3),(-1,2,-3)]
+        clauses += [(v,) for v in range(4,41)]
+        with (patch('language_choice_sat.parity_blocks',return_value=None),
+              patch('language_choice_sat.spectral_form',return_value=None),
+              patch('language_choice_sat._produce_sfi',
+                    return_value=(None,'observed bounded refusal')) as producer):
+            receipt=compile_language(clauses,40,goal='count',rank_cap=1,
+                                     spectral_state_cap=1,frontier_cell_cap=1)
+        producer.assert_called_once()
+        self.assertEqual(receipt['result'],'UNKNOWN')
+        self.assertEqual(verify_language_receipt(clauses,40,receipt),'UNKNOWN')
+        self.assertIn('sfi_formation_and_source_evaluation',
+                      [a['language'] for a in receipt['cost_ledger']['attempts']])
+
+    def test_sfi_replays_backend_admitted_partition_counts_above_32(self):
+        if _sfi_available() is None:
+            self.skipTest('SFI-001 source modules not mounted in local staging')
+        # x1 == x2; x3..x9 are free. With four states per partition,
+        # the formed interpreter requires 64 partitions (SFI supports 128).
+        clauses=[(1,-2,3),(1,-2,-3),(-1,2,3),(-1,2,-3)]
+        with (patch('language_choice_sat.parity_blocks',return_value=None),
+              patch('language_choice_sat.spectral_form',return_value=None)):
+            receipt=compile_language(clauses,9,goal='count',rank_cap=1,
+                                     spectral_state_cap=1,frontier_cell_cap=1,
+                                     sfi_free_cap=12,sfi_partition_size=4)
+        self.assertEqual(receipt['language'],'source_formed_interpreter')
+        self.assertEqual(receipt['result'],'256')
+        self.assertGreater(len(receipt['proof']['parts']),32)
+        self.assertEqual(verify_language_receipt(clauses,9,receipt),'256')
+        forged=copy.deepcopy(receipt)
+        forged['proof']['parts'][-1]['models']+=1
+        with self.assertRaises(ValueError):
+            verify_language_receipt(clauses,9,forged)
 
     def test_invalid_goal_and_no_false_certificate(self):
         with self.assertRaises(ValueError):compile_language([(1,)],1,goal='optimistic')

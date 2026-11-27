@@ -1,0 +1,225 @@
+{
+  "schema": "TSP-003",
+  "theorem": "cost <= U implies sum((r_j-1)*2*lambda_j)<=U-L; if U-L < 4 min(lambda), at most one prefix has two components and none has three",
+  "separating": {
+    "n": 8,
+    "oldRestrictedMinimum": 238,
+    "globalMinimum": 236,
+    "exactOracleMinimum": 236,
+    "dualLower": 152,
+    "slack": 86,
+    "prices": [
+      27,
+      22,
+      27
+    ],
+    "crossings": [
+      2,
+      4,
+      2
+    ],
+    "sourceMatrix": [
+      [
+        0,
+        8,
+        69,
+        60,
+        110,
+        141,
+        83,
+        136
+      ],
+      [
+        8,
+        0,
+        79,
+        27,
+        65,
+        49,
+        79,
+        111
+      ],
+      [
+        69,
+        79,
+        0,
+        2,
+        122,
+        27,
+        87,
+        49
+      ],
+      [
+        60,
+        27,
+        2,
+        0,
+        86,
+        24,
+        61,
+        94
+      ],
+      [
+        110,
+        65,
+        122,
+        86,
+        0,
+        2,
+        114,
+        117
+      ],
+      [
+        141,
+        49,
+        27,
+        24,
+        2,
+        0,
+        105,
+        28
+      ],
+      [
+        83,
+        79,
+        87,
+        61,
+        114,
+        105,
+        0,
+        3
+      ],
+      [
+        136,
+        111,
+        49,
+        94,
+        117,
+        28,
+        3,
+        0
+      ]
+    ],
+    "tour": [
+      0,
+      1,
+      4,
+      5,
+      3,
+      2,
+      7,
+      6
+    ],
+    "producerWork": 7676,
+    "verifierWork": 5929,
+    "peakStates": 34,
+    "independentPeak": 34
+  },
+  "holdout128": {
+    "n": 128,
+    "spacing": 5000,
+    "oldStatus": "UNKNOWN",
+    "oldReason": "cut-crossing-gap",
+    "oldRestrictedCost": 630491,
+    "originalCostRow0": [
+      0,
+      130,
+      4978,
+      4991,
+      10086,
+      9841,
+      15095,
+      15056
+    ],
+    "exactStatus": "OPTIMAL",
+    "globalMinimum": 630491,
+    "lower": 617182,
+    "slack": 13309,
+    "minimumCutPrice": 4760,
+    "cuts": 63,
+    "fourCrossedCuts": 0,
+    "crossings": {
+      "2": 63
+    },
+    "producerWork": 6813046,
+    "workPhases": {
+      "source-cut-base": 220371,
+      "exception-interface": 6591973,
+      "source-tour-reconstruction": 702
+    },
+    "peakFrontierStates": 1236,
+    "trialTransitions": 455148,
+    "verifierWork": 5905614,
+    "independentPeak": 1236,
+    "independentlyExamined": 1185884,
+    "verified": true
+  },
+  "prior128": {
+    "n": 128,
+    "spacing": 10000,
+    "status": "OPTIMAL",
+    "method": "prior-two-frontier",
+    "minimum": 1259927,
+    "work": 219744,
+    "verified": true,
+    "verifierWork": 4088896
+  },
+  "sweeps": [
+    {
+      "n": 20,
+      "gap": 5000,
+      "method": "priced-one-exception",
+      "cost": 90172,
+      "work": 11816,
+      "verifier": 5163,
+      "peak": 37,
+      "dualitySlack": 2000
+    },
+    {
+      "n": 32,
+      "gap": 5000,
+      "method": "priced-one-exception",
+      "cost": 150311,
+      "work": 33392,
+      "verifier": 14541,
+      "peak": 61,
+      "dualitySlack": 2575
+    },
+    {
+      "n": 64,
+      "gap": 5000,
+      "method": "priced-one-exception",
+      "cost": 310398,
+      "work": 145908,
+      "verifier": 62781,
+      "peak": 125,
+      "dualitySlack": 6820
+    }
+  ],
+  "differential": {
+    "sources": 72,
+    "qualified": 65,
+    "priorQualified": 45,
+    "oneExceptionQualified": 20,
+    "refusals": 7,
+    "forceExceptionCases": 13,
+    "sourceChecks": 72,
+    "incorrectOptima": 0
+  },
+  "tamper": {
+    "source": true,
+    "price": true,
+    "lower": true,
+    "upper": true,
+    "cost": true,
+    "tour": true,
+    "groups": true,
+    "method": true,
+    "claim": true,
+    "budget": true,
+    "sourceMatrix": true,
+    "prior": true
+  },
+  "zeroWork": "UNKNOWN",
+  "scope": "qualified exact source-cost tours; no generic polynomial-time TSP theorem"
+}

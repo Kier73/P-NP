@@ -1,0 +1,33 @@
+name: SGL-005 constructive witness Grounds
+on:
+  pull_request:
+    paths:
+      - 'approaches/self-improving-ground-lifecycle/**'
+      - 'approaches/adaptive-interpreter/src/**'
+      - '.github/workflows/sgl005.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'approaches/self-improving-ground-lifecycle/**'
+      - 'approaches/adaptive-interpreter/src/**'
+      - '.github/workflows/sgl005.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Reproduce positive and negative Ground campaign
+        shell: bash
+        run: |
+          node approaches/self-improving-ground-lifecycle/sgl005.js > "$RUNNER_TEMP/sgl005.json"
+          diff -u approaches/self-improving-ground-lifecycle/sgl005-evidence.json "$RUNNER_TEMP/sgl005.json"
