@@ -1,0 +1,19 @@
+# HONEY-LANG v0.4 — Affine Grounds and coupled circuit language
+
+## Exact affine reduction
+For binary slice matrices M_i under common update X, translate by anchor M_1: D_i=M_i+M_1, Y=X+M_1. Let U=sum Col(D_i), V=sum Row(D_i). Choose P,Q with image(P)=U, row(Q)=V and identity action on those column/row spaces respectively. Then D_i+PYQ=P(D_i+Y)Q. Rank cannot increase, so some optimum lies in U⊗V, represented in r*c binary coordinates. This proves equality of the ambient and reduced minima; enumeration may still be exponential in r*c. Over other fields analogous normalization applies for nonzero circuit coefficients after scaling slices. For GF(2), every even subset of slices has invariant sum, and rank subadditivity bounds the sum of its realized ranks. Pair distances give ceil(sum_pair ranks/(s-1)); joint row/column spans of differences give another bound. For four slices, take max of three disjoint pair matchings and the rank of the sum of all four.
+
+HONEY-008: 4096 synthetic circuits, 1536 full ambient brute-force controls, all agree. Maximum reduced size 12 bits in 16x16 fixture with low-dimensional differences, not a generic dimension bound. Exact search early stops at certified lower bound.
+
+## Full MM experiment
+HONEY-009: 576 states, one rank-one hit; on 575 misses examine 754769 three/four-factor circuits (49634 four-factor). 754692 saturated the combined lower bound; 10 exact reduced searches certified no improvement, 67 exceeded 12-bit cap. No extra rank decrease; 578 local/full audits. Counts are circuit occurrences, not unique circuits. This rules out improvements only for tested individual circuit updates, not joint updates nor arbitrary tensor decompositions. No CI check.
+
+## Coupled circuit counterexample
+Five GF(2)^3 factors a,b,a+b,d,a+d. Kernel has dimension two. Updates X,Y act on slices A,B,C,D,E as
+(A+X+Y,B+X,C+X,D+Y,E+Y).
+All three nonzero scalar kernel directions (X alone, Y alone, X=Y) can be globally unimprovable for arbitrary matrix updates while a joint update improves.
+Example (2x2 matrices encoded row-major by four bits): [1,8,5,12,5] has sum rank 5, all three individual bounds saturated. X=4,Y=5 yield [0,12,1,9,0] sum rank 4. Exact tensor unchanged. This is a concrete counterexample to inferring joint optimality from circuit-wise optimality.
+For each interface Z=X+Y define f(X)=rank(B+X)+rank(C+X), g(Y)=rank(D+Y)+rank(E+Y). Then exact global min is min_Z rank(A+Z)+(f ⋆_min g)(Z), where (f ⋆_min g)(Z)=min_X f(X)+g(Z+X). Min-plus convolution is an exact boundary message, not an efficient general solver. HONEY-010: 16384 sampled binary 2x2 and 256 sampled 3x3 slice environments, 71303168 joint candidate pairs, 16640 tensor audits. 380 2x2 samples individually optimal in all three directions; 162 jointly improvable, all 162 with all individual lower bounds saturated. No individually optimal cases in the sampled 3x3 set. Synthetic examples, not MM rank improvement. Samples may repeat.
+
+## Conjecture: compositional negative-space language
+Let F be matrix whose columns are the retained factor vectors and K a basis of ker F. A full gauge update has M_i' = M_i + sum_j K_ij X_j. Exact coefficient identity holds for all X_j. Minimize sum rank(M_i') under joint variables. Conjecture: useful computational families admit compact boundary cost functions and decompositions of the kernel interaction graph, allowing joint optimization with less work than enumerating all matrix variables, and yielding compression not available to isolated generators. Exact min-plus messages on small separator interfaces are one route; complexity depends on interface size/treewidth and cannot be assumed small. Next test: extract overlapping dependencies from actual larger MM decompositions, use affine support and separator costs, compare against independent circuits and established tensor searches, audit linear costs as well as products. No exponent or general optimality claim.

@@ -1,0 +1,776 @@
+{
+  "schema": "TSP-007",
+  "scheduled": {
+    "n": 12,
+    "mode": "scheduled",
+    "initialTour": [
+      2,
+      10,
+      11,
+      8,
+      5,
+      9,
+      7,
+      4,
+      3,
+      1,
+      6,
+      0
+    ],
+    "initialStaticMinimum": 311,
+    "travelled": [
+      0,
+      2,
+      9,
+      5,
+      8,
+      3,
+      10,
+      11,
+      4,
+      1,
+      7,
+      6,
+      0
+    ],
+    "paid": 776,
+    "frozenOnRealizedSchedule": 3628,
+    "hindsightOnRealizedSchedule": 372,
+    "regretAgainstHindsight": 404,
+    "initialWork": 56342,
+    "initialStates": 11265,
+    "revisionWork": 18892,
+    "freshRelaxations": 94339,
+    "independentReplayWork": 94438,
+    "staleRejected": 11,
+    "steps": [
+      {
+        "step": 0,
+        "from": 0,
+        "to": 2,
+        "paidEdge": 40,
+        "completion": 311,
+        "freshRelaxations": 56342,
+        "revision": null
+      },
+      {
+        "step": 1,
+        "from": 2,
+        "to": 9,
+        "paidEdge": 29,
+        "completion": 288,
+        "freshRelaxations": 23060,
+        "revision": {
+          "changes": [
+            [
+              2,
+              10,
+              28,
+              328
+            ],
+            [
+              6,
+              10,
+              95,
+              71
+            ]
+          ],
+          "work": 7074,
+          "directSeeds": 513,
+          "evaluated": 951,
+          "valueChanges": 163,
+          "policyOnlyChanges": 2,
+          "relaxations": 4594,
+          "parentChecks": 1014
+        }
+      },
+      {
+        "step": 2,
+        "from": 9,
+        "to": 5,
+        "paidEdge": 12,
+        "completion": 285,
+        "freshRelaxations": 9234,
+        "revision": {
+          "changes": [
+            [
+              10,
+              11,
+              29,
+              329
+            ]
+          ],
+          "work": 7032,
+          "directSeeds": 256,
+          "evaluated": 705,
+          "valueChanges": 639,
+          "policyOnlyChanges": 0,
+          "relaxations": 3401,
+          "parentChecks": 2669
+        }
+      },
+      {
+        "step": 3,
+        "from": 5,
+        "to": 8,
+        "paidEdge": 26,
+        "completion": 335,
+        "freshRelaxations": 3600,
+        "revision": {
+          "changes": [
+            [
+              8,
+              11,
+              17,
+              317
+            ],
+            [
+              8,
+              9,
+              18,
+              43
+            ]
+          ],
+          "work": 2964,
+          "directSeeds": 128,
+          "evaluated": 321,
+          "valueChanges": 310,
+          "policyOnlyChanges": 2,
+          "relaxations": 1384,
+          "parentChecks": 1129
+        }
+      },
+      {
+        "step": 4,
+        "from": 8,
+        "to": 3,
+        "paidEdge": 42,
+        "completion": 311,
+        "freshRelaxations": 1358,
+        "revision": {
+          "changes": [
+            [
+              5,
+              8,
+              26,
+              326
+            ],
+            [
+              1,
+              3,
+              20,
+              37
+            ]
+          ],
+          "work": 1133,
+          "directSeeds": 64,
+          "evaluated": 145,
+          "valueChanges": 113,
+          "policyOnlyChanges": 0,
+          "relaxations": 551,
+          "parentChecks": 371
+        }
+      },
+      {
+        "step": 5,
+        "from": 3,
+        "to": 10,
+        "paidEdge": 25,
+        "completion": 262,
+        "freshRelaxations": 492,
+        "revision": {
+          "changes": [
+            [
+              5,
+              9,
+              12,
+              312
+            ],
+            [
+              10,
+              11,
+              329,
+              52
+            ]
+          ],
+          "work": 470,
+          "directSeeds": 32,
+          "evaluated": 65,
+          "valueChanges": 59,
+          "policyOnlyChanges": 0,
+          "relaxations": 214,
+          "parentChecks": 157
+        }
+      },
+      {
+        "step": 6,
+        "from": 10,
+        "to": 11,
+        "paidEdge": 52,
+        "completion": 237,
+        "freshRelaxations": 170,
+        "revision": {
+          "changes": [
+            [
+              7,
+              9,
+              26,
+              326
+            ],
+            [
+              0,
+              4,
+              108,
+              47
+            ]
+          ],
+          "work": 133,
+          "directSeeds": 1,
+          "evaluated": 27,
+          "valueChanges": 13,
+          "policyOnlyChanges": 0,
+          "relaxations": 61,
+          "parentChecks": 42
+        }
+      },
+      {
+        "step": 7,
+        "from": 11,
+        "to": 4,
+        "paidEdge": 55,
+        "completion": 250,
+        "freshRelaxations": 56,
+        "revision": {
+          "changes": [
+            [
+              4,
+              7,
+              35,
+              335
+            ],
+            [
+              1,
+              9,
+              49,
+              100
+            ]
+          ],
+          "work": 75,
+          "directSeeds": 8,
+          "evaluated": 13,
+          "valueChanges": 13,
+          "policyOnlyChanges": 0,
+          "relaxations": 30,
+          "parentChecks": 22
+        }
+      },
+      {
+        "step": 8,
+        "from": 4,
+        "to": 1,
+        "paidEdge": 66,
+        "completion": 195,
+        "freshRelaxations": 18,
+        "revision": {
+          "changes": [
+            [
+              3,
+              4,
+              22,
+              322
+            ],
+            [
+              5,
+              9,
+              312,
+              31
+            ]
+          ],
+          "work": 2,
+          "directSeeds": 0,
+          "evaluated": 0,
+          "valueChanges": 0,
+          "policyOnlyChanges": 0,
+          "relaxations": 0,
+          "parentChecks": 0
+        }
+      },
+      {
+        "step": 9,
+        "from": 1,
+        "to": 7,
+        "paidEdge": 39,
+        "completion": 129,
+        "freshRelaxations": 6,
+        "revision": {
+          "changes": [
+            [
+              1,
+              3,
+              37,
+              337
+            ],
+            [
+              2,
+              3,
+              83,
+              38
+            ]
+          ],
+          "work": 2,
+          "directSeeds": 0,
+          "evaluated": 0,
+          "valueChanges": 0,
+          "policyOnlyChanges": 0,
+          "relaxations": 0,
+          "parentChecks": 0
+        }
+      },
+      {
+        "step": 10,
+        "from": 7,
+        "to": 6,
+        "paidEdge": 68,
+        "completion": 90,
+        "freshRelaxations": 2,
+        "revision": {
+          "changes": [
+            [
+              1,
+              6,
+              34,
+              334
+            ],
+            [
+              0,
+              7,
+              30,
+              67
+            ]
+          ],
+          "work": 2,
+          "directSeeds": 0,
+          "evaluated": 0,
+          "valueChanges": 0,
+          "policyOnlyChanges": 0,
+          "relaxations": 0,
+          "parentChecks": 0
+        }
+      },
+      {
+        "step": 11,
+        "from": 6,
+        "to": 0,
+        "paidEdge": 322,
+        "completion": 322,
+        "freshRelaxations": 1,
+        "revision": {
+          "changes": [
+            [
+              0,
+              6,
+              22,
+              322
+            ],
+            [
+              7,
+              8,
+              82,
+              82
+            ]
+          ],
+          "work": 5,
+          "directSeeds": 1,
+          "evaluated": 1,
+          "valueChanges": 1,
+          "policyOnlyChanges": 0,
+          "relaxations": 1,
+          "parentChecks": 0
+        }
+      }
+    ]
+  },
+  "reactive": {
+    "n": 12,
+    "mode": "reactive",
+    "initialTour": [
+      2,
+      10,
+      11,
+      8,
+      5,
+      9,
+      7,
+      4,
+      3,
+      1,
+      6,
+      0
+    ],
+    "initialStaticMinimum": 311,
+    "travelled": [
+      0,
+      2,
+      9,
+      7,
+      4,
+      3,
+      1,
+      10,
+      5,
+      11,
+      6,
+      8,
+      0
+    ],
+    "paid": 781,
+    "frozenOnRealizedSchedule": 511,
+    "hindsightOnRealizedSchedule": 330,
+    "regretAgainstHindsight": 451,
+    "initialWork": 56342,
+    "initialStates": 11265,
+    "revisionWork": 89,
+    "freshRelaxations": 94339,
+    "independentReplayWork": 94428,
+    "staleRejected": 11,
+    "steps": [
+      {
+        "step": 0,
+        "from": 0,
+        "to": 2,
+        "paidEdge": 40,
+        "completion": 311,
+        "freshRelaxations": 56342,
+        "revision": null
+      },
+      {
+        "step": 1,
+        "from": 2,
+        "to": 9,
+        "paidEdge": 29,
+        "completion": 288,
+        "freshRelaxations": 23060,
+        "revision": {
+          "changes": [
+            [
+              2,
+              10,
+              28,
+              128
+            ]
+          ],
+          "work": 13,
+          "directSeeds": 1,
+          "evaluated": 1,
+          "valueChanges": 1,
+          "policyOnlyChanges": 0,
+          "relaxations": 10,
+          "parentChecks": 0
+        }
+      },
+      {
+        "step": 2,
+        "from": 9,
+        "to": 7,
+        "paidEdge": 26,
+        "completion": 259,
+        "freshRelaxations": 9234,
+        "revision": {
+          "changes": [
+            [
+              3,
+              9,
+              13,
+              113
+            ]
+          ],
+          "work": 12,
+          "directSeeds": 1,
+          "evaluated": 1,
+          "valueChanges": 0,
+          "policyOnlyChanges": 1,
+          "relaxations": 9,
+          "parentChecks": 0
+        }
+      },
+      {
+        "step": 3,
+        "from": 7,
+        "to": 4,
+        "paidEdge": 35,
+        "completion": 241,
+        "freshRelaxations": 3600,
+        "revision": {
+          "changes": [
+            [
+              1,
+              7,
+              39,
+              139
+            ]
+          ],
+          "work": 11,
+          "directSeeds": 1,
+          "evaluated": 1,
+          "valueChanges": 1,
+          "policyOnlyChanges": 0,
+          "relaxations": 8,
+          "parentChecks": 0
+        }
+      },
+      {
+        "step": 4,
+        "from": 4,
+        "to": 3,
+        "paidEdge": 22,
+        "completion": 224,
+        "freshRelaxations": 1358,
+        "revision": {
+          "changes": [
+            [
+              4,
+              10,
+              26,
+              126
+            ]
+          ],
+          "work": 10,
+          "directSeeds": 1,
+          "evaluated": 1,
+          "valueChanges": 1,
+          "policyOnlyChanges": 0,
+          "relaxations": 7,
+          "parentChecks": 0
+        }
+      },
+      {
+        "step": 5,
+        "from": 3,
+        "to": 1,
+        "paidEdge": 20,
+        "completion": 238,
+        "freshRelaxations": 492,
+        "revision": {
+          "changes": [
+            [
+              3,
+              10,
+              25,
+              125
+            ]
+          ],
+          "work": 9,
+          "directSeeds": 1,
+          "evaluated": 1,
+          "valueChanges": 1,
+          "policyOnlyChanges": 0,
+          "relaxations": 6,
+          "parentChecks": 0
+        }
+      },
+      {
+        "step": 6,
+        "from": 1,
+        "to": 10,
+        "paidEdge": 94,
+        "completion": 220,
+        "freshRelaxations": 170,
+        "revision": {
+          "changes": [
+            [
+              1,
+              6,
+              34,
+              134
+            ]
+          ],
+          "work": 8,
+          "directSeeds": 1,
+          "evaluated": 1,
+          "valueChanges": 1,
+          "policyOnlyChanges": 0,
+          "relaxations": 5,
+          "parentChecks": 0
+        }
+      },
+      {
+        "step": 7,
+        "from": 10,
+        "to": 5,
+        "paidEdge": 65,
+        "completion": 190,
+        "freshRelaxations": 56,
+        "revision": {
+          "changes": [
+            [
+              10,
+              11,
+              29,
+              129
+            ]
+          ],
+          "work": 7,
+          "directSeeds": 1,
+          "evaluated": 1,
+          "valueChanges": 1,
+          "policyOnlyChanges": 0,
+          "relaxations": 4,
+          "parentChecks": 0
+        }
+      },
+      {
+        "step": 8,
+        "from": 5,
+        "to": 11,
+        "paidEdge": 71,
+        "completion": 164,
+        "freshRelaxations": 18,
+        "revision": {
+          "changes": [
+            [
+              5,
+              8,
+              26,
+              126
+            ]
+          ],
+          "work": 6,
+          "directSeeds": 1,
+          "evaluated": 1,
+          "valueChanges": 1,
+          "policyOnlyChanges": 0,
+          "relaxations": 3,
+          "parentChecks": 0
+        }
+      },
+      {
+        "step": 9,
+        "from": 11,
+        "to": 6,
+        "paidEdge": 60,
+        "completion": 179,
+        "freshRelaxations": 6,
+        "revision": {
+          "changes": [
+            [
+              8,
+              11,
+              17,
+              117
+            ]
+          ],
+          "work": 5,
+          "directSeeds": 1,
+          "evaluated": 1,
+          "valueChanges": 1,
+          "policyOnlyChanges": 0,
+          "relaxations": 2,
+          "parentChecks": 0
+        }
+      },
+      {
+        "step": 10,
+        "from": 6,
+        "to": 8,
+        "paidEdge": 154,
+        "completion": 219,
+        "freshRelaxations": 2,
+        "revision": {
+          "changes": [
+            [
+              6,
+              8,
+              54,
+              154
+            ]
+          ],
+          "work": 4,
+          "directSeeds": 1,
+          "evaluated": 1,
+          "valueChanges": 1,
+          "policyOnlyChanges": 0,
+          "relaxations": 1,
+          "parentChecks": 0
+        }
+      },
+      {
+        "step": 11,
+        "from": 8,
+        "to": 0,
+        "paidEdge": 165,
+        "completion": 165,
+        "freshRelaxations": 1,
+        "revision": {
+          "changes": [
+            [
+              0,
+              8,
+              65,
+              165
+            ]
+          ],
+          "work": 4,
+          "directSeeds": 1,
+          "evaluated": 1,
+          "valueChanges": 1,
+          "policyOnlyChanges": 0,
+          "relaxations": 1,
+          "parentChecks": 0
+        }
+      }
+    ]
+  },
+  "controls": {
+    "acceptedRevisions": 30,
+    "freshComparisons": 30,
+    "nonlocalUpdates": 20,
+    "policyOnlyChanges": 5,
+    "internal": {
+      "ok": true,
+      "revision": 1,
+      "changedEdges": 2,
+      "work": 10719,
+      "directSeeds": 512,
+      "evaluated": 1144,
+      "valueChanges": 862,
+      "policyOnlyChanges": 1,
+      "parentChecks": 3754,
+      "relaxations": 5307,
+      "completionCost": 366
+    },
+    "retired": {
+      "ok": true,
+      "revision": 2,
+      "changedEdges": 1,
+      "work": 1,
+      "directSeeds": 0,
+      "evaluated": 0,
+      "valueChanges": 0,
+      "policyOnlyChanges": 0,
+      "parentChecks": 0,
+      "relaxations": 0,
+      "completionCost": 248
+    },
+    "empty": {
+      "ok": true,
+      "revision": 30,
+      "changedEdges": 0,
+      "work": 0,
+      "directSeeds": 0,
+      "evaluated": 0,
+      "valueChanges": 0,
+      "policyOnlyChanges": 0,
+      "parentChecks": 0,
+      "relaxations": 0,
+      "completionCost": 337
+    },
+    "rollback": {
+      "ok": false,
+      "reason": "work",
+      "work": 5
+    },
+    "corruptedTracesRejected": 9,
+    "tieRestoration": true
+  },
+  "scope": "Causal snapshot-optimal completion, discrete departures, trusted complete delta authority. Hindsight uses the realized sequence of cost matrices, not unknown future information; reactive baseline is not a counterfactual policy experiment. Work counts selected deterministic operations, not wall-clock latency."
+}

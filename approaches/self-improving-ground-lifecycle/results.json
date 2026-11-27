@@ -1,0 +1,3007 @@
+{
+  "version": "SGL-001",
+  "rows": [
+    {
+      "seed": 29,
+      "gates": 1,
+      "variables": 97,
+      "clauses": 96,
+      "training": 8,
+      "held": 72,
+      "sat": 8,
+      "unsat": 64,
+      "composed": 56,
+      "novel": 56,
+      "shifted": 16,
+      "maxPath": 8,
+      "refusals": 59,
+      "train": 129612,
+      "admit": 14837,
+      "peerRestore": 14837,
+      "coldHeld": 3259786,
+      "warmHeld": 469364,
+      "coldTotal": 3389398,
+      "warmTotal": 628650,
+      "directCompile": 2209,
+      "directTrain": 352,
+      "directHeld": 372723,
+      "directTotal": 375284,
+      "paidAt": 1,
+      "packetChars": 13075,
+      "cumulative": [
+        {
+          "kind": "composition",
+          "cold": 161936,
+          "warm": 159302
+        },
+        {
+          "kind": "contraposition",
+          "cold": 194260,
+          "warm": 159318
+        },
+        {
+          "kind": "composition",
+          "cold": 236834,
+          "warm": 159341
+        },
+        {
+          "kind": "contraposition",
+          "cold": 279408,
+          "warm": 159364
+        },
+        {
+          "kind": "composition",
+          "cold": 334209,
+          "warm": 159394
+        },
+        {
+          "kind": "contraposition",
+          "cold": 389010,
+          "warm": 159424
+        },
+        {
+          "kind": "composition",
+          "cold": 451042,
+          "warm": 159461
+        },
+        {
+          "kind": "contraposition",
+          "cold": 513074,
+          "warm": 159498
+        },
+        {
+          "kind": "composition",
+          "cold": 587056,
+          "warm": 159542
+        },
+        {
+          "kind": "contraposition",
+          "cold": 661038,
+          "warm": 159586
+        },
+        {
+          "kind": "composition",
+          "cold": 733880,
+          "warm": 159637
+        },
+        {
+          "kind": "contraposition",
+          "cold": 806722,
+          "warm": 159688
+        },
+        {
+          "kind": "composition",
+          "cold": 882978,
+          "warm": 159746
+        },
+        {
+          "kind": "contraposition",
+          "cold": 959234,
+          "warm": 159804
+        },
+        {
+          "kind": "composition",
+          "cold": 988733,
+          "warm": 159820
+        },
+        {
+          "kind": "contraposition",
+          "cold": 1018232,
+          "warm": 159836
+        },
+        {
+          "kind": "composition",
+          "cold": 1061047,
+          "warm": 159859
+        },
+        {
+          "kind": "contraposition",
+          "cold": 1103862,
+          "warm": 159882
+        },
+        {
+          "kind": "composition",
+          "cold": 1155696,
+          "warm": 159912
+        },
+        {
+          "kind": "contraposition",
+          "cold": 1207530,
+          "warm": 159942
+        },
+        {
+          "kind": "composition",
+          "cold": 1272205,
+          "warm": 159979
+        },
+        {
+          "kind": "contraposition",
+          "cold": 1336880,
+          "warm": 160016
+        },
+        {
+          "kind": "composition",
+          "cold": 1402401,
+          "warm": 160060
+        },
+        {
+          "kind": "contraposition",
+          "cold": 1467922,
+          "warm": 160104
+        },
+        {
+          "kind": "composition",
+          "cold": 1537949,
+          "warm": 160155
+        },
+        {
+          "kind": "contraposition",
+          "cold": 1607976,
+          "warm": 160206
+        },
+        {
+          "kind": "composition",
+          "cold": 1636657,
+          "warm": 160222
+        },
+        {
+          "kind": "contraposition",
+          "cold": 1665338,
+          "warm": 160238
+        },
+        {
+          "kind": "composition",
+          "cold": 1705914,
+          "warm": 160261
+        },
+        {
+          "kind": "contraposition",
+          "cold": 1746490,
+          "warm": 160284
+        },
+        {
+          "kind": "composition",
+          "cold": 1802187,
+          "warm": 160314
+        },
+        {
+          "kind": "contraposition",
+          "cold": 1857884,
+          "warm": 160344
+        },
+        {
+          "kind": "composition",
+          "cold": 1917504,
+          "warm": 160381
+        },
+        {
+          "kind": "contraposition",
+          "cold": 1977124,
+          "warm": 160418
+        },
+        {
+          "kind": "composition",
+          "cold": 2043533,
+          "warm": 160462
+        },
+        {
+          "kind": "contraposition",
+          "cold": 2109942,
+          "warm": 160506
+        },
+        {
+          "kind": "composition",
+          "cold": 2140694,
+          "warm": 160522
+        },
+        {
+          "kind": "contraposition",
+          "cold": 2171446,
+          "warm": 160538
+        },
+        {
+          "kind": "composition",
+          "cold": 2217722,
+          "warm": 160561
+        },
+        {
+          "kind": "contraposition",
+          "cold": 2263998,
+          "warm": 160584
+        },
+        {
+          "kind": "composition",
+          "cold": 2315095,
+          "warm": 160614
+        },
+        {
+          "kind": "contraposition",
+          "cold": 2366192,
+          "warm": 160644
+        },
+        {
+          "kind": "composition",
+          "cold": 2424778,
+          "warm": 160681
+        },
+        {
+          "kind": "contraposition",
+          "cold": 2483364,
+          "warm": 160718
+        },
+        {
+          "kind": "composition",
+          "cold": 2515927,
+          "warm": 160734
+        },
+        {
+          "kind": "contraposition",
+          "cold": 2548490,
+          "warm": 160750
+        },
+        {
+          "kind": "composition",
+          "cold": 2588946,
+          "warm": 160773
+        },
+        {
+          "kind": "contraposition",
+          "cold": 2629402,
+          "warm": 160796
+        },
+        {
+          "kind": "composition",
+          "cold": 2679625,
+          "warm": 160826
+        },
+        {
+          "kind": "contraposition",
+          "cold": 2729848,
+          "warm": 160856
+        },
+        {
+          "kind": "composition",
+          "cold": 2759439,
+          "warm": 160872
+        },
+        {
+          "kind": "contraposition",
+          "cold": 2789030,
+          "warm": 160888
+        },
+        {
+          "kind": "composition",
+          "cold": 2829182,
+          "warm": 160911
+        },
+        {
+          "kind": "contraposition",
+          "cold": 2869334,
+          "warm": 160934
+        },
+        {
+          "kind": "composition",
+          "cold": 2895568,
+          "warm": 160950
+        },
+        {
+          "kind": "contraposition",
+          "cold": 2921802,
+          "warm": 160966
+        },
+        {
+          "kind": "reverse",
+          "cold": 2933714,
+          "warm": 172894
+        },
+        {
+          "kind": "untrained",
+          "cold": 2947202,
+          "warm": 186384
+        },
+        {
+          "kind": "reverse",
+          "cold": 2975052,
+          "warm": 214248
+        },
+        {
+          "kind": "untrained",
+          "cold": 2988434,
+          "warm": 227632
+        },
+        {
+          "kind": "reverse",
+          "cold": 3027419,
+          "warm": 266629
+        },
+        {
+          "kind": "untrained",
+          "cold": 3039102,
+          "warm": 278314
+        },
+        {
+          "kind": "reverse",
+          "cold": 3085124,
+          "warm": 324346
+        },
+        {
+          "kind": "untrained",
+          "cold": 3099300,
+          "warm": 338524
+        },
+        {
+          "kind": "reverse",
+          "cold": 3152487,
+          "warm": 391719
+        },
+        {
+          "kind": "untrained",
+          "cold": 3163644,
+          "warm": 402878
+        },
+        {
+          "kind": "reverse",
+          "cold": 3220653,
+          "warm": 459893
+        },
+        {
+          "kind": "untrained",
+          "cold": 3237366,
+          "warm": 476608
+        },
+        {
+          "kind": "reverse",
+          "cold": 3301965,
+          "warm": 541211
+        },
+        {
+          "kind": "untrained",
+          "cold": 3313115,
+          "warm": 552363
+        },
+        {
+          "kind": "reverse",
+          "cold": 3376106,
+          "warm": 615356
+        },
+        {
+          "kind": "untrained",
+          "cold": 3389398,
+          "warm": 628650
+        }
+      ]
+    },
+    {
+      "seed": 517,
+      "gates": 1,
+      "variables": 193,
+      "clauses": 192,
+      "training": 12,
+      "held": 156,
+      "sat": 12,
+      "unsat": 144,
+      "composed": 132,
+      "novel": 132,
+      "shifted": 24,
+      "maxPath": 12,
+      "refusals": 135,
+      "train": 902950,
+      "admit": 47321,
+      "peerRestore": 47321,
+      "coldHeld": 46378124,
+      "warmHeld": 4191734,
+      "coldTotal": 47281074,
+      "warmTotal": 5189326,
+      "directCompile": 4417,
+      "directTrain": 696,
+      "directHeld": 3445060,
+      "directTotal": 3450173,
+      "paidAt": 1,
+      "packetChars": 38346,
+      "cumulative": [
+        {
+          "kind": "composition",
+          "cold": 1027624,
+          "warm": 997608
+        },
+        {
+          "kind": "contraposition",
+          "cold": 1152298,
+          "warm": 997624
+        },
+        {
+          "kind": "composition",
+          "cold": 1339923,
+          "warm": 997647
+        },
+        {
+          "kind": "contraposition",
+          "cold": 1527548,
+          "warm": 997670
+        },
+        {
+          "kind": "composition",
+          "cold": 1782014,
+          "warm": 997700
+        },
+        {
+          "kind": "contraposition",
+          "cold": 2036480,
+          "warm": 997730
+        },
+        {
+          "kind": "composition",
+          "cold": 2341775,
+          "warm": 997767
+        },
+        {
+          "kind": "contraposition",
+          "cold": 2647070,
+          "warm": 997804
+        },
+        {
+          "kind": "composition",
+          "cold": 2991464,
+          "warm": 997848
+        },
+        {
+          "kind": "contraposition",
+          "cold": 3335858,
+          "warm": 997892
+        },
+        {
+          "kind": "composition",
+          "cold": 3693786,
+          "warm": 997943
+        },
+        {
+          "kind": "contraposition",
+          "cold": 4051714,
+          "warm": 997994
+        },
+        {
+          "kind": "composition",
+          "cold": 4448338,
+          "warm": 998052
+        },
+        {
+          "kind": "contraposition",
+          "cold": 4844962,
+          "warm": 998110
+        },
+        {
+          "kind": "composition",
+          "cold": 5271278,
+          "warm": 998175
+        },
+        {
+          "kind": "contraposition",
+          "cold": 5697594,
+          "warm": 998240
+        },
+        {
+          "kind": "composition",
+          "cold": 6183238,
+          "warm": 998312
+        },
+        {
+          "kind": "contraposition",
+          "cold": 6668882,
+          "warm": 998384
+        },
+        {
+          "kind": "composition",
+          "cold": 7218946,
+          "warm": 998463
+        },
+        {
+          "kind": "contraposition",
+          "cold": 7769010,
+          "warm": 998542
+        },
+        {
+          "kind": "composition",
+          "cold": 8360420,
+          "warm": 998628
+        },
+        {
+          "kind": "contraposition",
+          "cold": 8951830,
+          "warm": 998714
+        },
+        {
+          "kind": "composition",
+          "cold": 9078228,
+          "warm": 998730
+        },
+        {
+          "kind": "contraposition",
+          "cold": 9204626,
+          "warm": 998746
+        },
+        {
+          "kind": "composition",
+          "cold": 9403953,
+          "warm": 998769
+        },
+        {
+          "kind": "contraposition",
+          "cold": 9603280,
+          "warm": 998792
+        },
+        {
+          "kind": "composition",
+          "cold": 9858902,
+          "warm": 998822
+        },
+        {
+          "kind": "contraposition",
+          "cold": 10114524,
+          "warm": 998852
+        },
+        {
+          "kind": "composition",
+          "cold": 10414912,
+          "warm": 998889
+        },
+        {
+          "kind": "contraposition",
+          "cold": 10715300,
+          "warm": 998926
+        },
+        {
+          "kind": "composition",
+          "cold": 11036456,
+          "warm": 998970
+        },
+        {
+          "kind": "contraposition",
+          "cold": 11357612,
+          "warm": 999014
+        },
+        {
+          "kind": "composition",
+          "cold": 11721954,
+          "warm": 999065
+        },
+        {
+          "kind": "contraposition",
+          "cold": 12086296,
+          "warm": 999116
+        },
+        {
+          "kind": "composition",
+          "cold": 12485408,
+          "warm": 999174
+        },
+        {
+          "kind": "contraposition",
+          "cold": 12884520,
+          "warm": 999232
+        },
+        {
+          "kind": "composition",
+          "cold": 13345694,
+          "warm": 999297
+        },
+        {
+          "kind": "contraposition",
+          "cold": 13806868,
+          "warm": 999362
+        },
+        {
+          "kind": "composition",
+          "cold": 14335392,
+          "warm": 999434
+        },
+        {
+          "kind": "contraposition",
+          "cold": 14863916,
+          "warm": 999506
+        },
+        {
+          "kind": "composition",
+          "cold": 15437500,
+          "warm": 999585
+        },
+        {
+          "kind": "contraposition",
+          "cold": 16011084,
+          "warm": 999664
+        },
+        {
+          "kind": "composition",
+          "cold": 16159691,
+          "warm": 999680
+        },
+        {
+          "kind": "contraposition",
+          "cold": 16308298,
+          "warm": 999696
+        },
+        {
+          "kind": "composition",
+          "cold": 16518075,
+          "warm": 999719
+        },
+        {
+          "kind": "contraposition",
+          "cold": 16727852,
+          "warm": 999742
+        },
+        {
+          "kind": "composition",
+          "cold": 16987858,
+          "warm": 999772
+        },
+        {
+          "kind": "contraposition",
+          "cold": 17247864,
+          "warm": 999802
+        },
+        {
+          "kind": "composition",
+          "cold": 17535473,
+          "warm": 999839
+        },
+        {
+          "kind": "contraposition",
+          "cold": 17823082,
+          "warm": 999876
+        },
+        {
+          "kind": "composition",
+          "cold": 18157973,
+          "warm": 999920
+        },
+        {
+          "kind": "contraposition",
+          "cold": 18492864,
+          "warm": 999964
+        },
+        {
+          "kind": "composition",
+          "cold": 18867401,
+          "warm": 1000015
+        },
+        {
+          "kind": "contraposition",
+          "cold": 19241938,
+          "warm": 1000066
+        },
+        {
+          "kind": "composition",
+          "cold": 19681071,
+          "warm": 1000124
+        },
+        {
+          "kind": "contraposition",
+          "cold": 20120204,
+          "warm": 1000182
+        },
+        {
+          "kind": "composition",
+          "cold": 20628438,
+          "warm": 1000247
+        },
+        {
+          "kind": "contraposition",
+          "cold": 21136672,
+          "warm": 1000312
+        },
+        {
+          "kind": "composition",
+          "cold": 21693284,
+          "warm": 1000384
+        },
+        {
+          "kind": "contraposition",
+          "cold": 22249896,
+          "warm": 1000456
+        },
+        {
+          "kind": "composition",
+          "cold": 22393739,
+          "warm": 1000472
+        },
+        {
+          "kind": "contraposition",
+          "cold": 22537582,
+          "warm": 1000488
+        },
+        {
+          "kind": "composition",
+          "cold": 22739271,
+          "warm": 1000511
+        },
+        {
+          "kind": "contraposition",
+          "cold": 22940960,
+          "warm": 1000534
+        },
+        {
+          "kind": "composition",
+          "cold": 23179241,
+          "warm": 1000564
+        },
+        {
+          "kind": "contraposition",
+          "cold": 23417522,
+          "warm": 1000594
+        },
+        {
+          "kind": "composition",
+          "cold": 23709524,
+          "warm": 1000631
+        },
+        {
+          "kind": "contraposition",
+          "cold": 24001526,
+          "warm": 1000668
+        },
+        {
+          "kind": "composition",
+          "cold": 24341961,
+          "warm": 1000712
+        },
+        {
+          "kind": "contraposition",
+          "cold": 24682396,
+          "warm": 1000756
+        },
+        {
+          "kind": "composition",
+          "cold": 25093084,
+          "warm": 1000807
+        },
+        {
+          "kind": "contraposition",
+          "cold": 25503772,
+          "warm": 1000858
+        },
+        {
+          "kind": "composition",
+          "cold": 25988826,
+          "warm": 1000916
+        },
+        {
+          "kind": "contraposition",
+          "cold": 26473880,
+          "warm": 1000974
+        },
+        {
+          "kind": "composition",
+          "cold": 27011998,
+          "warm": 1001039
+        },
+        {
+          "kind": "contraposition",
+          "cold": 27550116,
+          "warm": 1001104
+        },
+        {
+          "kind": "composition",
+          "cold": 27689508,
+          "warm": 1001120
+        },
+        {
+          "kind": "contraposition",
+          "cold": 27828900,
+          "warm": 1001136
+        },
+        {
+          "kind": "composition",
+          "cold": 28011913,
+          "warm": 1001159
+        },
+        {
+          "kind": "contraposition",
+          "cold": 28194926,
+          "warm": 1001182
+        },
+        {
+          "kind": "composition",
+          "cold": 28436144,
+          "warm": 1001212
+        },
+        {
+          "kind": "contraposition",
+          "cold": 28677362,
+          "warm": 1001242
+        },
+        {
+          "kind": "composition",
+          "cold": 28971889,
+          "warm": 1001279
+        },
+        {
+          "kind": "contraposition",
+          "cold": 29266416,
+          "warm": 1001316
+        },
+        {
+          "kind": "composition",
+          "cold": 29634312,
+          "warm": 1001360
+        },
+        {
+          "kind": "contraposition",
+          "cold": 30002208,
+          "warm": 1001404
+        },
+        {
+          "kind": "composition",
+          "cold": 30447193,
+          "warm": 1001455
+        },
+        {
+          "kind": "contraposition",
+          "cold": 30892178,
+          "warm": 1001506
+        },
+        {
+          "kind": "composition",
+          "cold": 31393345,
+          "warm": 1001564
+        },
+        {
+          "kind": "contraposition",
+          "cold": 31894512,
+          "warm": 1001622
+        },
+        {
+          "kind": "composition",
+          "cold": 32015990,
+          "warm": 1001638
+        },
+        {
+          "kind": "contraposition",
+          "cold": 32137468,
+          "warm": 1001654
+        },
+        {
+          "kind": "composition",
+          "cold": 32323207,
+          "warm": 1001677
+        },
+        {
+          "kind": "contraposition",
+          "cold": 32508946,
+          "warm": 1001700
+        },
+        {
+          "kind": "composition",
+          "cold": 32755226,
+          "warm": 1001730
+        },
+        {
+          "kind": "contraposition",
+          "cold": 33001506,
+          "warm": 1001760
+        },
+        {
+          "kind": "composition",
+          "cold": 33325454,
+          "warm": 1001797
+        },
+        {
+          "kind": "contraposition",
+          "cold": 33649402,
+          "warm": 1001834
+        },
+        {
+          "kind": "composition",
+          "cold": 34054737,
+          "warm": 1001878
+        },
+        {
+          "kind": "contraposition",
+          "cold": 34460072,
+          "warm": 1001922
+        },
+        {
+          "kind": "composition",
+          "cold": 34926674,
+          "warm": 1001973
+        },
+        {
+          "kind": "contraposition",
+          "cold": 35393276,
+          "warm": 1002024
+        },
+        {
+          "kind": "composition",
+          "cold": 35520562,
+          "warm": 1002040
+        },
+        {
+          "kind": "contraposition",
+          "cold": 35647848,
+          "warm": 1002056
+        },
+        {
+          "kind": "composition",
+          "cold": 35841532,
+          "warm": 1002079
+        },
+        {
+          "kind": "contraposition",
+          "cold": 36035216,
+          "warm": 1002102
+        },
+        {
+          "kind": "composition",
+          "cold": 36310285,
+          "warm": 1002132
+        },
+        {
+          "kind": "contraposition",
+          "cold": 36585354,
+          "warm": 1002162
+        },
+        {
+          "kind": "composition",
+          "cold": 36945131,
+          "warm": 1002199
+        },
+        {
+          "kind": "contraposition",
+          "cold": 37304908,
+          "warm": 1002236
+        },
+        {
+          "kind": "composition",
+          "cold": 37730649,
+          "warm": 1002280
+        },
+        {
+          "kind": "contraposition",
+          "cold": 38156390,
+          "warm": 1002324
+        },
+        {
+          "kind": "composition",
+          "cold": 38304471,
+          "warm": 1002340
+        },
+        {
+          "kind": "contraposition",
+          "cold": 38452552,
+          "warm": 1002356
+        },
+        {
+          "kind": "composition",
+          "cold": 38684163,
+          "warm": 1002379
+        },
+        {
+          "kind": "contraposition",
+          "cold": 38915774,
+          "warm": 1002402
+        },
+        {
+          "kind": "composition",
+          "cold": 39234043,
+          "warm": 1002432
+        },
+        {
+          "kind": "contraposition",
+          "cold": 39552312,
+          "warm": 1002462
+        },
+        {
+          "kind": "composition",
+          "cold": 39938694,
+          "warm": 1002499
+        },
+        {
+          "kind": "contraposition",
+          "cold": 40325076,
+          "warm": 1002536
+        },
+        {
+          "kind": "composition",
+          "cold": 40487733,
+          "warm": 1002552
+        },
+        {
+          "kind": "contraposition",
+          "cold": 40650390,
+          "warm": 1002568
+        },
+        {
+          "kind": "composition",
+          "cold": 40905161,
+          "warm": 1002591
+        },
+        {
+          "kind": "contraposition",
+          "cold": 41159932,
+          "warm": 1002614
+        },
+        {
+          "kind": "composition",
+          "cold": 41488670,
+          "warm": 1002644
+        },
+        {
+          "kind": "contraposition",
+          "cold": 41817408,
+          "warm": 1002674
+        },
+        {
+          "kind": "composition",
+          "cold": 42007514,
+          "warm": 1002690
+        },
+        {
+          "kind": "contraposition",
+          "cold": 42197620,
+          "warm": 1002706
+        },
+        {
+          "kind": "composition",
+          "cold": 42465017,
+          "warm": 1002729
+        },
+        {
+          "kind": "contraposition",
+          "cold": 42732414,
+          "warm": 1002752
+        },
+        {
+          "kind": "composition",
+          "cold": 42913563,
+          "warm": 1002768
+        },
+        {
+          "kind": "contraposition",
+          "cold": 43094712,
+          "warm": 1002784
+        },
+        {
+          "kind": "reverse",
+          "cold": 43137114,
+          "warm": 1045210
+        },
+        {
+          "kind": "untrained",
+          "cold": 43196438,
+          "warm": 1104536
+        },
+        {
+          "kind": "reverse",
+          "cold": 43293329,
+          "warm": 1201449
+        },
+        {
+          "kind": "untrained",
+          "cold": 43345832,
+          "warm": 1253954
+        },
+        {
+          "kind": "reverse",
+          "cold": 43492004,
+          "warm": 1400146
+        },
+        {
+          "kind": "untrained",
+          "cold": 43549123,
+          "warm": 1457267
+        },
+        {
+          "kind": "reverse",
+          "cold": 43746477,
+          "warm": 1654639
+        },
+        {
+          "kind": "untrained",
+          "cold": 43804169,
+          "warm": 1712333
+        },
+        {
+          "kind": "reverse",
+          "cold": 44061036,
+          "warm": 1969216
+        },
+        {
+          "kind": "untrained",
+          "cold": 44135116,
+          "warm": 2043298
+        },
+        {
+          "kind": "reverse",
+          "cold": 44434649,
+          "warm": 2342845
+        },
+        {
+          "kind": "untrained",
+          "cold": 44493537,
+          "warm": 2401735
+        },
+        {
+          "kind": "reverse",
+          "cold": 44821087,
+          "warm": 2729297
+        },
+        {
+          "kind": "untrained",
+          "cold": 44869871,
+          "warm": 2778083
+        },
+        {
+          "kind": "reverse",
+          "cold": 45209148,
+          "warm": 3117370
+        },
+        {
+          "kind": "untrained",
+          "cold": 45281070,
+          "warm": 3189294
+        },
+        {
+          "kind": "reverse",
+          "cold": 45643312,
+          "warm": 3551544
+        },
+        {
+          "kind": "untrained",
+          "cold": 45711323,
+          "warm": 3619557
+        },
+        {
+          "kind": "reverse",
+          "cold": 46100941,
+          "warm": 4009181
+        },
+        {
+          "kind": "untrained",
+          "cold": 46181148,
+          "warm": 4089390
+        },
+        {
+          "kind": "reverse",
+          "cold": 46623212,
+          "warm": 4531458
+        },
+        {
+          "kind": "untrained",
+          "cold": 46709652,
+          "warm": 4617900
+        },
+        {
+          "kind": "reverse",
+          "cold": 47213362,
+          "warm": 5121612
+        },
+        {
+          "kind": "untrained",
+          "cold": 47281074,
+          "warm": 5189326
+        }
+      ]
+    },
+    {
+      "seed": 8881,
+      "gates": 1,
+      "variables": 321,
+      "clauses": 320,
+      "training": 16,
+      "held": 272,
+      "sat": 16,
+      "unsat": 256,
+      "composed": 240,
+      "novel": 240,
+      "shifted": 32,
+      "maxPath": 16,
+      "refusals": 243,
+      "train": 4003211,
+      "admit": 113361,
+      "peerRestore": 113361,
+      "coldHeld": 346593775,
+      "warmHeld": 24624303,
+      "coldTotal": 350596986,
+      "warmTotal": 28854236,
+      "directCompile": 7361,
+      "directTrain": 1152,
+      "directHeld": 21127909,
+      "directTotal": 21136422,
+      "paidAt": 1,
+      "packetChars": 84581,
+      "cumulative": [
+        {
+          "kind": "composition",
+          "cold": 4422152,
+          "warm": 4229949
+        },
+        {
+          "kind": "contraposition",
+          "cold": 4841093,
+          "warm": 4229965
+        },
+        {
+          "kind": "composition",
+          "cold": 5493326,
+          "warm": 4229988
+        },
+        {
+          "kind": "contraposition",
+          "cold": 6145559,
+          "warm": 4230011
+        },
+        {
+          "kind": "composition",
+          "cold": 6960847,
+          "warm": 4230041
+        },
+        {
+          "kind": "contraposition",
+          "cold": 7776135,
+          "warm": 4230071
+        },
+        {
+          "kind": "composition",
+          "cold": 8785995,
+          "warm": 4230108
+        },
+        {
+          "kind": "contraposition",
+          "cold": 9795855,
+          "warm": 4230145
+        },
+        {
+          "kind": "composition",
+          "cold": 10983574,
+          "warm": 4230189
+        },
+        {
+          "kind": "contraposition",
+          "cold": 12171293,
+          "warm": 4230233
+        },
+        {
+          "kind": "composition",
+          "cold": 13499593,
+          "warm": 4230284
+        },
+        {
+          "kind": "contraposition",
+          "cold": 14827893,
+          "warm": 4230335
+        },
+        {
+          "kind": "composition",
+          "cold": 16225123,
+          "warm": 4230393
+        },
+        {
+          "kind": "contraposition",
+          "cold": 17622353,
+          "warm": 4230451
+        },
+        {
+          "kind": "composition",
+          "cold": 19205715,
+          "warm": 4230516
+        },
+        {
+          "kind": "contraposition",
+          "cold": 20789077,
+          "warm": 4230581
+        },
+        {
+          "kind": "composition",
+          "cold": 22443863,
+          "warm": 4230653
+        },
+        {
+          "kind": "contraposition",
+          "cold": 24098649,
+          "warm": 4230725
+        },
+        {
+          "kind": "composition",
+          "cold": 25895469,
+          "warm": 4230804
+        },
+        {
+          "kind": "contraposition",
+          "cold": 27692289,
+          "warm": 4230883
+        },
+        {
+          "kind": "composition",
+          "cold": 29731914,
+          "warm": 4230969
+        },
+        {
+          "kind": "contraposition",
+          "cold": 31771539,
+          "warm": 4231055
+        },
+        {
+          "kind": "composition",
+          "cold": 33941353,
+          "warm": 4231148
+        },
+        {
+          "kind": "contraposition",
+          "cold": 36111167,
+          "warm": 4231241
+        },
+        {
+          "kind": "composition",
+          "cold": 38324731,
+          "warm": 4231341
+        },
+        {
+          "kind": "contraposition",
+          "cold": 40538295,
+          "warm": 4231441
+        },
+        {
+          "kind": "composition",
+          "cold": 42984097,
+          "warm": 4231548
+        },
+        {
+          "kind": "contraposition",
+          "cold": 45429899,
+          "warm": 4231655
+        },
+        {
+          "kind": "composition",
+          "cold": 47991762,
+          "warm": 4231769
+        },
+        {
+          "kind": "contraposition",
+          "cold": 50553625,
+          "warm": 4231883
+        },
+        {
+          "kind": "composition",
+          "cold": 51009481,
+          "warm": 4231899
+        },
+        {
+          "kind": "contraposition",
+          "cold": 51465337,
+          "warm": 4231915
+        },
+        {
+          "kind": "composition",
+          "cold": 52100090,
+          "warm": 4231938
+        },
+        {
+          "kind": "contraposition",
+          "cold": 52734843,
+          "warm": 4231961
+        },
+        {
+          "kind": "composition",
+          "cold": 53574508,
+          "warm": 4231991
+        },
+        {
+          "kind": "contraposition",
+          "cold": 54414173,
+          "warm": 4232021
+        },
+        {
+          "kind": "composition",
+          "cold": 55441390,
+          "warm": 4232058
+        },
+        {
+          "kind": "contraposition",
+          "cold": 56468607,
+          "warm": 4232095
+        },
+        {
+          "kind": "composition",
+          "cold": 57649326,
+          "warm": 4232139
+        },
+        {
+          "kind": "contraposition",
+          "cold": 58830045,
+          "warm": 4232183
+        },
+        {
+          "kind": "composition",
+          "cold": 60094567,
+          "warm": 4232234
+        },
+        {
+          "kind": "contraposition",
+          "cold": 61359089,
+          "warm": 4232285
+        },
+        {
+          "kind": "composition",
+          "cold": 62818783,
+          "warm": 4232343
+        },
+        {
+          "kind": "contraposition",
+          "cold": 64278477,
+          "warm": 4232401
+        },
+        {
+          "kind": "composition",
+          "cold": 65822518,
+          "warm": 4232466
+        },
+        {
+          "kind": "contraposition",
+          "cold": 67366559,
+          "warm": 4232531
+        },
+        {
+          "kind": "composition",
+          "cold": 69063293,
+          "warm": 4232603
+        },
+        {
+          "kind": "contraposition",
+          "cold": 70760027,
+          "warm": 4232675
+        },
+        {
+          "kind": "composition",
+          "cold": 72705697,
+          "warm": 4232754
+        },
+        {
+          "kind": "contraposition",
+          "cold": 74651367,
+          "warm": 4232833
+        },
+        {
+          "kind": "composition",
+          "cold": 76735624,
+          "warm": 4232919
+        },
+        {
+          "kind": "contraposition",
+          "cold": 78819881,
+          "warm": 4233005
+        },
+        {
+          "kind": "composition",
+          "cold": 80958874,
+          "warm": 4233098
+        },
+        {
+          "kind": "contraposition",
+          "cold": 83097867,
+          "warm": 4233191
+        },
+        {
+          "kind": "composition",
+          "cold": 85475228,
+          "warm": 4233291
+        },
+        {
+          "kind": "contraposition",
+          "cold": 87852589,
+          "warm": 4233391
+        },
+        {
+          "kind": "composition",
+          "cold": 90352788,
+          "warm": 4233498
+        },
+        {
+          "kind": "contraposition",
+          "cold": 92852987,
+          "warm": 4233605
+        },
+        {
+          "kind": "composition",
+          "cold": 93307073,
+          "warm": 4233621
+        },
+        {
+          "kind": "contraposition",
+          "cold": 93761159,
+          "warm": 4233637
+        },
+        {
+          "kind": "composition",
+          "cold": 94431481,
+          "warm": 4233660
+        },
+        {
+          "kind": "contraposition",
+          "cold": 95101803,
+          "warm": 4233683
+        },
+        {
+          "kind": "composition",
+          "cold": 95971647,
+          "warm": 4233713
+        },
+        {
+          "kind": "contraposition",
+          "cold": 96841491,
+          "warm": 4233743
+        },
+        {
+          "kind": "composition",
+          "cold": 97876478,
+          "warm": 4233780
+        },
+        {
+          "kind": "contraposition",
+          "cold": 98911465,
+          "warm": 4233817
+        },
+        {
+          "kind": "composition",
+          "cold": 100044168,
+          "warm": 4233861
+        },
+        {
+          "kind": "contraposition",
+          "cold": 101176871,
+          "warm": 4233905
+        },
+        {
+          "kind": "composition",
+          "cold": 102514771,
+          "warm": 4233956
+        },
+        {
+          "kind": "contraposition",
+          "cold": 103852671,
+          "warm": 4234007
+        },
+        {
+          "kind": "composition",
+          "cold": 105288500,
+          "warm": 4234065
+        },
+        {
+          "kind": "contraposition",
+          "cold": 106724329,
+          "warm": 4234123
+        },
+        {
+          "kind": "composition",
+          "cold": 108324817,
+          "warm": 4234188
+        },
+        {
+          "kind": "contraposition",
+          "cold": 109925305,
+          "warm": 4234253
+        },
+        {
+          "kind": "composition",
+          "cold": 111785400,
+          "warm": 4234325
+        },
+        {
+          "kind": "contraposition",
+          "cold": 113645495,
+          "warm": 4234397
+        },
+        {
+          "kind": "composition",
+          "cold": 115654531,
+          "warm": 4234476
+        },
+        {
+          "kind": "contraposition",
+          "cold": 117663567,
+          "warm": 4234555
+        },
+        {
+          "kind": "composition",
+          "cold": 119737368,
+          "warm": 4234641
+        },
+        {
+          "kind": "contraposition",
+          "cold": 121811169,
+          "warm": 4234727
+        },
+        {
+          "kind": "composition",
+          "cold": 124132073,
+          "warm": 4234820
+        },
+        {
+          "kind": "contraposition",
+          "cold": 126452977,
+          "warm": 4234913
+        },
+        {
+          "kind": "composition",
+          "cold": 128905129,
+          "warm": 4235013
+        },
+        {
+          "kind": "contraposition",
+          "cold": 131357281,
+          "warm": 4235113
+        },
+        {
+          "kind": "composition",
+          "cold": 131776826,
+          "warm": 4235129
+        },
+        {
+          "kind": "contraposition",
+          "cold": 132196371,
+          "warm": 4235145
+        },
+        {
+          "kind": "composition",
+          "cold": 132838390,
+          "warm": 4235168
+        },
+        {
+          "kind": "contraposition",
+          "cold": 133480409,
+          "warm": 4235191
+        },
+        {
+          "kind": "composition",
+          "cold": 134312129,
+          "warm": 4235221
+        },
+        {
+          "kind": "contraposition",
+          "cold": 135143849,
+          "warm": 4235251
+        },
+        {
+          "kind": "composition",
+          "cold": 136099801,
+          "warm": 4235288
+        },
+        {
+          "kind": "contraposition",
+          "cold": 137055753,
+          "warm": 4235325
+        },
+        {
+          "kind": "composition",
+          "cold": 138235643,
+          "warm": 4235369
+        },
+        {
+          "kind": "contraposition",
+          "cold": 139415533,
+          "warm": 4235413
+        },
+        {
+          "kind": "composition",
+          "cold": 140716301,
+          "warm": 4235464
+        },
+        {
+          "kind": "contraposition",
+          "cold": 142017069,
+          "warm": 4235515
+        },
+        {
+          "kind": "composition",
+          "cold": 143504145,
+          "warm": 4235573
+        },
+        {
+          "kind": "contraposition",
+          "cold": 144991221,
+          "warm": 4235631
+        },
+        {
+          "kind": "composition",
+          "cold": 146754703,
+          "warm": 4235696
+        },
+        {
+          "kind": "contraposition",
+          "cold": 148518185,
+          "warm": 4235761
+        },
+        {
+          "kind": "composition",
+          "cold": 150449027,
+          "warm": 4235833
+        },
+        {
+          "kind": "contraposition",
+          "cold": 152379869,
+          "warm": 4235905
+        },
+        {
+          "kind": "composition",
+          "cold": 154397131,
+          "warm": 4235984
+        },
+        {
+          "kind": "contraposition",
+          "cold": 156414393,
+          "warm": 4236063
+        },
+        {
+          "kind": "composition",
+          "cold": 158695559,
+          "warm": 4236149
+        },
+        {
+          "kind": "contraposition",
+          "cold": 160976725,
+          "warm": 4236235
+        },
+        {
+          "kind": "composition",
+          "cold": 163404969,
+          "warm": 4236328
+        },
+        {
+          "kind": "contraposition",
+          "cold": 165833213,
+          "warm": 4236421
+        },
+        {
+          "kind": "composition",
+          "cold": 166313680,
+          "warm": 4236437
+        },
+        {
+          "kind": "contraposition",
+          "cold": 166794147,
+          "warm": 4236453
+        },
+        {
+          "kind": "composition",
+          "cold": 167474739,
+          "warm": 4236476
+        },
+        {
+          "kind": "contraposition",
+          "cold": 168155331,
+          "warm": 4236499
+        },
+        {
+          "kind": "composition",
+          "cold": 168972768,
+          "warm": 4236529
+        },
+        {
+          "kind": "contraposition",
+          "cold": 169790205,
+          "warm": 4236559
+        },
+        {
+          "kind": "composition",
+          "cold": 170837431,
+          "warm": 4236596
+        },
+        {
+          "kind": "contraposition",
+          "cold": 171884657,
+          "warm": 4236633
+        },
+        {
+          "kind": "composition",
+          "cold": 173064396,
+          "warm": 4236677
+        },
+        {
+          "kind": "contraposition",
+          "cold": 174244135,
+          "warm": 4236721
+        },
+        {
+          "kind": "composition",
+          "cold": 175618908,
+          "warm": 4236772
+        },
+        {
+          "kind": "contraposition",
+          "cold": 176993681,
+          "warm": 4236823
+        },
+        {
+          "kind": "composition",
+          "cold": 178648737,
+          "warm": 4236881
+        },
+        {
+          "kind": "contraposition",
+          "cold": 180303793,
+          "warm": 4236939
+        },
+        {
+          "kind": "composition",
+          "cold": 182130090,
+          "warm": 4237004
+        },
+        {
+          "kind": "contraposition",
+          "cold": 183956387,
+          "warm": 4237069
+        },
+        {
+          "kind": "composition",
+          "cold": 185876537,
+          "warm": 4237141
+        },
+        {
+          "kind": "contraposition",
+          "cold": 187796687,
+          "warm": 4237213
+        },
+        {
+          "kind": "composition",
+          "cold": 189983004,
+          "warm": 4237292
+        },
+        {
+          "kind": "contraposition",
+          "cold": 192169321,
+          "warm": 4237371
+        },
+        {
+          "kind": "composition",
+          "cold": 194505302,
+          "warm": 4237457
+        },
+        {
+          "kind": "contraposition",
+          "cold": 196841283,
+          "warm": 4237543
+        },
+        {
+          "kind": "composition",
+          "cold": 197297558,
+          "warm": 4237559
+        },
+        {
+          "kind": "contraposition",
+          "cold": 197753833,
+          "warm": 4237575
+        },
+        {
+          "kind": "composition",
+          "cold": 198370559,
+          "warm": 4237598
+        },
+        {
+          "kind": "contraposition",
+          "cold": 198987285,
+          "warm": 4237621
+        },
+        {
+          "kind": "composition",
+          "cold": 199849312,
+          "warm": 4237651
+        },
+        {
+          "kind": "contraposition",
+          "cold": 200711339,
+          "warm": 4237681
+        },
+        {
+          "kind": "composition",
+          "cold": 201724300,
+          "warm": 4237718
+        },
+        {
+          "kind": "contraposition",
+          "cold": 202737261,
+          "warm": 4237755
+        },
+        {
+          "kind": "composition",
+          "cold": 203963999,
+          "warm": 4237799
+        },
+        {
+          "kind": "contraposition",
+          "cold": 205190737,
+          "warm": 4237843
+        },
+        {
+          "kind": "composition",
+          "cold": 206708743,
+          "warm": 4237894
+        },
+        {
+          "kind": "contraposition",
+          "cold": 208226749,
+          "warm": 4237945
+        },
+        {
+          "kind": "composition",
+          "cold": 209929892,
+          "warm": 4238003
+        },
+        {
+          "kind": "contraposition",
+          "cold": 211633035,
+          "warm": 4238061
+        },
+        {
+          "kind": "composition",
+          "cold": 213447485,
+          "warm": 4238126
+        },
+        {
+          "kind": "contraposition",
+          "cold": 215261935,
+          "warm": 4238191
+        },
+        {
+          "kind": "composition",
+          "cold": 217353214,
+          "warm": 4238263
+        },
+        {
+          "kind": "contraposition",
+          "cold": 219444493,
+          "warm": 4238335
+        },
+        {
+          "kind": "composition",
+          "cold": 221698683,
+          "warm": 4238414
+        },
+        {
+          "kind": "contraposition",
+          "cold": 223952873,
+          "warm": 4238493
+        },
+        {
+          "kind": "composition",
+          "cold": 224353214,
+          "warm": 4238509
+        },
+        {
+          "kind": "contraposition",
+          "cold": 224753555,
+          "warm": 4238525
+        },
+        {
+          "kind": "composition",
+          "cold": 225415040,
+          "warm": 4238548
+        },
+        {
+          "kind": "contraposition",
+          "cold": 226076525,
+          "warm": 4238571
+        },
+        {
+          "kind": "composition",
+          "cold": 226906402,
+          "warm": 4238601
+        },
+        {
+          "kind": "contraposition",
+          "cold": 227736279,
+          "warm": 4238631
+        },
+        {
+          "kind": "composition",
+          "cold": 228798038,
+          "warm": 4238668
+        },
+        {
+          "kind": "contraposition",
+          "cold": 229859797,
+          "warm": 4238705
+        },
+        {
+          "kind": "composition",
+          "cold": 231222526,
+          "warm": 4238749
+        },
+        {
+          "kind": "contraposition",
+          "cold": 232585255,
+          "warm": 4238793
+        },
+        {
+          "kind": "composition",
+          "cold": 234146378,
+          "warm": 4238844
+        },
+        {
+          "kind": "contraposition",
+          "cold": 235707501,
+          "warm": 4238895
+        },
+        {
+          "kind": "composition",
+          "cold": 237396745,
+          "warm": 4238953
+        },
+        {
+          "kind": "contraposition",
+          "cold": 239085989,
+          "warm": 4239011
+        },
+        {
+          "kind": "composition",
+          "cold": 241062088,
+          "warm": 4239076
+        },
+        {
+          "kind": "contraposition",
+          "cold": 243038187,
+          "warm": 4239141
+        },
+        {
+          "kind": "composition",
+          "cold": 245190776,
+          "warm": 4239213
+        },
+        {
+          "kind": "contraposition",
+          "cold": 247343365,
+          "warm": 4239285
+        },
+        {
+          "kind": "composition",
+          "cold": 247808072,
+          "warm": 4239301
+        },
+        {
+          "kind": "contraposition",
+          "cold": 248272779,
+          "warm": 4239317
+        },
+        {
+          "kind": "composition",
+          "cold": 248920415,
+          "warm": 4239340
+        },
+        {
+          "kind": "contraposition",
+          "cold": 249568051,
+          "warm": 4239363
+        },
+        {
+          "kind": "composition",
+          "cold": 250461458,
+          "warm": 4239393
+        },
+        {
+          "kind": "contraposition",
+          "cold": 251354865,
+          "warm": 4239423
+        },
+        {
+          "kind": "composition",
+          "cold": 252556986,
+          "warm": 4239460
+        },
+        {
+          "kind": "contraposition",
+          "cold": 253759107,
+          "warm": 4239497
+        },
+        {
+          "kind": "composition",
+          "cold": 255168984,
+          "warm": 4239541
+        },
+        {
+          "kind": "contraposition",
+          "cold": 256578861,
+          "warm": 4239585
+        },
+        {
+          "kind": "composition",
+          "cold": 258128489,
+          "warm": 4239636
+        },
+        {
+          "kind": "contraposition",
+          "cold": 259678117,
+          "warm": 4239687
+        },
+        {
+          "kind": "composition",
+          "cold": 261521375,
+          "warm": 4239745
+        },
+        {
+          "kind": "contraposition",
+          "cold": 263364633,
+          "warm": 4239803
+        },
+        {
+          "kind": "composition",
+          "cold": 265392128,
+          "warm": 4239868
+        },
+        {
+          "kind": "contraposition",
+          "cold": 267419623,
+          "warm": 4239933
+        },
+        {
+          "kind": "composition",
+          "cold": 267898060,
+          "warm": 4239949
+        },
+        {
+          "kind": "contraposition",
+          "cold": 268376497,
+          "warm": 4239965
+        },
+        {
+          "kind": "composition",
+          "cold": 269112985,
+          "warm": 4239988
+        },
+        {
+          "kind": "contraposition",
+          "cold": 269849473,
+          "warm": 4240011
+        },
+        {
+          "kind": "composition",
+          "cold": 270900814,
+          "warm": 4240041
+        },
+        {
+          "kind": "contraposition",
+          "cold": 271952155,
+          "warm": 4240071
+        },
+        {
+          "kind": "composition",
+          "cold": 273220623,
+          "warm": 4240108
+        },
+        {
+          "kind": "contraposition",
+          "cold": 274489091,
+          "warm": 4240145
+        },
+        {
+          "kind": "composition",
+          "cold": 275909593,
+          "warm": 4240189
+        },
+        {
+          "kind": "contraposition",
+          "cold": 277330095,
+          "warm": 4240233
+        },
+        {
+          "kind": "composition",
+          "cold": 279049072,
+          "warm": 4240284
+        },
+        {
+          "kind": "contraposition",
+          "cold": 280768049,
+          "warm": 4240335
+        },
+        {
+          "kind": "composition",
+          "cold": 282679341,
+          "warm": 4240393
+        },
+        {
+          "kind": "contraposition",
+          "cold": 284590633,
+          "warm": 4240451
+        },
+        {
+          "kind": "composition",
+          "cold": 285076420,
+          "warm": 4240467
+        },
+        {
+          "kind": "contraposition",
+          "cold": 285562207,
+          "warm": 4240483
+        },
+        {
+          "kind": "composition",
+          "cold": 286374478,
+          "warm": 4240506
+        },
+        {
+          "kind": "contraposition",
+          "cold": 287186749,
+          "warm": 4240529
+        },
+        {
+          "kind": "composition",
+          "cold": 288231014,
+          "warm": 4240559
+        },
+        {
+          "kind": "contraposition",
+          "cold": 289275279,
+          "warm": 4240589
+        },
+        {
+          "kind": "composition",
+          "cold": 290490971,
+          "warm": 4240626
+        },
+        {
+          "kind": "contraposition",
+          "cold": 291706663,
+          "warm": 4240663
+        },
+        {
+          "kind": "composition",
+          "cold": 293232785,
+          "warm": 4240707
+        },
+        {
+          "kind": "contraposition",
+          "cold": 294758907,
+          "warm": 4240751
+        },
+        {
+          "kind": "composition",
+          "cold": 296491561,
+          "warm": 4240802
+        },
+        {
+          "kind": "contraposition",
+          "cold": 298224215,
+          "warm": 4240853
+        },
+        {
+          "kind": "composition",
+          "cold": 298822480,
+          "warm": 4240869
+        },
+        {
+          "kind": "contraposition",
+          "cold": 299420745,
+          "warm": 4240885
+        },
+        {
+          "kind": "composition",
+          "cold": 300266195,
+          "warm": 4240908
+        },
+        {
+          "kind": "contraposition",
+          "cold": 301111645,
+          "warm": 4240931
+        },
+        {
+          "kind": "composition",
+          "cold": 302145007,
+          "warm": 4240961
+        },
+        {
+          "kind": "contraposition",
+          "cold": 303178369,
+          "warm": 4240991
+        },
+        {
+          "kind": "composition",
+          "cold": 304535081,
+          "warm": 4241028
+        },
+        {
+          "kind": "contraposition",
+          "cold": 305891793,
+          "warm": 4241065
+        },
+        {
+          "kind": "composition",
+          "cold": 307468929,
+          "warm": 4241109
+        },
+        {
+          "kind": "contraposition",
+          "cold": 309046065,
+          "warm": 4241153
+        },
+        {
+          "kind": "composition",
+          "cold": 309655143,
+          "warm": 4241169
+        },
+        {
+          "kind": "contraposition",
+          "cold": 310264221,
+          "warm": 4241185
+        },
+        {
+          "kind": "composition",
+          "cold": 311073498,
+          "warm": 4241208
+        },
+        {
+          "kind": "contraposition",
+          "cold": 311882775,
+          "warm": 4241231
+        },
+        {
+          "kind": "composition",
+          "cold": 313024778,
+          "warm": 4241261
+        },
+        {
+          "kind": "contraposition",
+          "cold": 314166781,
+          "warm": 4241291
+        },
+        {
+          "kind": "composition",
+          "cold": 315537956,
+          "warm": 4241328
+        },
+        {
+          "kind": "contraposition",
+          "cold": 316909131,
+          "warm": 4241365
+        },
+        {
+          "kind": "composition",
+          "cold": 317417788,
+          "warm": 4241381
+        },
+        {
+          "kind": "contraposition",
+          "cold": 317926445,
+          "warm": 4241397
+        },
+        {
+          "kind": "composition",
+          "cold": 318784306,
+          "warm": 4241420
+        },
+        {
+          "kind": "contraposition",
+          "cold": 319642167,
+          "warm": 4241443
+        },
+        {
+          "kind": "composition",
+          "cold": 320749557,
+          "warm": 4241473
+        },
+        {
+          "kind": "contraposition",
+          "cold": 321856947,
+          "warm": 4241503
+        },
+        {
+          "kind": "composition",
+          "cold": 322447221,
+          "warm": 4241519
+        },
+        {
+          "kind": "contraposition",
+          "cold": 323037495,
+          "warm": 4241535
+        },
+        {
+          "kind": "composition",
+          "cold": 323893152,
+          "warm": 4241558
+        },
+        {
+          "kind": "contraposition",
+          "cold": 324748809,
+          "warm": 4241581
+        },
+        {
+          "kind": "composition",
+          "cold": 325366738,
+          "warm": 4241597
+        },
+        {
+          "kind": "contraposition",
+          "cold": 325984667,
+          "warm": 4241613
+        },
+        {
+          "kind": "reverse",
+          "cold": 326096281,
+          "warm": 4353259
+        },
+        {
+          "kind": "untrained",
+          "cold": 326304726,
+          "warm": 4561706
+        },
+        {
+          "kind": "reverse",
+          "cold": 326655891,
+          "warm": 4912901
+        },
+        {
+          "kind": "untrained",
+          "cold": 326863825,
+          "warm": 5120837
+        },
+        {
+          "kind": "reverse",
+          "cold": 327400880,
+          "warm": 5657920
+        },
+        {
+          "kind": "untrained",
+          "cold": 327639533,
+          "warm": 5896575
+        },
+        {
+          "kind": "reverse",
+          "cold": 328385086,
+          "warm": 6642154
+        },
+        {
+          "kind": "untrained",
+          "cold": 328542905,
+          "warm": 6799975
+        },
+        {
+          "kind": "reverse",
+          "cold": 329436826,
+          "warm": 7693920
+        },
+        {
+          "kind": "untrained",
+          "cold": 329666587,
+          "warm": 7923683
+        },
+        {
+          "kind": "reverse",
+          "cold": 330739632,
+          "warm": 8996750
+        },
+        {
+          "kind": "untrained",
+          "cold": 330954064,
+          "warm": 9211184
+        },
+        {
+          "kind": "reverse",
+          "cold": 332178956,
+          "warm": 10436096
+        },
+        {
+          "kind": "untrained",
+          "cold": 332351919,
+          "warm": 10609061
+        },
+        {
+          "kind": "reverse",
+          "cold": 333691968,
+          "warm": 11949128
+        },
+        {
+          "kind": "untrained",
+          "cold": 333850421,
+          "warm": 12107583
+        },
+        {
+          "kind": "reverse",
+          "cold": 335242461,
+          "warm": 13499639
+        },
+        {
+          "kind": "untrained",
+          "cold": 335488613,
+          "warm": 13745793
+        },
+        {
+          "kind": "reverse",
+          "cold": 337059502,
+          "warm": 15316696
+        },
+        {
+          "kind": "untrained",
+          "cold": 337252989,
+          "warm": 15510185
+        },
+        {
+          "kind": "reverse",
+          "cold": 338854307,
+          "warm": 17111515
+        },
+        {
+          "kind": "untrained",
+          "cold": 339105700,
+          "warm": 17362910
+        },
+        {
+          "kind": "reverse",
+          "cold": 340823510,
+          "warm": 19080730
+        },
+        {
+          "kind": "untrained",
+          "cold": 341135122,
+          "warm": 19392344
+        },
+        {
+          "kind": "reverse",
+          "cold": 343093841,
+          "warm": 21351071
+        },
+        {
+          "kind": "untrained",
+          "cold": 343349100,
+          "warm": 21606332
+        },
+        {
+          "kind": "reverse",
+          "cold": 345431016,
+          "warm": 23688254
+        },
+        {
+          "kind": "untrained",
+          "cold": 345627456,
+          "warm": 23884696
+        },
+        {
+          "kind": "reverse",
+          "cold": 347715527,
+          "warm": 25972771
+        },
+        {
+          "kind": "untrained",
+          "cold": 348018733,
+          "warm": 26275979
+        },
+        {
+          "kind": "reverse",
+          "cold": 350342633,
+          "warm": 28599881
+        },
+        {
+          "kind": "untrained",
+          "cold": 350596986,
+          "warm": 28854236
+        }
+      ]
+    },
+    {
+      "seed": 2027,
+      "gates": 2,
+      "variables": 145,
+      "clauses": 192,
+      "training": 8,
+      "held": 72,
+      "sat": 8,
+      "unsat": 64,
+      "composed": 56,
+      "novel": 56,
+      "shifted": 16,
+      "maxPath": 8,
+      "refusals": 59,
+      "train": 726846,
+      "admit": 37097,
+      "peerRestore": 37097,
+      "coldHeld": 21336308,
+      "warmHeld": 2660456,
+      "coldTotal": 22063154,
+      "warmTotal": 3461496,
+      "directCompile": 1105,
+      "directTrain": 726862,
+      "directHeld": 21336452,
+      "directTotal": 22064419,
+      "paidAt": 1,
+      "packetChars": 32543,
+      "cumulative": [
+        {
+          "kind": "composition",
+          "cold": 890553,
+          "warm": 801056
+        },
+        {
+          "kind": "contraposition",
+          "cold": 1054260,
+          "warm": 801072
+        },
+        {
+          "kind": "composition",
+          "cold": 1318938,
+          "warm": 801095
+        },
+        {
+          "kind": "contraposition",
+          "cold": 1583616,
+          "warm": 801118
+        },
+        {
+          "kind": "composition",
+          "cold": 1946917,
+          "warm": 801148
+        },
+        {
+          "kind": "contraposition",
+          "cold": 2310218,
+          "warm": 801178
+        },
+        {
+          "kind": "composition",
+          "cold": 2735978,
+          "warm": 801215
+        },
+        {
+          "kind": "contraposition",
+          "cold": 3161738,
+          "warm": 801252
+        },
+        {
+          "kind": "composition",
+          "cold": 3646226,
+          "warm": 801296
+        },
+        {
+          "kind": "contraposition",
+          "cold": 4130714,
+          "warm": 801340
+        },
+        {
+          "kind": "composition",
+          "cold": 4685197,
+          "warm": 801391
+        },
+        {
+          "kind": "contraposition",
+          "cold": 5239680,
+          "warm": 801442
+        },
+        {
+          "kind": "composition",
+          "cold": 5857069,
+          "warm": 801500
+        },
+        {
+          "kind": "contraposition",
+          "cold": 6474458,
+          "warm": 801558
+        },
+        {
+          "kind": "composition",
+          "cold": 6669808,
+          "warm": 801574
+        },
+        {
+          "kind": "contraposition",
+          "cold": 6865158,
+          "warm": 801590
+        },
+        {
+          "kind": "composition",
+          "cold": 7159471,
+          "warm": 801613
+        },
+        {
+          "kind": "contraposition",
+          "cold": 7453784,
+          "warm": 801636
+        },
+        {
+          "kind": "composition",
+          "cold": 7812227,
+          "warm": 801666
+        },
+        {
+          "kind": "contraposition",
+          "cold": 8170670,
+          "warm": 801696
+        },
+        {
+          "kind": "composition",
+          "cold": 8589218,
+          "warm": 801733
+        },
+        {
+          "kind": "contraposition",
+          "cold": 9007766,
+          "warm": 801770
+        },
+        {
+          "kind": "composition",
+          "cold": 9497536,
+          "warm": 801814
+        },
+        {
+          "kind": "contraposition",
+          "cold": 9987306,
+          "warm": 801858
+        },
+        {
+          "kind": "composition",
+          "cold": 10541364,
+          "warm": 801909
+        },
+        {
+          "kind": "contraposition",
+          "cold": 11095422,
+          "warm": 801960
+        },
+        {
+          "kind": "composition",
+          "cold": 11303996,
+          "warm": 801976
+        },
+        {
+          "kind": "contraposition",
+          "cold": 11512570,
+          "warm": 801992
+        },
+        {
+          "kind": "composition",
+          "cold": 11789008,
+          "warm": 802015
+        },
+        {
+          "kind": "contraposition",
+          "cold": 12065446,
+          "warm": 802038
+        },
+        {
+          "kind": "composition",
+          "cold": 12405581,
+          "warm": 802068
+        },
+        {
+          "kind": "contraposition",
+          "cold": 12745716,
+          "warm": 802098
+        },
+        {
+          "kind": "composition",
+          "cold": 13160069,
+          "warm": 802135
+        },
+        {
+          "kind": "contraposition",
+          "cold": 13574422,
+          "warm": 802172
+        },
+        {
+          "kind": "composition",
+          "cold": 14056655,
+          "warm": 802216
+        },
+        {
+          "kind": "contraposition",
+          "cold": 14538888,
+          "warm": 802260
+        },
+        {
+          "kind": "composition",
+          "cold": 14719547,
+          "warm": 802276
+        },
+        {
+          "kind": "contraposition",
+          "cold": 14900206,
+          "warm": 802292
+        },
+        {
+          "kind": "composition",
+          "cold": 15149182,
+          "warm": 802315
+        },
+        {
+          "kind": "contraposition",
+          "cold": 15398158,
+          "warm": 802338
+        },
+        {
+          "kind": "composition",
+          "cold": 15725080,
+          "warm": 802368
+        },
+        {
+          "kind": "contraposition",
+          "cold": 16052002,
+          "warm": 802398
+        },
+        {
+          "kind": "composition",
+          "cold": 16450981,
+          "warm": 802435
+        },
+        {
+          "kind": "contraposition",
+          "cold": 16849960,
+          "warm": 802472
+        },
+        {
+          "kind": "composition",
+          "cold": 17004510,
+          "warm": 802488
+        },
+        {
+          "kind": "contraposition",
+          "cold": 17159060,
+          "warm": 802504
+        },
+        {
+          "kind": "composition",
+          "cold": 17395192,
+          "warm": 802527
+        },
+        {
+          "kind": "contraposition",
+          "cold": 17631324,
+          "warm": 802550
+        },
+        {
+          "kind": "composition",
+          "cold": 17943407,
+          "warm": 802580
+        },
+        {
+          "kind": "contraposition",
+          "cold": 18255490,
+          "warm": 802610
+        },
+        {
+          "kind": "composition",
+          "cold": 18419345,
+          "warm": 802626
+        },
+        {
+          "kind": "contraposition",
+          "cold": 18583200,
+          "warm": 802642
+        },
+        {
+          "kind": "composition",
+          "cold": 18824386,
+          "warm": 802665
+        },
+        {
+          "kind": "contraposition",
+          "cold": 19065572,
+          "warm": 802688
+        },
+        {
+          "kind": "composition",
+          "cold": 19235019,
+          "warm": 802704
+        },
+        {
+          "kind": "contraposition",
+          "cold": 19404466,
+          "warm": 802720
+        },
+        {
+          "kind": "reverse",
+          "cold": 19431979,
+          "warm": 830249
+        },
+        {
+          "kind": "untrained",
+          "cold": 19497537,
+          "warm": 895809
+        },
+        {
+          "kind": "reverse",
+          "cold": 19580158,
+          "warm": 978444
+        },
+        {
+          "kind": "untrained",
+          "cold": 19656269,
+          "warm": 1054557
+        },
+        {
+          "kind": "reverse",
+          "cold": 19809844,
+          "warm": 1208144
+        },
+        {
+          "kind": "untrained",
+          "cold": 19903507,
+          "warm": 1301809
+        },
+        {
+          "kind": "reverse",
+          "cold": 20140805,
+          "warm": 1539117
+        },
+        {
+          "kind": "untrained",
+          "cold": 20231787,
+          "warm": 1630101
+        },
+        {
+          "kind": "reverse",
+          "cold": 20550325,
+          "warm": 1948647
+        },
+        {
+          "kind": "untrained",
+          "cold": 20621681,
+          "warm": 2020005
+        },
+        {
+          "kind": "reverse",
+          "cold": 20984437,
+          "warm": 2382767
+        },
+        {
+          "kind": "untrained",
+          "cold": 21052889,
+          "warm": 2451221
+        },
+        {
+          "kind": "reverse",
+          "cold": 21456577,
+          "warm": 2854913
+        },
+        {
+          "kind": "untrained",
+          "cold": 21530468,
+          "warm": 2928806
+        },
+        {
+          "kind": "reverse",
+          "cold": 21986398,
+          "warm": 3384738
+        },
+        {
+          "kind": "untrained",
+          "cold": 22063154,
+          "warm": 3461496
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "training": 44,
+    "held": 572,
+    "sat": 44,
+    "unsat": 528,
+    "composed": 484,
+    "novel": 484,
+    "shifted": 88,
+    "refusals": 496,
+    "train": 5762619,
+    "admit": 212616,
+    "peerRestore": 212616,
+    "coldHeld": 417567993,
+    "warmHeld": 31945857,
+    "coldTotal": 423330612,
+    "warmTotal": 38133708,
+    "directCompile": 15092,
+    "directTrain": 729062,
+    "directHeld": 46282144,
+    "directTotal": 47026298,
+    "packetChars": 168545
+  }
+}

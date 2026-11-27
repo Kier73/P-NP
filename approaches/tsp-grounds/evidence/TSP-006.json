@@ -1,0 +1,541 @@
+{
+  "schema": "TSP-006",
+  "theorem": "suffix price thresholds characterize exact future component-count languages under the two-extra-component price envelope",
+  "selectorChecks": {
+    "systems": 842,
+    "capacityPairs": 208698,
+    "reachableChecks": 3071,
+    "transitionChecks": 10341
+  },
+  "separating": [
+    {
+      "type": "two-exception-boundaries",
+      "matrix": [
+        [
+          0,
+          0,
+          10,
+          110,
+          120,
+          120,
+          130,
+          130
+        ],
+        [
+          0,
+          0,
+          110,
+          27,
+          120,
+          120,
+          30,
+          130
+        ],
+        [
+          10,
+          110,
+          0,
+          100,
+          26,
+          110,
+          120,
+          20
+        ],
+        [
+          110,
+          27,
+          100,
+          0,
+          10,
+          10,
+          120,
+          120
+        ],
+        [
+          120,
+          120,
+          26,
+          10,
+          0,
+          100,
+          10,
+          110
+        ],
+        [
+          120,
+          120,
+          110,
+          10,
+          100,
+          0,
+          110,
+          10
+        ],
+        [
+          130,
+          30,
+          120,
+          120,
+          10,
+          110,
+          0,
+          17
+        ],
+        [
+          130,
+          130,
+          20,
+          120,
+          110,
+          10,
+          17,
+          0
+        ]
+      ],
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "prices": [
+        10,
+        10,
+        10
+      ],
+      "budget": 50,
+      "upper": 110,
+      "lower": 60,
+      "optimum": 100,
+      "tour": [
+        0,
+        2,
+        7,
+        5,
+        3,
+        4,
+        6,
+        1
+      ],
+      "crossings": [
+        2,
+        4,
+        4
+      ],
+      "restricted": {
+        "minimum": 110,
+        "permutations": 5040
+      },
+      "independent": "unrestricted-held-karp",
+      "proofWork": 3688
+    },
+    {
+      "type": "three-path-components",
+      "matrix": [
+        [
+          0,
+          0,
+          22,
+          110,
+          120,
+          120,
+          130,
+          30
+        ],
+        [
+          0,
+          0,
+          110,
+          23,
+          120,
+          20,
+          130,
+          130
+        ],
+        [
+          22,
+          110,
+          0,
+          100,
+          10,
+          110,
+          20,
+          120
+        ],
+        [
+          110,
+          23,
+          100,
+          0,
+          10,
+          10,
+          120,
+          120
+        ],
+        [
+          120,
+          120,
+          10,
+          10,
+          0,
+          100,
+          22,
+          110
+        ],
+        [
+          120,
+          20,
+          110,
+          10,
+          100,
+          0,
+          110,
+          23
+        ],
+        [
+          130,
+          130,
+          20,
+          120,
+          22,
+          110,
+          0,
+          0
+        ],
+        [
+          30,
+          130,
+          120,
+          120,
+          110,
+          23,
+          0,
+          0
+        ]
+      ],
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "prices": [
+        10,
+        10,
+        10
+      ],
+      "budget": 50,
+      "upper": 110,
+      "lower": 60,
+      "optimum": 100,
+      "tour": [
+        0,
+        7,
+        6,
+        2,
+        4,
+        3,
+        5,
+        1
+      ],
+      "crossings": [
+        2,
+        6,
+        2
+      ],
+      "restricted": {
+        "minimum": 110,
+        "permutations": 5040
+      },
+      "independent": "unrestricted-held-karp",
+      "proofWork": 3688
+    }
+  ],
+  "automatic": {
+    "priorEight": 236,
+    "sources": 160,
+    "qualified": 138,
+    "refused": 22,
+    "twoUnitEnvelope": 10
+  },
+  "noisyCity": {
+    "n": 16,
+    "groups": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        10,
+        11
+      ],
+      [
+        12,
+        13
+      ],
+      [
+        14,
+        15
+      ]
+    ],
+    "prices": [
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000
+    ],
+    "budget": 4500,
+    "selectorFormationWork": 114,
+    "snapshots": [
+      {
+        "edge": null,
+        "cost": 14872,
+        "tour": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          9,
+          10,
+          13,
+          14,
+          15,
+          12,
+          11,
+          7,
+          5,
+          3,
+          1
+        ],
+        "witnessCost": 15300,
+        "reusedLayers": 0,
+        "recomputedLayers": 8,
+        "changedEdges": 0,
+        "updateWork": 491695,
+        "coldWork": 491695,
+        "independentProofWork": 131291,
+        "workPhases": {
+          "snapshot-admission": 136,
+          "repair-path-layers": 491398,
+          "close-and-lift": 161
+        }
+      },
+      {
+        "edge": [
+          13,
+          14
+        ],
+        "cost": 15029,
+        "tour": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          9,
+          14,
+          15,
+          12,
+          13,
+          10,
+          11,
+          7,
+          5,
+          3,
+          1
+        ],
+        "witnessCost": 15300,
+        "reusedLayers": 7,
+        "recomputedLayers": 1,
+        "changedEdges": 1,
+        "updateWork": 144254,
+        "coldWork": 491695,
+        "independentProofWork": 131291,
+        "workPhases": {
+          "snapshot-admission": 136,
+          "snapshot-difference": 120,
+          "repair-path-layers": 143837,
+          "close-and-lift": 161
+        }
+      },
+      {
+        "edge": [
+          12,
+          13
+        ],
+        "cost": 15031,
+        "tour": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          9,
+          10,
+          13,
+          15,
+          14,
+          12,
+          11,
+          7,
+          5,
+          3,
+          1
+        ],
+        "witnessCost": 15300,
+        "reusedLayers": 6,
+        "recomputedLayers": 2,
+        "changedEdges": 1,
+        "updateWork": 280526,
+        "coldWork": 491695,
+        "independentProofWork": 131291,
+        "workPhases": {
+          "snapshot-admission": 136,
+          "snapshot-difference": 120,
+          "repair-path-layers": 280109,
+          "close-and-lift": 161
+        }
+      },
+      {
+        "edge": [
+          9,
+          10
+        ],
+        "cost": 15065,
+        "tour": [
+          0,
+          2,
+          4,
+          6,
+          12,
+          14,
+          15,
+          13,
+          10,
+          11,
+          9,
+          8,
+          7,
+          5,
+          3,
+          1
+        ],
+        "witnessCost": 15300,
+        "reusedLayers": 5,
+        "recomputedLayers": 3,
+        "changedEdges": 1,
+        "updateWork": 382838,
+        "coldWork": 491695,
+        "independentProofWork": 131291,
+        "workPhases": {
+          "snapshot-admission": 136,
+          "snapshot-difference": 120,
+          "repair-path-layers": 382421,
+          "close-and-lift": 161
+        }
+      },
+      {
+        "edge": [
+          12,
+          14
+        ],
+        "cost": 15806,
+        "tour": [
+          0,
+          2,
+          4,
+          6,
+          12,
+          15,
+          14,
+          13,
+          10,
+          11,
+          9,
+          8,
+          7,
+          5,
+          3,
+          1
+        ],
+        "witnessCost": 16200,
+        "reusedLayers": 7,
+        "recomputedLayers": 1,
+        "changedEdges": 1,
+        "updateWork": 144254,
+        "coldWork": 491695,
+        "independentProofWork": 131291,
+        "workPhases": {
+          "snapshot-admission": 136,
+          "snapshot-difference": 120,
+          "repair-path-layers": 143837,
+          "close-and-lift": 161
+        }
+      }
+    ],
+    "invalidEnvelope": "envelope-invalid",
+    "exhausted": "work",
+    "unchanged": {
+      "cost": 15806,
+      "reusedLayers": 8,
+      "updateWork": 417
+    },
+    "decrease": {
+      "edge": [
+        12,
+        14
+      ],
+      "cost": 15065,
+      "updateWork": 144254,
+      "coldWork": 491695,
+      "reusedLayers": 7,
+      "verified": true
+    }
+  },
+  "corruptionsRejected": 10,
+  "scope": "Exact fixed-price-envelope snapshots, not online routing under future unknown changes. Diagnostic counters exclude external sensing, full machine cost and separately measured proof replay."
+}
