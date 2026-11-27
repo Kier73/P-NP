@@ -1,0 +1,25 @@
+name: PFG-002 existential flow
+on:
+  push:
+    paths:
+      - 'approaches/polynomial-flow-grounds/**'
+      - '.github/workflows/pfg002.yml'
+  pull_request:
+    paths:
+      - 'approaches/polynomial-flow-grounds/**'
+      - '.github/workflows/pfg002.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node approaches/polynomial-flow-grounds/pfg002.js > /tmp/pfg002.json
+          diff -u approaches/polynomial-flow-grounds/PFG-002.json /tmp/pfg002.json
