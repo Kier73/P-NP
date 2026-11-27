@@ -1,0 +1,965 @@
+{
+  "random": 720,
+  "unsat": 34,
+  "unknown": 0,
+  "tamper": 645,
+  "structured": [
+    {
+      "n": 8,
+      "equality": {
+        "status": "SAT",
+        "reason": null,
+        "work": 824,
+        "peak": 32,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 8,
+        "rank": 0,
+        "checker": 664,
+        "completed": 8
+      },
+      "linear": {
+        "status": "SAT",
+        "reason": null,
+        "work": 2423,
+        "peak": 108,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 8,
+        "rank": 0,
+        "checker": 2022,
+        "completed": 8
+      },
+      "star": {
+        "status": "SAT",
+        "reason": null,
+        "work": 838,
+        "peak": 49,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 7,
+        "rank": 0,
+        "checker": 709,
+        "completed": 7
+      }
+    },
+    {
+      "n": 16,
+      "equality": {
+        "status": "SAT",
+        "reason": null,
+        "work": 2928,
+        "peak": 64,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 16,
+        "rank": 0,
+        "checker": 2224,
+        "completed": 16
+      },
+      "linear": {
+        "status": "SAT",
+        "reason": null,
+        "work": 10062,
+        "peak": 248,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 16,
+        "rank": 0,
+        "checker": 7809,
+        "completed": 16
+      },
+      "star": {
+        "status": "SAT",
+        "reason": null,
+        "work": 3012,
+        "peak": 105,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 15,
+        "rank": 0,
+        "checker": 2391,
+        "completed": 15
+      }
+    },
+    {
+      "n": 32,
+      "equality": {
+        "status": "SAT",
+        "reason": null,
+        "work": 10976,
+        "peak": 128,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 32,
+        "rank": 0,
+        "checker": 8032,
+        "completed": 32
+      },
+      "linear": {
+        "status": "SAT",
+        "reason": null,
+        "work": 40905,
+        "peak": 528,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 32,
+        "rank": 0,
+        "checker": 30350,
+        "completed": 32
+      },
+      "star": {
+        "status": "SAT",
+        "reason": null,
+        "work": 11326,
+        "peak": 217,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 31,
+        "rank": 0,
+        "checker": 8635,
+        "completed": 31
+      }
+    },
+    {
+      "n": 64,
+      "equality": {
+        "status": "SAT",
+        "reason": null,
+        "work": 42432,
+        "peak": 256,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 64,
+        "rank": 0,
+        "checker": 30400,
+        "completed": 64
+      },
+      "linear": {
+        "status": "SAT",
+        "reason": null,
+        "work": 164531,
+        "peak": 1088,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 64,
+        "rank": 0,
+        "checker": 118705,
+        "completed": 64
+      },
+      "star": {
+        "status": "SAT",
+        "reason": null,
+        "work": 43473,
+        "peak": 441,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 63,
+        "rank": 0,
+        "checker": 32265,
+        "completed": 63
+      }
+    }
+  ],
+  "dense": [
+    {
+      "i": 0,
+      "truth": "UNSAT",
+      "forward": {
+        "status": "UNKNOWN",
+        "reason": "work",
+        "work": 300000,
+        "peak": 2825,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 3,
+        "checker": 0,
+        "completed": 3
+      },
+      "guided": {
+        "status": "UNKNOWN",
+        "reason": "work",
+        "work": 299997,
+        "peak": 1902,
+        "trialWork": 211840,
+        "trials": 26,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 6,
+        "checker": 0,
+        "completed": 6
+      },
+      "selector": {
+        "status": "UNKNOWN",
+        "reason": "work",
+        "work": 300000,
+        "peak": 947,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 2,
+        "checker": 0,
+        "completed": 2
+      }
+    },
+    {
+      "i": 1,
+      "truth": "UNSAT",
+      "forward": {
+        "status": "UNKNOWN",
+        "reason": "work",
+        "work": 300000,
+        "peak": 9590,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 3,
+        "checker": 0,
+        "completed": 3
+      },
+      "guided": {
+        "status": "UNKNOWN",
+        "reason": "work",
+        "work": 300000,
+        "peak": 2152,
+        "trialWork": 156246,
+        "trials": 29,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 7,
+        "checker": 0,
+        "completed": 7
+      },
+      "selector": {
+        "status": "UNKNOWN",
+        "reason": "work",
+        "work": 300000,
+        "peak": 4951,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 2,
+        "checker": 0,
+        "completed": 2
+      }
+    },
+    {
+      "i": 2,
+      "truth": "SAT",
+      "forward": {
+        "status": "UNKNOWN",
+        "reason": "work",
+        "work": 299991,
+        "peak": 7392,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 4,
+        "checker": 0,
+        "completed": 4
+      },
+      "guided": {
+        "status": "UNKNOWN",
+        "reason": "work",
+        "work": 300000,
+        "peak": 2000,
+        "trialWork": 183119,
+        "trials": 22,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 5,
+        "checker": 0,
+        "completed": 5
+      },
+      "selector": {
+        "status": "UNKNOWN",
+        "reason": "work",
+        "work": 300000,
+        "peak": 2954,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 4,
+        "checker": 0,
+        "completed": 4
+      }
+    },
+    {
+      "i": 3,
+      "truth": "UNSAT",
+      "forward": {
+        "status": "UNKNOWN",
+        "reason": "work",
+        "work": 300000,
+        "peak": 3513,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 5,
+        "checker": 0,
+        "completed": 5
+      },
+      "guided": {
+        "status": "UNKNOWN",
+        "reason": "work",
+        "work": 299993,
+        "peak": 1582,
+        "trialWork": 133914,
+        "trials": 26,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 6,
+        "checker": 0,
+        "completed": 6
+      },
+      "selector": {
+        "status": "UNKNOWN",
+        "reason": "work",
+        "work": 300000,
+        "peak": 2990,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 2,
+        "checker": 0,
+        "completed": 2
+      }
+    },
+    {
+      "i": 4,
+      "truth": "UNSAT",
+      "forward": {
+        "status": "UNKNOWN",
+        "reason": "work",
+        "work": 299994,
+        "peak": 9293,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 4,
+        "checker": 0,
+        "completed": 4
+      },
+      "guided": {
+        "status": "UNKNOWN",
+        "reason": "work",
+        "work": 299996,
+        "peak": 3142,
+        "trialWork": 185132,
+        "trials": 25,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 6,
+        "checker": 0,
+        "completed": 6
+      },
+      "selector": {
+        "status": "UNKNOWN",
+        "reason": "work",
+        "work": 300000,
+        "peak": 667,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 2,
+        "checker": 0,
+        "completed": 2
+      }
+    },
+    {
+      "i": 5,
+      "truth": "UNSAT",
+      "forward": {
+        "status": "UNKNOWN",
+        "reason": "work",
+        "work": 300000,
+        "peak": 3482,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 4,
+        "checker": 0,
+        "completed": 4
+      },
+      "guided": {
+        "status": "UNKNOWN",
+        "reason": "work",
+        "work": 300000,
+        "peak": 2138,
+        "trialWork": 210146,
+        "trials": 29,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 7,
+        "checker": 0,
+        "completed": 7
+      },
+      "selector": {
+        "status": "UNKNOWN",
+        "reason": "work",
+        "work": 300000,
+        "peak": 1478,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 3,
+        "checker": 0,
+        "completed": 3
+      }
+    },
+    {
+      "i": 6,
+      "truth": "SAT",
+      "forward": {
+        "status": "UNKNOWN",
+        "reason": "work",
+        "work": 300000,
+        "peak": 1585,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 4,
+        "checker": 0,
+        "completed": 4
+      },
+      "guided": {
+        "status": "UNKNOWN",
+        "reason": "work",
+        "work": 299999,
+        "peak": 1289,
+        "trialWork": 160360,
+        "trials": 37,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 9,
+        "checker": 0,
+        "completed": 9
+      },
+      "selector": {
+        "status": "UNKNOWN",
+        "reason": "work",
+        "work": 300000,
+        "peak": 1049,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 3,
+        "checker": 0,
+        "completed": 3
+      }
+    },
+    {
+      "i": 7,
+      "truth": "SAT",
+      "forward": {
+        "status": "UNKNOWN",
+        "reason": "work",
+        "work": 300000,
+        "peak": 9043,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 4,
+        "checker": 0,
+        "completed": 4
+      },
+      "guided": {
+        "status": "UNKNOWN",
+        "reason": "work",
+        "work": 300000,
+        "peak": 1694,
+        "trialWork": 211084,
+        "trials": 31,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 7,
+        "checker": 0,
+        "completed": 7
+      },
+      "selector": {
+        "status": "UNKNOWN",
+        "reason": "work",
+        "work": 300000,
+        "peak": 3236,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 2,
+        "checker": 0,
+        "completed": 2
+      }
+    },
+    {
+      "i": 8,
+      "truth": "SAT",
+      "forward": {
+        "status": "UNKNOWN",
+        "reason": "work",
+        "work": 300000,
+        "peak": 2431,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 5,
+        "checker": 0,
+        "completed": 5
+      },
+      "guided": {
+        "status": "UNKNOWN",
+        "reason": "work",
+        "work": 299989,
+        "peak": 1721,
+        "trialWork": 111389,
+        "trials": 29,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 7,
+        "checker": 0,
+        "completed": 7
+      },
+      "selector": {
+        "status": "UNKNOWN",
+        "reason": "work",
+        "work": 300000,
+        "peak": 2006,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 3,
+        "checker": 0,
+        "completed": 3
+      }
+    },
+    {
+      "i": 9,
+      "truth": "SAT",
+      "forward": {
+        "status": "UNKNOWN",
+        "reason": "work",
+        "work": 300000,
+        "peak": 5763,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 4,
+        "checker": 0,
+        "completed": 4
+      },
+      "guided": {
+        "status": "UNKNOWN",
+        "reason": "work",
+        "work": 299953,
+        "peak": 975,
+        "trialWork": 155446,
+        "trials": 30,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 7,
+        "checker": 0,
+        "completed": 7
+      },
+      "selector": {
+        "status": "UNKNOWN",
+        "reason": "work",
+        "work": 300000,
+        "peak": 2482,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 3,
+        "checker": 0,
+        "completed": 3
+      }
+    },
+    {
+      "i": 10,
+      "truth": "UNSAT",
+      "forward": {
+        "status": "UNKNOWN",
+        "reason": "work",
+        "work": 300000,
+        "peak": 3247,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 3,
+        "checker": 0,
+        "completed": 3
+      },
+      "guided": {
+        "status": "UNKNOWN",
+        "reason": "work",
+        "work": 300000,
+        "peak": 1753,
+        "trialWork": 201870,
+        "trials": 27,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 6,
+        "checker": 0,
+        "completed": 6
+      },
+      "selector": {
+        "status": "UNKNOWN",
+        "reason": "work",
+        "work": 300000,
+        "peak": 1236,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 3,
+        "checker": 0,
+        "completed": 3
+      }
+    },
+    {
+      "i": 11,
+      "truth": "SAT",
+      "forward": {
+        "status": "UNKNOWN",
+        "reason": "work",
+        "work": 299987,
+        "peak": 1872,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 5,
+        "checker": 0,
+        "completed": 5
+      },
+      "guided": {
+        "status": "UNKNOWN",
+        "reason": "work",
+        "work": 299998,
+        "peak": 1605,
+        "trialWork": 224560,
+        "trials": 33,
+        "failedTrials": 0,
+        "functional": 1,
+        "rank": 7,
+        "checker": 0,
+        "completed": 8
+      },
+      "selector": {
+        "status": "UNKNOWN",
+        "reason": "work",
+        "work": 300000,
+        "peak": 1923,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 3,
+        "checker": 0,
+        "completed": 3
+      }
+    }
+  ],
+  "selectorControls": [
+    {
+      "k": 4,
+      "rank": {
+        "status": "SAT",
+        "reason": null,
+        "work": 1392,
+        "peak": 64,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 5,
+        "checker": 784,
+        "completed": 5
+      },
+      "selector": {
+        "status": "SAT",
+        "reason": null,
+        "work": 758,
+        "peak": 24,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 5,
+        "checker": 532,
+        "completed": 5
+      }
+    },
+    {
+      "k": 8,
+      "rank": {
+        "status": "SAT",
+        "reason": null,
+        "work": 9080,
+        "peak": 256,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 9,
+        "checker": 4640,
+        "completed": 9
+      },
+      "selector": {
+        "status": "SAT",
+        "reason": null,
+        "work": 2614,
+        "peak": 48,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 9,
+        "checker": 1832,
+        "completed": 9
+      }
+    },
+    {
+      "k": 16,
+      "rank": {
+        "status": "SAT",
+        "reason": null,
+        "work": 65040,
+        "peak": 1024,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 17,
+        "checker": 32320,
+        "completed": 17
+      },
+      "selector": {
+        "status": "SAT",
+        "reason": null,
+        "work": 9590,
+        "peak": 96,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 17,
+        "checker": 6736,
+        "completed": 17
+      }
+    },
+    {
+      "k": 32,
+      "rank": {
+        "status": "SAT",
+        "reason": null,
+        "work": 501568,
+        "peak": 4096,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 33,
+        "checker": 242816,
+        "completed": 33
+      },
+      "selector": {
+        "status": "SAT",
+        "reason": null,
+        "work": 36598,
+        "peak": 192,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 33,
+        "checker": 25760,
+        "completed": 33
+      }
+    },
+    {
+      "k": 64,
+      "rank": {
+        "status": "SAT",
+        "reason": null,
+        "work": 3916992,
+        "peak": 16384,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 65,
+        "checker": 1886464,
+        "completed": 65
+      },
+      "selector": {
+        "status": "SAT",
+        "reason": null,
+        "work": 142838,
+        "peak": 384,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 65,
+        "checker": 100672,
+        "completed": 65
+      }
+    }
+  ],
+  "selectorObstruction": [
+    {
+      "k": 4,
+      "exactSelectorTerms": 15,
+      "rank": {
+        "status": "SAT",
+        "reason": null,
+        "work": 82,
+        "peak": 8,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 1,
+        "checker": 66,
+        "completed": 1
+      },
+      "selector": {
+        "status": "SAT",
+        "reason": null,
+        "work": 157,
+        "peak": 8,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 1,
+        "checker": 154,
+        "completed": 1
+      }
+    },
+    {
+      "k": 8,
+      "exactSelectorTerms": 255,
+      "rank": {
+        "status": "SAT",
+        "reason": null,
+        "work": 212,
+        "peak": 16,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 1,
+        "checker": 148,
+        "completed": 1
+      },
+      "selector": {
+        "status": "SAT",
+        "reason": null,
+        "work": 2909,
+        "peak": 16,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 1,
+        "checker": 2678,
+        "completed": 1
+      }
+    },
+    {
+      "k": 12,
+      "exactSelectorTerms": 4095,
+      "rank": {
+        "status": "SAT",
+        "reason": null,
+        "work": 390,
+        "peak": 24,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 1,
+        "checker": 246,
+        "completed": 1
+      },
+      "selector": {
+        "status": "UNKNOWN",
+        "reason": "terms",
+        "work": 12393,
+        "peak": 24,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 0,
+        "checker": 0,
+        "completed": 0
+      }
+    },
+    {
+      "k": 16,
+      "exactSelectorTerms": 65535,
+      "rank": {
+        "status": "SAT",
+        "reason": null,
+        "work": 616,
+        "peak": 32,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 1,
+        "checker": 360,
+        "completed": 1
+      },
+      "selector": {
+        "status": "UNKNOWN",
+        "reason": "terms",
+        "work": 12437,
+        "peak": 32,
+        "trialWork": 0,
+        "trials": 0,
+        "failedTrials": 0,
+        "functional": 0,
+        "rank": 0,
+        "checker": 0,
+        "completed": 0
+      }
+    }
+  ],
+  "contradiction": true,
+  "budgetRefused": true
+}
