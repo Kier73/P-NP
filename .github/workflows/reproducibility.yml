@@ -249,10 +249,11 @@ jobs:
           node approaches/adaptive-interpreter/experiments/algorithm_formation_campaign.js > "$RUNNER_TEMP/SG-036.json"
           diff -u approaches/adaptive-interpreter/evidence/SG-036.json "$RUNNER_TEMP/SG-036.json"
           node -e 'const I=require("./approaches/adaptive-interpreter/src");const s={kind:"cnf",n:3,clauses:[[1,2,3],[-1,2,3],[1,-2,3],[-1,-2,3],[-3]]};const r=I.algorithmFormation.run(s,{pilot:false});if(r.status!=="UNSAT"||!I.algorithmFormation.verify(s,r))throw Error("formation");'
-      - name: Preserve title-only root README
+      - name: Research intention and evidence navigation
         run: |
-          printf '# P vs NP in the Virtual Layer\n' > "$RUNNER_TEMP/expected-readme"
-          diff -u "$RUNNER_TEMP/expected-readme" README.md
+          grep -Fq 'RESEARCH_INDEX.md' README.md
+          grep -Fq 'docs/DISCOVERY_DOCTRINE.md' README.md
+          grep -Fq 'docs/RESEARCH_OBLIGATIONS.md' README.md
 
   direct-ground-navigation:
     runs-on: ubuntu-latest
