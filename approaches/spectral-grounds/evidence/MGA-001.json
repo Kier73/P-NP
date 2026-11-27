@@ -1,0 +1,29 @@
+{
+  "hullChecks": 300,
+  "rankChecks": 1240,
+  "cutChecks": 180,
+  "geometryChecks": 180,
+  "example": {
+    "geometry": {
+      "status": "POSITIVE",
+      "lower": "6000000000000",
+      "upper": "6000000000000",
+      "denominator": "2000000000000"
+    },
+    "cuts": {
+      "status": "CUT_DEFICIT",
+      "tested": 2,
+      "side": [
+        2
+      ],
+      "supply": "1",
+      "demand": "2"
+    },
+    "separatingGeometry": {
+      "status": "NEGATIVE",
+      "lower": "-2000000000000",
+      "upper": "-2000000000000",
+      "denominator": "2000000000000"
+    }
+  }
+}

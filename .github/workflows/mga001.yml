@@ -1,0 +1,35 @@
+name: MGA-001 planar price reproducibility
+on:
+  pull_request:
+    paths:
+      - 'approaches/spectral-grounds/**'
+      - '.github/workflows/mga001.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'approaches/spectral-grounds/**'
+      - '.github/workflows/mga001.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-price-audit:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Reproduce exact evidence
+        shell: bash
+        run: |
+          node approaches/spectral-grounds/experiments/mga001_planar_prices.js > "$RUNNER_TEMP/mga001.json"
+          diff --strip-trailing-cr -u approaches/spectral-grounds/evidence/MGA-001.json "$RUNNER_TEMP/mga001.json"
+      - name: Reproduce dual-certified cut repair
+        shell: bash
+        run: |
+          node approaches/spectral-grounds/experiments/mga001_cut_repair.js > "$RUNNER_TEMP/mga001-cut-repair.json"
+          diff --strip-trailing-cr -u approaches/spectral-grounds/evidence/MGA-001-B.json "$RUNNER_TEMP/mga001-cut-repair.json"
