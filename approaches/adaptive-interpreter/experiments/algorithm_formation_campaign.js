@@ -9,7 +9,7 @@ function campaign(A,F,H,P,T){
   if(i%11===0)s.clauses.push([]);if(i%13===0)s.clauses.push([1,-1,1]);if(i%17===0)s.clauses.push([1,1]);
   let sat=false,models=[];for(let u=0;u<2**n;u++){const w=Array.from({length:n},(_,j)=>u>>j&1);models.push(w);if(holds(s,w))sat=true;}
   const t=F.contract(s);ok(t.status==="translated"&&F.verifyTranslation(s,t),"translate");for(const w of models){ok(holds(s,w)===holds(t.reduced,w),"equivalence");diff.translationAssignments++;}
-  for(const mode of ["direct","formed"]){const r=mode==="direct"?A.run(s):F.run(s,{pilot:false});const verify=mode==="direct"?A.verify:F.verify;ok((r.metrics.total??r.metrics.work)<=P.cap(s),"budget");
+  for(const mode of ["direct","formed"]){const r=mode==="direct"?A.run(s):F.run(s,{pilot:false,routeExcluded:false});const verify=mode==="direct"?A.verify:F.verify;ok((r.metrics.total??r.metrics.work)<=P.cap(s),"budget");
    if(r.status==="UNKNOWN"){diff.UNKNOWN++;continue;}ok(r.status===(sat?"SAT":"UNSAT")&&verify(s,r),"oracle "+i+"/"+mode);diff.decisions++;diff[r.status]++;
    const bad=copy(r);bad.source+="!";ok(!verify(s,bad),"source tamper");diff.tamper++;
    if(r.status==="SAT"){const b=copy(r);b.witness=[];ok(!verify(s,b),"witness tamper");diff.tamper++;}
@@ -28,15 +28,15 @@ function campaign(A,F,H,P,T){
  function family(k,unsat){const c=2*k+1,clauses=[];for(let i=1;i<=k;i++){let a=2*i-1,b=2*i;for(let x of [a,-a])for(let y of [b,-b])clauses.push([x,y,c]);}if(unsat)clauses.push([-c]);return {kind:"cnf",n:c,clauses};}
  function conceal(s){const perm=Array.from({length:s.n},(_,i)=>i+1),sign=perm.map(()=>rnd(2)?1:-1);for(let i=perm.length-1;i>0;i--){let j=rnd(i+1);[perm[i],perm[j]]=[perm[j],perm[i]];}const clauses=s.clauses.map(c=>c.map(l=>Math.sign(l)*sign[Math.abs(l)-1]*perm[Math.abs(l)-1]));for(let i=clauses.length-1;i>0;i--){let j=rnd(i+1);[clauses[i],clauses[j]]=[clauses[j],clauses[i]];}return {kind:"cnf",n:s.n,clauses};}
  const controls=[];
- for(const k of [1,4,12,32,128,512])for(const unsat of [false,true]){const s=conceal(family(k,unsat)),r=F.run(s,{pilot:false}),a=A.run(s),old=H.run(s);ok(r.status===(unsat?"UNSAT":"SAT")&&F.verify(s,r)&&F.verifyTranslation(s,r.translation),"hidden family");ok(r.translation.reduced.clauses.length===1,"contraction");ok((r.backdoor??r.decision.backdoor).length===0,"no backdoor");
+ for(const k of [1,4,12,32,128,512])for(const unsat of [false,true]){const s=conceal(family(k,unsat)),r=F.run(s,{pilot:false,routeExcluded:false}),a=A.run(s),old=H.run(s);ok(r.status===(unsat?"UNSAT":"SAT")&&F.verify(s,r)&&F.verifyTranslation(s,r.translation),"hidden family");ok(r.translation.reduced.clauses.length===1,"contraction");ok((r.backdoor??r.decision.backdoor).length===0,"no backdoor");
  const b=copy(r.translation);b.steps[0].pivot=0;ok(!F.verifyTranslation(s,b),"translation forgery");diff.tamper++;
  controls.push({k,n:s.n,unsat,formation:{status:r.status,work:r.metrics.work,contractions:r.translation.steps.length,backdoor:0,attempts:r.metrics.attempts},direct:{status:a.status,reason:a.reason??null,work:a.metrics.total,backdoor:a.backdoor?.length??null},prior:{status:old.status,work:old.metrics.work}});
  }
  // End-to-end failure-triggered default route on a concealed UNSAT family.
- const s=conceal(family(64,true)),r=F.run(s);ok(r.status==="UNSAT"&&r.metrics.attempts[0].status==="UNKNOWN"&&r.method==="consensus-horn"&&F.verify(s,r),"automatic trigger");
+ const s=conceal(family(64,true)),r=F.run(s,{routeExcluded:false});ok(r.status==="UNSAT"&&r.metrics.attempts[0].status==="UNKNOWN"&&r.method==="consensus-horn"&&F.verify(s,r),"automatic trigger");
  const trigger={status:r.status,work:r.metrics.work,attempts:r.metrics.attempts};
  const targets=[];
- for(const t of T.targets){const s=t.source,a=A.run(s,{mode:"packing"}),r=F.run(s);ok(a.status==="OBSTRUCTION"&&A.verify(s,a)&&r.status==="UNKNOWN"&&r.reason==="language-excluded"&&F.verifyFailure(s,r),"dense targets");const b=copy(a);b.cores[1]=b.cores[0];ok(!A.verify(s,b),"overlap forgery");diff.tamper++;const g=copy(r);g.gate.lower++;ok(!F.verifyFailure(s,g),"gate forgery");diff.tamper++;
+ for(const t of T.targets){const s=t.source,a=A.run(s,{mode:"packing"}),r=F.run(s,{routeExcluded:false});ok(a.status==="OBSTRUCTION"&&A.verify(s,a)&&r.status==="UNKNOWN"&&r.reason==="language-excluded"&&F.verifyFailure(s,r),"dense targets");const b=copy(a);b.cores[1]=b.cores[0];ok(!A.verify(s,b),"overlap forgery");diff.tamper++;const g=copy(r);g.gate.lower++;ok(!F.verifyFailure(s,g),"gate forgery");diff.tamper++;
  targets.push({n:t.n,j:t.j,packing:{lower:a.lower,cores:a.cores,metrics:a.metrics},formation:{status:r.status,reason:r.reason,metrics:r.metrics,translation:r.translationMetrics,gate:{lower:r.gate.lower,cores:r.gate.cores,metrics:r.gate.metrics}}});}
  ok(F.run({kind:"cnf",n:1,clauses:[[1]]},{work:0}).status==="UNKNOWN","zero budget");
  return {seed:3603601,diff,controls,trigger,targets};

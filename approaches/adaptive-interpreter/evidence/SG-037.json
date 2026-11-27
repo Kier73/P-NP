@@ -1,0 +1,41 @@
+{
+  "schema": "sg-037",
+  "results": [
+    {
+      "kind": "SAT",
+      "n": 72,
+      "clauses": 48,
+      "gateLower": 9,
+      "gateLimit": 8,
+      "baselineWork": 16286,
+      "routedWork": 18695,
+      "fallback": "repair",
+      "fallbackWork": 2409,
+      "consumerVerificationWork": 684,
+      "controls": [
+        "gate",
+        "source",
+        "witness"
+      ]
+    },
+    {
+      "kind": "UNSAT",
+      "n": 75,
+      "clauses": 54,
+      "gateLower": 9,
+      "gateLimit": 8,
+      "baselineWork": 17222,
+      "routedWork": 41583,
+      "fallback": "conflict-indexed",
+      "fallbackWork": 24361,
+      "consumerVerificationWork": 986,
+      "controls": [
+        "gate",
+        "source",
+        "refutation"
+      ]
+    }
+  ],
+  "zeroWork": "UNKNOWN",
+  "optionValidation": "rejected"
+}

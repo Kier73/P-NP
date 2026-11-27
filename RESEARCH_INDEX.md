@@ -72,6 +72,7 @@ This is the navigational entry point for methods, papers, experiments and verifi
 
 | SG-036 | [Obstruction-directed algorithm formation](approaches/adaptive-interpreter/papers/SG-036.md) | Source-indexed renaming obstructions, backdoor hitting constraints, exact consensus translation, qualified language gates and concealed controls |
 
+| SG-037 | [Second-language realization](approaches/adaptive-interpreter/papers/SG-037.md) | Source-certified Horn backdoor exclusion routes to a second exact SAT/UNSAT algorithm within the remaining work allowance |
 ## Matrix multiplication
 
 | Study | Implementation and evidence |
