@@ -46,6 +46,7 @@ function generator(seed){
 }
 const sources=SEEDS.flatMap(generator);
 if(sources.length!==8)throw new Error("held-out source count");
+const tinyUnsat={kind:"cnf",n:3,clauses:Array.from({length:8},(_,mask)=>[1,2,3].map((v,i)=>(mask>>i)&1?-v:v))};
 const sourceRecords=[];
 const atomicInsertionRegression=[];
 for(const propagation of ["indexed","watched"]){
@@ -121,7 +122,6 @@ for(const item of sources){
     cap,sha256:sourceHash,arms});
 }
 // Exercise proof preservation for all bounded policies and both propagators.
-const tinyUnsat={kind:"cnf",n:3,clauses:Array.from({length:8},(_,mask)=>[1,2,3].map((v,i)=>(mask>>i)&1?-v:v))};
 const proofTests=[];
 for(const [policy,retention] of POLICIES.filter(x=>x[1]!=="none")){
   for(const propagation of ["indexed","watched"]){
