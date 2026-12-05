@@ -1,0 +1,26 @@
+name: SG-036 bounded learned-clause retention
+on:
+  pull_request:
+    paths:
+      - "approaches/adaptive-interpreter/src/conflict_ground.js"
+      - "approaches/adaptive-interpreter/experiments/sg036_retention_ablation.js"
+      - "approaches/adaptive-interpreter/evidence/SG-035-targets.json"
+      - ".github/workflows/sg036-retention-ablation.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  retention:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run proof-archive fixtures and matched retention ablation
+        run: node approaches/adaptive-interpreter/experiments/sg036_retention_ablation.js
