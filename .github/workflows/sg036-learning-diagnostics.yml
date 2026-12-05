@@ -20,3 +20,5 @@ jobs:
           node-version: 20
       - name: Run matched learning diagnostics and branching ablation
         run: node approaches/adaptive-interpreter/experiments/sg036_learning_diagnostics.js
+
+# This workflow also validates the corrected distinction between asserting and subsequent clause use.
