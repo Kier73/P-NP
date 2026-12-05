@@ -1,0 +1,23 @@
+name: SG-036 initial-phase ablation
+on:
+  pull_request:
+    paths:
+      - "approaches/adaptive-interpreter/src/conflict_ground.js"
+      - "approaches/adaptive-interpreter/src/intention_portfolio.js"
+      - "approaches/adaptive-interpreter/evidence/SG-035-targets.json"
+      - "approaches/adaptive-interpreter/experiments/sg036_phase_ablation.js"
+      - ".github/workflows/sg036-phase-ablation.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  phase-ablation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run matched initial-phase ablation
+        run: node approaches/adaptive-interpreter/experiments/sg036_phase_ablation.js
