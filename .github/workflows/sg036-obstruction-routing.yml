@@ -1,5 +1,8 @@
 name: SG-036 obstruction-directed routing
 on:
+  push:
+    branches:
+      - experiment/sg036-obstruction-routing
   pull_request:
     paths:
       - "approaches/adaptive-interpreter/src/algorithm_formation.js"
