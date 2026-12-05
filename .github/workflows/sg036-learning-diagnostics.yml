@@ -22,3 +22,5 @@ jobs:
         run: node approaches/adaptive-interpreter/experiments/sg036_learning_diagnostics.js
 
 # This workflow also validates the corrected distinction between asserting and subsequent clause use.
+
+# Default-path bookkeeping is guarded; this CI reruns the unchanged-control assertion.
