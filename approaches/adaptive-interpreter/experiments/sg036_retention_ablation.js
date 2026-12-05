@@ -18,6 +18,7 @@ for(const [name,source] of [["tiny-sat",tinySat],["tiny-unsat",tinyUnsat]]){
   const policies=name==="tiny-unsat"?[
     ["retain-all",{retention:"none"}],
     ["active-cap-1",{retention:"lbd-recency",activeLearnedCap:1}],
+    ["active-cap-1-watched",{retention:"lbd-recency",activeLearnedCap:1,propagation:"watched"}],
     ["active-cap-2",{retention:"lbd-recency",activeLearnedCap:2}]
   ]:[["retain-all",{retention:"none"}],["active-cap-1",{retention:"lbd-recency",activeLearnedCap:1}]];
   for(const [policy,opts] of policies){
