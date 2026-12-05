@@ -1,0 +1,26 @@
+name: SG-036 effective-use-aware retention ablation
+on:
+  pull_request:
+    paths:
+      - "approaches/adaptive-interpreter/src/conflict_ground.js"
+      - "approaches/adaptive-interpreter/experiments/sg036_retention_effectiveness.js"
+      - "approaches/adaptive-interpreter/evidence/SG-035-targets.json"
+      - ".github/workflows/sg036-retention-effectiveness.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  retention-effectiveness:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run matched effective-use retention ablation and proof archive fixtures
+        run: node approaches/adaptive-interpreter/experiments/sg036_retention_effectiveness.js
