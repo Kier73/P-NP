@@ -1,0 +1,32 @@
+name: SG-036 conflict-learning diagnostics
+on:
+  pull_request:
+    paths:
+      - "approaches/adaptive-interpreter/src/conflict_ground.js"
+      - "approaches/adaptive-interpreter/experiments/sg036_learning_diagnostics.js"
+      - "approaches/adaptive-interpreter/evidence/SG-035-targets.json"
+      - ".github/workflows/sg036-learning-diagnostics.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  learning-diagnostics:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run matched learning diagnostics and branching ablation
+        run: node approaches/adaptive-interpreter/experiments/sg036_learning_diagnostics.js
+
+# This workflow also validates the corrected distinction between asserting and subsequent clause use.
+
+# Default-path bookkeeping is guarded; this CI reruns the unchanged-control assertion.
+
+# Rerun after fixing the null occurrence-summary guard.
