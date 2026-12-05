@@ -1,0 +1,26 @@
+name: SG-036 learned-clause retention-priority ablation
+on:
+  pull_request:
+    paths:
+      - "approaches/adaptive-interpreter/src/conflict_ground.js"
+      - "approaches/adaptive-interpreter/experiments/sg036_retention_priority.js"
+      - "approaches/adaptive-interpreter/evidence/SG-035-targets.json"
+      - ".github/workflows/sg036-retention-priority.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  retention-priority:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run matched retention-priority ablation and proof archive fixtures
+        run: node approaches/adaptive-interpreter/experiments/sg036_retention_priority.js
