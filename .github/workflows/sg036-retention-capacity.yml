@@ -1,0 +1,26 @@
+name: SG-036 learned-clause active-capacity curve
+on:
+  pull_request:
+    paths:
+      - "approaches/adaptive-interpreter/src/conflict_ground.js"
+      - "approaches/adaptive-interpreter/src/intention_portfolio.js"
+      - "approaches/adaptive-interpreter/experiments/sg036_retention_capacity.js"
+      - ".github/workflows/sg036-retention-capacity.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  retention-capacity:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run active learned-clause capacity curve
+        run: node approaches/adaptive-interpreter/experiments/sg036_retention_capacity.js
