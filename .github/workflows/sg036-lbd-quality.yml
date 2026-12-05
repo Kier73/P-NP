@@ -1,0 +1,26 @@
+name: SG-036 learned-clause LBD diagnostics
+on:
+  pull_request:
+    paths:
+      - "approaches/adaptive-interpreter/src/conflict_ground.js"
+      - "approaches/adaptive-interpreter/experiments/sg036_lbd_quality.js"
+      - "approaches/adaptive-interpreter/evidence/SG-035-targets.json"
+      - ".github/workflows/sg036-lbd-quality.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lbd-quality:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run matched LBD and reuse diagnostics
+        run: node approaches/adaptive-interpreter/experiments/sg036_lbd_quality.js
