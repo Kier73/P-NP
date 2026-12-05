@@ -4,7 +4,7 @@ const C = require("../src/conflict_ground.js");
 const P = require("../src/intention_portfolio.js");
 const T = require("../evidence/SG-035-targets.json");
 const rows = [];
-const sameCore = (a,b) => ["work","decisions","conflicts","propagations","jumps","learned"].every(k => a.metrics[k] === b.metrics[k]);
+const sameCore = (a,b) => ["proposalWork","decisions","conflicts","propagations","jumps","learned","proposalStatus","status","reason"].every(k => a[k] === b[k]);
 for (const target of T.targets) {
   const source = target.source, cap = P.cap(source), arms = {};
   for (const [name, options] of [
@@ -29,10 +29,7 @@ for (const target of T.targets) {
       learned:proposal.metrics.learned,diagnostics:proposal.metrics.diagnostics||null,
       independentlyVerified};
   }
-  if(!sameCore(
-    {metrics:{...arms["activity-control"]}},
-    {metrics:{...arms["activity-instrumented"]}}
-  )) throw new Error(`diagnostic instrumentation changed activity trajectory: ${target.n}/${target.j}`);
+  if(!sameCore(arms["activity-control"],arms["activity-instrumented"])) throw new Error(`diagnostic instrumentation changed activity trajectory: ${target.n}/${target.j}`);
   const d=arms["activity-instrumented"].diagnostics;
   const histogramCount=Object.values(d.learnedClauseSizeHistogram).reduce((a,b)=>a+b,0);
   if(histogramCount!==arms["activity-instrumented"].learned) throw new Error("learned clause histogram mismatch");
