@@ -49,8 +49,7 @@ for(const target of T.targets){
     const archive=proposal.learned||proposal.consequences||[];
     const m=proposal.metrics;
     const retention=m.retention||{policy:"none"};
-    if(opts.retention!=="none"&&retention.activeLearned>retention.activeLearnedCap+retention.protectedOverflow)
-      throw new Error("active cap accounting mismatch "+target.n+"/"+target.j+"/"+name);
+    if(opts.retention!=="none"&&retention.activeLearned>retention.activeLearnedCap+retention.protectedOverflow){if(proposal.reason!=="work"||retention.workLimitedOverflow!==retention.activeLearned-retention.activeLearnedCap-retention.protectedOverflow)throw new Error("unaccounted active cap overflow "+target.n+"/"+target.j+"/"+name);}
     arms[name]={status:proposal.status==="proposal"?(verification.verified?proposal.decision:"verification-refused"):"UNKNOWN",
       proposalStatus:proposal.status,reason:proposal.reason||null,proposalWork:m.work,
       verificationWork:verification.work,totalWork,cap,decisions:m.decisions,
