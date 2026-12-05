@@ -11,7 +11,7 @@ function verifyWithinCap(source,proposal,cap){
   return {verified,work:audit.work||0};
 }
 const tinyUnsat={kind:"cnf",n:3,clauses:Array.from({length:8},(_,mask)=>[1,2,3].map((v,i)=>(mask>>i)&1?-v:v))};
-const tinySat={kind:"cnf",n:2,clauses:[[1,2]]};
+const tinySat={kind:"cnf",n:2,clauses:[[1],[-2]]};
 const proofTests=[];
 for(const [name,source] of [["tiny-sat",tinySat],["tiny-unsat",tinyUnsat]]){
   const arms={};
@@ -27,6 +27,10 @@ for(const [name,source] of [["tiny-sat",tinySat],["tiny-unsat",tinyUnsat]]){
       learned:r.metrics?.learned??null,retention:r.metrics?.retention||null,
       independentlyVerified:external};
     if(r.status!=="exact"||!external)throw new Error("micro-fixture failed: "+name+"/"+policy+" "+r.status+"/"+r.reason);
+    const tampered={...r};
+    if(r.decision==="UNSAT"){tampered.learned=r.learned.map(c=>c.slice());tampered.learned[tampered.learned.length-1]=[1];}
+    else{tampered.witness=r.witness.slice();tampered.witness[0]=1-tampered.witness[0];}
+    if(C.verify(source,tampered,500000,{}))throw new Error("independent verifier accepted tampered proof or witness: "+name+"/"+policy);
     if(name==="tiny-unsat"&&policy==="active-cap-1"&&r.metrics.retention.deletedLearned<1)
       throw new Error("tiny UNSAT fixture did not exercise learned-clause eviction");
   }
