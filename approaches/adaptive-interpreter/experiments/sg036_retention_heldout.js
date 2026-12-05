@@ -78,7 +78,7 @@ for(const item of sources){
     if(retention!=="none"){
       if(retentionStats.activeLearned>32+retentionStats.protectedOverflow+retentionStats.workLimitedOverflow)
         throw new Error("active cap accounting");
-      if(q.active.clauses+q.evicted.clauses!==m.learned)throw new Error("active/archive partition");
+      if(q.active.clauses+q.evicted.clauses!==m.learned-retentionStats.terminalClauses)throw new Error("active/archive partition "+item.seed+"/"+item.n+"/"+item.j+"/"+name+": active="+q.active.clauses+", evicted="+q.evicted.clauses+", archive="+m.learned+", terminal="+retentionStats.terminalClauses);
       for(const bucket of [q.active,q.evicted]){
         if(bucket.effectiveUses!==bucket.subsequentUses)throw new Error("effective-use telemetry mismatch");
         if(bucket.effectiveUses>bucket.postAssertTouches)throw new Error("effective-use exceeds touches");
