@@ -65,6 +65,8 @@ for(const target of T.targets){
       for(const bucket of [q.active,q.evicted]){
         if(bucket.effectiveUses>bucket.postAssertTouches)
           throw new Error("effective use count exceeds post-assert touches "+target.n+"/"+target.j+"/"+name);
+        if(bucket.effectiveUses!==bucket.subsequentUses)
+          throw new Error("effective-use telemetry diverges from diagnostics "+target.n+"/"+target.j+"/"+name);
       }
     }
     if(proposal.status==="proposal"&&!independentlyVerified)
