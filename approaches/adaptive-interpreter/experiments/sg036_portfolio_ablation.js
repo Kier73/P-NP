@@ -43,9 +43,21 @@ for (const target of T.targets) {
   }
   rows.push({ source: { n: target.n, j: target.j }, cap, arms });
 }
+const summary = rows.map(row => ({
+  source: row.source,
+  cap: row.cap,
+  arms: row.arms.map(a => ({
+    policy: a.policy,
+    status: a.status,
+    reason: a.reason,
+    work: a.work,
+    stages: a.attempts.map(s => ({ method: s.method, status: s.status, work: s.work, flips: s.flips, restarts: s.restarts })),
+    independentlyVerified: a.independentlyVerified
+  }))
+}));
 console.log(JSON.stringify({
   experiment: "SG-036 portfolio-stage ablation",
   protocol: "same four SG-035 residuals, same seed, same full source-specific cap; one policy per isolated run",
   policies,
-  results: rows
+  results: summary
 }, null, 2));
