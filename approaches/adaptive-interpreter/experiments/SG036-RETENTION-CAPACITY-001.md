@@ -13,7 +13,7 @@ Does the LBD-first retention advantage persist across a range of active learned-
 
 Using the same eight deterministic source formulas as the held-out experiment, compare retain-all with FIFO and LBD-recency at equal active capacities of 8, 16, 32, 64, and 128. LBD-use-rate at cap 32 is retained as a reference, not retuned. All arms use the same activity branching, indexed propagation, formula, and 3,000,000 source-specific work cap. Verification, if reached, is included in that cap.
 
-The test records decisions, conflicts, propagations, learned count, active/deleted/terminal proof counts, retained-vs-evicted quality, and exact source SHA-256 digests. Small UNSAT fixtures verify that representative tight and wide capacities still preserve the complete independently checkable proof archive and reject tampered proofs.
+The test asserts the exact eight SHA-256 identities from SG036-RETENTION-HOLDOUT-001 before running any arm. It records decisions, conflicts, propagations, learned count, active/deleted/terminal proof counts, and retained-vs-evicted quality. Small UNSAT fixtures verify that representative tight and wide capacities still preserve the complete independently checkable proof archive and reject tampered proofs.
 
 ## Results
 
