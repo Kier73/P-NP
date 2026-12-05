@@ -32,8 +32,10 @@ for(const [name,source] of [["tiny-sat",tinySat],["tiny-unsat",tinyUnsat]]){
     if(r.decision==="UNSAT"){tampered.learned=r.learned.map(c=>c.slice());tampered.learned[tampered.learned.length-1]=[1];}
     else{tampered.witness=r.witness.slice();tampered.witness[0]=1-tampered.witness[0];}
     if(C.verify(source,tampered,500000,{}))throw new Error("independent verifier accepted tampered proof or witness: "+name+"/"+policy);
-    if(name==="tiny-unsat"&&policy==="active-cap-1"&&r.metrics.retention.deletedLearned<1)
-      throw new Error("tiny UNSAT fixture did not exercise learned-clause eviction");
+    if(name==="tiny-unsat"&&policy==="active-cap-1"&&(r.metrics.retention.deletedLearned<1||r.metrics.retention.protectedOverflow<1))
+      throw new Error("tiny UNSAT fixture did not exercise eviction and live-reason protection");
+    if(name==="tiny-unsat"&&policy==="active-cap-1-watched"&&(r.metrics.retention.deletedLearned<1||r.metrics.retention.protectedOverflow<1))
+      throw new Error("watched fixture did not exercise eviction and live-reason protection");
   }
   proofTests.push({fixture:name,arms});
 }
