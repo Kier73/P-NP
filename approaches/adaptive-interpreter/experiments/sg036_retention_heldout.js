@@ -47,6 +47,28 @@ function generator(seed){
 const sources=SEEDS.flatMap(generator);
 if(sources.length!==8)throw new Error("held-out source count");
 const sourceRecords=[];
+const atomicInsertionRegression=[];
+for(const propagation of ["indexed","watched"]){
+  let attempted=0,interrupted=0,interruptedAfterLearning=0;
+  for(let work=0;work<=1024;work++){
+    const r=C.propose(tinyUnsat,{work,verification:500000,retainLearned:true,
+      diagnostics:true,retention:"lbd-recency",activeLearnedCap:1,propagation});
+    const m=r.metrics,archive=r.learned||r.consequences||[];
+    const rt=m.retention;
+    if(archive.length!==m.learned)throw new Error("interrupted construction/archive count mismatch "+propagation+"/"+work);
+    if(rt.activeLearned+rt.deletedLearned+rt.terminalClauses!==m.learned)
+      throw new Error("interrupted construction left partial learned state "+propagation+"/"+work);
+    attempted+=rt.learnedConstructionAttempts;
+    interrupted+=rt.learnedConstructionRefusals;
+    if(rt.learnedConstructionRefusals>0&&m.learned>0)interruptedAfterLearning++;
+  }
+  if(interrupted===0||interruptedAfterLearning===0)
+    throw new Error("atomic insertion regression did not hit a learned-clause construction boundary: "+propagation);
+  atomicInsertionRegression.push({propagation,budgetsTested:1025,
+    learnedConstructionAttempts:attempted,learnedConstructionRefusals:interrupted,
+    interruptionsAfterPriorLearning:interruptedAfterLearning,
+    invariant:"active learned + evicted learned + terminal proof markers = complete proof archive; failed add precharge does not mutate search/archive state"});
+}
 const aggregate={};
 for(const [name] of POLICIES){
   aggregate[name]={decisions:0,conflicts:0,propagations:0,learned:0,work:0,
@@ -133,6 +155,6 @@ const report={
     "lbd-use-rate":"highest LBD, then lowest effective uses per post-assertion touch",
     "lbd-use-count":"highest LBD, then lowest raw effective-use count"
   },
-  aggregate,proofArchiveRegression:proofTests,results:sourceRecords
+  aggregate,proofArchiveRegression:proofTests,atomicInsertionRegression,results:sourceRecords
 };
 console.log(JSON.stringify(report,null,2));
