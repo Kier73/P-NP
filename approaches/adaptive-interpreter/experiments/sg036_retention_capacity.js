@@ -37,6 +37,16 @@ function generator(seed){
 }
 const sources=SEEDS.flatMap(generator);
 if(sources.length!==8)throw new Error("expected eight held-out formulas");
+const EXPECTED_HASHES={
+  "3503502/192/0":"61cbb187e435616bfe1d0668667c3a7ee31d66c203909d322a44b784ffa347ce",
+  "3503502/192/1":"7966eb03cd9b4f7065087f328a4df1f5ebc6305ae71d4148036857d6e9e02e7b",
+  "3503502/384/0":"9768781baa63ba92a67650b601ac2a522f15490e61a81503f833890a2e401025",
+  "3503502/384/1":"a1d93af3eb6486f86f2b250e302aee7321b95935db8e4eaf67dacb43e3e95d22",
+  "3503503/192/0":"1b5a4b2a06635cddf720e140fbc4150d8ad9d2a2874f312629ecbadbe1f118b4",
+  "3503503/192/1":"9c89c5038c62dc8cc0ee2a358f4c0592290ed8619d643fc4c0188220a395d482",
+  "3503503/384/0":"0dbb04106492ba01057817003d5b862c0321e0f303c64a127bcfc0b689bdea3b",
+  "3503503/384/1":"dd826e8ea7592ef5736620a1cccba4e4a55b879b5500cb58136ce2b4794a6806"
+};
 const tinyUnsat={kind:"cnf",n:3,clauses:Array.from({length:8},(_,mask)=>[1,2,3].map((v,i)=>(mask>>i)&1?-v:v))};
 const proofRegressions=[];
 for(const [name,retention,cap] of POLICIES.filter(x=>x[1]!=="none")){
@@ -63,6 +73,8 @@ for(const [name] of POLICIES)aggregate[name]={decisions:0,conflicts:0,propagatio
 for(const item of sources){
   const source=item.source,cap=P.cap(source),sourceHash=crypto.createHash("sha256")
     .update(JSON.stringify(source)).digest("hex"),arms={};
+  const identity=item.seed+"/"+item.n+"/"+item.j;
+  if(sourceHash!==EXPECTED_HASHES[identity])throw new Error("held-out source identity drift: "+identity+" got "+sourceHash);
   for(const [name,retention,activeCap] of POLICIES){
     const proposal=C.propose(source,{work:cap,verification:cap,retainLearned:true,
       diagnostics:true,branching:"activity",propagation:"indexed",
