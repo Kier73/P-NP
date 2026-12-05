@@ -1,0 +1,23 @@
+name: SG-036 obstruction-directed routing
+on:
+  pull_request:
+    paths:
+      - "approaches/adaptive-interpreter/src/algorithm_formation.js"
+      - "approaches/adaptive-interpreter/src/intention_portfolio.js"
+      - "approaches/adaptive-interpreter/evidence/SG-035-targets.json"
+      - "approaches/adaptive-interpreter/experiments/sg036_obstruction_routing.js"
+      - ".github/workflows/sg036-obstruction-routing.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  routing-experiment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Run matched obstruction-routing experiment
+        run: node approaches/adaptive-interpreter/experiments/sg036_obstruction_routing.js
