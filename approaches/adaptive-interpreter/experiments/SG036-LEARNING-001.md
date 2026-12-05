@@ -50,7 +50,8 @@ Across the four activity runs, 77 of 1,555 learned clauses (4.95%) had no subseq
 
 ## Validation
 
-- Dedicated GitHub Actions workflow: [run 47544362601](https://github.com/Kier73/P-NP/actions/runs/47544362601) — passed.
+- Dedicated GitHub Actions workflow: [run 47544492300](https://github.com/Kier73/P-NP/actions/runs/47544492300) — passed on both Ubuntu and Windows.
+- Earlier Ubuntu-only validation: [run 47544362601](https://github.com/Kier73/P-NP/actions/runs/47544362601) — passed.
 - Reproduction: `node approaches/adaptive-interpreter/experiments/sg036_learning_diagnostics.js`.
 - The experiment asserts exact equality between uninstrumented and instrumented activity controls.
 
