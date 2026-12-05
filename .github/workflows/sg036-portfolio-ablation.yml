@@ -1,0 +1,25 @@
+name: SG-036 portfolio-stage ablation
+on:
+  push:
+    branches:
+      - experiment/sg036-portfolio-ablation
+  pull_request:
+    paths:
+      - "approaches/adaptive-interpreter/src/intention_portfolio.js"
+      - "approaches/adaptive-interpreter/evidence/SG-035-targets.json"
+      - "approaches/adaptive-interpreter/experiments/sg036_portfolio_ablation.js"
+      - ".github/workflows/sg036-portfolio-ablation.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  portfolio-ablation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run matched portfolio-stage ablation
+        run: node approaches/adaptive-interpreter/experiments/sg036_portfolio_ablation.js
