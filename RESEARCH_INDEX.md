@@ -6,6 +6,8 @@ This is the navigational entry point for methods, papers, experiments and verifi
 
 [The Virtual Layer approach to complexity classes](docs/VIRTUAL_LAYER_COMPLEXITY.md) — intention, observation, representation, realization and the resource contracts for P, NP, coNP, VP, VNP and border VP.
 
+[Order-of-operations 6-stage cascade synthesis](docs/P_EQ_NP_ORDER_OF_OPERATIONS_SYNTHESIS.md) · [executable cascade experiment](experiments/p_eq_np_cascade_experiment.py) — non-commutative reduction cascade (renamable-Horn → $\mathbb{F}_2$ XOR absorption → spectral leverage → 2-SAT free layer + cutset split → Tarjan 2-SAT coset oracle).
+
 ## Approaches
 
 | Approach | Current studies | Current direction |

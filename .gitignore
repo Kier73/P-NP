@@ -1,3 +1,5 @@
 __pycache__/
 *.py[cod]
 .pytest_cache/
+experiments/p_eq_np_cascade_results.json
+
