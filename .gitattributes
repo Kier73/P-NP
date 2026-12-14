@@ -1,0 +1,9 @@
+# Enforce LF line endings for deterministic SHA-1/SHA-256 evidence hashing and cross-platform diff parity.
+* text=auto eol=lf
+*.json text eol=lf
+*.js text eol=lf
+*.mjs text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
