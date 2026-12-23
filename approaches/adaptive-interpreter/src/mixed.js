@@ -1,7 +1,7 @@
 // SG-012: partial parity recognition with exact nonlinear residuals.
 function makeMixed(relations){
 "use strict";
-const valid=s=>s?.kind==="cnf"&&Number.isInteger(s.n)&&s.n>=1&&s.n<=512&&Array.isArray(s.clauses)&&s.clauses.length<=4096&&s.clauses.every(c=>Array.isArray(c)&&c.length<=128&&c.every(l=>Number.isInteger(l)&&l!==0&&Math.abs(l)<=s.n));
+const valid=s=>s?.kind==="cnf"&&Number.isInteger(s.n)&&s.n>=1&&Array.isArray(s.clauses)&&s.clauses.every(c=>Array.isArray(c)&&c.every(l=>Number.isInteger(l)&&l!==0&&Math.abs(l)<=s.n));
 const bind=s=>JSON.stringify({kind:"cnf",n:s.n,clauses:s.clauses}),unique=a=>[...new Set(a)].sort((a,b)=>a-b);
 const scope=c=>unique(c.map(l=>Math.abs(l)-1)),par=x=>{let b=0;while(x){b^=1;x&=x-1}return b};
 function budget(limit){return {work:0,charge(n=1){if(this.work+n>limit)throw Error("budget");this.work+=n}}}
