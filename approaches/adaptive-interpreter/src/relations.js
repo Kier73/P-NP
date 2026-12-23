@@ -6,7 +6,7 @@ const integer=x=>typeof x==="string"&&/^(0|-?[1-9][0-9]{0,39})$/.test(x),canonic
 const goals=["decision","count","partition","min-cost"];
 const size=(scope,d)=>scope.reduce((a,v)=>a*d[v],1);
 const unique=a=>[...new Set(a)].sort((a,b)=>a-b);
-const valid=s=>s?.kind==="relations"&&Array.isArray(s.domains)&&s.domains.length>=1&&s.domains.length<=512&&s.domains.every(d=>Number.isInteger(d)&&d>=2&&d<=16)&&Array.isArray(s.affine)&&s.affine.length<=2048&&s.affine.every(e=>Array.isArray(e.vars)&&e.vars.every((v,i)=>Number.isInteger(v)&&v>=0&&v<s.domains.length&&s.domains[v]===2&&(!i||e.vars[i-1]<v))&&[0,1].includes(e.rhs))&&Array.isArray(s.factors)&&s.factors.length<=4096&&s.factors.every(f=>Array.isArray(f.scope)&&f.scope.every((v,i)=>Number.isInteger(v)&&v>=0&&v<s.domains.length&&(!i||f.scope[i-1]<v))&&Array.isArray(f.cells)&&size(f.scope,s.domains)===f.cells.length&&f.cells.length<=65536&&f.cells.every(x=>x===null||integer(x)));
+const valid=s=>s?.kind==="relations"&&Array.isArray(s.domains)&&s.domains.length>=1&&s.domains.every(d=>Number.isInteger(d)&&d>=2)&&Array.isArray(s.affine)&&s.affine.every(e=>Array.isArray(e.vars)&&e.vars.every((v,i)=>Number.isInteger(v)&&v>=0&&v<s.domains.length&&s.domains[v]===2&&(!i||e.vars[i-1]<v))&&[0,1].includes(e.rhs))&&Array.isArray(s.factors)&&s.factors.every(f=>Array.isArray(f.scope)&&f.scope.every((v,i)=>Number.isInteger(v)&&v>=0&&v<s.domains.length&&(!i||f.scope[i-1]<v))&&Array.isArray(f.cells)&&size(f.scope,s.domains)===f.cells.length&&f.cells.every(x=>x===null||integer(x)));
 const bind=s=>JSON.stringify({kind:s.kind,domains:s.domains,affine:s.affine,factors:s.factors});
 function meter(limit){return {work:0,charge(n=1){if(this.work+n>limit)throw Error("budget");this.work+=n}}}
 function algebra(goal){
@@ -78,7 +78,7 @@ function verify(s,goal,r,limit=10000000,telemetry=null,cap=65536){
 }
 function run(s,goal,{work=3000000,verification=10000000,cells=65536}={}){
  if(!valid(s)||!goals.includes(goal))throw Error("source or intention");
- if(!Number.isSafeInteger(work)||work<0||work>20000000||!Number.isSafeInteger(verification)||verification<0||verification>20000000||!Number.isInteger(cells)||cells<1||cells>65536)throw Error("budget");
+ if(!Number.isSafeInteger(work)||work<0||!Number.isSafeInteger(verification)||verification<0||!Number.isSafeInteger(cells)||cells<1)throw Error("budget");
  let M=meter(work),A=algebra(goal),source=bind(s),audit={work:0};
  const unknown=reason=>({source,goal,status:"UNKNOWN",value:null,attempts:[{method:"affine-relation",status:reason,work:M.work,verificationWork:audit.work}]});
  try{M.charge(s.affine.reduce((a,e)=>a+e.vars.length+1,0)+s.factors.reduce((a,f)=>a+f.cells.length+f.scope.length,0));let chart=makeChart(s,M),out="contradiction" in chart?{value:A.zero,order:[],peak:0}:eliminate(s,chart,A,M,cells),r={source,goal,status:"exact",method:"affine-relation",...encodeResult(out.value,goal),proof:{chart,order:out.order},metrics:{free:chart.free?.length??null,peak:out.peak}};

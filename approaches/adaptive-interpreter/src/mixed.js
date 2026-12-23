@@ -38,7 +38,7 @@ function verify(s,goal,r,limit=10000000,telemetry=null,cap=65536){
 }
 function run(s,goal,{work=3000000,verification=10000000,cells=65536}={}){
  if(!valid(s)||!["decision","count"].includes(goal))throw Error("source or intention");
- if(!Number.isSafeInteger(work)||work<0||work>20000000||!Number.isSafeInteger(verification)||verification<0||verification>20000000||!Number.isInteger(cells)||cells<1||cells>65536)throw Error("budget");
+ if(!Number.isSafeInteger(work)||work<0||!Number.isSafeInteger(verification)||verification<0||!Number.isSafeInteger(cells)||cells<1)throw Error("budget");
  let M=budget(work),source=bind(s),a={work:0},inner=null;
  const unknown=(reason)=>({source,goal,status:"UNKNOWN",value:null,attempts:[{method:"mixed-cnf",status:reason,work:M.work,verificationWork:a.work},...(inner?.attempts||[])]});
  try{
