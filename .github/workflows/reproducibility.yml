@@ -257,7 +257,6 @@ jobs:
         run: |
           node approaches/adaptive-interpreter/experiments/obstruction_routing_dense_campaign.js > "$RUNNER_TEMP/SG-037-dense.json"
           diff -u approaches/adaptive-interpreter/evidence/SG-037-dense.json "$RUNNER_TEMP/SG-037-dense.json"
-      - name: Preserve title-only root README
       - name: Research intention and evidence navigation
         run: |
           grep -Fq 'RESEARCH_INDEX.md' README.md
