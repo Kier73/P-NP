@@ -62,7 +62,7 @@
           "reason": null,
           "admission": "structural",
           "metrics": {
-            "work": 45934,
+            "work": 45864,
             "nodes": 5877,
             "stages": 24,
             "peakFactorCount": 102,
@@ -78,10 +78,10 @@
               "joinedNodes": 1,
               "afterNodes": 0,
               "allocated": 5875,
-              "work": 45350
+              "work": 45280
             },
-            "verificationWork": 37317,
-            "total": 83251
+            "verificationWork": 37247,
+            "total": 83111
           },
           "witness": [
             0,
@@ -115,7 +115,7 @@
           "reason": null,
           "admission": "structural",
           "metrics": {
-            "work": 49126,
+            "work": 49053,
             "nodes": 6301,
             "stages": 23,
             "peakFactorCount": 102,
@@ -131,10 +131,10 @@
               "joinedNodes": 1,
               "afterNodes": 0,
               "allocated": 6299,
-              "work": 48571
+              "work": 48498
             },
-            "verificationWork": 39998,
-            "total": 89124
+            "verificationWork": 39925,
+            "total": 88978
           },
           "witness": [
             0,
@@ -168,7 +168,7 @@
           "reason": null,
           "admission": "structural",
           "metrics": {
-            "work": 40789,
+            "work": 40682,
             "nodes": 5264,
             "stages": 24,
             "peakFactorCount": 102,
@@ -184,10 +184,10 @@
               "joinedNodes": 1,
               "afterNodes": 0,
               "allocated": 5262,
-              "work": 40231
+              "work": 40124
             },
-            "verificationWork": 33761,
-            "total": 74550
+            "verificationWork": 33654,
+            "total": 74336
           },
           "witness": [
             0,
@@ -221,7 +221,7 @@
           "reason": null,
           "admission": "decision",
           "metrics": {
-            "work": 70240,
+            "work": 70146,
             "nodes": 4629,
             "stages": 24,
             "peakFactorCount": 102,
@@ -237,10 +237,10 @@
               "joinedNodes": 1,
               "afterNodes": 0,
               "allocated": 4627,
-              "work": 69666
+              "work": 69572
             },
             "verificationWork": 432,
-            "total": 70672
+            "total": 70578
           },
           "witness": [
             0,
@@ -298,7 +298,7 @@
           "reason": null,
           "admission": "structural",
           "metrics": {
-            "work": 35544,
+            "work": 35475,
             "nodes": 4750,
             "stages": 17,
             "peakFactorCount": 102,
@@ -314,10 +314,10 @@
               "joinedNodes": 0,
               "afterNodes": 0,
               "allocated": 4748,
-              "work": 35544
+              "work": 35475
             },
-            "verificationWork": 29824,
-            "total": 65368
+            "verificationWork": 29755,
+            "total": 65230
           }
         },
         "occurrence": {
@@ -325,7 +325,7 @@
           "reason": null,
           "admission": "structural",
           "metrics": {
-            "work": 60824,
+            "work": 60744,
             "nodes": 7507,
             "stages": 17,
             "peakFactorCount": 102,
@@ -341,10 +341,10 @@
               "joinedNodes": 0,
               "afterNodes": 0,
               "allocated": 7505,
-              "work": 60824
+              "work": 60744
             },
-            "verificationWork": 49896,
-            "total": 110720
+            "verificationWork": 49816,
+            "total": 110560
           }
         },
         "minDegree": {
@@ -352,7 +352,7 @@
           "reason": null,
           "admission": "structural",
           "metrics": {
-            "work": 27942,
+            "work": 27855,
             "nodes": 3820,
             "stages": 17,
             "peakFactorCount": 102,
@@ -368,10 +368,10 @@
               "joinedNodes": 0,
               "afterNodes": 0,
               "allocated": 3818,
-              "work": 27942
+              "work": 27855
             },
-            "verificationWork": 21887,
-            "total": 49829
+            "verificationWork": 21800,
+            "total": 49655
           }
         },
         "minFillSupport": {
@@ -379,7 +379,7 @@
           "reason": null,
           "admission": "structural",
           "metrics": {
-            "work": 54271,
+            "work": 54182,
             "nodes": 3058,
             "stages": 17,
             "peakFactorCount": 102,
@@ -395,10 +395,10 @@
               "joinedNodes": 0,
               "afterNodes": 0,
               "allocated": 3056,
-              "work": 54271
+              "work": 54182
             },
-            "verificationWork": 19653,
-            "total": 73924
+            "verificationWork": 19564,
+            "total": 73746
           }
         }
       }
@@ -430,7 +430,7 @@
           "reason": null,
           "admission": "structural",
           "metrics": {
-            "work": 76291,
+            "work": 76196,
             "nodes": 9880,
             "stages": 23,
             "peakFactorCount": 102,
@@ -446,10 +446,10 @@
               "joinedNodes": 1,
               "afterNodes": 0,
               "allocated": 9878,
-              "work": 75688
+              "work": 75593
             },
-            "verificationWork": 60388,
-            "total": 136679
+            "verificationWork": 60293,
+            "total": 136489
           },
           "witness": [
             1,
@@ -483,7 +483,7 @@
           "reason": null,
           "admission": "structural",
           "metrics": {
-            "work": 50655,
+            "work": 50578,
             "nodes": 6102,
             "stages": 23,
             "peakFactorCount": 102,
@@ -499,10 +499,10 @@
               "joinedNodes": 2,
               "afterNodes": 0,
               "allocated": 6100,
-              "work": 50077
+              "work": 50000
             },
-            "verificationWork": 40516,
-            "total": 91171
+            "verificationWork": 40439,
+            "total": 91017
           },
           "witness": [
             1,
@@ -536,7 +536,7 @@
           "reason": null,
           "admission": "structural",
           "metrics": {
-            "work": 48190,
+            "work": 48091,
             "nodes": 5094,
             "stages": 23,
             "peakFactorCount": 102,
@@ -552,10 +552,10 @@
               "joinedNodes": 2,
               "afterNodes": 0,
               "allocated": 5092,
-              "work": 47614
+              "work": 47515
             },
-            "verificationWork": 37274,
-            "total": 85464
+            "verificationWork": 37175,
+            "total": 85266
           },
           "witness": [
             1,
@@ -589,7 +589,7 @@
           "reason": null,
           "admission": "decision",
           "metrics": {
-            "work": 74381,
+            "work": 74287,
             "nodes": 4873,
             "stages": 23,
             "peakFactorCount": 102,
@@ -605,10 +605,10 @@
               "joinedNodes": 2,
               "afterNodes": 0,
               "allocated": 4871,
-              "work": 73817
+              "work": 73723
             },
             "verificationWork": 432,
-            "total": 74813
+            "total": 74719
           },
           "witness": [
             1,
@@ -693,7 +693,7 @@
           "reason": null,
           "admission": "structural",
           "metrics": {
-            "work": 71633,
+            "work": 71547,
             "nodes": 8886,
             "stages": 23,
             "peakFactorCount": 101,
@@ -709,10 +709,10 @@
               "joinedNodes": 1,
               "afterNodes": 0,
               "allocated": 8884,
-              "work": 71011
+              "work": 70925
             },
-            "verificationWork": 52882,
-            "total": 124515
+            "verificationWork": 52796,
+            "total": 124343
           },
           "witness": [
             1,
@@ -746,7 +746,7 @@
           "reason": null,
           "admission": "structural",
           "metrics": {
-            "work": 62434,
+            "work": 62354,
             "nodes": 6726,
             "stages": 23,
             "peakFactorCount": 101,
@@ -762,10 +762,10 @@
               "joinedNodes": 2,
               "afterNodes": 0,
               "allocated": 6724,
-              "work": 61829
+              "work": 61749
             },
-            "verificationWork": 48703,
-            "total": 111137
+            "verificationWork": 48623,
+            "total": 110977
           },
           "witness": [
             1,
@@ -799,7 +799,7 @@
           "reason": null,
           "admission": "structural",
           "metrics": {
-            "work": 34895,
+            "work": 34807,
             "nodes": 3795,
             "stages": 22,
             "peakFactorCount": 101,
@@ -815,10 +815,10 @@
               "joinedNodes": 1,
               "afterNodes": 0,
               "allocated": 3793,
-              "work": 34315
+              "work": 34227
             },
-            "verificationWork": 28861,
-            "total": 63756
+            "verificationWork": 28773,
+            "total": 63580
           },
           "witness": [
             1,
@@ -852,7 +852,7 @@
           "reason": null,
           "admission": "decision",
           "metrics": {
-            "work": 65201,
+            "work": 65120,
             "nodes": 3795,
             "stages": 22,
             "peakFactorCount": 101,
@@ -868,10 +868,10 @@
               "joinedNodes": 1,
               "afterNodes": 0,
               "allocated": 3793,
-              "work": 64621
+              "work": 64540
             },
             "verificationWork": 432,
-            "total": 65633
+            "total": 65552
           },
           "witness": [
             1,
@@ -929,13 +929,13 @@
           "admission": null,
           "metrics": {
             "work": 3000000,
-            "nodes": 525132,
+            "nodes": 525144,
             "stages": 3,
             "peakFactorCount": 204,
             "peakJoinedNodes": 63842,
-            "mergeCalls": 1380092,
-            "hits": 387093,
-            "allocated": 525130,
+            "mergeCalls": 1380125,
+            "hits": 387101,
+            "allocated": 525142,
             "wholeRoot": null,
             "contract": 11971600,
             "lastCompleted": {
@@ -944,7 +944,7 @@
               "joinedNodes": 63842,
               "afterNodes": 394582,
               "allocated": 407806,
-              "work": 2621186
+              "work": 2621144
             }
           }
         },
@@ -954,13 +954,13 @@
           "admission": null,
           "metrics": {
             "work": 3000000,
-            "nodes": 486003,
+            "nodes": 486024,
             "stages": 11,
             "peakFactorCount": 204,
             "peakJoinedNodes": 135782,
-            "mergeCalls": 1554159,
-            "hits": 448696,
-            "allocated": 486001,
+            "mergeCalls": 1554213,
+            "hits": 448702,
+            "allocated": 486022,
             "wholeRoot": null,
             "contract": 11971600,
             "lastCompleted": {
@@ -969,7 +969,7 @@
               "joinedNodes": 135782,
               "afterNodes": 171157,
               "allocated": 362230,
-              "work": 2432270
+              "work": 2432190
             }
           }
         },
@@ -983,8 +983,8 @@
             "stages": 14,
             "peakFactorCount": 204,
             "peakJoinedNodes": 51672,
-            "mergeCalls": 1778789,
-            "hits": 462022,
+            "mergeCalls": 1778884,
+            "hits": 462044,
             "allocated": 339884,
             "wholeRoot": null,
             "contract": 11971600,
@@ -994,7 +994,7 @@
               "joinedNodes": 51672,
               "afterNodes": 66394,
               "allocated": 149464,
-              "work": 1062822
+              "work": 1062694
             }
           }
         },
@@ -1003,7 +1003,7 @@
           "reason": null,
           "admission": "decision",
           "metrics": {
-            "work": 2794622,
+            "work": 2794432,
             "nodes": 282597,
             "stages": 46,
             "peakFactorCount": 204,
@@ -1019,10 +1019,10 @@
               "joinedNodes": 1,
               "afterNodes": 0,
               "allocated": 282595,
-              "work": 2793318
+              "work": 2793128
             },
             "verificationWork": 864,
-            "total": 2795486
+            "total": 2795296
           },
           "witness": [
             1,
@@ -1104,13 +1104,13 @@
           "admission": null,
           "metrics": {
             "work": 3000000,
-            "nodes": 560083,
+            "nodes": 560103,
             "stages": 5,
             "peakFactorCount": 204,
             "peakJoinedNodes": 128516,
-            "mergeCalls": 1420285,
-            "hits": 379035,
-            "allocated": 560081,
+            "mergeCalls": 1420321,
+            "hits": 379050,
+            "allocated": 560101,
             "wholeRoot": null,
             "contract": 11971600,
             "lastCompleted": {
@@ -1119,7 +1119,7 @@
               "joinedNodes": 64865,
               "afterNodes": 97013,
               "allocated": 326339,
-              "work": 1853534
+              "work": 1853490
             }
           }
         },
@@ -1144,7 +1144,7 @@
               "joinedNodes": 25633,
               "afterNodes": 22018,
               "allocated": 90359,
-              "work": 578265
+              "work": 578217
             }
           }
         },
@@ -1154,13 +1154,13 @@
           "admission": null,
           "metrics": {
             "work": 3000000,
-            "nodes": 274059,
+            "nodes": 274066,
             "stages": 15,
             "peakFactorCount": 204,
             "peakJoinedNodes": 67415,
-            "mergeCalls": 1678952,
-            "hits": 406678,
-            "allocated": 274057,
+            "mergeCalls": 1679042,
+            "hits": 406693,
+            "allocated": 274064,
             "wholeRoot": null,
             "contract": 11971600,
             "lastCompleted": {
@@ -1169,7 +1169,7 @@
               "joinedNodes": 24594,
               "afterNodes": 29130,
               "allocated": 255889,
-              "work": 2206361
+              "work": 2206233
             }
           }
         },
@@ -1178,7 +1178,7 @@
           "reason": null,
           "admission": "decision",
           "metrics": {
-            "work": 2389175,
+            "work": 2389001,
             "nodes": 211507,
             "stages": 46,
             "peakFactorCount": 204,
@@ -1194,10 +1194,10 @@
               "joinedNodes": 1,
               "afterNodes": 0,
               "allocated": 211505,
-              "work": 2387965
+              "work": 2387791
             },
             "verificationWork": 864,
-            "total": 2390039
+            "total": 2389865
           },
           "witness": [
             1,
@@ -1283,8 +1283,8 @@
             "stages": 8,
             "peakFactorCount": 204,
             "peakJoinedNodes": 84059,
-            "mergeCalls": 1337782,
-            "hits": 399408,
+            "mergeCalls": 1337837,
+            "hits": 399430,
             "allocated": 438060,
             "wholeRoot": null,
             "contract": 11971600,
@@ -1294,7 +1294,7 @@
               "joinedNodes": 84059,
               "afterNodes": 114627,
               "allocated": 422165,
-              "work": 2864184
+              "work": 2864115
             }
           }
         },
@@ -1304,13 +1304,13 @@
           "admission": null,
           "metrics": {
             "work": 3000000,
-            "nodes": 479988,
+            "nodes": 480002,
             "stages": 10,
             "peakFactorCount": 204,
             "peakJoinedNodes": 157410,
-            "mergeCalls": 1518913,
-            "hits": 574161,
-            "allocated": 479986,
+            "mergeCalls": 1518962,
+            "hits": 574179,
+            "allocated": 480000,
             "wholeRoot": null,
             "contract": 11971600,
             "lastCompleted": {
@@ -1319,7 +1319,7 @@
               "joinedNodes": 51,
               "afterNodes": 115,
               "allocated": 428108,
-              "work": 2670103
+              "work": 2670038
             }
           }
         },
@@ -1333,8 +1333,8 @@
             "stages": 14,
             "peakFactorCount": 204,
             "peakJoinedNodes": 53027,
-            "mergeCalls": 1751355,
-            "hits": 470367,
+            "mergeCalls": 1751448,
+            "hits": 470376,
             "allocated": 338871,
             "wholeRoot": null,
             "contract": 11971600,
@@ -1344,7 +1344,7 @@
               "joinedNodes": 53027,
               "afterNodes": 93459,
               "allocated": 142320,
-              "work": 1012330
+              "work": 1012207
             }
           }
         },
@@ -1369,7 +1369,7 @@
               "joinedNodes": 35229,
               "afterNodes": 56249,
               "allocated": 124963,
-              "work": 1193736
+              "work": 1193634
             }
           }
         }
@@ -1402,13 +1402,13 @@
           "admission": null,
           "metrics": {
             "work": 3000000,
-            "nodes": 530612,
+            "nodes": 530627,
             "stages": 3,
             "peakFactorCount": 204,
             "peakJoinedNodes": 104076,
-            "mergeCalls": 1459575,
-            "hits": 479692,
-            "allocated": 530610,
+            "mergeCalls": 1459621,
+            "hits": 479704,
+            "allocated": 530625,
             "wholeRoot": null,
             "contract": 11971600,
             "lastCompleted": {
@@ -1417,7 +1417,7 @@
               "joinedNodes": 104076,
               "afterNodes": 296990,
               "allocated": 429836,
-              "work": 2425254
+              "work": 2425200
             }
           }
         },
@@ -1442,7 +1442,7 @@
               "joinedNodes": 52664,
               "afterNodes": 131097,
               "allocated": 163054,
-              "work": 1082992
+              "work": 1082961
             }
           }
         },
@@ -1467,7 +1467,7 @@
               "joinedNodes": 15669,
               "afterNodes": 27644,
               "allocated": 122848,
-              "work": 894665
+              "work": 894536
             }
           }
         },
@@ -1477,13 +1477,13 @@
           "admission": null,
           "metrics": {
             "work": 3000000,
-            "nodes": 350120,
+            "nodes": 350162,
             "stages": 12,
             "peakFactorCount": 204,
             "peakJoinedNodes": 122002,
-            "mergeCalls": 1272871,
-            "hits": 366542,
-            "allocated": 350118,
+            "mergeCalls": 1272959,
+            "hits": 366587,
+            "allocated": 350160,
             "wholeRoot": null,
             "contract": 11971600,
             "lastCompleted": {
@@ -1492,7 +1492,7 @@
               "joinedNodes": 122002,
               "afterNodes": 184915,
               "allocated": 301766,
-              "work": 2787747
+              "work": 2787626
             }
           }
         }
@@ -1525,13 +1525,13 @@
           "admission": null,
           "metrics": {
             "work": 3000000,
-            "nodes": 724709,
+            "nodes": 724730,
             "stages": 4,
             "peakFactorCount": 408,
             "peakJoinedNodes": 56536,
-            "mergeCalls": 1573572,
-            "hits": 452776,
-            "allocated": 724707,
+            "mergeCalls": 1573615,
+            "hits": 452783,
+            "allocated": 724728,
             "wholeRoot": null,
             "contract": 20000000,
             "lastCompleted": {
@@ -1540,7 +1540,7 @@
               "joinedNodes": 2175,
               "afterNodes": 6027,
               "allocated": 274625,
-              "work": 1605492
+              "work": 1605448
             }
           }
         },
@@ -1554,8 +1554,8 @@
             "stages": 11,
             "peakFactorCount": 408,
             "peakJoinedNodes": 36546,
-            "mergeCalls": 1683662,
-            "hits": 668882,
+            "mergeCalls": 1683710,
+            "hits": 668898,
             "allocated": 726671,
             "wholeRoot": null,
             "contract": 20000000,
@@ -1565,7 +1565,7 @@
               "joinedNodes": 36546,
               "afterNodes": 191196,
               "allocated": 197142,
-              "work": 1133117
+              "work": 1133053
             }
           }
         },
@@ -1575,13 +1575,13 @@
           "admission": null,
           "metrics": {
             "work": 3000000,
-            "nodes": 597879,
+            "nodes": 597961,
             "stages": 23,
             "peakFactorCount": 408,
             "peakJoinedNodes": 66977,
-            "mergeCalls": 1417333,
-            "hits": 476595,
-            "allocated": 597877,
+            "mergeCalls": 1417481,
+            "hits": 476648,
+            "allocated": 597959,
             "wholeRoot": null,
             "contract": 20000000,
             "lastCompleted": {
@@ -1590,7 +1590,7 @@
               "joinedNodes": 66977,
               "afterNodes": 202860,
               "allocated": 350550,
-              "work": 2076493
+              "work": 2076273
             }
           }
         },
@@ -1641,13 +1641,13 @@
           "admission": null,
           "metrics": {
             "work": 3000000,
-            "nodes": 771849,
+            "nodes": 771874,
             "stages": 6,
             "peakFactorCount": 408,
             "peakJoinedNodes": 16882,
-            "mergeCalls": 1876522,
-            "hits": 770279,
-            "allocated": 771847,
+            "mergeCalls": 1876575,
+            "hits": 770305,
+            "allocated": 771872,
             "wholeRoot": null,
             "contract": 20000000,
             "lastCompleted": {
@@ -1656,7 +1656,7 @@
               "joinedNodes": 16882,
               "afterNodes": 61690,
               "allocated": 87252,
-              "work": 467608
+              "work": 467544
             }
           }
         },
@@ -1666,13 +1666,13 @@
           "admission": null,
           "metrics": {
             "work": 3000000,
-            "nodes": 470472,
+            "nodes": 470476,
             "stages": 8,
             "peakFactorCount": 408,
             "peakJoinedNodes": 162682,
-            "mergeCalls": 1329747,
-            "hits": 472066,
-            "allocated": 470470,
+            "mergeCalls": 1329778,
+            "hits": 472071,
+            "allocated": 470474,
             "wholeRoot": null,
             "contract": 20000000,
             "lastCompleted": {
@@ -1681,7 +1681,7 @@
               "joinedNodes": 162682,
               "afterNodes": 287836,
               "allocated": 414594,
-              "work": 2780142
+              "work": 2780110
             }
           }
         },
@@ -1691,13 +1691,13 @@
           "admission": null,
           "metrics": {
             "work": 3000000,
-            "nodes": 602907,
+            "nodes": 602980,
             "stages": 24,
             "peakFactorCount": 408,
             "peakJoinedNodes": 62602,
-            "mergeCalls": 1496565,
-            "hits": 543581,
-            "allocated": 602905,
+            "mergeCalls": 1496712,
+            "hits": 543654,
+            "allocated": 602978,
             "wholeRoot": null,
             "contract": 20000000,
             "lastCompleted": {
@@ -1706,7 +1706,7 @@
               "joinedNodes": 35901,
               "afterNodes": 62369,
               "allocated": 292139,
-              "work": 1857326
+              "work": 1857116
             }
           }
         },
@@ -1757,13 +1757,13 @@
           "admission": null,
           "metrics": {
             "work": 3000000,
-            "nodes": 644451,
+            "nodes": 644458,
             "stages": 7,
             "peakFactorCount": 408,
             "peakJoinedNodes": 47579,
-            "mergeCalls": 1794570,
-            "hits": 775603,
-            "allocated": 644449,
+            "mergeCalls": 1794629,
+            "hits": 775626,
+            "allocated": 644456,
             "wholeRoot": null,
             "contract": 20000000,
             "lastCompleted": {
@@ -1772,7 +1772,7 @@
               "joinedNodes": 353,
               "afterNodes": 1689,
               "allocated": 124538,
-              "work": 737412
+              "work": 737342
             }
           }
         },
@@ -1782,13 +1782,13 @@
           "admission": null,
           "metrics": {
             "work": 3000000,
-            "nodes": 579605,
+            "nodes": 579627,
             "stages": 11,
             "peakFactorCount": 408,
             "peakJoinedNodes": 273888,
-            "mergeCalls": 1621501,
-            "hits": 625789,
-            "allocated": 579603,
+            "mergeCalls": 1621541,
+            "hits": 625807,
+            "allocated": 579625,
             "wholeRoot": null,
             "contract": 20000000,
             "lastCompleted": {
@@ -1797,7 +1797,7 @@
               "joinedNodes": 480,
               "afterNodes": 1480,
               "allocated": 5471,
-              "work": 38916
+              "work": 38862
             }
           }
         },
@@ -1807,13 +1807,13 @@
           "admission": null,
           "metrics": {
             "work": 3000000,
-            "nodes": 468027,
+            "nodes": 468091,
             "stages": 23,
             "peakFactorCount": 408,
             "peakJoinedNodes": 13858,
-            "mergeCalls": 1791244,
-            "hits": 763376,
-            "allocated": 468025,
+            "mergeCalls": 1791382,
+            "hits": 763444,
+            "allocated": 468089,
             "wholeRoot": null,
             "contract": 20000000,
             "lastCompleted": {
@@ -1822,7 +1822,7 @@
               "joinedNodes": 4841,
               "afterNodes": 10468,
               "allocated": 110233,
-              "work": 699334
+              "work": 699148
             }
           }
         },
@@ -1873,13 +1873,13 @@
           "admission": null,
           "metrics": {
             "work": 3000000,
-            "nodes": 848323,
+            "nodes": 848342,
             "stages": 3,
             "peakFactorCount": 408,
             "peakJoinedNodes": 7344,
-            "mergeCalls": 1961327,
-            "hits": 794651,
-            "allocated": 848321,
+            "mergeCalls": 1961360,
+            "hits": 794666,
+            "allocated": 848340,
             "wholeRoot": null,
             "contract": 20000000,
             "lastCompleted": {
@@ -1888,7 +1888,7 @@
               "joinedNodes": 145,
               "afterNodes": 1125,
               "allocated": 23086,
-              "work": 133793
+              "work": 133753
             }
           }
         },
@@ -1902,8 +1902,8 @@
             "stages": 17,
             "peakFactorCount": 408,
             "peakJoinedNodes": 46534,
-            "mergeCalls": 1602246,
-            "hits": 606310,
+            "mergeCalls": 1602322,
+            "hits": 606334,
             "allocated": 567015,
             "wholeRoot": null,
             "contract": 20000000,
@@ -1913,7 +1913,7 @@
               "joinedNodes": 36105,
               "afterNodes": 60911,
               "allocated": 292163,
-              "work": 1620320
+              "work": 1620213
             }
           }
         },
@@ -1923,13 +1923,13 @@
           "admission": null,
           "metrics": {
             "work": 3000000,
-            "nodes": 620982,
+            "nodes": 621044,
             "stages": 21,
             "peakFactorCount": 408,
             "peakJoinedNodes": 176940,
-            "mergeCalls": 1616026,
-            "hits": 512135,
-            "allocated": 620980,
+            "mergeCalls": 1616143,
+            "hits": 512175,
+            "allocated": 621042,
             "wholeRoot": null,
             "contract": 20000000,
             "lastCompleted": {
@@ -1938,7 +1938,7 @@
               "joinedNodes": 1722,
               "afterNodes": 8163,
               "allocated": 65446,
-              "work": 517252
+              "work": 517083
             }
           }
         },
@@ -1970,7 +1970,7 @@
       "reason": "verification-cap",
       "admission": null,
       "metrics": {
-        "work": 2794622,
+        "work": 2794432,
         "nodes": 282597,
         "stages": 46,
         "peakFactorCount": 204,
@@ -1986,9 +1986,9 @@
           "joinedNodes": 1,
           "afterNodes": 0,
           "allocated": 282595,
-          "work": 2793318
+          "work": 2793128
         },
-        "verificationWork": 205378
+        "verificationWork": 205568
       }
     },
     {
@@ -1997,7 +1997,7 @@
       "reason": "verification-cap",
       "admission": null,
       "metrics": {
-        "work": 2389175,
+        "work": 2389001,
         "nodes": 211507,
         "stages": 46,
         "peakFactorCount": 204,
@@ -2013,9 +2013,9 @@
           "joinedNodes": 1,
           "afterNodes": 0,
           "allocated": 211505,
-          "work": 2387965
+          "work": 2387791
         },
-        "verificationWork": 610825
+        "verificationWork": 610999
       }
     }
   ],
@@ -2058,7 +2058,7 @@
           "reason": null,
           "admission": "structural",
           "metrics": {
-            "work": 767,
+            "work": 761,
             "nodes": 90,
             "stages": 4,
             "peakFactorCount": 8,
@@ -2074,10 +2074,10 @@
               "joinedNodes": 3,
               "afterNodes": 0,
               "allocated": 88,
-              "work": 723
+              "work": 717
             },
-            "verificationWork": 482,
-            "total": 1249
+            "verificationWork": 476,
+            "total": 1237
           }
         },
         "reorderedWhole": {
@@ -2085,7 +2085,7 @@
           "reason": null,
           "admission": "structural",
           "metrics": {
-            "work": 437,
+            "work": 431,
             "nodes": 42,
             "stages": 4,
             "peakFactorCount": 8,
@@ -2101,10 +2101,10 @@
               "joinedNodes": 3,
               "afterNodes": 0,
               "allocated": 40,
-              "work": 393
+              "work": 387
             },
-            "verificationWork": 248,
-            "total": 685
+            "verificationWork": 242,
+            "total": 673
           }
         }
       }
