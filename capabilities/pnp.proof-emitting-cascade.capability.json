@@ -209,7 +209,7 @@
     "author": "Kier73 <kier73research@gmail.com>",
     "created_at": "2026-12-29T21:00:00Z",
     "digest_algorithm": "sha256",
-    "envelope_sha256": "94ad2bfedefb6917fdbf6cd0df6b5ef95c3fb03cded670b9cef0dbaf4d56098d"
+    "envelope_sha256": "31cba89b7f710c542f2d0a96368ff4ae8afd53bd0279e09c065eefe2d46494f4"
   },
   "resource_requirements": {
     "deterministic": true,
