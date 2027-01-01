@@ -2,11 +2,14 @@
   "compatibility": {
     "envelope_schema": "vl.capability-envelope.v1",
     "platforms": [
-      "windows",
+      "darwin",
       "linux",
-      "darwin"
+      "windows"
     ],
-    "python": ">=3.11"
+    "python": ">=3.11",
+    "protocol_version": "vl.capability-envelope.v1",
+    "python_min": "3.11",
+    "zero_float_wire": true
   },
   "dependencies": [],
   "executable_artifacts": [
@@ -43,189 +46,123 @@
   ],
   "identity": "pnp.proof-emitting-cascade",
   "input_contract": {
-    "properties": {
-      "clauses": {
-        "items": {
-          "items": {
-            "type": "integer"
-          },
-          "type": "array"
-        },
-        "type": "array"
-      },
-      "max_cosets": {
-        "min": 1,
-        "type": "integer"
-      },
-      "max_xor_k": {
-        "max": 5,
-        "min": 2,
-        "type": "integer"
-      },
-      "n_vars": {
-        "min": 1,
-        "type": "integer"
-      }
-    },
-    "required": [
-      "n_vars",
-      "clauses"
-    ],
     "schema": "vl.contract.v1",
-    "type": "object",
-    "media_type": "application/json"
+    "media_type": "application/json",
+    "required_fields": [
+      "clauses",
+      "n_vars"
+    ],
+    "field_types": {
+      "clauses": "list",
+      "max_cosets": "int",
+      "max_xor_k": "int",
+      "n_vars": "int"
+    },
+    "required_invariants": []
   },
   "intention": {
     "domain": "formal-verification",
     "goal": "Solve CNF formulas via P-NP 6-stage non-commutative cascade and emit standard LRAT & Extended-Resolution (Tseitin-XOR RAT + deletion) UNSAT proofs.",
     "operations": [
-      "emit_lrat_proof",
       "emit_extended_resolution_proof",
+      "emit_lrat_proof",
       "solve_cnf_cascade"
     ],
     "tags": [
-      "sat",
-      "unsat",
+      "2sat",
+      "cascade",
+      "extended-resolution",
+      "horn",
       "lrat",
       "rat",
-      "extended-resolution",
+      "sat",
       "tseitin-xor",
-      "horn",
-      "2sat",
-      "cascade"
+      "unsat"
     ]
   },
   "invariants": [
-    {
-      "description": "Emitted witness or LRAT/ER proof must pass fail-closed independent check",
-      "field": "verified",
-      "id": "inv.verified_true",
-      "op": "eq",
-      "value": true
-    },
-    {
-      "description": "Canonical DIMACS CNF SHA-256",
-      "field": "cnf_sha256",
-      "id": "inv.cnf_sha256",
-      "op": "sha256_hex"
-    },
-    {
-      "description": "Canonical LRAT/ER proof SHA-256",
-      "field": "lrat_sha256",
-      "id": "inv.lrat_sha256",
-      "op": "sha256_hex"
-    },
-    "Extended-Resolution soundness: every Tseitin-XOR RAT step satisfies blocked/pure RAT equisatisfiability and every RUP step propagates to conflict"
+    "Extended-Resolution soundness: every Tseitin-XOR RAT step satisfies blocked/pure RAT equisatisfiability and every RUP step propagates to conflict",
+    "inv.cnf_sha256",
+    "inv.lrat_sha256",
+    "inv.verified_true"
   ],
   "output_contract": {
-    "properties": {
-      "cnf_sha256": {
-        "max_length": 64,
-        "min_length": 64,
-        "type": "string"
-      },
-      "deletions": {
-        "min": 0,
-        "type": "integer"
-      },
-      "dimacs_cnf": {
-        "min_length": 1,
-        "type": "string"
-      },
-      "elapsed_us": {
-        "min": 1,
-        "type": "integer"
-      },
-      "lrat_proof": {
-        "type": "string"
-      },
-      "lrat_sha256": {
-        "max_length": 64,
-        "min_length": 64,
-        "type": "string"
-      },
-      "n_clauses": {
-        "min": 0,
-        "type": "integer"
-      },
-      "n_vars": {
-        "min": 1,
-        "type": "integer"
-      },
-      "proof_kind": {
-        "enum": [
-          "witness",
-          "lrat_rup",
-          "lrat_extended_resolution",
-          "none"
-        ],
-        "type": "string"
-      },
-      "rat_steps": {
-        "min": 0,
-        "type": "integer"
-      },
-      "resolved_stage": {
-        "min_length": 1,
-        "type": "string"
-      },
-      "rup_steps": {
-        "min": 0,
-        "type": "integer"
-      },
-      "status": {
-        "enum": [
-          "SAT",
-          "UNSAT",
-          "UNKNOWN"
-        ],
-        "type": "string"
-      },
-      "verified": {
-        "type": "boolean"
-      }
-    },
-    "required": [
-      "status",
-      "resolved_stage",
-      "proof_kind",
-      "verified",
-      "n_vars",
-      "n_clauses",
+    "schema": "vl.contract.v1",
+    "media_type": "application/json",
+    "provided_fields": [
       "cnf_sha256",
-      "lrat_sha256",
-      "rup_steps",
-      "rat_steps",
       "deletions",
       "dimacs_cnf",
+      "elapsed_us",
       "lrat_proof",
-      "elapsed_us"
+      "lrat_sha256",
+      "n_clauses",
+      "n_vars",
+      "proof_kind",
+      "rat_steps",
+      "resolved_stage",
+      "rup_steps",
+      "status",
+      "verified"
     ],
-    "schema": "vl.contract.v1",
-    "type": "object",
-    "media_type": "application/json"
+    "field_types": {
+      "cnf_sha256": "str",
+      "deletions": "int",
+      "dimacs_cnf": "str",
+      "elapsed_us": "int",
+      "lrat_proof": "str",
+      "lrat_sha256": "str",
+      "n_clauses": "int",
+      "n_vars": "int",
+      "proof_kind": "str",
+      "rat_steps": "int",
+      "resolved_stage": "str",
+      "rup_steps": "int",
+      "status": "str",
+      "verified": "bool"
+    },
+    "guaranteed_invariants": []
   },
   "provenance": {
     "author": "Kier73 <kier73research@gmail.com>",
     "created_at": "2026-12-29T21:00:00Z",
     "digest_algorithm": "sha256",
-    "envelope_sha256": "31cba89b7f710c542f2d0a96368ff4ae8afd53bd0279e09c065eefe2d46494f4"
+    "envelope_sha256": "e8199bb8621ccd73eca3f77b99c937cd1d5a0a3131f04756d5efa6b14214ea4e",
+    "source_revision": "68defbbb4d2c1e1cc2ba9ebe9dcc2aeebedd23a9",
+    "created_by": "Kier73 <kier73research@gmail.com>",
+    "lineage_kind": "atomic_peer",
+    "parent_capabilities": [],
+    "supersedes": null
   },
   "resource_requirements": {
     "deterministic": true,
     "max_memory_bytes": 134217728,
     "max_wall_seconds": 30,
-    "network_policy": "none"
+    "network_policy": "none",
+    "max_memory_mb": 128,
+    "max_time_ms": 30000,
+    "network_required": false,
+    "external_packages": []
   },
   "schema": "vl.capability-envelope.v1",
   "source_repository": "P-NP-main",
-  "source_revision": "e43fa4ce417dbd20df22c8410c1cd879d0309540",
+  "source_revision": "68defbbb4d2c1e1cc2ba9ebe9dcc2aeebedd23a9",
   "verification_evidence": {
     "failed_count": 0,
     "passed": true,
     "protocol": "Dual verification via local LRAT verifier, Node.js lrat_export.js, VL-64 micro_proof.py, and VL-Math Lean 4.36.0 kernel rfl",
-    "status": "verified",
-    "suite": "adapters/test_proof_emitting_cascade.py"
+    "status": "VERIFIED",
+    "suite": "adapters/test_proof_emitting_cascade.py",
+    "verifier": "GitHub Actions Research reproducibility",
+    "workflow": "Research reproducibility",
+    "workflow_run_id": 52770077629,
+    "source_revision": "68defbbb4d2c1e1cc2ba9ebe9dcc2aeebedd23a9",
+    "result": "success",
+    "checks_passed": 1,
+    "test_vectors": [
+      "adapters/test_proof_emitting_cascade.py"
+    ],
+    "evidence_digest": "555b8b2eeb08cf915ab0ed78215bb6f7a20d3403163935307f528232ac53e4d0"
   },
   "version": "1.0.0"
 }
