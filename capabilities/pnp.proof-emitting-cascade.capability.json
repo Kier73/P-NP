@@ -6,8 +6,8 @@
       "linux",
       "windows"
     ],
-    "python": ">=3.11",
     "protocol_version": "vl.capability-envelope.v1",
+    "python": ">=3.11",
     "python_min": "3.11",
     "zero_float_wire": true
   },
@@ -46,19 +46,19 @@
   ],
   "identity": "pnp.proof-emitting-cascade",
   "input_contract": {
-    "schema": "vl.contract.v1",
-    "media_type": "application/json",
-    "required_fields": [
-      "clauses",
-      "n_vars"
-    ],
     "field_types": {
       "clauses": "list",
       "max_cosets": "int",
       "max_xor_k": "int",
       "n_vars": "int"
     },
-    "required_invariants": []
+    "media_type": "application/json",
+    "required_fields": [
+      "clauses",
+      "n_vars"
+    ],
+    "required_invariants": [],
+    "schema": "vl.contract.v1"
   },
   "intention": {
     "domain": "formal-verification",
@@ -87,7 +87,23 @@
     "inv.verified_true"
   ],
   "output_contract": {
-    "schema": "vl.contract.v1",
+    "field_types": {
+      "cnf_sha256": "str",
+      "deletions": "int",
+      "dimacs_cnf": "str",
+      "elapsed_us": "int",
+      "lrat_proof": "str",
+      "lrat_sha256": "str",
+      "n_clauses": "int",
+      "n_vars": "int",
+      "proof_kind": "str",
+      "rat_steps": "int",
+      "resolved_stage": "str",
+      "rup_steps": "int",
+      "status": "str",
+      "verified": "bool"
+    },
+    "guaranteed_invariants": [],
     "media_type": "application/json",
     "provided_fields": [
       "cnf_sha256",
@@ -105,64 +121,48 @@
       "status",
       "verified"
     ],
-    "field_types": {
-      "cnf_sha256": "str",
-      "deletions": "int",
-      "dimacs_cnf": "str",
-      "elapsed_us": "int",
-      "lrat_proof": "str",
-      "lrat_sha256": "str",
-      "n_clauses": "int",
-      "n_vars": "int",
-      "proof_kind": "str",
-      "rat_steps": "int",
-      "resolved_stage": "str",
-      "rup_steps": "int",
-      "status": "str",
-      "verified": "bool"
-    },
-    "guaranteed_invariants": []
+    "schema": "vl.contract.v1"
   },
   "provenance": {
     "author": "Kier73 <kier73research@gmail.com>",
     "created_at": "2026-12-29T21:00:00Z",
-    "digest_algorithm": "sha256",
-    "envelope_sha256": "e8199bb8621ccd73eca3f77b99c937cd1d5a0a3131f04756d5efa6b14214ea4e",
-    "source_revision": "68defbbb4d2c1e1cc2ba9ebe9dcc2aeebedd23a9",
     "created_by": "Kier73 <kier73research@gmail.com>",
+    "digest_algorithm": "sha256",
+    "envelope_sha256": "1d0050054e45d8c2ae77e9e07bce86b08535714f9a3c9d435d688e8cb1c7b610",
     "lineage_kind": "atomic_peer",
     "parent_capabilities": [],
+    "source_revision": "68defbbb4d2c1e1cc2ba9ebe9dcc2aeebedd23a9",
     "supersedes": null
   },
   "resource_requirements": {
     "deterministic": true,
+    "external_packages": [],
     "max_memory_bytes": 134217728,
-    "max_wall_seconds": 30,
-    "network_policy": "none",
     "max_memory_mb": 128,
     "max_time_ms": 30000,
-    "network_required": false,
-    "external_packages": []
+    "max_wall_seconds": 30,
+    "network_policy": "none",
+    "network_required": false
   },
   "schema": "vl.capability-envelope.v1",
-  "source_repository": "P-NP-main",
+  "source_repository": "Kier73/P-NP",
   "source_revision": "68defbbb4d2c1e1cc2ba9ebe9dcc2aeebedd23a9",
   "verification_evidence": {
+    "checks_passed": 1,
+    "evidence_digest": "555b8b2eeb08cf915ab0ed78215bb6f7a20d3403163935307f528232ac53e4d0",
     "failed_count": 0,
     "passed": true,
     "protocol": "Dual verification via local LRAT verifier, Node.js lrat_export.js, VL-64 micro_proof.py, and VL-Math Lean 4.36.0 kernel rfl",
+    "result": "success",
+    "source_revision": "68defbbb4d2c1e1cc2ba9ebe9dcc2aeebedd23a9",
     "status": "VERIFIED",
     "suite": "adapters/test_proof_emitting_cascade.py",
-    "verifier": "GitHub Actions Research reproducibility",
-    "workflow": "Research reproducibility",
-    "workflow_run_id": 52770077629,
-    "source_revision": "68defbbb4d2c1e1cc2ba9ebe9dcc2aeebedd23a9",
-    "result": "success",
-    "checks_passed": 1,
     "test_vectors": [
       "adapters/test_proof_emitting_cascade.py"
     ],
-    "evidence_digest": "555b8b2eeb08cf915ab0ed78215bb6f7a20d3403163935307f528232ac53e4d0"
+    "verifier": "GitHub Actions Research reproducibility",
+    "workflow": "Research reproducibility",
+    "workflow_run_id": 52770077629
   },
   "version": "1.0.0"
 }
